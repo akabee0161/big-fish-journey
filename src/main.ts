@@ -1,6 +1,11 @@
 import { LOGICAL_H, LOGICAL_W, computeViewport, fitCanvas, screenToLogical } from './render/viewport';
 import { currentScene, setScene } from './scenes/scene';
+import worldJson from './data/world.json';
+import type { GameContext } from './scenes/context';
 import { createTitleScene } from './scenes/title';
+import { createWalkScene } from './scenes/walk';
+import { loadSave, writeSave } from './save/save';
+import { loadWorld } from './world/map';
 
 /** 1 フレームの最大の時間（秒）。別のアプリから戻ったときに一気に進まないため */
 const MAX_DT = 0.05;
@@ -49,9 +54,30 @@ canvas.addEventListener('pointercancel', forward('cancel'));
 // 指が画面の外へ出たら離したことにする
 canvas.addEventListener('pointerleave', forward('up'));
 
-setScene(createTitleScene(() => {
-  // 歩く画面は Task 9 で足す
-}));
+const ctx: GameContext = {
+  map: loadWorld(worldJson),
+  save: loadSave(localStorage),
+  persist(save) {
+    ctx.save = save;
+    writeSave(localStorage, save);
+  },
+  go(to) {
+    switch (to) {
+      case 'title':
+        setScene(createTitleScene(() => ctx.go('walk')));
+        return;
+      case 'walk':
+        setScene(createWalkScene(ctx));
+        return;
+      default:
+        // 釣り上げる画面・図鑑などは、この後の Task で足す
+        console.warn(`場面 ${to} はまだ無い`);
+        ctx.go('walk');
+    }
+  },
+  rng: Math.random,
+};
+ctx.go('title');
 
 let last = performance.now();
 function frame(now: number): void {

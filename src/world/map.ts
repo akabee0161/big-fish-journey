@@ -15,6 +15,8 @@ export type WorldMap = {
   width: number;
   height: number;
   tile(x: number, y: number): Tile | null;
+  /** 地形の元の文字（絵が木・岩・家を描き分けるため）。範囲の外は空の文字 */
+  glyph(x: number, y: number): string;
 };
 
 const TERRAIN: Record<string, Pick<Tile, 'kind' | 'spot'>> = {
@@ -67,12 +69,16 @@ export function loadWorld(raw: unknown): WorldMap {
     }
   }
   const height = terrain.length;
+  const rows = terrain;
   return {
     width,
     height,
     tile(x, y) {
       if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= width || y >= height) return null;
       return tiles[y * width + x] ?? null;
+    },
+    glyph(x, y) {
+      return rows[y]?.[x] ?? '';
     },
   };
 }
