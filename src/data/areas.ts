@@ -15,8 +15,8 @@ export type Area = {
 
 // 座標はマスの単位。world.json のマップに合わせてある
 export const AREAS: Record<AreaId, Area> = {
-  pond: { id: 'pond', name: 'いけ', water: 'fresh', bigSpot: { x: 13, y: 44 }, requester: { x: 25, y: 46, wantFishId: 'funa' } },
-  brook: { id: 'brook', name: 'おがわ', water: 'fresh', bigSpot: { x: 21, y: 80 }, requester: { x: 30, y: 76, wantFishId: 'namazu' } },
+  pond: { id: 'pond', name: 'いけ', water: 'fresh', bigSpot: { x: 13, y: 44 }, requester: { x: 8, y: 44, wantFishId: 'funa' } },
+  brook: { id: 'brook', name: 'おがわ', water: 'fresh', bigSpot: { x: 21, y: 80 }, requester: { x: 17, y: 76, wantFishId: 'namazu' } },
   stream: { id: 'stream', name: 'けいりゅう', water: 'fresh', bigSpot: { x: 22, y: 13 }, requester: { x: 14, y: 10, wantFishId: 'oikawa' } },
   beach: { id: 'beach', name: 'すなはま', water: 'salt', bigSpot: { x: 6, y: 109 }, requester: { x: 7, y: 100, wantFishId: 'yamame' } },
   tideflat: { id: 'tideflat', name: 'ひがた', water: 'salt', bigSpot: { x: 23, y: 108 }, requester: { x: 24, y: 100, wantFishId: 'kisu' } },

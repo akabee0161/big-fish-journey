@@ -3,6 +3,7 @@ import { bigFishOf } from '../game/progress';
 import { AREA_COLORS, drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
+import { canDismiss } from './dismiss';
 import type { Scene } from './scene';
 
 export function createClearScene(ctx: GameContext): Scene {
@@ -43,7 +44,7 @@ export function createClearScene(ctx: GameContext): Scene {
       ui.fillText('さわって すすむ', LOGICAL_W / 2, 450);
     },
     onPointer(e) {
-      if (e.kind !== 'down') return;
+      if (e.kind !== 'down' || !canDismiss(time)) return;
       ctx.persist({ ...ctx.save, clearSeen: true });
       ctx.go('walk');
     },

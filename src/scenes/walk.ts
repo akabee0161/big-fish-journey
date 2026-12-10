@@ -14,10 +14,11 @@ import type { Dir } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
 import { cameraFor } from '../world/camera';
 import { findCastSpot } from '../world/cast';
-import { START_POS, isWalkable } from '../world/map';
+import { isWalkable } from '../world/map';
 import { findPath, nearestWalkable } from '../world/path';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
+import { isSameCast, startCellFor } from './walk-rules';
 
 /** 歩く速さ（マス / 秒） */
 const WALK_SPEED = 4;
@@ -46,8 +47,7 @@ export function createWalkScene(ctx: GameContext): Scene {
   const { map } = ctx;
   const caught = () => ctx.save.caught;
 
-  const saved = ctx.save.player;
-  const startCell = saved && isWalkable(map, saved.x, saved.y, caught()) ? saved : START_POS;
+  const startCell = startCellFor(map, ctx.save.player, caught());
   /** 位置（マスの座標。マス (i, j) の中心が (i, j)） */
   const pos: Vec2 = { x: startCell.x, y: startCell.y };
   let path: Vec2[] = [];
@@ -123,6 +123,8 @@ export function createWalkScene(ctx: GameContext): Scene {
       return;
     }
 
+    // 待っている間に、いまのウキのあたりを押しても、待ちをやり直さない
+    if (casting && isSameCast(casting.target, { x: cx, y: cy })) return;
     const plan = findCastSpot(map, from, { x: cx, y: cy }, caught());
     if (!plan) return;
     if (plan.kind === 'cast') walkTo(plan.stand, { kind: 'cast', target: plan.target });

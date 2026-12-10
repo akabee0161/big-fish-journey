@@ -4,6 +4,7 @@ import { isCleared } from '../game/progress';
 import { drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
+import { canDismiss } from './dismiss';
 import type { Scene } from './scene';
 
 export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boolean): Scene {
@@ -59,7 +60,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
     },
 
     onPointer(e) {
-      if (e.kind !== 'down') return;
+      if (e.kind !== 'down' || !canDismiss(time)) return;
       if (isCleared(ctx.save.caught) && !ctx.save.clearSeen) ctx.go('clear');
       else ctx.go('walk');
     },
