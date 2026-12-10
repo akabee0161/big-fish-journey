@@ -2,6 +2,10 @@ import { LOGICAL_H, LOGICAL_W, computeViewport, fitCanvas, screenToLogical } fro
 import { currentScene, setScene } from './scenes/scene';
 import worldJson from './data/world.json';
 import type { GameContext } from './scenes/context';
+import { unlockAudio } from './audio/sfx';
+import type { Fish } from './core/types';
+import { createCaughtScene } from './scenes/caught';
+import { createReelScene } from './scenes/reel';
 import { createTitleScene } from './scenes/title';
 import { createWalkScene } from './scenes/walk';
 import { loadSave, writeSave } from './save/save';
@@ -48,6 +52,7 @@ function forward(kind: 'down' | 'up' | 'cancel') {
     currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId });
   };
 }
+canvas.addEventListener('pointerdown', () => unlockAudio());
 canvas.addEventListener('pointerdown', forward('down'));
 canvas.addEventListener('pointerup', forward('up'));
 canvas.addEventListener('pointercancel', forward('cancel'));
@@ -61,8 +66,16 @@ const ctx: GameContext = {
     ctx.save = save;
     writeSave(localStorage, save);
   },
-  go(to) {
+  go(to, arg) {
     switch (to) {
+      case 'reel':
+        setScene(createReelScene(ctx, arg as Fish));
+        return;
+      case 'caught': {
+        const a = arg as { fish: Fish; firstTime: boolean };
+        setScene(createCaughtScene(ctx, a.fish, a.firstTime));
+        return;
+      }
       case 'title':
         setScene(createTitleScene(() => ctx.go('walk')));
         return;

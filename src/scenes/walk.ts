@@ -3,6 +3,7 @@ import { AREAS, AREA_ORDER } from '../data/areas';
 import { startBite, tickBite } from '../game/bite';
 import type { BiteTimer } from '../game/bite';
 import { pickFish } from '../game/pick';
+import { playSfx } from '../audio/sfx';
 import { isAreaOpen, isBigAvailable } from '../game/progress';
 import { hintVisible, talkTo } from '../game/requests';
 import type { TalkResult } from '../game/requests';
@@ -76,6 +77,7 @@ export function createWalkScene(ctx: GameContext): Scene {
     if (a.kind === 'cast') {
       faceToward(a.target.x - pos.x, a.target.y - pos.y);
       casting = { target: a.target, timer: startBite(ctx.rng), sinkLeft: null, fish: null };
+      playSfx('cast');
     } else if (a.kind === 'talk') {
       const r = talkTo(a.area, ctx.save);
       if (r.save !== ctx.save) ctx.persist(r.save);
@@ -141,6 +143,7 @@ export function createWalkScene(ctx: GameContext): Scene {
           const spot = t?.spot ?? 'shore';
           casting.fish = pickFish(area, spot, casting.target, caught(), ctx.rng);
           casting.sinkLeft = SINK_TIME;
+          playSfx('bite');
         }
         return;
       }

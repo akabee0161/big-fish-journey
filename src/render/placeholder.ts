@@ -177,3 +177,52 @@ export function drawRipple(ctx: CanvasRenderingContext2D, x: number, y: number, 
   ctx.lineWidth = 1;
   ctx.strokeRect(x - r + 0.5, y - r / 2 + 0.5, r * 2, r);
 }
+
+/** 釣り上げる画面の背景（水面は y = 150。上は空と岸、下が水の中）。場所ごとに水底が違う */
+export function drawReelBackground(ctx: CanvasRenderingContext2D, area: AreaId, t: number): void {
+  const W = 270;
+  const H = 480;
+  const SURFACE = 150;
+  const WATER_COLORS: Record<AreaId, [string, string]> = {
+    pond: ['#4a9a9a', '#1f5a66'],
+    brook: ['#5ab0d0', '#2a6f95'],
+    stream: ['#6ab8e0', '#2f7fb0'],
+    beach: ['#7fd0e8', '#2f8fc0'],
+    tideflat: ['#8aa89a', '#566f66'],
+    rocky: ['#3f8fbf', '#14507f'],
+  };
+  const [top, bottom] = WATER_COLORS[area];
+  ctx.fillStyle = '#bfe6f5';
+  ctx.fillRect(0, 0, W, SURFACE);
+  ctx.fillStyle = top;
+  ctx.fillRect(0, SURFACE, W, 120);
+  ctx.fillStyle = bottom;
+  ctx.fillRect(0, SURFACE + 120, W, H - SURFACE - 120);
+  // 水面のきらめき
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+  for (let i = 0; i < 6; i++) ctx.fillRect(((i * 53 + t * 20) % W) | 0, SURFACE + 2 + (i % 2) * 3, 12, 1);
+  // 岸（左）
+  ctx.fillStyle = area === 'beach' || area === 'tideflat' ? '#e8d9a0' : GROUND;
+  ctx.fillRect(0, SURFACE - 30, 84, 30);
+  ctx.fillRect(0, SURFACE, 22, H - SURFACE);
+
+  // 水底
+  const floorY = H - 50;
+  const floor: Record<AreaId, string> = {
+    pond: '#5a4a32', brook: '#7d7360', stream: '#6b6f78', beach: '#e6d3a1', tideflat: '#7a6a4a', rocky: '#4a4f5a',
+  };
+  ctx.fillStyle = floor[area];
+  ctx.fillRect(0, floorY, W, 50);
+  if (area === 'pond' || area === 'rocky' || area === 'tideflat') {
+    ctx.fillStyle = area === 'rocky' ? '#2f6a4a' : '#2f7d4a';
+    for (let x = 30; x < W; x += 34) ctx.fillRect(x, floorY - 34 - ((x / 34) % 3) * 8, 3, 36);
+  }
+  if (area === 'brook' || area === 'stream' || area === 'rocky') {
+    ctx.fillStyle = area === 'stream' ? '#8a8f98' : '#9a9080';
+    for (let x = 10; x < W; x += 46) ctx.fillRect(x, floorY - 10 - (x % 3) * 4, 26, 16);
+  }
+  if (area === 'beach') {
+    ctx.fillStyle = '#f5ebd0';
+    for (let x = 24; x < W; x += 52) ctx.fillRect(x, floorY + 12, 6, 4);
+  }
+}
