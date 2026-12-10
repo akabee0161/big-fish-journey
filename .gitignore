@@ -1,0 +1,9 @@
+node_modules/
+out/
+.wrangler/
+*.log
+.DS_Store
+.claude/
+.superpowers/
+pixel-asset-forge/build/
+pixel-asset-forge/.venv/
