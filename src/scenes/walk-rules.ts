@@ -17,3 +17,8 @@ export function startCellFor(map: WorldMap, saved: Vec2 | null, caught: Record<s
   }
   return reachable(map, START_POS, caught).has(saved.y * map.width + saved.x) ? { x: saved.x, y: saved.y } : START_POS;
 }
+
+/** ウキが沈んでいる間は、図鑑へ移らない（投げた状態を失うため） */
+export function canOpenZukan(casting: { sinkLeft: number | null } | null): boolean {
+  return casting?.sinkLeft == null;
+}

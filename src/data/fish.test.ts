@@ -43,7 +43,7 @@ describe('FISH（仮の魚）', () => {
     }
   });
 
-  test('reelSpeed は 0.8 以上（押し続けても張りが 1 に届く前に釣れる）', () => {
+  test('reelSpeed は 0.8 以上（暴れていないとき、押し続けても張りが 1 に届く前に釣れる）', () => {
     // 暴れていないとき、張りは毎秒 0.10 ずつ上がり、水底から上がるのに 1 / (0.14 × reelSpeed) 秒かかる。
     // reelSpeed が 0.71 未満だと、押し続けるだけで糸が切れる
     for (const f of FISH) expect(f.fight.reelSpeed, f.id).toBeGreaterThanOrEqual(0.8);

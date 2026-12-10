@@ -41,7 +41,7 @@ export function clampScroll(scroll: number, contentH: number, viewH: number): nu
   return Math.min(Math.max(scroll, 0), Math.max(0, contentH - viewH));
 }
 
-/** 指が動いた距離（px）が小さければ、ドラッグでなくタップ */
-export function isTap(startY: number, endY: number): boolean {
-  return Math.abs(endY - startY) < 8;
+/** 指が動いた距離（px。縦も横も）が小さければ、ドラッグでなくタップ */
+export function isTap(startX: number, startY: number, endX: number, endY: number): boolean {
+  return Math.hypot(endX - startX, endY - startY) < 8;
 }

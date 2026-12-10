@@ -50,6 +50,22 @@ export function parseSave(raw: string | null): SaveData {
   return out;
 }
 
+/**
+ * localStorage を取り出す。保存を禁止したブラウザでは取り出すだけで例外になるので、
+ * そのときは読み書きをメモリの中だけで続ける
+ */
+export function safeStorage(get: () => Storage): Pick<Storage, 'getItem' | 'setItem'> {
+  try {
+    return get();
+  } catch {
+    const mem = new Map<string, string>();
+    return {
+      getItem: (k) => mem.get(k) ?? null,
+      setItem: (k, v) => void mem.set(k, String(v)),
+    };
+  }
+}
+
 export function loadSave(storage: Pick<Storage, 'getItem'>): SaveData {
   try {
     return parseSave(storage.getItem(SAVE_KEY));

@@ -18,7 +18,7 @@ import { isWalkable } from '../world/map';
 import { findPath, nearestWalkable } from '../world/path';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
-import { isSameCast, startCellFor } from './walk-rules';
+import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
 
 /** 歩く速さ（マス / 秒） */
 const WALK_SPEED = 4;
@@ -254,6 +254,8 @@ export function createWalkScene(ctx: GameContext): Scene {
         return;
       }
       if (inRect(ZUKAN_BUTTON, e.x, e.y)) {
+        if (!canOpenZukan(casting)) return;
+        persistPosition(); // 歩く画面は作り直されるので、いまのマスを覚えておく
         ctx.go('zukan');
         return;
       }

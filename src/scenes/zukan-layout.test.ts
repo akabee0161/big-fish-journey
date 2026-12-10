@@ -65,7 +65,8 @@ describe('clampScroll', () => {
 
 describe('isTap', () => {
   test('ほとんど動かなければタップ、大きく動けばドラッグ', () => {
-    expect(isTap(100, 103)).toBe(true);
-    expect(isTap(100, 140)).toBe(false);
+    expect(isTap(30, 100, 30, 103)).toBe(true);
+    expect(isTap(30, 100, 30, 140)).toBe(false);
+    expect(isTap(30, 100, 180, 100)).toBe(false); // 横のスワイプ
   });
 });

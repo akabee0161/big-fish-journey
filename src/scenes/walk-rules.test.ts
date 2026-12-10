@@ -3,7 +3,7 @@ import { AREAS } from '../data/areas';
 import worldJson from '../data/world.json';
 import { bigFishOf } from '../game/progress';
 import { START_POS, loadWorld } from '../world/map';
-import { isSameCast, startCellFor } from './walk-rules';
+import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
 
 describe('isSameCast（待っている間に同じ水を押しても、待ちをやり直さない）', () => {
   const target = { x: 13, y: 44 };
@@ -35,5 +35,13 @@ describe('startCellFor（保存された位置から始めてよいか）', () =
   test('歩けないマス・範囲の外は START_POS', () => {
     expect(startCellFor(world, { x: 0, y: 0 }, {})).toEqual(START_POS);
     expect(startCellFor(world, { x: 999, y: 999 }, {})).toEqual(START_POS);
+  });
+});
+
+describe('canOpenZukan（ウキが沈んでいる間は図鑑へ移らない）', () => {
+  test('沈んでいる間だけ false', () => {
+    expect(canOpenZukan(null)).toBe(true);
+    expect(canOpenZukan({ sinkLeft: null })).toBe(true);
+    expect(canOpenZukan({ sinkLeft: 0.3 })).toBe(false);
   });
 });

@@ -23,7 +23,7 @@ export function createZukanScene(ctx: GameContext): Scene {
   const { sections, contentH } = layoutZukan();
   const caught = ctx.save.caught;
   let scroll = 0;
-  let drag: { id: number; startY: number; lastY: number } | null = null;
+  let drag: { id: number; startX: number; startY: number; lastY: number } | null = null;
   let detail: Fish | null = null;
 
   return {
@@ -141,14 +141,14 @@ export function createZukanScene(ctx: GameContext): Scene {
           ctx.go('walk');
           return;
         }
-        if (e.y >= VIEW.y && e.y < VIEW.y + VIEW.h) drag = { id: e.id, startY: e.y, lastY: e.y };
+        if (e.y >= VIEW.y && e.y < VIEW.y + VIEW.h) drag = { id: e.id, startX: e.x, startY: e.y, lastY: e.y };
       } else if (e.kind === 'move') {
         if (drag && drag.id === e.id) {
           scroll = clampScroll(scroll - (e.y - drag.lastY), contentH, VIEW.h);
           drag.lastY = e.y;
         }
       } else if (drag && drag.id === e.id) {
-        if (e.kind === 'up' && isTap(drag.startY, e.y)) {
+        if (e.kind === 'up' && isTap(drag.startX, drag.startY, e.x, e.y)) {
           const cy = e.y - VIEW.y + scroll;
           for (const s of sections) {
             for (const cell of s.cells) {

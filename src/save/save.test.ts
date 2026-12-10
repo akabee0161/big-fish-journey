@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { SAVE_KEY, emptySave, loadSave, parseSave, writeSave } from './save';
+import { SAVE_KEY, emptySave, loadSave, parseSave, safeStorage, writeSave } from './save';
 
 describe('parseSave', () => {
   test('null と壊れた JSON は emptySave', () => {
@@ -70,5 +70,22 @@ describe('writeSave / loadSave', () => {
   test('setItem が例外を投げても writeSave は投げない', () => {
     const s = { setItem: () => { throw new Error('quota'); } };
     expect(() => writeSave(s, emptySave())).not.toThrow();
+  });
+});
+
+describe('safeStorage（localStorage を取り出すだけで例外になる環境）', () => {
+  test('取り出せれば、そのまま使う', () => {
+    const s = { getItem: () => 'x', setItem: () => {} } as unknown as Storage;
+    expect(safeStorage(() => s)).toBe(s);
+  });
+
+  test('例外になるときは、メモリの中で読み書きを続ける', () => {
+    const st = safeStorage(() => {
+      throw new DOMException('denied', 'SecurityError');
+    });
+    expect(loadSave(st)).toEqual(emptySave());
+    const data = { ...emptySave(), caught: { medaka: 2 } };
+    writeSave(st, data);
+    expect(loadSave(st)).toEqual(data);
   });
 });
