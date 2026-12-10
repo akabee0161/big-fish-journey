@@ -110,7 +110,7 @@ export function createReelScene(ctx: GameContext, fish: Fish): Scene {
 
     onPointer(e) {
       if (e.kind === 'down') pressed.add(e.id);
-      else pressed.delete(e.id);
+      else if (e.kind === 'up' || e.kind === 'cancel') pressed.delete(e.id);
     },
   };
 }

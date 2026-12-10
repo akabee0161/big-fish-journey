@@ -5,7 +5,9 @@ import type { GameContext } from './scenes/context';
 import { unlockAudio } from './audio/sfx';
 import type { Fish } from './core/types';
 import { createCaughtScene } from './scenes/caught';
+import { createClearScene } from './scenes/clear';
 import { createReelScene } from './scenes/reel';
+import { createZukanScene } from './scenes/zukan';
 import { createTitleScene } from './scenes/title';
 import { createWalkScene } from './scenes/walk';
 import { loadSave, writeSave } from './save/save';
@@ -46,7 +48,7 @@ function toLogical(e: PointerEvent) {
   return screenToLogical(computeViewport(canvas.width, canvas.height), sx, sy);
 }
 
-function forward(kind: 'down' | 'up' | 'cancel') {
+function forward(kind: 'down' | 'move' | 'up' | 'cancel') {
   return (e: PointerEvent) => {
     const p = toLogical(e);
     currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId });
@@ -54,6 +56,7 @@ function forward(kind: 'down' | 'up' | 'cancel') {
 }
 canvas.addEventListener('pointerdown', () => unlockAudio());
 canvas.addEventListener('pointerdown', forward('down'));
+canvas.addEventListener('pointermove', (e) => { if (e.buttons & 1 || e.pointerType === 'touch') forward('move')(e); });
 canvas.addEventListener('pointerup', forward('up'));
 canvas.addEventListener('pointercancel', forward('cancel'));
 // 指が画面の外へ出たら離したことにする
@@ -71,13 +74,19 @@ const ctx: GameContext = {
       case 'reel':
         setScene(createReelScene(ctx, arg as Fish));
         return;
+      case 'zukan':
+        setScene(createZukanScene(ctx));
+        return;
+      case 'clear':
+        setScene(createClearScene(ctx));
+        return;
       case 'caught': {
         const a = arg as { fish: Fish; firstTime: boolean };
         setScene(createCaughtScene(ctx, a.fish, a.firstTime));
         return;
       }
       case 'title':
-        setScene(createTitleScene(() => ctx.go('walk')));
+        setScene(createTitleScene(ctx));
         return;
       case 'walk':
         setScene(createWalkScene(ctx));

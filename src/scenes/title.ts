@@ -1,17 +1,49 @@
+import { emptySave } from '../save/save';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
+import type { GameContext } from './context';
 import type { Scene } from './scene';
 
-/** はじめるの枠（論理座標） */
-export const START_BUTTON = { x: 55, y: 330, w: 160, h: 48 };
+type Rect = { x: number; y: number; w: number; h: number };
+const inRect = (r: Rect, x: number, y: number) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
 
-export function createTitleScene(onStart: () => void): Scene {
+/** はじめる / つづきから（論理座標） */
+export const MAIN_BUTTON: Rect = { x: 55, y: 310, w: 160, h: 48 };
+/** はじめから（つづきがあるときだけ） */
+export const RESTART_BUTTON: Rect = { x: 75, y: 380, w: 120, h: 34 };
+/** はじめから の確かめの枠の、やめる / けす */
+export const CONFIRM_CANCEL: Rect = { x: 36, y: 262, w: 90, h: 44 };
+export const CONFIRM_OK: Rect = { x: 144, y: 262, w: 90, h: 44 };
+
+/** つづきがあるか（釣った魚が 1 種類でもあれば） */
+export function hasProgress(caught: Record<string, number>): boolean {
+  return Object.keys(caught).length > 0;
+}
+
+/** 何もしない描画先 */
+const NOOP_UI = new Proxy({}, { get: () => () => {}, set: () => true }) as unknown as CanvasRenderingContext2D;
+
+export function createTitleScene(ctx: GameContext): Scene {
+  const progress = hasProgress(ctx.save.caught);
+  let confirming = false;
+
+  const label = (ui: CanvasRenderingContext2D, r: Rect, bg: string, fg: string, text: string, size: number, p: CanvasRenderingContext2D) => {
+    p.fillStyle = bg;
+    p.fillRect(r.x, r.y, r.w, r.h);
+    ui.fillStyle = fg;
+    ui.font = `bold ${size}px sans-serif`;
+    ui.fillText(text, r.x + r.w / 2, r.y + r.h / 2);
+  };
+
   return {
     update() {},
-    draw(px, ui) {
-      px.fillStyle = '#7ec8e3';
-      px.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-      px.fillStyle = '#2f6fa3';
-      px.fillRect(0, 300, LOGICAL_W, LOGICAL_H - 300);
+
+    draw(p, uiReal) {
+      // 確かめの枠を出している間は、下の文字を出さない（文字の層は絵の層の上に重なるため）
+      const ui = confirming ? NOOP_UI : uiReal;
+      p.fillStyle = '#7ec8e3';
+      p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+      p.fillStyle = '#2f6fa3';
+      p.fillRect(0, 290, LOGICAL_W, LOGICAL_H - 290);
 
       ui.textAlign = 'center';
       ui.textBaseline = 'middle';
@@ -21,17 +53,38 @@ export function createTitleScene(onStart: () => void): Scene {
       ui.font = 'bold 16px sans-serif';
       ui.fillText('Big Fish Journey', LOGICAL_W / 2, 160);
 
-      const b = START_BUTTON;
-      ui.fillStyle = '#ffd54a';
-      ui.fillRect(b.x, b.y, b.w, b.h);
-      ui.fillStyle = '#4a3200';
-      ui.font = 'bold 24px sans-serif';
-      ui.fillText('はじめる', b.x + b.w / 2, b.y + b.h / 2);
+      label(ui, MAIN_BUTTON, '#ffd54a', '#4a3200', progress ? 'つづきから' : 'はじめる', 24, p);
+      if (progress) label(ui, RESTART_BUTTON, '#e8f1f8', '#2f6fa3', 'はじめから', 16, p);
+
+      if (confirming) {
+        p.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+        p.fillStyle = '#ffffff';
+        p.fillRect(20, 150, LOGICAL_W - 40, 180);
+        uiReal.textAlign = 'center';
+        uiReal.textBaseline = 'middle';
+        uiReal.fillStyle = '#4a3200';
+        uiReal.font = 'bold 18px sans-serif';
+        uiReal.fillText('いままでの きろくが', LOGICAL_W / 2, 186);
+        uiReal.fillText('ぜんぶ きえるよ', LOGICAL_W / 2, 212);
+        uiReal.fillText('はじめから する？', LOGICAL_W / 2, 238);
+        label(uiReal, CONFIRM_CANCEL, '#bfc9d1', '#2b3640', 'やめる', 18, p);
+        label(uiReal, CONFIRM_OK, '#e0533a', '#ffffff', 'けす', 18, p);
+      }
     },
+
     onPointer(e) {
       if (e.kind !== 'down') return;
-      const b = START_BUTTON;
-      if (e.x >= b.x && e.x < b.x + b.w && e.y >= b.y && e.y < b.y + b.h) onStart();
+      if (confirming) {
+        if (inRect(CONFIRM_CANCEL, e.x, e.y)) confirming = false;
+        else if (inRect(CONFIRM_OK, e.x, e.y)) {
+          ctx.persist(emptySave());
+          ctx.go('walk');
+        }
+        return;
+      }
+      if (inRect(MAIN_BUTTON, e.x, e.y)) ctx.go('walk');
+      else if (progress && inRect(RESTART_BUTTON, e.x, e.y)) confirming = true;
     },
   };
 }

@@ -1,0 +1,165 @@
+import { playVoice } from '../audio/voice';
+import type { Fish } from '../core/types';
+import { AREAS } from '../data/areas';
+import { areaCounts } from '../game/progress';
+import { AREA_COLORS, drawFish } from '../render/placeholder';
+import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
+import type { GameContext } from './context';
+import type { Scene } from './scene';
+import { CELL_H, CELL_W, SECTION_HEAD_H, VIEW, clampScroll, isTap, layoutZukan } from './zukan-layout';
+
+const BACK_BUTTON = { x: 75, y: 446, w: 120, h: 28 };
+const DETAIL = { x: 20, y: 110, w: 230, h: 250 };
+/** 詳細の名前を押せる範囲（声を鳴らす） */
+const DETAIL_NAME = { x: 30, y: 260, w: 210, h: 46 };
+
+/** 何もしない描画先 */
+const NOOP_UI = new Proxy({}, { get: () => () => {}, set: () => true }) as unknown as CanvasRenderingContext2D;
+
+const inRect = (r: { x: number; y: number; w: number; h: number }, x: number, y: number) =>
+  x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
+
+export function createZukanScene(ctx: GameContext): Scene {
+  const { sections, contentH } = layoutZukan();
+  const caught = ctx.save.caught;
+  let scroll = 0;
+  let drag: { id: number; startY: number; lastY: number } | null = null;
+  let detail: Fish | null = null;
+
+  return {
+    update() {},
+
+    draw(p, uiReal) {
+      // 詳細を開いている間は、下の一覧の文字を出さない（文字の層は絵の層の上に重なるため）
+      const ui = detail ? NOOP_UI : uiReal;
+      p.fillStyle = '#f4ecd8';
+      p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+      // 上: 場所ごとの進み具合（色の印・数・魚の印）
+      const colW = LOGICAL_W / 6;
+      sections.forEach((s, i) => {
+        const x = i * colW;
+        const c = areaCounts(s.area, caught);
+        p.fillStyle = AREA_COLORS[s.area];
+        p.fillRect(x + 4, 4, 14, 14);
+        for (let k = 0; k < c.total; k++) {
+          p.fillStyle = k < c.caught ? AREA_COLORS[s.area] : '#c9c2ad';
+          p.fillRect(x + 4 + k * 8, 24, 6, 6);
+        }
+        ui.fillStyle = '#4a3200';
+        ui.textAlign = 'left';
+        ui.textBaseline = 'middle';
+        ui.font = 'bold 11px sans-serif';
+        ui.fillText(`${c.caught}/${c.total}`, x + 21, 12);
+      });
+
+      // 魚の一覧（縦にスクロール）
+      p.save();
+      p.beginPath();
+      p.rect(0, VIEW.y, LOGICAL_W, VIEW.h);
+      p.clip();
+      ui.save();
+      ui.beginPath();
+      ui.rect(0, VIEW.y, LOGICAL_W, VIEW.h);
+      ui.clip();
+      const top = VIEW.y - scroll;
+      for (const s of sections) {
+        const hy = top + s.headerY;
+        p.fillStyle = AREA_COLORS[s.area];
+        p.fillRect(8, hy, LOGICAL_W - 16, SECTION_HEAD_H - 4);
+        const c = areaCounts(s.area, caught);
+        ui.fillStyle = '#ffffff';
+        ui.textAlign = 'left';
+        ui.textBaseline = 'middle';
+        ui.font = 'bold 14px sans-serif';
+        ui.fillText(AREAS[s.area].name, 14, hy + 9);
+        ui.textAlign = 'right';
+        ui.fillText(`${c.caught} / ${c.total}`, LOGICAL_W - 14, hy + 9);
+        for (const cell of s.cells) {
+          const cy = top + cell.y;
+          const n = caught[cell.fish.id] ?? 0;
+          p.fillStyle = n > 0 ? '#ffffff' : '#e6dfca';
+          p.fillRect(cell.x, cy, CELL_W, CELL_H);
+          drawFish(p, cell.fish, cell.x + 34, cy + CELL_H / 2, 0.9, n === 0);
+          if (n > 0) {
+            ui.fillStyle = '#4a3200';
+            ui.textAlign = 'left';
+            ui.font = 'bold 14px sans-serif';
+            ui.fillText(cell.fish.name, cell.x + 64, cy + 20);
+            ui.font = '12px sans-serif';
+            ui.fillText(`${n} ひき`, cell.x + 64, cy + 40);
+          } else {
+            p.fillStyle = AREA_COLORS[cell.fish.area];
+            p.fillRect(cell.x + CELL_W - 18, cy + 8, 10, 10);
+          }
+        }
+      }
+      ui.restore();
+      p.restore();
+
+      // もどる
+      const b = BACK_BUTTON;
+      p.fillStyle = '#ffd54a';
+      p.fillRect(b.x, b.y, b.w, b.h);
+      ui.fillStyle = '#4a3200';
+      ui.textAlign = 'center';
+      ui.textBaseline = 'middle';
+      ui.font = 'bold 16px sans-serif';
+      ui.fillText('もどる', b.x + b.w / 2, b.y + b.h / 2);
+
+      // 詳細
+      if (detail) {
+        const d = DETAIL;
+        p.fillStyle = 'rgba(0, 0, 0, 0.5)';
+        p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+        p.fillStyle = '#ffffff';
+        p.fillRect(d.x, d.y, d.w, d.h);
+        p.fillStyle = AREA_COLORS[detail.area];
+        p.fillRect(d.x, d.y, d.w, 6);
+        drawFish(p, detail, LOGICAL_W / 2 - 10, d.y + 80, detail.big ? 2.6 : 3.2, false);
+        uiReal.fillStyle = '#4a3200';
+        uiReal.textAlign = 'center';
+        uiReal.textBaseline = 'middle';
+        uiReal.font = 'bold 32px sans-serif';
+        uiReal.fillText(detail.name, LOGICAL_W / 2, DETAIL_NAME.y + 22);
+        uiReal.font = 'bold 14px sans-serif';
+        uiReal.fillText(AREAS[detail.area].name, LOGICAL_W / 2, d.y + 196);
+        uiReal.font = '14px sans-serif';
+        uiReal.fillText(`${caught[detail.id] ?? 0} ひき つった`, LOGICAL_W / 2, d.y + 220);
+      }
+    },
+
+    onPointer(e) {
+      if (detail) {
+        if (e.kind !== 'down') return;
+        if (inRect(DETAIL_NAME, e.x, e.y)) playVoice(detail.id);
+        else detail = null;
+        return;
+      }
+      if (e.kind === 'down') {
+        if (inRect(BACK_BUTTON, e.x, e.y)) {
+          ctx.go('walk');
+          return;
+        }
+        if (e.y >= VIEW.y && e.y < VIEW.y + VIEW.h) drag = { id: e.id, startY: e.y, lastY: e.y };
+      } else if (e.kind === 'move') {
+        if (drag && drag.id === e.id) {
+          scroll = clampScroll(scroll - (e.y - drag.lastY), contentH, VIEW.h);
+          drag.lastY = e.y;
+        }
+      } else if (drag && drag.id === e.id) {
+        if (e.kind === 'up' && isTap(drag.startY, e.y)) {
+          const cy = e.y - VIEW.y + scroll;
+          for (const s of sections) {
+            for (const cell of s.cells) {
+              if (e.x >= cell.x && e.x < cell.x + CELL_W && cy >= cell.y && cy < cell.y + CELL_H) {
+                if ((caught[cell.fish.id] ?? 0) > 0) detail = cell.fish;
+              }
+            }
+          }
+        }
+        drag = null;
+      }
+    },
+  };
+}

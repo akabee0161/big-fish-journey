@@ -1,0 +1,47 @@
+import type { AreaId, Fish } from '../core/types';
+import { AREA_ORDER } from '../data/areas';
+import { FISH } from '../data/fish';
+
+/** 魚が並ぶ見える範囲（論理座標）。上は進み具合、下は「もどる」 */
+export const VIEW = { y: 56, h: 384 };
+export const CELL_W = 120;
+export const CELL_H = 56;
+const COL_X = [10, 140];
+const ROW_GAP = 4;
+const SECTION_HEAD = 24;
+const SECTION_GAP = 8;
+
+export type ZukanCell = { fish: Fish; x: number; y: number };
+export type ZukanSection = { area: AreaId; headerY: number; cells: ZukanCell[] };
+
+const rank = (f: Fish) => (f.big ? 2 : f.rare ? 1 : 0);
+
+/** 全部の魚を、場所ごとに 2 列で並べた位置（内容の座標。見える範囲の上端が 0） */
+export function layoutZukan(): { sections: ZukanSection[]; contentH: number } {
+  let y = 0;
+  const sections: ZukanSection[] = [];
+  for (const area of AREA_ORDER) {
+    const fish = FISH.filter((f) => f.area === area).sort((a, b) => rank(a) - rank(b));
+    const headerY = y;
+    const cells = fish.map((f, i) => ({
+      fish: f,
+      x: COL_X[i % 2]!,
+      y: headerY + SECTION_HEAD + Math.floor(i / 2) * (CELL_H + ROW_GAP),
+    }));
+    const rows = Math.ceil(fish.length / 2);
+    y = headerY + SECTION_HEAD + rows * (CELL_H + ROW_GAP) + SECTION_GAP;
+    sections.push({ area, headerY, cells });
+  }
+  return { sections, contentH: y };
+}
+
+export const SECTION_HEAD_H = SECTION_HEAD;
+
+export function clampScroll(scroll: number, contentH: number, viewH: number): number {
+  return Math.min(Math.max(scroll, 0), Math.max(0, contentH - viewH));
+}
+
+/** 指が動いた距離（px）が小さければ、ドラッグでなくタップ */
+export function isTap(startY: number, endY: number): boolean {
+  return Math.abs(endY - startY) < 8;
+}

@@ -110,13 +110,13 @@ export function drawPlayer(
   }
 }
 
-const PERSON_COLORS: Record<AreaId, string> = {
+export const AREA_COLORS: Record<AreaId, string> = {
   pond: '#e08a3a', brook: '#7fb36a', stream: '#6aa0d8', beach: '#e0c05a', tideflat: '#a07ac0', rocky: '#d86a6a',
 };
 
 /** 頼む人。x, y は足もとの中心 */
 export function drawPerson(ctx: CanvasRenderingContext2D, area: AreaId, x: number, y: number): void {
-  ctx.fillStyle = PERSON_COLORS[area];
+  ctx.fillStyle = AREA_COLORS[area];
   ctx.fillRect(x - 4, y - 10, 8, 8);
   ctx.fillStyle = '#f2c9a0';
   ctx.fillRect(x - 3, y - 16, 6, 6);
