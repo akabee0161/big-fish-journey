@@ -1,0 +1,45 @@
+# CLAUDE.md
+
+big-fish-journey（オオモノ釣りの旅）で作業する際の指針。ゲームの説明・操作は README.md を参照。
+
+## コミットメッセージ
+
+- Conventional Commits（`feat:` / `fix:` / `refactor:` / `test:` / `docs:` / `chore:`）+ 日本語の要約
+- author は akabee0161（最初のコミットの前に `git config user.name` を確かめる）
+
+## 開発コマンド
+
+```bash
+npm install
+npm run dev     # 開発サーバ
+npm test        # ユニットテスト (Vitest)
+npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
+```
+
+`package-lock.json` を作り直すときは、CI と同じ npm 10 で、`node_modules` の無い場所で作る（`npx npm@10 install --package-lock-only`）。
+
+## テスト方針
+
+描画コード（Canvas2D）にはユニットテストを書かない。テストは規則（抽選・糸の張り・大物の条件・道探し・セーブ）の純粋な関数に書き、見た目はヘッドレスブラウザで目で確かめる。
+
+## 画面の文字
+
+- 画面の文字は、ひらがなとカタカナだけ（漢字を使わない）。魚の名前はカタカナ。題「オオモノ釣りの旅」だけ漢字を使ってよい
+- 糸の張りに文字や数字を出さない
+
+## ドキュメントの扱い
+
+- `docs/superpowers/`（specs / plans）は作成時点のログ。後から変わっても遡って更新しない
+- 最新の状態を表す正典は README.md とこのファイル
+
+## ブランチとプレビュー
+
+- 機能ブランチ → `develop` → `main` の流れ。`develop` にマージすると、Cloudflare Access の受付の後ろに確認用のプレビューが上がる（`.github/workflows/preview.yml`）
+- 本番に出すときは `develop` から `main` への PR をマージする（`deploy.yml`）
+- `develop` ができるまでの最初の PR だけは `main` に向ける
+- PR は依頼者の指示があったときだけ作る
+
+## 絵
+
+- `pixel-asset-forge/` は forge の写し（`UPSTREAM.md` に写した commit がある）。直したら `UPSTREAM.md` の「forge に戻す候補」に 1 行足す
+- 仕組みの工程の絵は仮。魚・タイル・主人公は `src/render/placeholder.ts` だけで描き、本番の絵に差し替えやすくする

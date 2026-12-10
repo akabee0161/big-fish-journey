@@ -1,0 +1,79 @@
+import { LOGICAL_H, LOGICAL_W, computeViewport, fitCanvas, screenToLogical } from './render/viewport';
+import { currentScene, setScene } from './scenes/scene';
+import { createTitleScene } from './scenes/title';
+
+/** 1 フレームの最大の時間（秒）。別のアプリから戻ったときに一気に進まないため */
+const MAX_DT = 0.05;
+
+const canvas = document.getElementById('game') as HTMLCanvasElement;
+const screen = canvas.getContext('2d')!;
+const stage = document.getElementById('stage')!;
+
+const pixelLayer = document.createElement('canvas');
+pixelLayer.width = LOGICAL_W;
+pixelLayer.height = LOGICAL_H;
+const px = pixelLayer.getContext('2d')!;
+// 文字の層。画面と同じ大きさで、ドット絵の層を貼った後に重ねる
+const uiLayer = document.createElement('canvas');
+const ui = uiLayer.getContext('2d')!;
+
+function resize(): void {
+  const dpr = window.devicePixelRatio || 1;
+  const { cssW, cssH } = fitCanvas(stage.clientWidth, stage.clientHeight);
+  canvas.style.width = `${cssW}px`;
+  canvas.style.height = `${cssH}px`;
+  canvas.width = Math.max(1, Math.round(cssW * dpr));
+  canvas.height = Math.max(1, Math.round(cssH * dpr));
+  uiLayer.width = canvas.width;
+  uiLayer.height = canvas.height;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function toLogical(e: PointerEvent) {
+  const r = canvas.getBoundingClientRect();
+  const sx = ((e.clientX - r.left) / r.width) * canvas.width;
+  const sy = ((e.clientY - r.top) / r.height) * canvas.height;
+  return screenToLogical(computeViewport(canvas.width, canvas.height), sx, sy);
+}
+
+function forward(kind: 'down' | 'up' | 'cancel') {
+  return (e: PointerEvent) => {
+    const p = toLogical(e);
+    currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId });
+  };
+}
+canvas.addEventListener('pointerdown', forward('down'));
+canvas.addEventListener('pointerup', forward('up'));
+canvas.addEventListener('pointercancel', forward('cancel'));
+// 指が画面の外へ出たら離したことにする
+canvas.addEventListener('pointerleave', forward('up'));
+
+setScene(createTitleScene(() => {
+  // 歩く画面は Task 9 で足す
+}));
+
+let last = performance.now();
+function frame(now: number): void {
+  const dt = Math.min((now - last) / 1000, MAX_DT);
+  last = now;
+  const scene = currentScene();
+  if (scene) {
+    if (!document.hidden) scene.update(dt);
+    const vp = computeViewport(canvas.width, canvas.height);
+    px.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ui.setTransform(1, 0, 0, 1, 0, 0);
+    ui.clearRect(0, 0, uiLayer.width, uiLayer.height);
+    // 文字の層は、論理座標で描くと画面の解像度で出るようにする
+    ui.setTransform(vp.scale, 0, 0, vp.scale, vp.offsetX, vp.offsetY);
+    scene.draw(px, ui, vp);
+    screen.setTransform(1, 0, 0, 1, 0, 0);
+    screen.fillStyle = '#071428';
+    screen.fillRect(0, 0, canvas.width, canvas.height);
+    screen.imageSmoothingEnabled = false;
+    screen.drawImage(pixelLayer, vp.offsetX, vp.offsetY, LOGICAL_W * vp.scale, LOGICAL_H * vp.scale);
+    screen.drawImage(uiLayer, 0, 0);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
