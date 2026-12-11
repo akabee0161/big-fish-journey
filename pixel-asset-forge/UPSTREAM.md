@@ -12,6 +12,10 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 
 ここでエンジン・規約・道具を直したら、何を・なぜ直したかを1行足す。
 
+- `fish` 型（`types/fish/`・`tools/fish_check.py`・`palette/uses/fish.json`）を足した。ゲームの魚の絵（32x16・48x24）を forge で作るため（2026-12-11）
+
+- `fish` 型（`types/fish/`・`tools/fish_check.py`・`palette/uses/fish.json`）を足した。ゲームの魚の絵（32x16・48x24）を forge で作るため（2026-12-11）
+
 ## ゲームの開発が終わったら
 
 上の候補と、このフォルダを足したコミットからの差分を材料に、forge の issue を出す。
