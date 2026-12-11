@@ -123,7 +123,7 @@
 
 ## 表案（2026-12-11、依頼者の確認待ち）
 
-6 か所に、普通の魚 5〜6 ＋大物 1 ＋珍しい魚 1。全体で **47 種類**（沼 10・川 7・渓流 8・すなはま 7・ひがた 7・いそ 8）。沼の普通の魚は 8 種類（依頼者が了承）。同じ魚は 2 回出していません。
+6 か所に、普通の魚 5〜6 ＋大物 1 ＋珍しい魚 1。全体で **49 種類**（沼 10・川 7・渓流 8・すなはま 7・ひがた 8・いそ 9）。沼の普通の魚は 8 種類（依頼者が了承）。同じ魚は 2 回出していません。
 
 **場所の分け方**（依頼者の指示、2026-12-11）: 池・小川・渓流ではなく、**上流＝渓流・中流＝川・下流＝沼**で分けます。ID（`pond`・`brook`・`stream`）は変えません。`pond` の名前が「ぬま」、`brook` の名前が「かわ」になります。位置の種類は、沼＝shore/weed/deep（流れなし）、川＝shore/current/weed、渓流＝current/rock/deep のままです。
 
@@ -192,6 +192,7 @@
 | anago | アナゴ | 普通 | | weed3 current1 | 0.5 | 1.1 | #7a6a52 | 範囲内（北海道以南。浅海の砂泥底）出どころ 14。愛知県の小型底びき網の対象魚（検索結果の要約のみ） |
 | kurodai | クロダイ | 普通 | | current2 weed1 | 0.5 | 1.0 | #55606a | 範囲内（北海道以南。水深 50m 以浅、河口・汽水域も）出どころ 14 |
 | akaei | アカエイ | 普通 | | shore2 current2 | 0.6 | 0.9 | #9a8a78 | 範囲内（北海道〜九州南岸の沿岸。砂泥底。体盤 90cm に達する）出どころ 14 |
+| madako | マダコ | 普通 | | shore2 weed2 current1 | 0.6 | 0.9 | #c0705a | 魚ではない（タコ）。範囲内（本州北部以南の琉球列島を除く全国沿岸。砂礫・岩礁）出どころ 14。愛知・岐阜の記録は **未確認**。依頼者が追加（2026-12-11） |
 | suzuki | スズキ | 大物 | | {} | 0.85 | 0.8 | #b0c0c8 | 範囲内（太平洋は青森県〜日向灘。内湾・河口）出どころ 14。三河湾の湾口付近でスズキを狙う釣漁業がある（検索結果の要約のみ） |
 | tobihaze | トビハゼ | 珍しい | | shore2 | 0.3 | 0.9 | #6a8a7a | 国 NT・県 VU、愛知で確認（出どころ 1） |
 
@@ -205,6 +206,7 @@
 | mebaru | メバル | 普通 | | weed3 deep1 | 0.35 | 1.2 | #7a7a8a | 範囲内（北海道南部〜九州。浅場の岩礁・海藻）出どころ 14 |
 | ishidai | イシダイ | 普通 | | rock2 deep2 | 0.6 | 0.9 | #6a6a78 | 範囲内（北海道以南の浅海。沿岸の岩礁。暖流の影響を受けた浅い海に多い。60cm、80cm を超えるものもいる）出どころ 14 |
 | kawahagi | カワハギ | 普通 | | weed2 rock1 | 0.35 | 1.1 | #a8a070 | 範囲内（北海道以南の全国沿岸。水深 200m 以浅の砂泥底・岩礁域。最大 30cm）出どころ 14 |
+| aoriika | アオリイカ | 普通 | | weed3 rock1 deep1 | 0.5 | 1.0 | #e0d0d8 | 魚ではない（イカ）。範囲内（北海道南部以南の沿岸。水深数m〜50m の岩礁域・海藻の生えている場所）出どころ 14。愛知・岐阜の記録は **未確認**。依頼者が追加（2026-12-11） |
 | kue | クエ | 大物 | | {} | 0.85 | 0.8 | #6a5a4a | 千葉県〜屋久島の太平洋沿岸、水深 200m 以浅の岩礁など。最大 135cm（出どころ 14）。**愛知の海での記録・釣りは未確認**。依頼者が大物に決定（2026-12-11） |
 | nanukazame | ナヌカザメ | 珍しい | | deep2 | 0.5 | 0.9 | #a08060 | 上の「ナヌカザメ」の行（出どころ 12・13）。愛知の海での記録は **未確認** |
 
@@ -242,7 +244,7 @@
 5. 環境省「海洋生物レッドリスト 公表」 https://www.env.go.jp/press/103813.html
 12. エコチル「【竹島水族館だより】不思議な卵「ナヌカザメ」」（2022-09-12 公開、2026-12-11 に Defuddle で取得） https://www.ecochil.net/article/15658/
 13. Wikipedia「ナヌカザメ」（2026-12-11 に Defuddle で取得） https://ja.wikipedia.org/wiki/ナヌカザメ
-14. Honda 釣り倶楽部 釣魚図鑑（各魚のページ。分布・大きさ・棲んでいる場所の欄を使った）。URL は https://www.honda.co.jp/fishing/picture-book/<名前のローマ字>/ で、表の魚ごとに funa・kuchiboso・namazu・koi・oikawa・kawamutsu・nigoi・unagi・ayu・ugui・aburahaya・takahaya・iwana・amago-satsukimasu・shirogisu・ishigarei・magochi・hirame・maaji・katakuchiiwashi・mahaze・bora・anago・kurodai・suzuki・mejina・kasago・utsubo・mebaru・ishidai・kawahagi・kue・akaei・kamatsuka・blue-gill・black-bass・nijimasu・tenagaebi（取得 2026-12-11）。分布の書き方に愛知・岐阜が入るかを見たもので、愛知・岐阜での記録を示すものではない
+14. Honda 釣り倶楽部 釣魚図鑑（各魚のページ。分布・大きさ・棲んでいる場所の欄を使った）。URL は https://www.honda.co.jp/fishing/picture-book/<名前のローマ字>/ で、表の魚ごとに funa・kuchiboso・namazu・koi・oikawa・kawamutsu・nigoi・unagi・ayu・ugui・aburahaya・takahaya・iwana・amago-satsukimasu・shirogisu・ishigarei・magochi・hirame・maaji・katakuchiiwashi・mahaze・bora・anago・kurodai・suzuki・mejina・kasago・utsubo・mebaru・ishidai・kawahagi・kue・akaei・madako・aoriika・kamatsuka・blue-gill・black-bass・nijimasu・tenagaebi（取得 2026-12-11）。分布の書き方に愛知・岐阜が入るかを見たもので、愛知・岐阜での記録を示すものではない
 15. Wikipedia「ドジョウ」 https://ja.wikipedia.org/wiki/ドジョウ
 16. Wikipedia「タモロコ」 https://ja.wikipedia.org/wiki/タモロコ
 17. Wikipedia「カムルチー」（ライギョ） https://ja.wikipedia.org/wiki/カムルチー
