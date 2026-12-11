@@ -1,0 +1,43 @@
+import type { AreaId } from '../core/types';
+import { AREA_ORDER } from '../data/areas';
+import { FISH } from '../data/fish';
+import type { Fish } from '../core/types';
+
+type Caught = Record<string, number>;
+
+/** 大物でも珍しい魚でもない魚 */
+export function regularFishOf(area: AreaId): Fish[] {
+  return FISH.filter((f) => f.area === area && !f.big && !f.rare);
+}
+
+export function bigFishOf(area: AreaId): Fish {
+  const big = FISH.find((f) => f.area === area && f.big);
+  if (!big) throw new Error(`場所 ${area} に大物がいない`);
+  return big;
+}
+
+/** 大物が出るようになるのに要る、普通の魚の種類数（半分を切り上げ） */
+export function bigThreshold(area: AreaId): number {
+  return Math.ceil(regularFishOf(area).length * 0.5);
+}
+
+export function isBigAvailable(area: AreaId, caught: Caught): boolean {
+  const n = regularFishOf(area).filter((f) => (caught[f.id] ?? 0) > 0).length;
+  return n >= bigThreshold(area);
+}
+
+/** 最初の場所は最初から、ほかは 1 つ前の場所の大物を釣ると開く */
+export function isAreaOpen(area: AreaId, caught: Caught): boolean {
+  const i = AREA_ORDER.indexOf(area);
+  if (i <= 0) return true;
+  return (caught[bigFishOf(AREA_ORDER[i - 1]!).id] ?? 0) > 0;
+}
+
+export function isCleared(caught: Caught): boolean {
+  return AREA_ORDER.every((a) => (caught[bigFishOf(a).id] ?? 0) > 0);
+}
+
+export function areaCounts(area: AreaId, caught: Caught): { caught: number; total: number } {
+  const all = FISH.filter((f) => f.area === area);
+  return { caught: all.filter((f) => (caught[f.id] ?? 0) > 0).length, total: all.length };
+}

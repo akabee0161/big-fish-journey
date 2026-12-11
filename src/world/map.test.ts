@@ -1,0 +1,150 @@
+import { describe, expect, test } from 'vitest';
+import { AREA_ORDER, AREAS } from '../data/areas';
+import { FISH } from '../data/fish';
+import { bigFishOf } from '../game/progress';
+import worldJson from '../data/world.json';
+import { findPath } from './path';
+import { CAST_RANGE, findCastSpot } from './cast';
+import { START_POS, isWalkable, loadWorld } from './map';
+import type { SpotKind } from '../core/types';
+
+describe('loadWorld（小さなマップ）', () => {
+  const small = loadWorld({ terrain: ['.s=', 'T~w', 'vrc', 'HRg'], areas: ['001', '000', '222', '003'] });
+
+  test('文字が正しい Tile になる', () => {
+    expect(small.width).toBe(3);
+    expect(small.height).toBe(4);
+    expect(small.tile(0, 0)).toEqual({ kind: 'ground', area: null });
+    expect(small.tile(1, 0)).toEqual({ kind: 'sand', area: null });
+    expect(small.tile(2, 0)).toEqual({ kind: 'bridge', area: 'pond' });
+    expect(small.tile(0, 1)).toEqual({ kind: 'block', area: null });
+    expect(small.tile(1, 1)).toEqual({ kind: 'water', spot: 'shore', area: null });
+    expect(small.tile(2, 1)).toEqual({ kind: 'water', spot: 'deep', area: null });
+    expect(small.tile(0, 2)).toEqual({ kind: 'water', spot: 'weed', area: 'brook' });
+    expect(small.tile(1, 2)).toEqual({ kind: 'water', spot: 'rock', area: 'brook' });
+    expect(small.tile(2, 2)).toEqual({ kind: 'water', spot: 'current', area: 'brook' });
+    expect(small.tile(0, 3)).toEqual({ kind: 'block', area: null });
+    expect(small.tile(1, 3)).toEqual({ kind: 'block', area: null });
+    expect(small.tile(2, 3)).toEqual({ kind: 'gate', area: 'stream' });
+  });
+
+  test('範囲の外は null', () => {
+    expect(small.tile(-1, 0)).toBeNull();
+    expect(small.tile(3, 0)).toBeNull();
+    expect(small.tile(0, 4)).toBeNull();
+  });
+
+  test('行の長さが違うと、行と列を含む Error', () => {
+    expect(() => loadWorld({ terrain: ['...', '..'], areas: ['000', '000'] })).toThrowError(/2 行/);
+  });
+
+  test('知らない文字は、行と列を含む Error', () => {
+    expect(() => loadWorld({ terrain: ['...', '.?.'], areas: ['000', '000'] })).toThrowError(/2 行.*2 列/s);
+    expect(() => loadWorld({ terrain: ['...'], areas: ['0x0'] })).toThrowError(/1 行.*2 列/s);
+  });
+
+  test('場所の数字が無い門は Error', () => {
+    expect(() => loadWorld({ terrain: ['.g.'], areas: ['000'] })).toThrowError(/1 行.*2 列/s);
+  });
+
+  test('terrain と areas の大きさが違うと Error', () => {
+    expect(() => loadWorld({ terrain: ['...'], areas: ['00'] })).toThrowError();
+  });
+});
+
+describe('isWalkable', () => {
+  const m = loadWorld({ terrain: ['.s=g~T'], areas: ['000200'] });
+  test('地面・砂・橋は歩ける。水・壁は歩けない', () => {
+    expect(isWalkable(m, 0, 0, {})).toBe(true);
+    expect(isWalkable(m, 1, 0, {})).toBe(true);
+    expect(isWalkable(m, 2, 0, {})).toBe(true);
+    expect(isWalkable(m, 4, 0, {})).toBe(false);
+    expect(isWalkable(m, 5, 0, {})).toBe(false);
+    expect(isWalkable(m, 9, 9, {})).toBe(false);
+  });
+  test('門は、その場所が開くまで通れない', () => {
+    expect(isWalkable(m, 3, 0, {})).toBe(false);
+    expect(isWalkable(m, 3, 0, { [bigFishOf('pond').id]: 1 })).toBe(true);
+  });
+});
+
+describe('本物の world.json', () => {
+  const world = loadWorld(worldJson);
+  const allCells = () => {
+    const out: { x: number; y: number }[] = [];
+    for (let y = 0; y < world.height; y++) for (let x = 0; x < world.width; x++) out.push({ x, y });
+    return out;
+  };
+  const waterOf = (area: string) =>
+    allCells().filter((c) => {
+      const t = world.tile(c.x, c.y)!;
+      return t.kind === 'water' && t.area === area;
+    });
+
+  test('全部の水のマスに場所がある', () => {
+    for (const c of allCells()) {
+      const t = world.tile(c.x, c.y)!;
+      if (t.kind === 'water') expect(t.area, `${c.x},${c.y}`).not.toBeNull();
+    }
+  });
+
+  test('場所ごとの魚が使う位置の種類は、その場所の水にそろっている', () => {
+    for (const area of AREA_ORDER) {
+      const wanted = new Set<SpotKind>();
+      for (const f of FISH.filter((x) => x.area === area)) {
+        for (const [k, w] of Object.entries(f.weights)) if ((w ?? 0) > 0) wanted.add(k as SpotKind);
+      }
+      const present = new Set(waterOf(area).map((c) => (world.tile(c.x, c.y) as { spot: SpotKind }).spot));
+      expect(wanted.size, area).toBeGreaterThanOrEqual(2);
+      for (const k of wanted) expect(present.has(k), `${area} に ${k} の水が無い`).toBe(true);
+    }
+  });
+
+  test('bigSpot はその場所の水のマス、requester は歩けるマス', () => {
+    for (const area of AREA_ORDER) {
+      const a = AREAS[area];
+      const t = world.tile(a.bigSpot.x, a.bigSpot.y);
+      expect(t?.kind, `${area} bigSpot`).toBe('water');
+      expect(t?.area, `${area} bigSpot`).toBe(area);
+      const open = Object.fromEntries(AREA_ORDER.map((id) => [bigFishOf(id).id, 1]));
+      expect(isWalkable(world, a.requester.x, a.requester.y, open), `${area} requester`).toBe(true);
+    }
+  });
+
+  test('START_POS は歩けるマス', () => {
+    expect(isWalkable(world, START_POS.x, START_POS.y, {})).toBe(true);
+  });
+
+  test('開く順に場所を開くと、開いた場所だけ投げられ・頼む人に行ける', () => {
+    for (let k = 1; k <= AREA_ORDER.length; k++) {
+      const caught = Object.fromEntries(AREA_ORDER.slice(0, k - 1).map((id) => [bigFishOf(id).id, 1]));
+      for (let i = 0; i < AREA_ORDER.length; i++) {
+        const area = AREA_ORDER[i]!;
+        const isOpen = i < k;
+        const water = waterOf(area);
+        const castable = water.filter((c) => findCastSpot(world, START_POS, c, caught)?.kind === 'cast');
+        const r = AREAS[area].requester;
+        const reach = findPath(world, START_POS, { x: r.x, y: r.y }, caught);
+        if (isOpen) {
+          expect(castable.length, `${area} が開いているのに投げられない（開いた数 ${k}）`).toBeGreaterThan(0);
+          expect(reach, `${area} の頼む人に行けない（開いた数 ${k}）`).not.toBeNull();
+        } else {
+          expect(castable.length, `${area} がまだ閉じているのに投げられる（開いた数 ${k}）`).toBe(0);
+          expect(reach, `${area} の頼む人に行ける（開いた数 ${k}）`).toBeNull();
+        }
+      }
+    }
+  });
+
+  test('開いた場所の bigSpot には投げられる', () => {
+    const all = Object.fromEntries(AREA_ORDER.map((id) => [bigFishOf(id).id, 1]));
+    for (const area of AREA_ORDER) {
+      const plan = findCastSpot(world, START_POS, AREAS[area].bigSpot, all);
+      expect(plan?.kind, `${area} の bigSpot に投げられない`).toBe('cast');
+    }
+  });
+
+  test('CAST_RANGE は 5', () => {
+    expect(CAST_RANGE).toBe(5);
+  });
+});
