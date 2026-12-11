@@ -219,7 +219,7 @@
   "name": "ミナミメダカ",
   "area": "pond",
   "weights": {
-   "shore": 2
+   "shore": 0.3
   },
   "big": false,
   "rare": true,
@@ -383,7 +383,7 @@
   "name": "ホトケドジョウ",
   "area": "brook",
   "weights": {
-   "weed": 2
+   "weed": 0.3
   },
   "big": false,
   "rare": true,
@@ -571,7 +571,7 @@
   "name": "アマゴ",
   "area": "stream",
   "weights": {
-   "deep": 2
+   "deep": 0.3
   },
   "big": false,
   "rare": true,
@@ -736,7 +736,7 @@
   "name": "ホシガレイ",
   "area": "beach",
   "weights": {
-   "deep": 2
+   "deep": 0.3
   },
   "big": false,
   "rare": true,
@@ -925,7 +925,7 @@
   "name": "トビハゼ",
   "area": "tideflat",
   "weights": {
-   "shore": 2
+   "shore": 0.3
   },
   "big": false,
   "rare": true,
@@ -1138,7 +1138,7 @@
   "name": "ナヌカザメ",
   "area": "rocky",
   "weights": {
-   "deep": 2
+   "deep": 0.3
   },
   "big": false,
   "rare": true,

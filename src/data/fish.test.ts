@@ -64,6 +64,15 @@ describe('FISH（岐阜県・愛知県の実在の魚、出どころは docs/fis
     }
   });
 
+  test('珍しい魚は、重みのある位置でも、出る割合が 15% 以下（普通の魚より、はっきり出にくい）', () => {
+    for (const f of FISH.filter((x) => x.rare)) {
+      for (const [k, w] of Object.entries(f.weights) as [SpotKind, number][]) {
+        const total = FISH.filter((x) => x.area === f.area && !x.big).reduce((a, x) => a + (x.weights[k] ?? 0), 0);
+        expect(w / total, `${f.id} の ${k}`).toBeLessThanOrEqual(0.15);
+      }
+    }
+  });
+
   test('大物でない魚は、どれか 1 つの位置の重みが 0 より大きい', () => {
     for (const f of FISH.filter((x) => !x.big)) {
       const total = Object.values(f.weights).reduce((a, b) => a + (b ?? 0), 0);
