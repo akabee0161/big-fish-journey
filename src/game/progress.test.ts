@@ -9,14 +9,17 @@ const caughtOf = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, 1]))
 const regularIds = (area: Parameters<typeof regularFishOf>[0]) => regularFishOf(area).map((f) => f.id);
 
 describe('大物が出る条件', () => {
-  test('普通の魚 3 種類の場所のしきい値は 2（1.5 を切り上げ）', () => {
-    expect(bigThreshold('pond')).toBe(2);
+  test('しきい値は、普通の魚の種類数の半分を切り上げ（pond は 8 種類で 4）', () => {
+    for (const area of AREA_ORDER) expect(bigThreshold(area), area).toBe(Math.ceil(regularFishOf(area).length / 2));
+    expect(regularFishOf('pond')).toHaveLength(8);
+    expect(bigThreshold('pond')).toBe(4);
   });
 
-  test('普通の魚を 1 種類釣っても出ず、2 種類で出る', () => {
-    const [a, b] = regularIds('pond');
-    expect(isBigAvailable('pond', caughtOf([a!]))).toBe(false);
-    expect(isBigAvailable('pond', caughtOf([a!, b!]))).toBe(true);
+  test('しきい値より 1 種類少ないと大物は出ず、しきい値の種類数で出る', () => {
+    const ids = regularIds('pond');
+    const n = bigThreshold('pond');
+    expect(isBigAvailable('pond', caughtOf(ids.slice(0, n - 1)))).toBe(false);
+    expect(isBigAvailable('pond', caughtOf(ids.slice(0, n)))).toBe(true);
   });
 
   test('珍しい魚は普通の魚の数に入らない', () => {
