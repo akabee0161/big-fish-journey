@@ -3,6 +3,7 @@
 import type { AreaId, Fish } from '../core/types';
 import { AREAS } from '../data/areas';
 import type { Tile } from '../world/map';
+import { fishSprite } from './fish-sprites';
 import { TILE } from './viewport';
 
 export type Dir = 'down' | 'up' | 'left' | 'right';
@@ -124,8 +125,28 @@ export function drawPerson(ctx: CanvasRenderingContext2D, area: AreaId, x: numbe
   ctx.fillRect(x - 3, y - 17, 6, 2);
 }
 
-/** 魚。x, y は中心。silhouette が true なら黒い影 */
+/**
+ * 魚。x, y は中心。silhouette が true なら黒い影。
+ * 本番の絵（assets/fish/<ID>.png）があれば、整数倍で拡大してにじませずに描く。無ければ仮の絵
+ */
 export function drawFish(
+  ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, scale: number, silhouette: boolean,
+): void {
+  const sprite = fishSprite(fish.id);
+  if (sprite) {
+    const w = sprite.w * scale;
+    const h = sprite.h * scale;
+    const smoothing = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(silhouette ? sprite.shadow : sprite.image, Math.round(x - w / 2), Math.round(y - h / 2), w, h);
+    ctx.imageSmoothingEnabled = smoothing;
+    return;
+  }
+  drawPlaceholderFish(ctx, fish, x, y, scale, silhouette);
+}
+
+/** 仮の絵の魚（色の付いた四角）。PNG が無い魚の代わり */
+function drawPlaceholderFish(
   ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, scale: number, silhouette: boolean,
 ): void {
   const w = (fish.big ? 36 : 24) * scale;

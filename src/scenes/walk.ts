@@ -11,6 +11,7 @@ import {
   drawFish, drawFloat, drawHintMark, drawPerson, drawPlayer, drawRipple, drawTile,
 } from '../render/placeholder';
 import type { Dir } from '../render/placeholder';
+import { fishScale } from '../render/fish-sprites';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
 import { cameraFor } from '../world/camera';
 import { findCastSpot } from '../world/cast';
@@ -234,7 +235,7 @@ export function createWalkScene(ctx: GameContext): Scene {
         p.fillRect(12, by + 127, LOGICAL_W - 24, 3);
         let lines: string[];
         if (bubble.result.kind === 'ask') {
-          drawFish(p, bubble.result.fish, LOGICAL_W / 2, by + 90, 1.4, true);
+          drawFish(p, bubble.result.fish, LOGICAL_W / 2, by + 90, fishScale('bubble', bubble.result.fish), true);
           lines = [`${bubble.result.fish.name}を`, 'つって きて！'];
         } else {
           lines = bubble.result.firstTime ? ['ありがとう！', 'おおものは', 'ここに いるよ'] : ['おおものは', 'ここに いるよ'];
