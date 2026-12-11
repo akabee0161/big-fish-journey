@@ -1,25 +1,76 @@
 import { describe, expect, test } from 'vitest';
 import { seededRng } from '../core/rng';
 import { AREA_ORDER, AREAS } from './areas';
+import { loadWorld } from '../world/map';
+import worldJson from './world.json';
+import type { AreaId, SpotKind } from '../core/types';
 import { FISH, fishById, validateFish } from './fish';
 
-describe('FISH（仮の魚）', () => {
-  test('26 種類で、ID は重ならない', () => {
-    expect(FISH).toHaveLength(26);
-    expect(new Set(FISH.map((f) => f.id)).size).toBe(26);
+/** 場所ごとに、地図にある水の位置の種類（world.json から数える） */
+function spotsOfAreas(): Record<AreaId, Set<SpotKind>> {
+  const map = loadWorld(worldJson);
+  const out = Object.fromEntries(AREA_ORDER.map((a) => [a, new Set<SpotKind>()])) as Record<AreaId, Set<SpotKind>>;
+  for (let y = 0; y < map.height; y++) {
+    for (let x = 0; x < map.width; x++) {
+      const t = map.tile(x, y);
+      if (t && t.kind === 'water' && t.spot && t.area) out[t.area].add(t.spot);
+    }
+  }
+  return out;
+}
+
+describe('FISH（岐阜県・愛知県の実在の魚、出どころは docs/fish-table.md）', () => {
+  test('42〜50 種類で、ID も名前も重ならない', () => {
+    expect(FISH.length).toBeGreaterThanOrEqual(42);
+    expect(FISH.length).toBeLessThanOrEqual(50);
+    expect(new Set(FISH.map((f) => f.id)).size).toBe(FISH.length);
+    expect(new Set(FISH.map((f) => f.name)).size).toBe(FISH.length);
   });
 
-  test('場所ごとに大物はちょうど 1 匹、普通の魚は 3 種類', () => {
+  test('場所ごとに大物はちょうど 1 匹、普通の魚は 5〜8 種類', () => {
     for (const area of AREA_ORDER) {
       const inArea = FISH.filter((f) => f.area === area);
-      expect(inArea.filter((f) => f.big)).toHaveLength(1);
-      expect(inArea.filter((f) => !f.big && !f.rare)).toHaveLength(3);
+      expect(inArea.filter((f) => f.big), area).toHaveLength(1);
+      const regular = inArea.filter((f) => !f.big && !f.rare).length;
+      expect(regular, area).toBeGreaterThanOrEqual(5);
+      expect(regular, area).toBeLessThanOrEqual(8);
     }
   });
 
-  test('珍しい魚は stream と tideflat に 1 種類ずつ', () => {
-    const rare = FISH.filter((f) => f.rare);
-    expect(rare.map((f) => f.area).sort()).toEqual(['stream', 'tideflat']);
+  test('珍しい魚は各場所にちょうど 1 種類（全体で 6 種類）', () => {
+    for (const area of AREA_ORDER) {
+      expect(FISH.filter((f) => f.area === area && f.rare), area).toHaveLength(1);
+    }
+    expect(FISH.filter((f) => f.rare)).toHaveLength(6);
+  });
+
+  test('大物でない魚の重みの位置の種類は、その場所の地図にあるものだけ', () => {
+    const spots = spotsOfAreas();
+    for (const f of FISH.filter((x) => !x.big)) {
+      for (const k of Object.keys(f.weights)) {
+        expect(spots[f.area].has(k as SpotKind), `${f.id} の ${k}`).toBe(true);
+      }
+    }
+  });
+
+  test('地図にある位置の種類は、どれも普通の魚の重みの合計が 0 より大きい', () => {
+    const spots = spotsOfAreas();
+    for (const area of AREA_ORDER) {
+      const regular = FISH.filter((f) => f.area === area && !f.big && !f.rare);
+      for (const k of spots[area]) {
+        const total = regular.reduce((a, f) => a + (f.weights[k] ?? 0), 0);
+        expect(total, `${area} の ${k}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  test('珍しい魚は、重みのある位置でも、出る割合が 15% 以下（普通の魚より、はっきり出にくい）', () => {
+    for (const f of FISH.filter((x) => x.rare)) {
+      for (const [k, w] of Object.entries(f.weights) as [SpotKind, number][]) {
+        const total = FISH.filter((x) => x.area === f.area && !x.big).reduce((a, x) => a + (x.weights[k] ?? 0), 0);
+        expect(w / total, `${f.id} の ${k}`).toBeLessThanOrEqual(0.15);
+      }
+    }
   });
 
   test('大物でない魚は、どれか 1 つの位置の重みが 0 より大きい', () => {
@@ -31,6 +82,16 @@ describe('FISH（仮の魚）', () => {
 
   test('名前はカタカナと長音符だけ', () => {
     for (const f of FISH) expect(f.name, f.id).toMatch(/^[ァ-ヶー]+$/);
+  });
+
+  test('頼む魚は普通の魚。最初の場所（pond）は pond の魚、ほかは別の場所の魚', () => {
+    // pond の大物を釣るまで、ほかの場所は開かない（requests.test.ts の「頼む魚は大物の前に釣れる」）
+    for (const a of AREA_ORDER) {
+      const want = fishById(AREAS[a].requester.wantFishId)!;
+      if (a === 'pond') expect(want.area, a).toBe('pond');
+      else expect(want.area, a).not.toBe(a);
+      expect(want.big || want.rare, a).toBe(false);
+    }
   });
 
   test('暴れ方の値が範囲に収まっている', () => {

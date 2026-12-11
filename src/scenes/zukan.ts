@@ -2,6 +2,7 @@ import { playVoice } from '../audio/voice';
 import type { Fish } from '../core/types';
 import { AREAS } from '../data/areas';
 import { areaCounts } from '../game/progress';
+import { fitFont } from '../render/fit-text';
 import { AREA_COLORS, drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
@@ -80,14 +81,16 @@ export function createZukanScene(ctx: GameContext): Scene {
           const n = caught[cell.fish.id] ?? 0;
           p.fillStyle = n > 0 ? '#ffffff' : '#e6dfca';
           p.fillRect(cell.x, cy, CELL_W, CELL_H);
-          drawFish(p, cell.fish, cell.x + 34, cy + CELL_H / 2, 0.9, n === 0);
+          // 名前は、マスの幅いっぱいの上の段に置く（長い名前も読める大きさで収まるように）。絵と数は下の段
+          drawFish(p, cell.fish, cell.x + 34, cy + 40, 0.9, n === 0);
           if (n > 0) {
             ui.fillStyle = '#4a3200';
+            ui.textAlign = 'center';
+            fitFont(ui, cell.fish.name, 14, CELL_W - 8);
+            ui.fillText(cell.fish.name, cell.x + CELL_W / 2, cy + 14);
             ui.textAlign = 'left';
-            ui.font = 'bold 14px sans-serif';
-            ui.fillText(cell.fish.name, cell.x + 64, cy + 20);
             ui.font = '12px sans-serif';
-            ui.fillText(`${n} ひき`, cell.x + 64, cy + 40);
+            ui.fillText(`${n} ひき`, cell.x + 68, cy + 42);
           } else {
             p.fillStyle = AREA_COLORS[cell.fish.area];
             p.fillRect(cell.x + CELL_W - 18, cy + 8, 10, 10);
@@ -120,7 +123,7 @@ export function createZukanScene(ctx: GameContext): Scene {
         uiReal.fillStyle = '#4a3200';
         uiReal.textAlign = 'center';
         uiReal.textBaseline = 'middle';
-        uiReal.font = 'bold 32px sans-serif';
+        fitFont(uiReal, detail.name, 32, DETAIL_NAME.w);
         uiReal.fillText(detail.name, LOGICAL_W / 2, DETAIL_NAME.y + 22);
         uiReal.font = 'bold 14px sans-serif';
         uiReal.fillText(AREAS[detail.area].name, LOGICAL_W / 2, d.y + 196);

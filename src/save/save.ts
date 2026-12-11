@@ -6,7 +6,7 @@ export const SAVE_KEY = 'big-fish-journey:save:v1';
 
 /** 開いた場所は保存しない（釣った大物から毎回出す） */
 export type SaveData = {
-  version: 1;
+  version: 2;
   caught: Record<string, number>;
   requestsDone: AreaId[];
   player: Vec2 | null;
@@ -14,12 +14,23 @@ export type SaveData = {
 };
 
 export function emptySave(): SaveData {
-  return { version: 1, caught: {}, requestsDone: [], player: null, clearSeen: false };
+  return { version: 2, caught: {}, requestsDone: [], player: null, clearSeen: false };
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
+
+/**
+ * 魚の表の差し替え前（version 1）の大物と、今の同じ場所の大物。
+ * 旧い大物を釣って開いた場所が、更新後も開いたままになるように引き継ぐ
+ */
+const LEGACY_BIG_FISH: Record<string, string> = {
+  koi: 'raigyo',
+  sogyo: 'unagi',
+  sakuramasu: 'osansho',
+  ishidai: 'kue',
+};
 
 /** 壊れた・古いデータでも止まらない。読める部分は残す */
 export function parseSave(raw: string | null): SaveData {
@@ -30,12 +41,20 @@ export function parseSave(raw: string | null): SaveData {
   } catch {
     return emptySave();
   }
-  if (!isObj(v) || v.version !== 1) return emptySave();
+  if (!isObj(v) || (v.version !== 1 && v.version !== 2)) return emptySave();
 
   const out = emptySave();
   if (isObj(v.caught)) {
     for (const [id, n] of Object.entries(v.caught)) {
       if (fishById(id) && typeof n === 'number' && Number.isInteger(n) && n > 0) out.caught[id] = n;
+    }
+  }
+  if (v.version === 1) {
+    for (const [oldId, newId] of Object.entries(LEGACY_BIG_FISH)) {
+      const n = isObj(v.caught) ? v.caught[oldId] : undefined;
+      if (fishById(newId) && typeof n === 'number' && Number.isInteger(n) && n > 0) {
+        out.caught[newId] = Math.max(out.caught[newId] ?? 0, n);
+      }
     }
   }
   if (Array.isArray(v.requestsDone)) {

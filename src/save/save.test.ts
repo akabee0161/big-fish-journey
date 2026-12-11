@@ -12,8 +12,43 @@ describe('parseSave', () => {
     expect(parseSave('null')).toEqual(emptySave());
   });
 
-  test('version が 1 でないデータは emptySave', () => {
-    expect(parseSave(JSON.stringify({ version: 2, caught: { medaka: 3 } }))).toEqual(emptySave());
+  test('version が 1・2 でないデータは emptySave', () => {
+    expect(parseSave(JSON.stringify({ version: 3, caught: { medaka: 3 } }))).toEqual(emptySave());
+  });
+
+  test('読んだ結果は version 2', () => {
+    expect(parseSave(JSON.stringify({ version: 1 })).version).toBe(2);
+    expect(emptySave().version).toBe(2);
+  });
+
+  describe('魚の表の差し替え前（version 1）の大物を、今の大物に引き継ぐ', () => {
+    test('旧い大物を釣っていた場所は、今の大物を釣った扱いになり、開いたままになる', () => {
+      const raw = JSON.stringify({ version: 1, caught: { koi: 2, sogyo: 1, sakuramasu: 3, ishidai: 1, hirame: 1, suzuki: 1 } });
+      const c = parseSave(raw).caught;
+      expect(c.raigyo).toBe(2);
+      expect(c.unagi).toBe(1);
+      expect(c.osansho).toBe(3);
+      expect(c.kue).toBe(1);
+      // 今も居る魚の記録はそのまま、居なくなった魚の記録は残さない
+      expect(c.koi).toBe(2);
+      expect(c.hirame).toBe(1);
+      expect(c.sogyo).toBeUndefined();
+      expect(c.sakuramasu).toBeUndefined();
+    });
+
+    test('釣っていない場所の大物は増やさない', () => {
+      expect(parseSave(JSON.stringify({ version: 1, caught: { funa: 1 } })).caught).toEqual({ funa: 1 });
+    });
+
+    test('今の大物の記録が既にあれば、大きいほうを残す', () => {
+      const raw = JSON.stringify({ version: 1, caught: { koi: 2, raigyo: 5 } });
+      expect(parseSave(raw).caught.raigyo).toBe(5);
+    });
+
+    test('version 2 のデータには引き継ぎをしない（コイを釣っても雷魚は増えない）', () => {
+      const raw = JSON.stringify({ version: 2, caught: { koi: 2 } });
+      expect(parseSave(raw).caught).toEqual({ koi: 2 });
+    });
   });
 
   test('知らない魚の ID と、0 以下・整数でない数は捨て、ほかは残す', () => {
@@ -53,7 +88,7 @@ describe('writeSave / loadSave', () => {
 
   test('書いて読むと同じ中身に戻る', () => {
     const s = memory();
-    const data = { version: 1 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, clearSeen: true };
+    const data = { version: 2 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, clearSeen: true };
     writeSave(s, data);
     expect(loadSave(s)).toEqual(data);
   });
