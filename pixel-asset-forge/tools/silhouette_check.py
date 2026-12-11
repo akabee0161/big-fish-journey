@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""同じ場所・同じ大きさの魚どうしの影（不透明な画素の集合）の違いを測る（2026-12-11）。
+
+    tools/silhouette_check.py --areas ../src/data/fish.json            # assets/fish のすべて
+    tools/silhouette_check.py assets/fish --areas ... --min 0.10
+
+違い = 片方だけが不透明な画素 ÷ どちらかが不透明な画素（0〜1）。マスの位置のまま比べる
+（向きと基準は型でそろえているので、位置合わせはしない）。
+しきい値（--min、既定 0.10）未満の組が checks/fish_similar.json（{"<id1>+<id2>": "<理由>"}）に無ければ
+終了コード 1。実物も似ている組だけを、依頼者に見せて決めてから、理由付きでそこへ足す。
+終了コード: 0 すべて合格、1 似すぎた組がある、2 読めない・fish でないファイルがある。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from gridfile import BACKGROUND, REPO_ROOT, Grid, GridError, find_grids, parse  # noqa: E402
+
+DEFAULT_DIR = REPO_ROOT / "assets" / "fish"
+DEFAULT_ALLOW = REPO_ROOT / "checks" / "fish_similar.json"
+
+Pixels = set[tuple[int, int]]
+
+
+def shadow(grid: Grid) -> Pixels:
+    return {(x, y) for y, row in enumerate(grid.rows) for x, ch in enumerate(row) if ch != BACKGROUND}
+
+
+def difference(a: Pixels, b: Pixels) -> float:
+    union = a | b
+    return len(a ^ b) / len(union) if union else 0.0
+
+
+def pairs(grids: list[Grid], areas: dict[str, str]) -> list[tuple[str, str, float]]:
+    """同じ場所・同じ大きさの組 (id1, id2, 違い)。違いの小さい順。場所が分からない魚は除く。"""
+    known = sorted((g for g in grids if g.name in areas), key=lambda g: g.name)
+    result = []
+    for i, a in enumerate(known):
+        for b in known[i + 1:]:
+            if areas[a.name] == areas[b.name] and (a.width, a.height) == (b.width, b.height):
+                result.append((a.name, b.name, difference(shadow(a), shadow(b))))
+    return sorted(result, key=lambda t: (t[2], t[0], t[1]))
+
+
+def load_areas(path: Path) -> dict[str, str]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {f["id"]: f["area"] for f in data}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise GridError(f"{path}: 魚の表として読めない: {exc}") from None
+
+
+def load_allowed(path: Path) -> set[frozenset[str]]:
+    if not path.exists():
+        return set()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {frozenset(key.split("+")) for key in data}
+    except (OSError, ValueError, AttributeError, TypeError) as exc:
+        raise GridError(f"{path}: 読めない: {exc}") from None
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("paths", nargs="*", type=Path, help="fish のファイルかディレクトリ（省くと assets/fish）")
+    parser.add_argument("--areas", type=Path, required=True, help="魚の表（src/data/fish.json）")
+    parser.add_argument("--min", type=float, default=0.10, dest="minimum", help="これ未満の違いの組を不合格にする")
+    parser.add_argument("--allow", type=Path, default=DEFAULT_ALLOW, help="似ていてよい組（既定 checks/fish_similar.json）")
+    parser.add_argument("--top", type=int, default=10, help="違いの小さい順に出す組の数")
+    args = parser.parse_args(argv)
+
+    try:
+        areas = load_areas(args.areas)
+        allowed = load_allowed(args.allow)
+    except GridError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    grids: list[Grid] = []
+    broken = 0
+    for root in args.paths or [DEFAULT_DIR]:
+        for path in find_grids(root) if root.is_dir() else [root]:
+            try:
+                grid = parse(path)
+            except GridError as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                broken += 1
+                continue
+            if grid.type != "fish":
+                print(f"error: {path.name}: type が fish でない（{grid.type}）", file=sys.stderr)
+                broken += 1
+                continue
+            grids.append(grid)
+
+    result = pairs(grids, areas)
+    for a, b, d in result[: args.top]:
+        print(f"{d:.3f}  {a}+{b}  ({areas[a]})")
+    bad = [(a, b, d) for a, b, d in result if d < args.minimum and frozenset((a, b)) not in allowed]
+    for a, b, d in bad:
+        print(f"FAIL {a}+{b}: 影の違い {d:.3f} が {args.minimum} 未満")
+    return 2 if broken else 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
