@@ -5,12 +5,12 @@
 工程:
 1. 設計（完了）
 2. 仕組み（仮の魚と仮の絵）（完了）
-3. 魚の表 ← 今ここ
-4. 本番の絵と声
+3. 魚の表（完了）
+4. 本番の絵と声 ← 今ここ
 5. 公開
 段階: 設計の相談
 次にやること:
-- 魚の表の brainstorming（仮の魚 26 種類を `src/data/fish.json` で差し替え、`AREAS` の `wantFishId` も合わせる）
+- 本番の絵と声の brainstorming（仮の絵を `src/render/placeholder.ts` から差し替える）
 - 最終レビューの Minor（台帳 `.superpowers/sdd/` の `minor (deferred)`）の直す時期を依頼者に聞く
 
 ## メモ
