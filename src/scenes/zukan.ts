@@ -81,14 +81,16 @@ export function createZukanScene(ctx: GameContext): Scene {
           const n = caught[cell.fish.id] ?? 0;
           p.fillStyle = n > 0 ? '#ffffff' : '#e6dfca';
           p.fillRect(cell.x, cy, CELL_W, CELL_H);
-          drawFish(p, cell.fish, cell.x + 34, cy + CELL_H / 2, 0.9, n === 0);
+          // 名前は、マスの幅いっぱいの上の段に置く（長い名前も読める大きさで収まるように）。絵と数は下の段
+          drawFish(p, cell.fish, cell.x + 34, cy + 40, 0.9, n === 0);
           if (n > 0) {
             ui.fillStyle = '#4a3200';
+            ui.textAlign = 'center';
+            fitFont(ui, cell.fish.name, 14, CELL_W - 8);
+            ui.fillText(cell.fish.name, cell.x + CELL_W / 2, cy + 14);
             ui.textAlign = 'left';
-            fitFont(ui, cell.fish.name, 14, CELL_W - 64 - 4);
-            ui.fillText(cell.fish.name, cell.x + 64, cy + 20);
             ui.font = '12px sans-serif';
-            ui.fillText(`${n} ひき`, cell.x + 64, cy + 40);
+            ui.fillText(`${n} ひき`, cell.x + 68, cy + 42);
           } else {
             p.fillStyle = AREA_COLORS[cell.fish.area];
             p.fillRect(cell.x + CELL_W - 18, cy + 8, 10, 10);
