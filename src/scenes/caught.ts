@@ -1,6 +1,7 @@
 import type { Fish } from '../core/types';
 import { playVoice } from '../audio/voice';
 import { isCleared } from '../game/progress';
+import { fitFont } from '../render/fit-text';
 import { drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
@@ -52,7 +53,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
         ui.fillText('はじめて！', 72, 58);
       }
       ui.fillStyle = '#4a3200';
-      ui.font = 'bold 40px sans-serif';
+      fitFont(ui, fish.name, 40, LOGICAL_W - 20);
       ui.fillText(fish.name, LOGICAL_W / 2, 290);
       ui.font = 'bold 16px sans-serif';
       ui.fillStyle = '#7a5a20';
