@@ -111,6 +111,19 @@ describe('本物の world.json', () => {
     }
   });
 
+  test('淡水の水は、上から けいりゅう・かわ・ぬま の順に並ぶ（川の流れの順）', () => {
+    const top = (area: string) => Math.min(...waterOf(area).map((c) => c.y));
+    const bottom = (area: string) => Math.max(...waterOf(area).map((c) => c.y));
+    expect(bottom('stream')).toBeLessThan(top('brook'));
+    expect(bottom('brook')).toBeLessThan(top('pond'));
+  });
+
+  test('開始位置は、いちばん最初に開く場所（ぬま）の側にある', () => {
+    const pondYs = waterOf('pond').map((c) => c.y);
+    expect(START_POS.y).toBeGreaterThanOrEqual(Math.min(...pondYs) - 8);
+    expect(START_POS.y).toBeLessThanOrEqual(Math.max(...pondYs) + 8);
+  });
+
   test('START_POS は歩けるマス', () => {
     expect(isWalkable(world, START_POS.x, START_POS.y, {})).toBe(true);
   });

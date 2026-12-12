@@ -18,13 +18,14 @@ describe('isSameCast（待っている間に同じ水を押しても、待ちを
 
 describe('startCellFor（保存された位置から始めてよいか）', () => {
   const world = loadWorld(worldJson);
+  const pondSpot = { x: AREAS.pond.requester.x, y: AREAS.pond.requester.y };
   const brookSpot = { x: AREAS.brook.requester.x, y: AREAS.brook.requester.y };
 
   test('保存が無ければ START_POS', () => {
     expect(startCellFor(world, null, {})).toEqual(START_POS);
   });
   test('歩いて行ける保存位置はそのまま使う', () => {
-    expect(startCellFor(world, { x: 9, y: 44 }, {})).toEqual({ x: 9, y: 44 });
+    expect(startCellFor(world, pondSpot, {})).toEqual(pondSpot);
   });
   test('まだ開いていない場所の中（大物の記録が消えた保存）は START_POS に戻す', () => {
     expect(startCellFor(world, brookSpot, {})).toEqual(START_POS);

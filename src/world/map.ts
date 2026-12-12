@@ -3,7 +3,7 @@ import { AREA_ORDER } from '../data/areas';
 import { isAreaOpen } from '../game/progress';
 
 /** マスの座標（整数）。プレイヤーの位置もこの単位で、マス (i, j) の中心を (i, j) とみなす */
-export const START_POS: Vec2 = { x: 27, y: 40 };
+export const START_POS: Vec2 = { x: 30, y: 76 };
 
 export type Tile = {
   kind: 'ground' | 'sand' | 'block' | 'bridge' | 'gate' | 'water';
