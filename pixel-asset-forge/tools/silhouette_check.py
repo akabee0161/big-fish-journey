@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""同じ場所・同じ大きさの魚どうしの影（不透明な画素の集合）の違いを測る（2026-12-11）。
+"""同じ大きさの魚どうしの影（不透明な画素の集合）の違いを、場所をまたいで全魚で測る（2026-12-11）。
 
     tools/silhouette_check.py --areas ../src/data/fish.json            # assets/fish のすべて
     tools/silhouette_check.py assets/fish --areas ... --min 0.10
 
+比べる組: 同じ大きさ（32x16 どうし・48x24 どうし）の全魚。--within-area で同じ場所だけに戻せる。
 違い = 片方だけが不透明な画素 ÷ どちらかが不透明な画素（0〜1）。マスの位置のまま比べる
 （向きと基準は型でそろえているので、位置合わせはしない）。
 しきい値（--min、既定 0.10）未満の組が checks/fish_similar.json（{"<id1>+<id2>": "<理由>"}）に無ければ
@@ -36,13 +37,15 @@ def difference(a: Pixels, b: Pixels) -> float:
     return len(a ^ b) / len(union) if union else 0.0
 
 
-def pairs(grids: list[Grid], areas: dict[str, str]) -> list[tuple[str, str, float]]:
-    """同じ場所・同じ大きさの組 (id1, id2, 違い)。違いの小さい順。場所が分からない魚は除く。"""
+def pairs(grids: list[Grid], areas: dict[str, str], *, across_areas: bool = True) -> list[tuple[str, str, float]]:
+    """同じ大きさの組 (id1, id2, 違い)。違いの小さい順。魚の表に無い魚は除く。
+    across_areas が True（既定。依頼者が決めた「全魚のシルエットを別々に」、2026-12-11）なら場所をまたいで比べ、
+    False なら同じ場所の魚どうしだけ比べる。大物（48x24）と普通の魚（32x16）は大きさで見分けられるので比べない。"""
     known = sorted((g for g in grids if g.name in areas), key=lambda g: g.name)
     result = []
     for i, a in enumerate(known):
         for b in known[i + 1:]:
-            if areas[a.name] == areas[b.name] and (a.width, a.height) == (b.width, b.height):
+            if (across_areas or areas[a.name] == areas[b.name]) and (a.width, a.height) == (b.width, b.height):
                 result.append((a.name, b.name, difference(shadow(a), shadow(b))))
     return sorted(result, key=lambda t: (t[2], t[0], t[1]))
 
@@ -72,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min", type=float, default=0.10, dest="minimum", help="これ未満の違いの組を不合格にする")
     parser.add_argument("--allow", type=Path, default=DEFAULT_ALLOW, help="似ていてよい組（既定 checks/fish_similar.json）")
     parser.add_argument("--top", type=int, default=10, help="違いの小さい順に出す組の数")
+    parser.add_argument("--within-area", action="store_true", help="同じ場所の魚どうしだけ比べる（既定は全魚）")
     args = parser.parse_args(argv)
 
     try:
@@ -97,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             grids.append(grid)
 
-    result = pairs(grids, areas)
+    result = pairs(grids, areas, across_areas=not args.within_area)
     for a, b, d in result[: args.top]:
         print(f"{d:.3f}  {a}+{b}  ({areas[a]})")
     bad = [(a, b, d) for a, b, d in result if d < args.minimum and frozenset((a, b)) not in allowed]

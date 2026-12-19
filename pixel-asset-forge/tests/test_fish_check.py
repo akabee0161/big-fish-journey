@@ -68,6 +68,46 @@ class FishCheckTest(unittest.TestCase):
         problems = check(self.grid(fish_text(edge=True)))
         self.assertTrue(any("余白" in p for p in problems), problems)
 
+    def mouth_text(self, start_offset: int, length: int = 2) -> str:
+        """頭の先（最も左の輪郭）から start_offset 画素内側で、長さ length の口の線（輪郭色の横線）を引く。"""
+        lines = fish_text().split("\n")
+        header = [i for i, l in enumerate(lines) if l.startswith("#")]
+        g0 = header[-1] + 1
+        cy = 7  # 高さ 16 の中央の行
+        row = list(lines[g0 + cy])
+        x0 = min(x for x, ch in enumerate(row) if ch != ".")
+        for x in range(x0 + start_offset, x0 + start_offset + length):
+            row[x] = "o"
+        lines[g0 + cy] = "".join(row)
+        return "\n".join(lines)
+
+    def test_mouth_line_from_head_tip_passes(self):
+        # 口の線が頭の先の輪郭（x0）の隣（x0+1）から始まる
+        self.assertEqual(check(self.grid(self.mouth_text(1))), [])
+
+    def test_mouth_line_not_reaching_head_tip_fails(self):
+        # 口の線の左に体の色が残る（頭の先から出ていない）
+        problems = check(self.grid(self.mouth_text(2)))
+        self.assertTrue(any("口の線" in p for p in problems), problems)
+
+    def test_mouth_check_skipped_for_listed_non_fish(self):
+        # 口を持たない生き物（エビ・ザリガニなど）は、名前を一覧に書けば口の線の検査を外せる
+        grid = self.grid(self.mouth_text(2))  # ファイル名は fish.txt
+        self.assertTrue(any("口の線" in p for p in check(grid)))
+        self.assertEqual(check(grid, no_mouth={"fish": "甲殻類のため"}), [])
+        self.assertTrue(any("口の線" in p for p in check(grid, no_mouth={"other": "別の魚"})))
+
+    def test_no_mouth_list_file_is_valid_and_has_reasons(self):
+        import json
+        data = json.loads((REPO_ROOT / "checks" / "fish_no_mouth.json").read_text(encoding="utf-8"))
+        self.assertIsInstance(data, dict)
+        for name, reason in data.items():
+            self.assertTrue(isinstance(reason, str) and reason.strip(), f"{name} に理由が無い")
+
+    def test_single_contour_pixel_in_head_is_not_a_mouth_line(self):
+        # えら・目の縁などの 1 画素は口の線として扱わない
+        self.assertEqual(check(self.grid(self.mouth_text(3, length=1))), [])
+
     def test_palette_use_from_other_type_fails(self):
         allowed = palette.load().allowed("fish")
         self.assertIn("contour", allowed)

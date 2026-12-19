@@ -51,11 +51,19 @@ class PairsTest(unittest.TestCase):
         path.write_text(fish_text(pixels, size), encoding="utf-8")
         return parse(path)
 
-    def test_pairs_only_within_same_area_and_size(self):
-        grids = [self.grid("a", block(2, 20)), self.grid("b", block(2, 18)),
-                 self.grid("c", block(2, 16)),  # 別の場所
-                 self.grid("d", block(2, 12), "48x24")]  # 別の大きさ
-        result = pairs(grids, {"a": "pond", "b": "pond", "c": "beach", "d": "pond"})
+    def grids_in_three_places(self):
+        return [self.grid("a", block(2, 20)), self.grid("b", block(2, 18)),
+                self.grid("c", block(2, 16)),  # 別の場所
+                self.grid("d", block(2, 12), "48x24")]  # 別の大きさ
+
+    AREAS = {"a": "pond", "b": "pond", "c": "beach", "d": "pond"}
+
+    def test_pairs_compare_all_areas_by_default_but_only_same_size(self):
+        result = pairs(self.grids_in_three_places(), self.AREAS)
+        self.assertEqual(sorted((x, y) for x, y, _ in result), [("a", "b"), ("a", "c"), ("b", "c")])
+
+    def test_pairs_within_area_only_when_asked(self):
+        result = pairs(self.grids_in_three_places(), self.AREAS, across_areas=False)
         self.assertEqual([(x, y) for x, y, _ in result], [("a", "b")])
 
     def test_pairs_sorted_ascending(self):

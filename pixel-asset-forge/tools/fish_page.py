@@ -61,8 +61,8 @@ def img(cls: str, image: Image.Image, shown: int, alt: str) -> str:
             f'width="{image.width * shown}" height="{image.height * shown}">')
 
 
-def build(grids: list[Grid], fish: list[dict]) -> str:
-    """HTML 全体。grids の名前（ファイルの stem）が魚の ID。"""
+def build(grids: list[Grid], fish: list[dict], others: list[Grid] | None = None) -> str:
+    """HTML 全体。grids の名前（ファイルの stem）が魚の ID。others は載せないが影の比べ相手にする魚（他の場所）。"""
     table = {f["id"]: f for f in fish}
     palette = load_palette()
     rows = []
@@ -79,12 +79,16 @@ def build(grids: list[Grid], fish: list[dict]) -> str:
             "</tr>"
         )
     areas = {f["id"]: f["area"] for f in fish}
+    shown = {g.name for g in grids}
+    # 載せた魚と、載せていない魚（他の場所）の組も含める。両方とも載せていない組は出さない
+    compared = [(a, b, d) for a, b, d in pairs(grids + list(others or []), areas) if a in shown or b in shown]
     closest = "".join(
-        f"<tr><td>{a}+{b}</td><td>{areas[a]}</td><td>{d:.3f}</td></tr>" for a, b, d in pairs(grids, areas)[:10]
+        f"<tr><td>{a}+{b}</td><td>{areas[a]}・{areas[b]}</td><td>{d:.3f}</td></tr>" for a, b, d in compared[:10]
     )
     return f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>魚の絵</title>
+<meta name="claude:search" content="ゲームに出す魚のドット絵を、釣れた画面・図鑑の一覧・釣る画面の影の 3 通りの見え方で並べた確認ページ。魚ごとに名前と ID、同じ場所で影が似た組の表がある。ドット絵のスプライト一覧のような見た目。">
 <style>
 body {{ font-family: sans-serif; background: #20202a; color: #e6e6ee; margin: 12px; }}
 table {{ border-collapse: collapse; }}
@@ -101,7 +105,7 @@ small {{ color: #9a9ab0; }}
 <table><tr><th>名前</th><th>釣れた画面</th><th>図鑑の一覧</th><th>影</th></tr>
 {''.join(rows)}
 </table>
-<h2>影の違いが小さい組（同じ場所・同じ大きさ）</h2>
+<h2>影の違いが小さい組（全魚のうち同じ大きさ。載せた魚を含む組）</h2>
 <table><tr><th>組</th><th>場所</th><th>違い（0〜1）</th></tr>{closest}</table>
 </body></html>
 """
@@ -162,7 +166,17 @@ def main(argv: list[str] | None = None) -> int:
     if problems:
         return 2
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(build(grids, fish), encoding="utf-8")
+    shown = {g.name for g in grids}
+    others = []  # 載せない魚（他の場所）も、影の比べ相手にする
+    fish_dir = REPO_ROOT / "assets" / "fish"
+    for path in find_grids(fish_dir) if fish_dir.is_dir() else []:
+        try:
+            other = parse(path)
+        except GridError:
+            continue
+        if other.name in table and other.name not in shown:
+            others.append(other)
+    args.output.write_text(build(grids, fish, others), encoding="utf-8")
     print(f"ok   {args.output}  {len(grids)} 匹")
     return 0
 

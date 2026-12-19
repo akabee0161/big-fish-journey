@@ -105,6 +105,18 @@ class FishPageTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("aaa", err.getvalue())
 
+    def test_page_has_search_meta_right_after_title(self):
+        page = build(self.grids(), FISH)
+        self.assertRegex(page, r'</title>\s*<meta name="claude:search" content="[^"]{20,600}">')
+
+    def test_page_lists_pairs_with_fish_of_other_areas_not_shown(self):
+        shown = [parse(self.write("aaa", fish_text("32x16", (10, 8))))]
+        other = parse(self.write("ccc", fish_text("32x16", (12, 8))))
+        fish = FISH[:1] + [{"id": "ccc", "name": "シシ", "area": "beach", "big": False}]
+        page = build(shown, fish, others=[other])
+        self.assertIn("aaa+ccc", page)
+        self.assertEqual(len(re.findall(r'<img class="caught"', page)), 1)  # 表示するのは aaa だけ
+
     def test_page_lists_closest_pairs(self):
         page = build(self.grids() + [parse(self.write("ccc", fish_text("32x16", (12, 8))))],
                      FISH + [{"id": "ccc", "name": "シシ", "area": "pond", "big": False}])
