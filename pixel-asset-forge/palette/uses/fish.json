@@ -28,5 +28,35 @@
     "swatch": "fishgray_fin",
     "kind": "creature",
     "note": "型の灰色のひれ"
+  },
+  "koi_back": {
+    "swatch": "koiolive_back",
+    "kind": "creature",
+    "note": "コイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "koi_base": {
+    "swatch": "koiolive_base",
+    "kind": "creature",
+    "note": "コイの体"
+  },
+  "koi_mesh": {
+    "swatch": "koiolive_mesh",
+    "kind": "creature",
+    "note": "コイの網目（うろこの斜めの線。間隔 4 の斜め）"
+  },
+  "koi_belly": {
+    "swatch": "koiolive_belly",
+    "kind": "creature",
+    "note": "コイの腹"
+  },
+  "koi_fin_belly": {
+    "swatch": "koiolive_fin_belly",
+    "kind": "creature",
+    "note": "コイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "koi_lip": {
+    "swatch": "koiolive_lip",
+    "kind": "creature",
+    "note": "コイの口の筒（口を伸ばすコマだけに出る）"
   }
 }
