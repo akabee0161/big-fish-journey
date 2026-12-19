@@ -58,5 +58,35 @@
     "swatch": "koiolive_lip",
     "kind": "creature",
     "note": "コイの口の筒（口を伸ばすコマだけに出る）"
+  },
+  "bass_back": {
+    "swatch": "bassgreen_back",
+    "kind": "creature",
+    "note": "ブラックバスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bass_base": {
+    "swatch": "bassgreen_base",
+    "kind": "creature",
+    "note": "ブラックバスの体"
+  },
+  "bass_band": {
+    "swatch": "bassgreen_band",
+    "kind": "creature",
+    "note": "ブラックバスの体の横の暗いまだらの帯（コイの網目の代わり）"
+  },
+  "bass_belly": {
+    "swatch": "bassgreen_belly",
+    "kind": "creature",
+    "note": "ブラックバスの腹"
+  },
+  "bass_fin_belly": {
+    "swatch": "bassgreen_fin_belly",
+    "kind": "creature",
+    "note": "ブラックバスの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "bass_mouth": {
+    "swatch": "bassgreen_mouth",
+    "kind": "creature",
+    "note": "ブラックバスの口の中（口を開くコマだけ。口の形は仮で、あとで依頼者と決め直す。2026-12-19）"
   }
 }

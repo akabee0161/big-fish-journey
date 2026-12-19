@@ -298,5 +298,29 @@
   "koiolive_lip": {
     "hex": "#b1b59f",
     "note": "コイの口の筒"
+  },
+  "bassgreen_back": {
+    "hex": "#4a4f33",
+    "note": "ブラックバスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bassgreen_base": {
+    "hex": "#8c8a5c",
+    "note": "ブラックバスの体"
+  },
+  "bassgreen_band": {
+    "hex": "#5e5f40",
+    "note": "ブラックバスの体の横の暗いまだらの帯（コイの網目の代わり）"
+  },
+  "bassgreen_belly": {
+    "hex": "#d4cfae",
+    "note": "ブラックバスの腹"
+  },
+  "bassgreen_fin_belly": {
+    "hex": "#b09c66",
+    "note": "ブラックバスの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "bassgreen_mouth": {
+    "hex": "#7a3434",
+    "note": "ブラックバスの口の中（口を開くコマだけ。口の形は仮で、あとで依頼者と決め直す。2026-12-19）"
   }
 }

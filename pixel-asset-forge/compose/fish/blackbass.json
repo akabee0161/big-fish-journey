@@ -1,0 +1,11 @@
+{
+  "fish": "blackbass",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye", "mouth"],
+  "frames": {
+    "1": {"tail": "tail_A", "pectoral": "pectoral_mid"},
+    "2": {"tail": "tail_B", "pectoral": "pectoral_along"},
+    "3": {"tail": "tail_C", "pectoral": "pectoral_mid"},
+    "4": {"tail": "tail_D", "pectoral": "pectoral_open"}
+  },
+  "mouth": "mouth"
+}
