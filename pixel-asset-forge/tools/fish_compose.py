@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""魚の部品を重ねて、fish のコマ（4 コマ × 口 2 通り = 8 コマ）を組む。
+
+    tools/fish_compose.py compose/fish/koi.json             # assets/fish/koi/koi_{c,o}{1-4}.txt に書く
+    tools/fish_compose.py compose/fish/koi.json --check     # 書いてあるコマが部品から組んだものと同じか（違えば終了 1）
+    tools/fish_compose.py compose/fish/koi.json --out /tmp/koi
+
+部品は assets/part/fish/<魚の ID>/<部品>.txt。どれも魚と同じ大きさ（32x16 か 48x24）の fish グリッドで、
+単品として完全に描く（types/fish/SPEC.md の「部品から魚を作る手順」）。組んだコマは道具が書き、手で直さない。
+
+設定（compose/fish/<魚の ID>.json）の形:
+
+    {"fish": "koi",
+     "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye", "mouth"],
+     "frames": {"1": {"tail": "tail_A", "pectoral": "pectoral_mid"}, ...},
+     "mouth": "mouth"}
+
+- order は奥→手前の欄の並び。先頭は body。欄の名前がそのまま部品の名前になる（body → body.txt）
+- frames はコマの番号ごとに、変わる欄の部品の名前。どのコマも同じ欄を書く
+- mouth は口の部品。口を閉じるコマ c<番号> には重ねず、伸ばすコマ o<番号> には order の位置に重ねる
+
+重ねる計算は tools/compose.py の compose_frame（体の上に、すべて手前へ重ねる）。
+設定の誤り・無い部品は、1 枚も書かずに終了 2 で止まる。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from compose import ComposeError, Layer, compose_frame, render_text  # noqa: E402
+from gridfile import REPO_ROOT, GridError, parse  # noqa: E402
+
+CONFIG_KEYS = {"fish", "order", "frames", "mouth"}
+BODY = "body"
+MOUTH_SLOT = "mouth"
+MOUTHS = ("c", "o")  # 口を閉じる・伸ばす
+
+
+@dataclass(frozen=True)
+class FishConfig:
+    fish: str
+    order: tuple[str, ...]
+    frames: dict[str, dict[str, str]]
+    mouth: str
+    parts_dir: Path
+    name: str  # 設定ファイルの名前（コマの注記に書く）
+
+
+def load_config(path: Path, root: Path = REPO_ROOT) -> FishConfig:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ComposeError(f"{path}: 読めない: {exc}") from None
+    if not isinstance(data, dict):
+        raise ComposeError(f"{path.name}: オブジェクトである必要があります")
+    if set(data) != CONFIG_KEYS:
+        missing, extra = CONFIG_KEYS - set(data), set(data) - CONFIG_KEYS
+        raise ComposeError(f"{path.name}: キーが違う（無い: {sorted(missing)}、知らない: {sorted(extra)}）")
+
+    fish, order, frames, mouth = data["fish"], data["order"], data["frames"], data["mouth"]
+    if not isinstance(fish, str) or not fish:
+        raise ComposeError(f"{path.name}: fish は魚の ID（空でない文字列）")
+    if not isinstance(order, list) or not all(isinstance(s, str) and s for s in order) or len(set(order)) != len(order):
+        raise ComposeError(f"{path.name}: order は重ならない欄の名前の並び")
+    if not order or order[0] != BODY:
+        raise ComposeError(f"{path.name}: order の先頭は {BODY}")
+    if MOUTH_SLOT not in order:
+        raise ComposeError(f"{path.name}: order に {MOUTH_SLOT} が無い（口を重ねる位置が決まらない）")
+    if not isinstance(mouth, str) or not mouth:
+        raise ComposeError(f"{path.name}: mouth は口の部品の名前")
+    if not isinstance(frames, dict) or not frames:
+        raise ComposeError(f"{path.name}: frames はコマの番号をキーにしたオブジェクト")
+
+    varying: set[str] | None = None
+    for number, slots in frames.items():
+        if not isinstance(slots, dict) or not all(isinstance(v, str) and v for v in slots.values()):
+            raise ComposeError(f"{path.name}: コマ {number} は「欄: 部品の名前」のオブジェクト")
+        unknown = set(slots) - set(order)
+        if unknown or BODY in slots or MOUTH_SLOT in slots:
+            raise ComposeError(f"{path.name}: コマ {number} の欄 {sorted(unknown | ({BODY, MOUTH_SLOT} & set(slots)))} は変えられない欄か、order に無い")
+        if varying is None:
+            varying = set(slots)
+        elif set(slots) != varying:
+            raise ComposeError(f"{path.name}: コマ {number} の欄 {sorted(slots)} がほかのコマ {sorted(varying)} と違う")
+
+    return FishConfig(fish, tuple(order), {str(k): dict(v) for k, v in frames.items()}, mouth,
+                      root / "assets" / "part" / "fish" / fish, path.name)
+
+
+def _part_names(config: FishConfig, number: str, with_mouth: bool) -> list[str]:
+    names = []
+    for slot in config.order:
+        if slot == MOUTH_SLOT:
+            if with_mouth:
+                names.append(config.mouth)
+        else:
+            names.append(config.frames[number].get(slot, slot))
+    return names
+
+
+def compose(config: FishConfig) -> dict[str, str]:
+    """コマの名前（c1〜・o1〜）→ グリッドの文字列。無い部品があれば 1 枚も組まずに ComposeError。"""
+    wanted = {name for number in config.frames for name in _part_names(config, number, True)}
+    missing = sorted(name for name in wanted if not (config.parts_dir / f"{name}.txt").exists())
+    if missing:
+        raise ComposeError(f"{config.name}: 部品が無い: {', '.join(missing)}（{config.parts_dir}）")
+    grids = {name: parse(config.parts_dir / f"{name}.txt") for name in wanted}
+
+    frames: dict[str, str] = {}
+    for mouth in MOUTHS:
+        for number in config.frames:
+            body, *rest = _part_names(config, number, mouth == "o")
+            layers = [(grids[name], Layer(grids[name].path, "front")) for name in rest]
+            rows, groups = compose_frame(grids[body], layers)
+            note = f"{config.name} のコマ {mouth}{number} を fish_compose.py で組んだ（手で直さない）"
+            frames[f"{mouth}{number}"] = render_text(grids[body], rows, groups, note)
+    return frames
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("config", type=Path, help="compose/fish/<魚の ID>.json")
+    parser.add_argument("--out", type=Path, help="書き出し先（省略時は assets/fish/<魚の ID>/）")
+    parser.add_argument("--check", action="store_true", help="書かずに、書いてあるコマと同じかだけ確かめる")
+    parser.add_argument("--root", type=Path, default=REPO_ROOT, help=argparse.SUPPRESS)  # テスト用
+    args = parser.parse_args(argv)
+
+    try:
+        config = load_config(args.config, args.root)
+        frames = compose(config)
+    except (ComposeError, GridError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    out = args.out or args.root / "assets" / "fish" / config.fish
+    differ = 0
+    for name, text in frames.items():
+        target = out / f"{config.fish}_{name}.txt"
+        if args.check:
+            current = target.read_text(encoding="utf-8") if target.exists() else None
+            if current != text:
+                print(f"差あり {target.stem}（{target}）")
+                differ += 1
+        else:
+            out.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+            print(f"書いた {target}")
+    return 1 if differ else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
