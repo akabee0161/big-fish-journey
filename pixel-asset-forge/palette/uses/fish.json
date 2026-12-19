@@ -8,5 +8,25 @@
     "swatch": "outline",
     "kind": "eye",
     "note": "魚の目の瞳。輪郭と同じ色見本（白目 eye_white の中に置くので輪郭と取り違えない。face_pupil と同じ扱い）"
+  },
+  "fish_gray_back": {
+    "swatch": "fishgray_back",
+    "kind": "creature",
+    "note": "型の灰色の背（暗）。型は灰色で描き、魚ごとに map の色の組を替える"
+  },
+  "fish_gray_base": {
+    "swatch": "fishgray_base",
+    "kind": "creature",
+    "note": "型の灰色の体（中）"
+  },
+  "fish_gray_belly": {
+    "swatch": "fishgray_belly",
+    "kind": "creature",
+    "note": "型の灰色の腹（明）"
+  },
+  "fish_gray_fin": {
+    "swatch": "fishgray_fin",
+    "kind": "creature",
+    "note": "型の灰色のひれ"
   }
 }
