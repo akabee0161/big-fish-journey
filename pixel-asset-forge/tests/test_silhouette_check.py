@@ -108,6 +108,21 @@ class MainTest(unittest.TestCase):
         self.allow.write_text(json.dumps({"b+a": "実物も似ている"}), encoding="utf-8")
         self.assertEqual(self.run_main()[0], 0)
 
+    def test_a_fish_of_frames_is_its_still_frame_c3(self):
+        """部品から組んだ魚（assets/fish/<ID>/<ID>_<コマ>.txt）は、止まった 1 コマ c3 をその魚の影にする（2026-12-19）。"""
+        (self.dir / "fish" / "a.txt").unlink()
+        frames = self.dir / "fish" / "a"
+        frames.mkdir()
+        (frames / "a_c3.txt").write_text(fish_text(block(2, 20)), encoding="utf-8")   # b と似ている
+        (frames / "a_c1.txt").write_text(fish_text(block(22, 30)), encoding="utf-8")  # b と似ていない
+        (frames / "a_o3.txt").write_text(fish_text(block(22, 30)), encoding="utf-8")
+        self.allow.write_text("{}", encoding="utf-8")
+        code, out = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("a+b", out)
+        self.assertNotIn("a_c", out)
+        self.assertNotIn("a_o", out)
+
 
 if __name__ == "__main__":
     unittest.main()

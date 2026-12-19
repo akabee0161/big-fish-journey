@@ -9,6 +9,7 @@
 （向きと基準は型でそろえているので、位置合わせはしない）。
 しきい値（--min、既定 0.10）未満の組が checks/fish_similar.json（{"<id1>+<id2>": "<理由>"}）に無ければ
 終了コード 1。実物も似ている組だけを、依頼者に見せて決めてから、理由付きでそこへ足す。
+部品から組んだ魚（assets/fish/<ID>/<ID>_<コマ>.txt）は、止まった 1 コマ c3 をその魚の影にする（tools/fish_frames.py）。
 終了コード: 0 すべて合格、1 似すぎた組がある、2 読めない・fish でないファイルがある。
 """
 from __future__ import annotations
@@ -20,7 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from gridfile import BACKGROUND, REPO_ROOT, Grid, GridError, find_grids, parse  # noqa: E402
+from fish_frames import fish_id, still_paths  # noqa: E402
+from gridfile import BACKGROUND, REPO_ROOT, Grid, GridError, parse  # noqa: E402
 
 DEFAULT_DIR = REPO_ROOT / "assets" / "fish"
 DEFAULT_ALLOW = REPO_ROOT / "checks" / "fish_similar.json"
@@ -41,12 +43,12 @@ def pairs(grids: list[Grid], areas: dict[str, str], *, across_areas: bool = True
     """同じ大きさの組 (id1, id2, 違い)。違いの小さい順。魚の表に無い魚は除く。
     across_areas が True（既定。依頼者が決めた「全魚のシルエットを別々に」、2026-12-11）なら場所をまたいで比べ、
     False なら同じ場所の魚どうしだけ比べる。大物（48x24）と普通の魚（32x16）は大きさで見分けられるので比べない。"""
-    known = sorted((g for g in grids if g.name in areas), key=lambda g: g.name)
+    known = sorted((g for g in grids if fish_id(g.path) in areas), key=lambda g: fish_id(g.path))
     result = []
     for i, a in enumerate(known):
         for b in known[i + 1:]:
-            if (across_areas or areas[a.name] == areas[b.name]) and (a.width, a.height) == (b.width, b.height):
-                result.append((a.name, b.name, difference(shadow(a), shadow(b))))
+            if (across_areas or areas[fish_id(a.path)] == areas[fish_id(b.path)]) and (a.width, a.height) == (b.width, b.height):
+                result.append((fish_id(a.path), fish_id(b.path), difference(shadow(a), shadow(b))))
     return sorted(result, key=lambda t: (t[2], t[0], t[1]))
 
 
@@ -88,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     grids: list[Grid] = []
     broken = 0
     for root in args.paths or [DEFAULT_DIR]:
-        for path in find_grids(root) if root.is_dir() else [root]:
+        for path in still_paths(root) if root.is_dir() else [root]:
             try:
                 grid = parse(path)
             except GridError as exc:

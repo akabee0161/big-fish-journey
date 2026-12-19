@@ -90,7 +90,7 @@ class FishPageTest(unittest.TestCase):
         table.write_text('[{"id": "aaa", "name": "アア", "area": "pond", "big": false}]', encoding="utf-8")
         err = io.StringIO()
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
-            code = main([str(path), "--fish", str(table), "-o", str(out_file)])
+            code = main([str(path), "--fish", str(table), "-o", str(out_file), "--all-fish", str(self.dir)])
         self.assertEqual(code, 2)
         self.assertIn("zzz", err.getvalue())
         self.assertFalse(out_file.exists())
@@ -101,7 +101,7 @@ class FishPageTest(unittest.TestCase):
         table.write_text('[{"id": "aaa", "name": "アア", "area": "pond", "big": false}]', encoding="utf-8")
         err = io.StringIO()
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
-            code = main([str(path), "--fish", str(table), "-o", str(self.dir / "out.html")])
+            code = main([str(path), "--fish", str(table), "-o", str(self.dir / "out.html"), "--all-fish", str(self.dir)])
         self.assertEqual(code, 2)
         self.assertIn("aaa", err.getvalue())
 
@@ -116,6 +116,70 @@ class FishPageTest(unittest.TestCase):
         page = build(shown, fish, others=[other])
         self.assertIn("aaa+ccc", page)
         self.assertEqual(len(re.findall(r'<img class="caught"', page)), 1)  # 表示するのは aaa だけ
+
+    def test_a_fish_of_frames_is_shown_by_its_still_frame_c3(self):
+        """部品から組んだ魚（<ID>/<ID>_<コマ>.txt）は、止まった 1 コマ c3 をその魚として載せる（2026-12-19）。
+        ほかのコマ（c1・o3 など）は魚の表に無い ID として扱わない。"""
+        self.write_frames("aaa")
+        table = self.dir / "fish.json"
+        table.write_text('[{"id": "aaa", "name": "アア", "area": "pond", "big": false}]', encoding="utf-8")
+        out_file = self.dir / "out.html"
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = main([str(self.dir), "--fish", str(table), "-o", str(out_file), "--all-fish", str(self.dir)])
+        self.assertEqual(code, 0, err.getvalue())
+        page = out_file.read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r'<img class="caught"', page)), 1)
+        self.assertIn("アア", page)
+        self.assertNotIn("aaa_c3", page)
+
+    def write_frames(self, fish: str, size: str = "32x16") -> list[Path]:
+        folder = self.dir / fish
+        folder.mkdir(exist_ok=True)
+        paths = []
+        for i, name in enumerate(("c1", "c2", "c3", "c4", "o1", "o2", "o3", "o4")):
+            path = folder / f"{fish}_{name}.txt"
+            path.write_text(fish_text(size, (6 + i, 8)), encoding="utf-8")
+            paths.append(path)
+        return paths
+
+    def test_a_fish_of_frames_gets_a_swimming_view_from_its_sheet(self):
+        """部品から組んだ魚は、8 コマのシートを再生する欄を持つ（2026-12-19）。1 枚だけの魚は持たない。"""
+        still = parse(self.write_frames("aaa")[2])  # aaa_c3
+        single = parse(self.write("bbb", fish_text("48x24")))
+        page = build([still, single], FISH)
+        swims = re.findall(r'<canvas class="swim"[^>]*>', page)
+        self.assertEqual(len(swims), 1)
+        self.assertIn('data-fish="aaa"', swims[0])
+        self.assertIn('data-scale="4"', swims[0])  # 釣れた画面と同じ拡大
+        uri = re.search(r'data-sheet="data:image/png;base64,([^"]+)"', swims[0]).group(1)
+        sheet = Image.open(io.BytesIO(base64.b64decode(uri)))
+        self.assertEqual(sheet.size, (128, 32))
+        self.assertEqual(sheet.getpixel((32 + 7, 8))[3], 255)       # c2 の印（下の段でない）
+        self.assertEqual(sheet.getpixel((32 + 11, 16 + 8))[3], 255)  # o2 の印は下の段
+
+    def test_a_fish_with_missing_frames_is_reported(self):
+        paths = self.write_frames("aaa")
+        paths[7].unlink()  # aaa_o4
+        table = self.dir / "fish.json"
+        table.write_text('[{"id": "aaa", "name": "アア", "area": "pond", "big": false}]', encoding="utf-8")
+        out_file = self.dir / "out.html"
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            self.assertEqual(main([str(self.dir), "--fish", str(table), "-o", str(out_file), "--all-fish", str(self.dir)]), 2)
+        self.assertIn("o4", err.getvalue())
+        self.assertFalse(out_file.exists())
+
+    def test_the_swimming_view_has_the_play_controls(self):
+        page = build([parse(self.write_frames("aaa")[2])], FISH[:1])
+        for control in ('id="play"', 'id="step"', 'name="speed"'):
+            self.assertIn(control, page)
+        self.assertRegex(page, r'<input[^>]*value="120"[^>]*checked')  # ふつう 120ms（再生ページと同じ）
+
+    def test_the_mouth_closes_for_one_loop_then_opens_for_one(self):
+        """口は 4 コマを閉じて 1 周、伸ばして 1 周（12-19 依頼者）。シートの上の段が閉じる、下の段が伸ばす。"""
+        page = build([parse(self.write_frames("aaa")[2])], FISH[:1])
+        self.assertIn("const row = st.loop % 2;", page)
 
     def test_page_lists_closest_pairs(self):
         page = build(self.grids() + [parse(self.write("ccc", fish_text("32x16", (12, 8))))],

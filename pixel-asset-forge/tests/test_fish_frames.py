@@ -1,0 +1,37 @@
+"""部品から組んだ魚のコマの名前の決まり（tools/fish_frames.py）。"""
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+from fish_frames import STILL, fish_id, still_paths  # noqa: E402
+
+
+class FishFramesTest(unittest.TestCase):
+    def test_the_still_frame_is_c3(self):
+        self.assertEqual(STILL, "c3")
+
+    def test_a_frame_in_its_own_folder_is_named_by_the_folder(self):
+        self.assertEqual(fish_id(Path("assets/fish/koi/koi_c3.txt")), "koi")
+        self.assertEqual(fish_id(Path("assets/fish/koi/koi_o1.txt")), "koi")
+
+    def test_a_single_file_fish_keeps_its_name(self):
+        self.assertEqual(fish_id(Path("assets/fish/funa.txt")), "funa")
+        # フォルダの名前と合わなければコマとは見ない
+        self.assertEqual(fish_id(Path("assets/fish/other/koi_c3.txt")), "koi_c3")
+
+    def test_still_paths_keep_c3_and_single_files_only(self):
+        root = Path(tempfile.mkdtemp())
+        (root / "koi").mkdir()
+        for name in ("koi/koi_c1.txt", "koi/koi_c3.txt", "koi/koi_o3.txt", "funa.txt"):
+            (root / name).write_text("", encoding="utf-8")
+        self.assertEqual([p.relative_to(root).as_posix() for p in still_paths(root)], ["funa.txt", "koi/koi_c3.txt"])
+
+
+if __name__ == "__main__":
+    unittest.main()
