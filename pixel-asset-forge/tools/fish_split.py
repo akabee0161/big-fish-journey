@@ -9,7 +9,7 @@ types/fish/SPEC.md の「部品から魚を作る手順」の 2（パーツ分�
 輪郭・目で描く。分け方:
 
 - ひれの色（fish_gray_fin）のつながった塊を、左から（同じなら上から）f0, f1, … と数え、--parts の名前を順に当てる
-  （同じ名前を何度書いてもよい。1 つの部品にまとまる）
+  （同じ名前を何度書いてもよい。1 つの部品にまとまる）。body と名付けた塊（腹びれ）は体に残す
 - 目の色（fish_eye_white・fish_eye_pupil）は目。--eye-box X1,X2,Y1,Y2 があれば、その四角の中だけを目にする
 - 輪郭（contour）は、体の塗り（fish_gray_back・base・belly）に接しないで部品に接するものを、接する数の多い部品へ
 - --rect 部品:X1,X2,Y1,Y2 は、その四角の中の透明でない画素を手でその部品に足す（はさみのように体の色を含むもの）。
@@ -102,6 +102,8 @@ def split(src: Source, names: list[str], extra: dict[str, set[Cell]] | None = No
     extra = extra or {}
     part_of: dict[Cell, str] = {}
     for comp, name in zip(comps, names):
+        if name == "body":  # 腹びれのように体に入れる塊は、体から抜かない
+            continue
         for cell in comp:
             part_of[cell] = name
     for (x, y), ch in sorted(src.cells.items(), key=lambda item: (item[0][1], item[0][0])):

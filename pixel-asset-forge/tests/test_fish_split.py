@@ -47,6 +47,25 @@ class ReproduceTest(unittest.TestCase):
     def test_blackbass(self):
         self.check("blackbass", ["--parts", "pectoral", "anal", "dorsal", "dorsal", "anal", "tail"])
 
+    def test_a_fin_named_body_stays_in_the_body(self):
+        # 腹びれは体の部品に入れる決まり（types/fish/SPEC.md）。塊に body と名付けたら、体から抜かない
+        out = Path(tempfile.mkdtemp())
+        src = FIXTURES / "blackbass_source.txt"
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = fish_split.main([str(src), "--out", str(out),
+                                    "--parts", "pectoral", "body", "dorsal", "dorsal", "anal", "tail"])
+        self.assertEqual(code, 0)
+        order = (out / "order.txt").read_text(encoding="utf-8").split()
+        self.assertEqual(order.count("body"), 1)
+        body = rows_of(out / "body.txt")
+        anal = rows_of(out / "anal.txt")
+        fin = [(x, y) for y, row in enumerate(rows_of(src)) for x, ch in enumerate(row) if ch == "f"]
+        pelvic = [(x, y) for x, y in fin if x <= 12 and y >= 11]  # 腹びれの塊（左下）
+        self.assertTrue(pelvic)
+        for x, y in pelvic:
+            self.assertEqual(body[y][x], "f", (x, y))
+            self.assertEqual(anal[y][x], ".", (x, y))
+
     def test_tenagaebi_with_a_rectangle_added_to_the_claw(self):
         self.check("tenagaebi", ["--parts", "antenna", "claw", "leg", "tail", "--rect", "claw:1,7,9,13"])
 
