@@ -27,9 +27,13 @@ export function createZukanScene(ctx: GameContext): Scene {
   let scroll = 0;
   let drag: { id: number; startX: number; startY: number; lastY: number } | null = null;
   let detail: Fish | null = null;
+  /** 詳しい画面を開いてからの時間（秒）。魚を動かす */
+  let detailTime = 0;
 
   return {
-    update() {},
+    update(dt) {
+      detailTime += dt;
+    },
 
     draw(p, uiReal) {
       // 詳細を開いている間は、下の一覧の文字を出さない（文字の層は絵の層の上に重なるため）
@@ -120,7 +124,7 @@ export function createZukanScene(ctx: GameContext): Scene {
         p.fillRect(d.x, d.y, d.w, d.h);
         p.fillStyle = AREA_COLORS[detail.area];
         p.fillRect(d.x, d.y, d.w, 6);
-        drawFish(p, detail, LOGICAL_W / 2 - 10, d.y + 80, fishScale('caught', detail), false);
+        drawFish(p, detail, LOGICAL_W / 2 - 10, d.y + 80, fishScale('caught', detail), false, detailTime * 1000);
         uiReal.fillStyle = '#4a3200';
         uiReal.textAlign = 'center';
         uiReal.textBaseline = 'middle';
@@ -157,7 +161,10 @@ export function createZukanScene(ctx: GameContext): Scene {
           for (const s of sections) {
             for (const cell of s.cells) {
               if (e.x >= cell.x && e.x < cell.x + CELL_W && cy >= cell.y && cy < cell.y + CELL_H) {
-                if ((caught[cell.fish.id] ?? 0) > 0) detail = cell.fish;
+                if ((caught[cell.fish.id] ?? 0) > 0) {
+                  detail = cell.fish;
+                  detailTime = 0;
+                }
               }
             }
           }

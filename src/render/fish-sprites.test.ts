@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { fishScale, fishSprite, spriteNameFromUrl, type FishView } from './fish-sprites';
+import {
+  FRAME_MS, STILL_FRAME, fishFrame, fishScale, fishSprite, frameSize, sheetRect, spriteNameFromUrl, type FishView,
+} from './fish-sprites';
 
 const VIEWS: FishView[] = ['caught', 'zukan', 'reel', 'bubble', 'clear'];
 const EXPECTED: Record<FishView, [number, number]> = {
@@ -36,5 +38,38 @@ describe('spriteNameFromUrl', () => {
 describe('fishSprite', () => {
   it('読み込む前・無い魚は null', () => {
     expect(fishSprite('存在しない')).toBeNull();
+  });
+});
+
+describe('fishFrame', () => {
+  it('1 コマ 120ms で 4 コマを順に返す（見せるページの「ふつう」と同じ）', () => {
+    expect(FRAME_MS).toBe(120);
+    expect([0, 120, 240, 360].map((t) => fishFrame(t).frame)).toEqual([0, 1, 2, 3]);
+    expect(fishFrame(119).frame).toBe(0);
+  });
+
+  it('口は 4 コマを閉じて 1 周、伸ばして 1 周（1 周おきに切り替える）', () => {
+    expect(fishFrame(0).mouth).toBe(false);
+    expect(fishFrame(479).mouth).toBe(false);
+    expect(fishFrame(480)).toEqual({ frame: 0, mouth: true });
+    expect(fishFrame(959).mouth).toBe(true);
+    expect(fishFrame(960)).toEqual({ frame: 0, mouth: false });
+  });
+
+  it('止まった 1 コマは c3（3 コマめ・口を閉じる）', () => {
+    expect(STILL_FRAME).toEqual({ frame: 2, mouth: false });
+  });
+});
+
+describe('sheetRect', () => {
+  it('シートは 4 列 × 2 段。上の段が口を閉じる、下の段が伸ばす', () => {
+    expect(sheetRect(32, 16, { frame: 2, mouth: false })).toEqual({ sx: 64, sy: 0, w: 32, h: 16 });
+    expect(sheetRect(32, 16, { frame: 1, mouth: true })).toEqual({ sx: 32, sy: 16, w: 32, h: 16 });
+    expect(sheetRect(48, 24, { frame: 3, mouth: true })).toEqual({ sx: 144, sy: 24, w: 48, h: 24 });
+  });
+
+  it('シートの大きさから 1 コマの大きさを出す', () => {
+    expect(frameSize(128, 32)).toEqual({ w: 32, h: 16 });
+    expect(frameSize(192, 48)).toEqual({ w: 48, h: 24 });
   });
 });

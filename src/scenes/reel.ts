@@ -77,7 +77,7 @@ export function createReelScene(ctx: GameContext, fish: Fish): Scene {
       const fishY = SURFACE_Y + 12 + state.depth * (FLOOR_Y - SURFACE_Y - 12);
       const fled = state.result === 'snapped';
       if (!fled || snapTimer < SNAP_TIME * 0.6) {
-        drawFish(p, fish, fled ? fishX + snapTimer * 220 : fishX, fishY, fishScale('reel', fish), true);
+        drawFish(p, fish, fled ? fishX + snapTimer * 220 : fishX, fishY, fishScale('reel', fish), true, time * 1000);
       }
 
       // 釣り人と竿: 張るほど竿がしなる

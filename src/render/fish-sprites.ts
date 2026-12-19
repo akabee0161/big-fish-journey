@@ -1,4 +1,4 @@
-// 魚の絵（assets/fish/<魚の ID>.png）の読み込みと、画面ごとの拡大の決まり。
+// 魚の絵（assets/fish/<魚の ID>.png、1 匹 1 枚のシート）の読み込みと、コマの選び方・画面ごとの拡大の決まり。
 // 絵は pixel-asset-forge の fish 型から書き出す（README「魚の絵」）。PNG が無い魚は、placeholder.ts の仮の絵で描く。
 import type { Fish } from '../core/types';
 
@@ -34,10 +34,50 @@ export function spriteNameFromUrl(url: string): string {
   return file.replace(/\.[^.]+$/, '');
 }
 
+/**
+ * 魚の絵は 1 匹 1 枚のシート（4 列 × 2 段）。上の段がコマ c1〜c4（口を閉じる）、下の段が o1〜o4（口を伸ばす）。
+ * 動くのは尾・ひれ・口だけ（pixel-asset-forge の types/fish/SPEC.md「コマの表」）
+ */
+export interface FishFrame {
+  /** 0〜3（コマ 1〜4） */
+  frame: 0 | 1 | 2 | 3;
+  /** 口を伸ばすか（シートの下の段） */
+  mouth: boolean;
+}
+
+/** 1 コマの長さ（ミリ秒）。forge の見せるページの「ふつう」と同じ */
+export const FRAME_MS = 120;
+const SHEET_COLUMNS = 4;
+const SHEET_ROWS = 2;
+
+/** 止まった 1 コマ（c3）。動かさない画面（図鑑の一覧・吹き出し・クリア画面）はこれで描く */
+export const STILL_FRAME: FishFrame = { frame: 2, mouth: false };
+
+/** 経った時間のコマ。4 コマを口を閉じて 1 周、伸ばして 1 周、と 1 周おきに切り替える */
+export function fishFrame(timeMs: number): FishFrame {
+  const step = Math.max(0, Math.floor(timeMs / FRAME_MS));
+  return {
+    frame: (step % SHEET_COLUMNS) as FishFrame['frame'],
+    mouth: Math.floor(step / SHEET_COLUMNS) % 2 === 1,
+  };
+}
+
+/** シートの大きさから 1 コマの大きさ */
+export function frameSize(sheetW: number, sheetH: number): { w: number; h: number } {
+  return { w: sheetW / SHEET_COLUMNS, h: sheetH / SHEET_ROWS };
+}
+
+/** シートの中の、そのコマの位置 */
+export function sheetRect(w: number, h: number, f: FishFrame): { sx: number; sy: number; w: number; h: number } {
+  return { sx: f.frame * w, sy: f.mouth ? h : 0, w, h };
+}
+
 export interface FishSprite {
+  /** シート（4 列 × 2 段） */
   image: CanvasImageSource;
-  /** 不透明な画素だけを影の色にした絵 */
+  /** 不透明な画素だけを影の色にしたシート */
   shadow: CanvasImageSource;
+  /** 1 コマの幅・高さ */
   w: number;
   h: number;
 }
@@ -70,7 +110,7 @@ function loadOne(name: string, url: string): Promise<void> {
     const image = new Image();
     image.onload = () => {
       try {
-        sprites.set(name, { image, shadow: makeShadow(image), w: image.naturalWidth, h: image.naturalHeight });
+        sprites.set(name, { image, shadow: makeShadow(image), ...frameSize(image.naturalWidth, image.naturalHeight) });
       } catch {
         // 影が作れなければ、この魚は仮の絵で描く
       }
