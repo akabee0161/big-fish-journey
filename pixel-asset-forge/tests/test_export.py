@@ -153,6 +153,7 @@ class BuildTest(unittest.TestCase):
             mock.patch.object(export.render, "main", side_effect=self.fake_render),
             mock.patch.object(export.sets, "main", side_effect=lambda argv: self.record("sets")),
             mock.patch.object(export.sheet, "main", side_effect=lambda argv: self.record("sheet")),
+            mock.patch.object(export.fish_sheet, "main", side_effect=self.fake_fish_sheet),
         )
         for patch in patches:
             patch.start()
@@ -164,6 +165,10 @@ class BuildTest(unittest.TestCase):
     def record(self, name: str) -> int:
         self.calls.append(name)
         return 0
+
+    def fake_fish_sheet(self, argv) -> int:
+        self.fish_sheet_argv = argv
+        return self.record("fish_sheet")
 
     def fake_render(self, argv) -> int:
         self.calls.append("render")
@@ -190,7 +195,12 @@ class BuildTest(unittest.TestCase):
 
     def test_runs_render_then_sets_then_every_sheet(self):
         self.assertEqual(export.build(), 0)
-        self.assertEqual(self.calls, ["render", "sets", "sheet"])
+        self.assertEqual(self.calls, ["render", "sets", "sheet", "fish_sheet"])
+
+    def test_fish_sheets_go_to_build_fish(self):
+        """部品から組んだ魚のシートは build/fish/<ID>.png（対応表には "fish/<ID>.png"。2026-12-19）。"""
+        self.assertEqual(export.build(), 0)
+        self.assertEqual(self.fish_sheet_argv, ["--out", str(self.build_dir / "fish")])
 
     def test_a_failing_step_stops_the_build_with_its_code(self):
         self.render_code = 2
