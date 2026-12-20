@@ -1,0 +1,108 @@
+{
+  "unit": "player_girl",
+  "compose": "compose/player_girl.json",
+  "body": "female",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "rod": {
+      "moves": true
+    },
+    "rod_hand": {
+      "fist": true,
+      "grips": "rod",
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true
+    },
+    "free_hand": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hair_player_girl": {
+      "head": true
+    },
+    "hat_player_girl": {
+      "head": true
+    },
+    "pack_player_girl": {
+      "fixed": true
+    }
+  },
+  "orders": {
+    "down": [
+      "pack_player_girl",
+      "CORE",
+      "hair_player_girl",
+      "hat_player_girl",
+      "free_hand",
+      "rod",
+      "rod_hand"
+    ],
+    "up": [
+      "CORE",
+      "pack_player_girl",
+      "hair_player_girl",
+      "hat_player_girl",
+      "free_hand",
+      "rod",
+      "rod_hand"
+    ],
+    "left": [
+      "pack_player_girl",
+      "CORE",
+      "hair_player_girl",
+      "hat_player_girl",
+      "free_hand",
+      "rod",
+      "rod_hand"
+    ],
+    "right": [
+      "pack_player_girl",
+      "CORE",
+      "hair_player_girl",
+      "hat_player_girl",
+      "free_hand",
+      "rod",
+      "rod_hand"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        11,
+        12
+      ]
+    },
+    "up": null,
+    "left": {
+      "x": [
+        12
+      ],
+      "y": [
+        11,
+        12
+      ]
+    },
+    "right": {
+      "x": [
+        19
+      ],
+      "y": [
+        11,
+        12
+      ]
+    }
+  },
+  "weapon_check": {
+    "depth": []
+  },
+  "exceptions": []
+}
