@@ -108,7 +108,7 @@ const ctx: GameContext = {
   },
   rng: Math.random,
 };
-// 魚とタイルの絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
+// 魚・タイル・主人公の絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
 void Promise.all([loadFishSprites(), loadTileSprites(), loadPlayerSprites()]).then(() => ctx.go('title'));
 
 let last = performance.now();

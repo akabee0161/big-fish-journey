@@ -1,6 +1,7 @@
 import type { Look } from '../save/save';
 import { drawPlayer } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
+import { canDismiss } from './dismiss';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
 
@@ -58,7 +59,7 @@ export function createChooseScene(ctx: GameContext): Scene {
     },
 
     onPointer(e) {
-      if (e.kind !== 'down') return;
+      if (e.kind !== 'down' || !canDismiss(time)) return; // 出た直後は、前の画面の連打で選ばない
       if (inRect(BOY_BUTTON, e.x, e.y)) pick('boy');
       else if (inRect(GIRL_BUTTON, e.x, e.y)) pick('girl');
     },

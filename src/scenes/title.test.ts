@@ -10,10 +10,13 @@ describe('hasProgress（つづきから を出すか）', () => {
 
 describe('afterStart（はじめる・つづきから の後の行き先）', () => {
   test('look が null なら選ぶ画面', () => {
-    expect(afterStart({ look: null })).toBe('choose');
+    expect(afterStart({ look: null, caught: {} })).toBe('choose');
   });
   test('look があれば歩く画面（魚を釣っていなくても）', () => {
-    expect(afterStart({ look: 'boy' })).toBe('walk');
-    expect(afterStart({ look: 'girl' })).toBe('walk');
+    expect(afterStart({ look: 'boy', caught: {} })).toBe('walk');
+    expect(afterStart({ look: 'girl', caught: {} })).toBe('walk');
+  });
+  test('look が null でも、魚を釣っている古いセーブは歩く画面（つづきから で選ばせない）', () => {
+    expect(afterStart({ look: null, caught: { funa: 1 } })).toBe('walk');
   });
 });

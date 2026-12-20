@@ -19,9 +19,9 @@ export function hasProgress(caught: Record<string, number>): boolean {
   return Object.keys(caught).length > 0;
 }
 
-/** 「はじめる」「つづきから」を押した後の行き先。look が無ければ選ぶ画面 */
-export function afterStart(save: Pick<SaveData, 'look'>): 'choose' | 'walk' {
-  return save.look === null ? 'choose' : 'walk';
+/** 「はじめる」「つづきから」を押した後の行き先。look が無く、つづきも無いときだけ選ぶ画面（古いセーブの「つづきから」では選ばせない） */
+export function afterStart(save: Pick<SaveData, 'look' | 'caught'>): 'choose' | 'walk' {
+  return save.look === null && !hasProgress(save.caught) ? 'choose' : 'walk';
 }
 
 /** 何もしない描画先 */
