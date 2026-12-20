@@ -322,5 +322,197 @@
   "bassgreen_mouth": {
     "hex": "#7a3434",
     "note": "ブラックバスの口の中（口を開くコマだけ。口の形は仮で、あとで依頼者と決め直す。2026-12-19）"
+  },
+  "fw_shore_hi": {
+    "hex": "#c4f0f4",
+    "note": "淡水の浅瀬の水（明）"
+  },
+  "fw_shore_base": {
+    "hex": "#7fcfe2",
+    "note": "淡水の浅瀬の水（中）"
+  },
+  "fw_shore_shadow": {
+    "hex": "#58b0cc",
+    "note": "淡水の浅瀬の水（暗）"
+  },
+  "fw_deep_hi": {
+    "hex": "#3a74ae",
+    "note": "淡水の深い水（明）"
+  },
+  "fw_deep_base": {
+    "hex": "#1f4f86",
+    "note": "淡水の深い水（中）"
+  },
+  "fw_deep_shadow": {
+    "hex": "#163a66",
+    "note": "淡水の深い水（暗）"
+  },
+  "fw_weed_base": {
+    "hex": "#3a9a8c",
+    "note": "淡水の水草の水（中）"
+  },
+  "fw_weed_shadow": {
+    "hex": "#2a7a70",
+    "note": "淡水の水草の水（暗）"
+  },
+  "weedblade_hi": {
+    "hex": "#9be06a",
+    "note": "水草の葉（明）"
+  },
+  "weedblade_base": {
+    "hex": "#4aa84e",
+    "note": "水草の葉（中）"
+  },
+  "weedblade_shadow": {
+    "hex": "#236f38",
+    "note": "水草の葉（暗）"
+  },
+  "fw_rock_hi": {
+    "hex": "#a6c8de",
+    "note": "淡水の岩の水（明）"
+  },
+  "fw_rock_base": {
+    "hex": "#6a8fb0",
+    "note": "淡水の岩の水（中）"
+  },
+  "fw_rock_shadow": {
+    "hex": "#4f7396",
+    "note": "淡水の岩の水（暗）"
+  },
+  "fw_current_hi": {
+    "hex": "#e8f8ff",
+    "note": "淡水の流れの水（明。流れの筋）"
+  },
+  "fw_current_base": {
+    "hex": "#46b4ee",
+    "note": "淡水の流れの水（中）"
+  },
+  "fw_current_shadow": {
+    "hex": "#2c88c4",
+    "note": "淡水の流れの水（暗）"
+  },
+  "sw_shore_hi": {
+    "hex": "#dcfcf0",
+    "note": "海水の浅瀬の水（明。泡）"
+  },
+  "sw_shore_base": {
+    "hex": "#7ee0d2",
+    "note": "海水の浅瀬の水（中）"
+  },
+  "sw_shore_shadow": {
+    "hex": "#52c0b8",
+    "note": "海水の浅瀬の水（暗）"
+  },
+  "sw_deep_hi": {
+    "hex": "#2e5ea0",
+    "note": "海水の深い水（明）"
+  },
+  "sw_deep_base": {
+    "hex": "#14397a",
+    "note": "海水の深い水（中）"
+  },
+  "sw_deep_shadow": {
+    "hex": "#0d2958",
+    "note": "海水の深い水（暗）"
+  },
+  "sw_weed_base": {
+    "hex": "#34907a",
+    "note": "海水の海藻の水（中）"
+  },
+  "sw_weed_shadow": {
+    "hex": "#246f60",
+    "note": "海水の海藻の水（暗）"
+  },
+  "kelp_hi": {
+    "hex": "#c8c060",
+    "note": "海藻の葉（明）"
+  },
+  "kelp_base": {
+    "hex": "#8c9440",
+    "note": "海藻の葉（中）"
+  },
+  "kelp_shadow": {
+    "hex": "#5a6428",
+    "note": "海藻の葉（暗）"
+  },
+  "sw_rock_hi": {
+    "hex": "#98b8d6",
+    "note": "海水の岩の水（明）"
+  },
+  "sw_rock_base": {
+    "hex": "#5c80a8",
+    "note": "海水の岩の水（中）"
+  },
+  "sw_rock_shadow": {
+    "hex": "#436690",
+    "note": "海水の岩の水（暗）"
+  },
+  "sand_hi": {
+    "hex": "#f4eabc",
+    "note": "砂（明）"
+  },
+  "sand_base": {
+    "hex": "#e2d092",
+    "note": "砂（中）"
+  },
+  "sand_shadow": {
+    "hex": "#c4ac6a",
+    "note": "砂（暗）"
+  },
+  "sand_wet": {
+    "hex": "#a48e58",
+    "note": "砂の波打ち際（濡れた砂）"
+  },
+  "mud_hi": {
+    "hex": "#a09280",
+    "note": "干潟の泥（明）"
+  },
+  "mud_base": {
+    "hex": "#7e7060",
+    "note": "干潟の泥（中）"
+  },
+  "mud_shadow": {
+    "hex": "#5e5246",
+    "note": "干潟の泥（暗）"
+  },
+  "reef_hi": {
+    "hex": "#a8a4a0",
+    "note": "磯の岩場（明）"
+  },
+  "reef_base": {
+    "hex": "#7e7c7e",
+    "note": "磯の岩場（中）"
+  },
+  "reef_shadow": {
+    "hex": "#58565c",
+    "note": "磯の岩場（暗）"
+  },
+  "reed_hi": {
+    "hex": "#e0d078",
+    "note": "葦（明）"
+  },
+  "reed_base": {
+    "hex": "#b49c48",
+    "note": "葦（中）"
+  },
+  "reed_shadow": {
+    "hex": "#80692c",
+    "note": "葦（暗）"
+  },
+  "cliff_hi": {
+    "hex": "#948aa0",
+    "note": "崖（明）"
+  },
+  "cliff_base": {
+    "hex": "#6e6478",
+    "note": "崖（中）"
+  },
+  "cliff_shadow": {
+    "hex": "#51495c",
+    "note": "崖（暗）"
+  },
+  "cliff_dark": {
+    "hex": "#38323f",
+    "note": "崖（最暗）"
   }
 }

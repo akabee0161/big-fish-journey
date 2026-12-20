@@ -353,5 +353,245 @@
     "swatch": "stone_base",
     "kind": "object",
     "note": "井戸の石（中）"
+  },
+  "water_fresh_shore_hi": {
+    "swatch": "fw_shore_hi",
+    "kind": "terrain",
+    "note": "淡水の浅瀬の水（明）"
+  },
+  "water_fresh_shore_base": {
+    "swatch": "fw_shore_base",
+    "kind": "terrain",
+    "note": "淡水の浅瀬の水（中）"
+  },
+  "water_fresh_shore_shadow": {
+    "swatch": "fw_shore_shadow",
+    "kind": "terrain",
+    "note": "淡水の浅瀬の水（暗）"
+  },
+  "water_fresh_deep_hi": {
+    "swatch": "fw_deep_hi",
+    "kind": "terrain",
+    "note": "淡水の深い水（明）"
+  },
+  "water_fresh_deep_base": {
+    "swatch": "fw_deep_base",
+    "kind": "terrain",
+    "note": "淡水の深い水（中）"
+  },
+  "water_fresh_deep_shadow": {
+    "swatch": "fw_deep_shadow",
+    "kind": "terrain",
+    "note": "淡水の深い水（暗）"
+  },
+  "water_fresh_weed_base": {
+    "swatch": "fw_weed_base",
+    "kind": "terrain",
+    "note": "淡水の水草の水（中）"
+  },
+  "water_fresh_weed_shadow": {
+    "swatch": "fw_weed_shadow",
+    "kind": "terrain",
+    "note": "淡水の水草の水（暗）"
+  },
+  "weed_blade_hi": {
+    "swatch": "weedblade_hi",
+    "kind": "plant",
+    "note": "水草の葉（明）"
+  },
+  "weed_blade_base": {
+    "swatch": "weedblade_base",
+    "kind": "plant",
+    "note": "水草の葉（中）"
+  },
+  "weed_blade_shadow": {
+    "swatch": "weedblade_shadow",
+    "kind": "plant",
+    "note": "水草の葉（暗）"
+  },
+  "water_fresh_rock_hi": {
+    "swatch": "fw_rock_hi",
+    "kind": "terrain",
+    "note": "淡水の岩の水（明）"
+  },
+  "water_fresh_rock_base": {
+    "swatch": "fw_rock_base",
+    "kind": "terrain",
+    "note": "淡水の岩の水（中）"
+  },
+  "water_fresh_rock_shadow": {
+    "swatch": "fw_rock_shadow",
+    "kind": "terrain",
+    "note": "淡水の岩の水（暗）"
+  },
+  "water_fresh_current_hi": {
+    "swatch": "fw_current_hi",
+    "kind": "terrain",
+    "note": "淡水の流れの水（明。流れの筋）"
+  },
+  "water_fresh_current_base": {
+    "swatch": "fw_current_base",
+    "kind": "terrain",
+    "note": "淡水の流れの水（中）"
+  },
+  "water_fresh_current_shadow": {
+    "swatch": "fw_current_shadow",
+    "kind": "terrain",
+    "note": "淡水の流れの水（暗）"
+  },
+  "water_salt_shore_hi": {
+    "swatch": "sw_shore_hi",
+    "kind": "terrain",
+    "note": "海水の浅瀬の水（明。泡）"
+  },
+  "water_salt_shore_base": {
+    "swatch": "sw_shore_base",
+    "kind": "terrain",
+    "note": "海水の浅瀬の水（中）"
+  },
+  "water_salt_shore_shadow": {
+    "swatch": "sw_shore_shadow",
+    "kind": "terrain",
+    "note": "海水の浅瀬の水（暗）"
+  },
+  "water_salt_deep_hi": {
+    "swatch": "sw_deep_hi",
+    "kind": "terrain",
+    "note": "海水の深い水（明）"
+  },
+  "water_salt_deep_base": {
+    "swatch": "sw_deep_base",
+    "kind": "terrain",
+    "note": "海水の深い水（中）"
+  },
+  "water_salt_deep_shadow": {
+    "swatch": "sw_deep_shadow",
+    "kind": "terrain",
+    "note": "海水の深い水（暗）"
+  },
+  "water_salt_weed_base": {
+    "swatch": "sw_weed_base",
+    "kind": "terrain",
+    "note": "海水の海藻の水（中）"
+  },
+  "water_salt_weed_shadow": {
+    "swatch": "sw_weed_shadow",
+    "kind": "terrain",
+    "note": "海水の海藻の水（暗）"
+  },
+  "seaweed_hi": {
+    "swatch": "kelp_hi",
+    "kind": "plant",
+    "note": "海藻の葉（明）"
+  },
+  "seaweed_base": {
+    "swatch": "kelp_base",
+    "kind": "plant",
+    "note": "海藻の葉（中）"
+  },
+  "seaweed_shadow": {
+    "swatch": "kelp_shadow",
+    "kind": "plant",
+    "note": "海藻の葉（暗）"
+  },
+  "water_salt_rock_hi": {
+    "swatch": "sw_rock_hi",
+    "kind": "terrain",
+    "note": "海水の岩の水（明）"
+  },
+  "water_salt_rock_base": {
+    "swatch": "sw_rock_base",
+    "kind": "terrain",
+    "note": "海水の岩の水（中）"
+  },
+  "water_salt_rock_shadow": {
+    "swatch": "sw_rock_shadow",
+    "kind": "terrain",
+    "note": "海水の岩の水（暗）"
+  },
+  "ground_sand_hi": {
+    "swatch": "sand_hi",
+    "kind": "terrain",
+    "note": "砂（明）"
+  },
+  "ground_sand_base": {
+    "swatch": "sand_base",
+    "kind": "terrain",
+    "note": "砂（中）"
+  },
+  "ground_sand_shadow": {
+    "swatch": "sand_shadow",
+    "kind": "terrain",
+    "note": "砂（暗）"
+  },
+  "ground_sand_wet": {
+    "swatch": "sand_wet",
+    "kind": "terrain",
+    "note": "砂の波打ち際（濡れた砂）"
+  },
+  "ground_mud_hi": {
+    "swatch": "mud_hi",
+    "kind": "terrain",
+    "note": "干潟の泥（明）"
+  },
+  "ground_mud_base": {
+    "swatch": "mud_base",
+    "kind": "terrain",
+    "note": "干潟の泥（中）"
+  },
+  "ground_mud_shadow": {
+    "swatch": "mud_shadow",
+    "kind": "terrain",
+    "note": "干潟の泥（暗）"
+  },
+  "ground_reef_hi": {
+    "swatch": "reef_hi",
+    "kind": "terrain",
+    "note": "磯の岩場（明）"
+  },
+  "ground_reef_base": {
+    "swatch": "reef_base",
+    "kind": "terrain",
+    "note": "磯の岩場（中）"
+  },
+  "ground_reef_shadow": {
+    "swatch": "reef_shadow",
+    "kind": "terrain",
+    "note": "磯の岩場（暗）"
+  },
+  "reedbed_hi": {
+    "swatch": "reed_hi",
+    "kind": "plant",
+    "note": "葦（明）"
+  },
+  "reedbed_base": {
+    "swatch": "reed_base",
+    "kind": "plant",
+    "note": "葦（中）"
+  },
+  "reedbed_shadow": {
+    "swatch": "reed_shadow",
+    "kind": "plant",
+    "note": "葦（暗）"
+  },
+  "cliffface_hi": {
+    "swatch": "cliff_hi",
+    "kind": "terrain",
+    "note": "崖（明）"
+  },
+  "cliffface_base": {
+    "swatch": "cliff_base",
+    "kind": "terrain",
+    "note": "崖（中）"
+  },
+  "cliffface_shadow": {
+    "swatch": "cliff_shadow",
+    "kind": "terrain",
+    "note": "崖（暗）"
+  },
+  "cliffface_dark": {
+    "swatch": "cliff_dark",
+    "kind": "terrain",
+    "note": "崖（最暗）"
   }
 }
