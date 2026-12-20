@@ -194,6 +194,33 @@ class FishPageTest(unittest.TestCase):
         self.assertIn("aaa_o4", err)
         self.assertFalse(out_file.exists())
 
+    def test_a_frame_given_by_name_is_shown_by_its_still_frame_c3(self):
+        """コマを名前で渡しても、載せるのは同じ魚の c3（フォルダで渡したときと同じ絵）。"""
+        paths = self.write_frames("aaa")
+        table = self.dir / "fish.json"
+        table.write_text('[{"id": "aaa", "name": "アア", "area": "pond", "big": false}]', encoding="utf-8")
+        out_file = self.dir / "out.html"
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = main([str(paths[0]), "--fish", str(table), "-o", str(out_file), "--all-fish", str(self.dir)])
+        self.assertEqual(code, 0, err.getvalue())
+        caught = r'<img class="caught"[^>]*src="([^"]+)"'
+        expected = re.search(caught, build([parse(paths[2])], FISH[:1])).group(1)
+        self.assertEqual(re.search(caught, out_file.read_text(encoding="utf-8")).group(1), expected)
+
+    def test_a_frame_given_by_name_of_a_fish_without_c3_is_reported(self):
+        paths = self.write_frames("aaa")
+        paths[2].unlink()  # aaa_c3
+        table = self.dir / "fish.json"
+        table.write_text('[{"id": "aaa", "name": "アア", "area": "pond", "big": false}]', encoding="utf-8")
+        out_file = self.dir / "out.html"
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = main([str(paths[0]), "--fish", str(table), "-o", str(out_file), "--all-fish", str(self.dir / "none")])
+        self.assertEqual(code, 2)
+        self.assertIn("aaa", err.getvalue())
+        self.assertFalse(out_file.exists())
+
     def test_the_swimming_view_has_the_play_controls(self):
         page = build([parse(self.write_frames("aaa")[2])], FISH[:1])
         for control in ('id="play"', 'id="step"', 'name="speed"'):

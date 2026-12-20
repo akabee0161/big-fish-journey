@@ -31,7 +31,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import fish_sheet  # noqa: E402
-from fish_frames import fish_id, still_paths  # noqa: E402
+from fish_frames import fish_id, still_of, still_paths  # noqa: E402
 from gridfile import REPO_ROOT, Grid, GridError, check, load_palette, parse  # noqa: E402
 from render import to_image  # noqa: E402
 from silhouette_check import pairs  # noqa: E402
@@ -203,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     paths: list[Path] = []
     try:
         for root in args.paths or [REPO_ROOT / "assets" / "fish"]:
-            paths.extend(still_paths(root) if root.is_dir() else [root])
+            paths.extend(still_paths(root) if root.is_dir() else [still_of(root)])
         fish_dir = args.all_fish
         all_stills = still_paths(fish_dir) if fish_dir.is_dir() else []
     except GridError as exc:  # コマがあるのに c3 が無い魚

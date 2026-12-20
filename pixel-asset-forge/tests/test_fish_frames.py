@@ -9,7 +9,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
-from fish_frames import STILL, fish_id, still_paths  # noqa: E402
+from fish_frames import STILL, fish_id, still_of, still_paths  # noqa: E402
 from gridfile import GridError  # noqa: E402
 
 
@@ -41,6 +41,24 @@ class FishFramesTest(unittest.TestCase):
             (root / name).write_text("", encoding="utf-8")
         with self.assertRaises(GridError) as caught:
             still_paths(root)
+        self.assertIn("koi", str(caught.exception))
+
+    def test_a_given_frame_is_read_as_the_still_frame_of_its_fish(self):
+        # コマを名前で渡しても、止まった 1 枚は同じ魚の c3（フォルダで渡したときと同じ）
+        root = Path(tempfile.mkdtemp())
+        (root / "koi").mkdir()
+        for name in ("koi/koi_c1.txt", "koi/koi_c3.txt", "funa.txt"):
+            (root / name).write_text("", encoding="utf-8")
+        self.assertEqual(still_of(root / "koi/koi_c1.txt"), root / "koi/koi_c3.txt")
+        self.assertEqual(still_of(root / "koi/koi_c3.txt"), root / "koi/koi_c3.txt")
+        self.assertEqual(still_of(root / "funa.txt"), root / "funa.txt")
+
+    def test_a_given_frame_of_a_fish_without_c3_is_reported(self):
+        root = Path(tempfile.mkdtemp())
+        (root / "koi").mkdir()
+        (root / "koi/koi_c1.txt").write_text("", encoding="utf-8")
+        with self.assertRaises(GridError) as caught:
+            still_of(root / "koi/koi_c1.txt")
         self.assertIn("koi", str(caught.exception))
 
 

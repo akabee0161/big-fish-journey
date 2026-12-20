@@ -32,6 +32,17 @@ def is_still(path: Path) -> bool:
     return _frame_of(path) is None or path.stem.endswith(f"_{STILL}")
 
 
+def still_of(path: Path) -> Path:
+    """名前で渡されたファイルの、止まった 1 枚。コマなら同じ魚の c3（無ければ GridError）、1 枚だけの魚はそのまま。"""
+    match = _frame_of(path)
+    if match is None:
+        return path
+    still = path.with_name(f"{match['id']}_{STILL}{path.suffix}")
+    if not still.is_file():
+        raise GridError(f"止まった 1 コマ {STILL} が無い魚: {match['id']}（{path}）")
+    return still
+
+
 def still_paths(root: Path) -> list[Path]:
     """root の下の、魚ごとの止まった 1 枚。コマがあるのに c3 が無い魚があれば GridError（黙って外さない）。"""
     paths = find_grids(root)
