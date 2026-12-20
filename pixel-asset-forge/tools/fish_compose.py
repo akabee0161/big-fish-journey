@@ -16,7 +16,7 @@
      "mouth": "mouth"}
 
 - order は奥→手前の欄の並び。先頭は body。欄の名前がそのまま部品の名前になる（body → body.txt）
-- frames はコマの番号ごとに、変わる欄の部品の名前。どのコマも同じ欄を書く
+- frames はコマの番号（"1"〜"4" の過不足ない組）ごとに、変わる欄の部品の名前。どのコマも同じ欄を書く
 - mouth は口の部品。口を閉じるコマ c<番号> には重ねず、伸ばすコマ o<番号> には order の位置に重ねる
 
 重ねる計算は tools/compose.py の compose_frame（体の上に、すべて手前へ重ねる）。
@@ -39,6 +39,7 @@ CONFIG_KEYS = {"fish", "order", "frames", "mouth"}
 BODY = "body"
 MOUTH_SLOT = "mouth"
 MOUTHS = ("c", "o")  # 口を閉じる・伸ばす
+FRAME_NUMBERS = ("1", "2", "3", "4")  # types/fish/SPEC.md「コマの表」
 
 
 @dataclass(frozen=True)
@@ -75,6 +76,9 @@ def load_config(path: Path, root: Path = REPO_ROOT) -> FishConfig:
         raise ComposeError(f"{path.name}: mouth は口の部品の名前")
     if not isinstance(frames, dict) or not frames:
         raise ComposeError(f"{path.name}: frames はコマの番号をキーにしたオブジェクト")
+    if set(frames) != set(FRAME_NUMBERS):  # シート（tools/fish_sheet.py）は 1〜4 だけを読む
+        raise ComposeError(f"{path.name}: frames のコマの番号は {'・'.join(FRAME_NUMBERS)} の過不足ない組"
+                           f"（今は {'・'.join(sorted(frames))}）")
 
     varying: set[str] | None = None
     for number, slots in frames.items():

@@ -170,6 +170,30 @@ class FishPageTest(unittest.TestCase):
         self.assertIn("o4", err.getvalue())
         self.assertFalse(out_file.exists())
 
+    def run_page(self) -> tuple[int, str, Path]:
+        table = self.dir / "fish.json"
+        table.write_text('[{"id": "aaa", "name": "アア", "area": "pond", "big": false}]', encoding="utf-8")
+        out_file = self.dir / "out.html"
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = main([str(self.dir), "--fish", str(table), "-o", str(out_file), "--all-fish", str(self.dir)])
+        return code, err.getvalue(), out_file
+
+    def test_a_fish_whose_frames_lack_c3_is_reported(self):
+        self.write_frames("aaa")[2].unlink()  # aaa_c3
+        code, err, out_file = self.run_page()
+        self.assertEqual(code, 2)
+        self.assertIn("aaa", err)
+        self.assertFalse(out_file.exists())
+
+    def test_a_broken_frame_other_than_c3_is_reported(self):
+        paths = self.write_frames("aaa")
+        paths[7].write_text("# type: fish\n# size: 32x16\n", encoding="utf-8")  # aaa_o4 の格子が無い
+        code, err, out_file = self.run_page()
+        self.assertEqual(code, 2)
+        self.assertIn("aaa_o4", err)
+        self.assertFalse(out_file.exists())
+
     def test_the_swimming_view_has_the_play_controls(self):
         page = build([parse(self.write_frames("aaa")[2])], FISH[:1])
         for control in ('id="play"', 'id="step"', 'name="speed"'):

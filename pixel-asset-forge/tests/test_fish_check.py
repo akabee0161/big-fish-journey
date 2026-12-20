@@ -97,6 +97,14 @@ class FishCheckTest(unittest.TestCase):
         self.assertEqual(check(grid, no_mouth={"fish": "甲殻類のため"}), [])
         self.assertTrue(any("口の線" in p for p in check(grid, no_mouth={"other": "別の魚"})))
 
+    def test_mouth_check_skipped_for_frames_of_listed_non_fish(self):
+        # 部品から組んだコマ（<ID>/<ID>_<コマ>.txt）は、魚の ID で一覧と照らす
+        folder = self.dir / "crab"
+        folder.mkdir()
+        path = folder / "crab_c3.txt"
+        path.write_text(self.mouth_text(2), encoding="utf-8")
+        self.assertEqual(check(parse(path), no_mouth={"crab": "甲殻類のため"}), [])
+
     def test_no_mouth_list_file_is_valid_and_has_reasons(self):
         import json
         data = json.loads((REPO_ROOT / "checks" / "fish_no_mouth.json").read_text(encoding="utf-8"))

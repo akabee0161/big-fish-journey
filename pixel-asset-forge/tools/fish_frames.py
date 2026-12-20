@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from gridfile import find_grids
+from gridfile import GridError, find_grids
 
 STILL = "c3"  # 止まった 1 コマ（尾 C・胸びれ中・口を閉じる）
 _FRAME = re.compile(r"^(?P<id>.+)_[co][1-9]$")
@@ -33,5 +33,11 @@ def is_still(path: Path) -> bool:
 
 
 def still_paths(root: Path) -> list[Path]:
-    """root の下の、魚ごとの止まった 1 枚。"""
-    return [path for path in find_grids(root) if is_still(path)]
+    """root の下の、魚ごとの止まった 1 枚。コマがあるのに c3 が無い魚があれば GridError（黙って外さない）。"""
+    paths = find_grids(root)
+    framed = {fish_id(path) for path in paths if _frame_of(path)}
+    stills = {fish_id(path) for path in paths if _frame_of(path) and is_still(path)}
+    missing = sorted(framed - stills)
+    if missing:
+        raise GridError(f"止まった 1 コマ {STILL} が無い魚: {', '.join(missing)}（{root}）")
+    return [path for path in paths if is_still(path)]

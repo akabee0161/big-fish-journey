@@ -16,7 +16,7 @@ types/fish/SPEC.md の「部品から魚を作る手順」の 2（パーツ分�
   --cell 部品:X,Y は 1 画素
 - 体は単品で成り立つように、取り除いた場所を左右（か上下）の体の塗りで埋め、埋められない所は輪郭で閉じる
 
-DIR に <部品>.txt と order.txt（奥→手前の並び。体が先、目が最後）を書く。部品を順に重ねると元の絵に戻ることを
+DIR に <部品>.txt と order.list（奥→手前の並び。体が先、目が最後）を書く。部品を順に重ねると元の絵に戻ることを
 確かめ、戻らなければ終了 1。--parts を省くと、ひれの塊の一覧を出すだけで何も書かない。
 終了コード: 0 書いた（か一覧を出した）、1 重ねても元に戻らない、2 読めない・--parts の数が塊の数と違う。
 """
@@ -35,6 +35,7 @@ FIN_USES = {"fish_gray_fin"}
 FILL_USES = {"fish_gray_back", "fish_gray_base", "fish_gray_belly"}
 EYE_USES = {"fish_eye_white", "fish_eye_pupil"}
 CONTOUR = "contour"
+ORDER_FILE = "order.list"  # 奥→手前の部品の並び
 N8 = [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1)]
 N4 = [(0, -1), (-1, 0), (1, 0), (0, 1)]
 
@@ -112,6 +113,9 @@ def split(src: Source, names: list[str], extra: dict[str, set[Cell]] | None = No
     for name, cells in extra.items():
         for cell in cells:
             part_of[cell] = name
+    keep_in_body = extra.get("body", set())  # 手で体に入れた画素は、体から抜かない
+    for cell in keep_in_body:
+        part_of.pop(cell, None)
 
     def next_to_fill(x: int, y: int) -> bool:
         return any(src.cells.get((x + dx, y + dy)) in src.fill and (x + dx, y + dy) not in part_of for dx, dy in N8)
@@ -133,7 +137,10 @@ def split(src: Source, names: list[str], extra: dict[str, set[Cell]] | None = No
                     changed = True
     for name, cells in extra.items():  # 手で足した画素は、輪郭の振り分けより優先する
         for cell in cells:
-            part_of[cell] = name
+            if name == "body":
+                part_of.pop(cell, None)
+            else:
+                part_of[cell] = name
 
     layers: dict[str, dict[Cell, str]] = {}
     for cell, name in part_of.items():
@@ -230,17 +237,19 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    args.out.mkdir(parents=True, exist_ok=True)
     stacked: dict[Cell, str] = {}
     for part in result.order:
-        (args.out / f"{part}.txt").write_text(grid_text(src, result.layers[part]), encoding="utf-8")
         stacked.update(result.layers[part])
-    (args.out / "order.txt").write_text(" ".join(result.order), encoding="utf-8")
-    print(" ".join(f"{p}={len(result.layers[p])}" for p in result.order))
-    if stacked != src.cells:
+    if stacked != src.cells:  # 戻らなければ 1 枚も書かない
         differ = sorted(set(stacked.items()) ^ set(src.cells.items()))
         print(f"重ねても元に戻らない: {differ[:12]}", file=sys.stderr)
         return 1
+    args.out.mkdir(parents=True, exist_ok=True)
+    for part in result.order:
+        (args.out / f"{part}.txt").write_text(grid_text(src, result.layers[part]), encoding="utf-8")
+    # 並びは .txt にしない（部品の置き場に書いても validate.py がグリッドとして読まないように）
+    (args.out / ORDER_FILE).write_text(" ".join(result.order), encoding="utf-8")
+    print(" ".join(f"{p}={len(result.layers[p])}" for p in result.order))
     return 0
 
 

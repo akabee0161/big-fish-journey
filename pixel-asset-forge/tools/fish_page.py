@@ -201,8 +201,14 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     paths: list[Path] = []
-    for root in args.paths or [REPO_ROOT / "assets" / "fish"]:
-        paths.extend(still_paths(root) if root.is_dir() else [root])
+    try:
+        for root in args.paths or [REPO_ROOT / "assets" / "fish"]:
+            paths.extend(still_paths(root) if root.is_dir() else [root])
+        fish_dir = args.all_fish
+        all_stills = still_paths(fish_dir) if fish_dir.is_dir() else []
+    except GridError as exc:  # コマがあるのに c3 が無い魚
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
     grids: list[Grid] = []
     problems = 0
@@ -239,11 +245,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if problems:
         return 2
-    args.output.parent.mkdir(parents=True, exist_ok=True)
     shown = {fish_id(g.path) for g in grids}
     others = []  # 載せない魚（他の場所）も、影の比べ相手にする
-    fish_dir = args.all_fish
-    for path in still_paths(fish_dir) if fish_dir.is_dir() else []:
+    for path in all_stills:
         try:
             other = parse(path)
         except GridError:
@@ -252,9 +256,10 @@ def main(argv: list[str] | None = None) -> int:
             others.append(other)
     try:
         page = build(grids, fish, others)
-    except fish_sheet.SheetError as exc:  # 部品から組んだ魚のコマが足りない
+    except (fish_sheet.SheetError, GridError) as exc:  # 部品から組んだ魚のコマが足りない・読めない
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(page, encoding="utf-8")
     print(f"ok   {args.output}  {len(grids)} 匹")
     return 0

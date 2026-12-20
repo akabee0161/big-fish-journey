@@ -98,6 +98,13 @@ class MainTest(unittest.TestCase):
             self.assertEqual(fish_sheet.main([str(root / "fish"), "--out", str(root / "build")]), 2)
         self.assertIn("tiny", err.getvalue())
 
+    def test_main_stops_on_a_given_path_that_is_not_a_folder(self):
+        root = Path(tempfile.mkdtemp())
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            self.assertEqual(fish_sheet.main([str(root / "kooi"), "--out", str(root / "build")]), 2)
+        self.assertIn("kooi", err.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

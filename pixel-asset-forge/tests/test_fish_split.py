@@ -35,9 +35,9 @@ class ReproduceTest(unittest.TestCase):
             code = fish_split.main([str(FIXTURES / f"{fish}_source.txt"), "--out", str(out), *argv])
         self.assertEqual(code, 0)
         expected = FIXTURES / fish
-        order = (expected / "order.txt").read_text(encoding="utf-8").split()
-        self.assertEqual((out / "order.txt").read_text(encoding="utf-8").split(), order)
-        self.assertEqual(sorted(p.name for p in out.glob("*.txt")), sorted(f"{p}.txt" for p in order + ["order"]))
+        order = (expected / "order.list").read_text(encoding="utf-8").split()
+        self.assertEqual((out / "order.list").read_text(encoding="utf-8").split(), order)
+        self.assertEqual(sorted(p.name for p in out.glob("*.txt")), sorted(f"{p}.txt" for p in order))
         for part in order:
             with self.subTest(fish=fish, part=part):
                 self.assertEqual(rows_of(out / f"{part}.txt"), rows_of(expected / f"{part}.txt"))
@@ -55,7 +55,7 @@ class ReproduceTest(unittest.TestCase):
             code = fish_split.main([str(src), "--out", str(out),
                                     "--parts", "pectoral", "body", "dorsal", "dorsal", "anal", "tail"])
         self.assertEqual(code, 0)
-        order = (out / "order.txt").read_text(encoding="utf-8").split()
+        order = (out / "order.list").read_text(encoding="utf-8").split()
         self.assertEqual(order.count("body"), 1)
         body = rows_of(out / "body.txt")
         anal = rows_of(out / "anal.txt")
@@ -123,6 +123,36 @@ class SplitTest(unittest.TestCase):
         self.assertIn("f0", report.getvalue())
         self.assertIn("f1", report.getvalue())
         self.assertFalse(out.exists())
+
+    def test_cells_given_to_the_body_stay_in_the_body(self):
+        # --cell body:… と --rect body:… の画素は体に残す（体の補いで消さない）
+        for flag in (["--cell", "body:1,2"], ["--rect", "body:1,1,2,2"]):
+            with self.subTest(flag=flag):
+                out = Path(tempfile.mkdtemp())
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    code = fish_split.main([str(self.source()), "--out", str(out), "--parts", "dorsal", "tail", *flag])
+                self.assertEqual(code, 0)
+                self.assertEqual(rows_of(out / "body.txt")[2][1], "o")
+
+    def test_nothing_is_written_when_the_parts_do_not_stack_back(self):
+        out = Path(tempfile.mkdtemp()) / "out"
+        original = fish_split.split
+        fish_split.split = lambda *a, **k: fish_split.Result(["body"], {"body": {}})  # 戻らない分け方
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                code = fish_split.main([str(self.source()), "--out", str(out), "--parts", "dorsal", "tail"])
+        finally:
+            fish_split.split = original
+        self.assertEqual(code, 1)
+        self.assertFalse(out.exists())
+
+    def test_the_order_file_is_not_read_as_a_grid(self):
+        # 部品の置き場（assets/part/fish/<ID>/）に書いても validate.py がグリッドとして読まない名前
+        out = Path(tempfile.mkdtemp())
+        with contextlib.redirect_stdout(io.StringIO()):
+            fish_split.main([str(self.source()), "--out", str(out), "--parts", "dorsal", "tail"])
+        self.assertEqual(sorted(p.name for p in out.glob("*.txt")), ["body.txt", "dorsal.txt", "eye.txt", "tail.txt"])
+        self.assertEqual((out / "order.list").read_text(encoding="utf-8").split(), ["body", "dorsal", "tail", "eye"])
 
     def test_eye_box_keeps_eye_coloured_pixels_outside_it_in_the_body(self):
         rows = list(SMALL)

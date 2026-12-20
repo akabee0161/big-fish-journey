@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from gridfile import BACKGROUND, REPO_ROOT, Grid, GridError, find_grids, parse  # noqa: E402
+from fish_frames import fish_id  # noqa: E402
 
 SIZES = {(32, 16), (48, 24)}
 CONTOUR = "contour"
@@ -36,7 +37,7 @@ NO_MOUTH_FILE = REPO_ROOT / "checks" / "fish_no_mouth.json"
 
 
 def load_no_mouth(path: Path = NO_MOUTH_FILE) -> dict[str, str]:
-    """口の線の検査を外す生き物（エビ・ザリガニなど）。{"<ファイル名の stem>": "<理由>"}。"""
+    """口の線の検査を外す生き物（エビ・ザリガニなど）。{"<魚の ID>": "<理由>"}。"""
     if not path.exists():
         return {}
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -85,7 +86,7 @@ def check(grid: Grid, no_mouth: dict[str, str] | None = None) -> list[str]:
         return contour(x, y) and all(opaque(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
 
     xs = [x for y in range(grid.height) for x in range(grid.width) if opaque(x, y)]
-    if xs and grid.path.stem not in no_mouth:  # 口の線は魚の検査。エビ・ザリガニなどは一覧で外す
+    if xs and fish_id(grid.path) not in no_mouth:  # 口の線は魚の検査。エビ・ザリガニなどは一覧で外す（コマは魚の ID で）
         head_end = min(xs) + (max(xs) - min(xs)) * 0.35  # 頭は左。左から 35% までを頭として見る
         floating = []
         for y in range(grid.height):

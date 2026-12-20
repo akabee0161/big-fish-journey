@@ -10,6 +10,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 from fish_frames import STILL, fish_id, still_paths  # noqa: E402
+from gridfile import GridError  # noqa: E402
 
 
 class FishFramesTest(unittest.TestCase):
@@ -31,6 +32,16 @@ class FishFramesTest(unittest.TestCase):
         for name in ("koi/koi_c1.txt", "koi/koi_c3.txt", "koi/koi_o3.txt", "funa.txt"):
             (root / name).write_text("", encoding="utf-8")
         self.assertEqual([p.relative_to(root).as_posix() for p in still_paths(root)], ["funa.txt", "koi/koi_c3.txt"])
+
+    def test_a_fish_whose_frames_lack_c3_is_reported(self):
+        # c3 だけが欠けた魚を黙って外さない（影の検査・見せるページがその魚を比べずに通ってしまう）
+        root = Path(tempfile.mkdtemp())
+        (root / "koi").mkdir()
+        for name in ("koi/koi_c1.txt", "koi/koi_o3.txt"):
+            (root / name).write_text("", encoding="utf-8")
+        with self.assertRaises(GridError) as caught:
+            still_paths(root)
+        self.assertIn("koi", str(caught.exception))
 
 
 if __name__ == "__main__":

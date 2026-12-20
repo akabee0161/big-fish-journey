@@ -80,6 +80,9 @@ def main(argv: list[str] | None = None) -> int:
     folders: list[Path] = []
     for root in args.paths or [REPO_ROOT / "assets" / "fish"]:
         if not root.is_dir():
+            if args.paths:  # 書いたパスの打ち間違いを黙って通さない（既定の assets/fish が無いのはよい）
+                print(f"error: {root}: フォルダでない", file=sys.stderr)
+                return 2
             continue
         folders.extend([root] if any(root.glob(f"{root.name}_*.txt")) else fish_folders(root))
 

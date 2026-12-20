@@ -38,6 +38,8 @@ CONFIG = {
     "frames": {
         "1": {"tail": "tail_A", "pectoral": "pectoral_mid"},
         "2": {"tail": "tail_B", "pectoral": "pectoral_open"},
+        "3": {"tail": "tail_A", "pectoral": "pectoral_mid"},
+        "4": {"tail": "tail_B", "pectoral": "pectoral_open"},
     },
     "mouth": "mouth",
 }
@@ -66,7 +68,7 @@ class FishComposeTest(unittest.TestCase):
 
     def test_parts_stack_in_the_configured_order(self):
         frames = self.frames()
-        self.assertEqual(sorted(frames), ["c1", "c2", "o1", "o2"])
+        self.assertEqual(sorted(frames), ["c1", "c2", "c3", "c4", "o1", "o2", "o3", "o4"])
         self.assertEqual(self.rows(frames["c1"]), ["obobbe", "hhehhh"])
         self.assertEqual(self.rows(frames["c2"]), ["obobbb", "hhhehe"])
 
@@ -86,7 +88,7 @@ class FishComposeTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(fish_compose.main([str(self.config), "--root", str(self.root)]), 0)
             self.assertEqual(sorted(p.name for p in out.iterdir()),
-                             ["tiny_c1.txt", "tiny_c2.txt", "tiny_o1.txt", "tiny_o2.txt"])
+                             [f"tiny_{m}{n}.txt" for m in "co" for n in "1234"])
             parse(out / "tiny_c1.txt")  # 書いたコマはグリッドとして読める
             self.assertEqual(fish_compose.main([str(self.config), "--root", str(self.root), "--check"]), 0)
             text = (out / "tiny_o2.txt").read_text(encoding="utf-8").replace("fhhehe", "hhhehe")
@@ -118,6 +120,8 @@ class FishComposeTest(unittest.TestCase):
             lambda d: d["frames"].update({"3": {"tail": "tail_A"}}),    # 欄が足りない（pectoral）
             lambda d: d["order"].remove("body"),                        # 体が無い
             lambda d: d["order"].remove("mouth"),                       # 口が並びに無い
+            lambda d: d["frames"].update({"5": d["frames"].pop("3")}),  # コマの番号が 1〜4 でない
+            lambda d: d["frames"].pop("4"),                             # コマが足りない
         ):
             data = json.loads(json.dumps(CONFIG))
             change(data)

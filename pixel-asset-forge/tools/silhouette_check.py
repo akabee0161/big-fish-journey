@@ -65,9 +65,19 @@ def load_allowed(path: Path) -> set[frozenset[str]]:
         return set()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        return {frozenset(key.split("+")) for key in data}
-    except (OSError, ValueError, AttributeError, TypeError) as exc:
+    except (OSError, ValueError) as exc:
         raise GridError(f"{path}: 読めない: {exc}") from None
+    if not isinstance(data, dict):
+        raise GridError(f"{path}: {{\"<ID>+<ID>\": \"<理由>\"}} のオブジェクトである必要があります")
+    allowed = set()
+    for key, reason in data.items():
+        ids = key.split("+")
+        if len(ids) != 2 or not all(ids) or ids[0] == ids[1]:
+            raise GridError(f"{path}: {key!r} は異なる 2 つの魚の ID を + でつないだもの")
+        if not isinstance(reason, str) or not reason.strip():
+            raise GridError(f"{path}: {key} に理由が無い（理由を付けたものだけ通す）")
+        allowed.add(frozenset(ids))
+    return allowed
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -90,7 +100,12 @@ def main(argv: list[str] | None = None) -> int:
     grids: list[Grid] = []
     broken = 0
     for root in args.paths or [DEFAULT_DIR]:
-        for path in still_paths(root) if root.is_dir() else [root]:
+        try:
+            found = still_paths(root) if root.is_dir() else [root]
+        except GridError as exc:  # コマがあるのに c3 が無い魚
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        for path in found:
             try:
                 grid = parse(path)
             except GridError as exc:

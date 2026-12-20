@@ -104,6 +104,22 @@ class MainTest(unittest.TestCase):
         self.allow.write_text(json.dumps({"a+b": "実物も似ている"}), encoding="utf-8")
         self.assertEqual(self.run_main()[0], 0)
 
+    def test_main_stops_on_an_allow_table_without_reasons(self):
+        # 理由を付けたものだけ通す（types/fish/SPEC.md）。理由が空・形が違う・同じ 2 つの ID・知らない形は止める
+        for table in ({"a+b": ""}, ["a+b"], {"a+a": "同じ"}, {"ab": "区切りが無い"}, {"a+b": 1}):
+            with self.subTest(table=table):
+                self.allow.write_text(json.dumps(table), encoding="utf-8")
+                self.assertEqual(self.run_main()[0], 2)
+
+    def test_main_stops_on_a_fish_whose_frames_lack_c3(self):
+        frames = self.dir / "fish" / "c"
+        frames.mkdir()
+        (frames / "c_c1.txt").write_text(fish_text(block(22, 30)), encoding="utf-8")
+        self.allow.write_text(json.dumps({"a+b": "実物も似ている"}), encoding="utf-8")
+        code, out = self.run_main()
+        self.assertEqual(code, 2)
+        self.assertIn("c", out)
+
     def test_main_accepts_listed_pair_in_either_order(self):
         self.allow.write_text(json.dumps({"b+a": "実物も似ている"}), encoding="utf-8")
         self.assertEqual(self.run_main()[0], 0)
