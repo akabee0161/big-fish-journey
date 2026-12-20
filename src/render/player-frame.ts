@@ -35,3 +35,9 @@ export const FOOT_Y = 30;
 export function reelRodBase(x: number, foot: number, scale: number): { x: number; y: number } {
   return { x: x + (REEL_HAND.x - FOOT_X) * scale, y: foot + (REEL_HAND.y - FOOT_Y) * scale };
 }
+
+/** 糸の張り（0〜1）に合わせた、前の手の段（0 ゆるい・1 半分・2 強い）。竿がしなるほど前の手が竿に沿って下がる絵を選ぶ */
+export function reelHandLevel(tension: number): 0 | 1 | 2 {
+  const t = Math.min(1, Math.max(0, tension));
+  return t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2;
+}

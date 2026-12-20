@@ -1,4 +1,4 @@
-// 主人公の絵（assets/player/<boy|girl>.png のシートと <boy|girl>_reel.png の 1 コマ）の読み込み。
+// 主人公の絵（assets/player/<boy|girl>.png のシートと、釣る画面の 1 コマ <boy|girl>_reel(_mid|_high).png）の読み込み。
 // 絵は pixel-asset-forge の unit 型から書き出す（README「主人公の絵」）。PNG が読めなければ無かった扱いで、仮の絵で描く。
 import type { Look } from '../save/save';
 import { spriteNameFromUrl } from './fish-sprites';
@@ -13,9 +13,11 @@ export function playerSheet(look: Look): CanvasImageSource | null {
   return sprites.get(look) ?? null;
 }
 
-/** 釣る画面の 1 コマ（32×32） */
-export function playerReel(look: Look): CanvasImageSource | null {
-  return sprites.get(`${look}_reel`) ?? null;
+const REEL_SUFFIX = ['_reel', '_reel_mid', '_reel_high'] as const;
+
+/** 釣る画面の 1 コマ（32×32）。level は糸の張りの段（0 ゆるい・1 半分・2 強い）。その段の絵が無ければゆるい段の絵 */
+export function playerReel(look: Look, level: 0 | 1 | 2 = 0): CanvasImageSource | null {
+  return sprites.get(`${look}${REEL_SUFFIX[level]}`) ?? sprites.get(`${look}_reel`) ?? null;
 }
 
 function spriteUrls(): Record<string, string> {

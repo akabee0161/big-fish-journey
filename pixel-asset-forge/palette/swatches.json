@@ -607,17 +607,17 @@
     "hex": "#232f58",
     "note": "紺のリュックの暗"
   },
-  "blackpack_hi": {
-    "hex": "#56526a",
-    "note": "黒いリュックの明（女の子）"
+  "tealpack_hi": {
+    "hex": "#5fb5a8",
+    "note": "青緑のリュックの明（女の子）"
   },
-  "blackpack_base": {
-    "hex": "#3a3650",
-    "note": "黒いリュックの中"
+  "tealpack_base": {
+    "hex": "#3f8f86",
+    "note": "青緑のリュックの中"
   },
-  "blackpack_shadow": {
-    "hex": "#241f38",
-    "note": "黒いリュックの暗"
+  "tealpack_shadow": {
+    "hex": "#2a5f63",
+    "note": "青緑のリュックの暗"
   },
   "skirtred_hi": {
     "hex": "#e8707a",

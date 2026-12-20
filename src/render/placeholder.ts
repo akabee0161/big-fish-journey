@@ -5,7 +5,7 @@ import type { Look } from '../save/save';
 import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
-import { FOOT_X, FOOT_Y, FRAME, playerFrame, type Pose } from './player-frame';
+import { FOOT_X, FOOT_Y, FRAME, playerFrame, reelHandLevel, type Pose } from './player-frame';
 import { playerReel, playerSheet } from './player-sprites';
 import { cellLayers, type Quarter } from './tile-art';
 import { tileSprite } from './tile-sprites';
@@ -163,11 +163,11 @@ export function drawPlayer(
   drawPlaceholderPlayer(ctx, look, x, y, dir, pose, t);
 }
 
-/** 釣る画面の主人公（竿を持った 1 コマ）。x, foot は足もとの中心、scale は整数倍 */
+/** 釣る画面の主人公（竿を持った 1 コマ）。x, foot は足もとの中心、scale は整数倍、tension は糸の張り（前の手が竿のしなりに沿って下がる） */
 export function drawPlayerReel(
-  ctx: CanvasRenderingContext2D, look: Look | null, x: number, foot: number, scale: number,
+  ctx: CanvasRenderingContext2D, look: Look | null, x: number, foot: number, scale: number, tension = 0,
 ): void {
-  const img = playerReel(look ?? 'boy');
+  const img = playerReel(look ?? 'boy', reelHandLevel(tension));
   if (img) {
     const smoothing = ctx.imageSmoothingEnabled;
     ctx.imageSmoothingEnabled = false;

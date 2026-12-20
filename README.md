@@ -68,7 +68,7 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 
 主人公（男の子・女の子）は `pixel-asset-forge/` の `unit` 型で作った 32×32 の絵（止まる 2・歩く 4・投げる 3 コマ × 4 方向のシートと、釣る画面の 1 コマ）。元は `pixel-asset-forge/assets/` の文字の格子で、組み方は `compose/player_<boy|girl>.json`、検査は `checks/player_<boy|girl>.json`（`tools/unit_rules.py` で通す）。止まる・歩くコマに竿は出さず、投げる 3 コマだけ竿を持つ。
 
-- `pixel-asset-forge/` で `.venv/bin/python tools/export.py ../player-sprites.json ../assets/player` を走らせると `assets/player/{boy,girl}.png`（シート 128×384）と `{boy,girl}_reel.png`（釣る画面の 1 コマ）を書き出す（`assets/player` は先に作っておく）
+- `pixel-asset-forge/` で `.venv/bin/python tools/export.py ../player-sprites.json ../assets/player` を走らせると `assets/player/{boy,girl}.png`（シート 128×384）と、釣る画面のコマ `{boy,girl}_reel.png`・`_reel_mid.png`・`_reel_high.png`（糸の張りに合わせて前の拳が下がる 3 段。`reelHandLevel` で選ぶ）を書き出す（`assets/player` は先に作っておく）
 - どのコマを使うかは `src/render/player-frame.ts`（`playerFrame`。テストあり）。釣る画面の竿の根元は、コマの中の手の位置 `REEL_HAND` から `reelRodBase` で求める。絵を直して手の位置が動いたら `REEL_HAND` も直す
 - 描くのは `src/render/placeholder.ts` の `drawPlayer`・`drawPlayerReel`。PNG が読めなければ仮の絵で描き、ゲームは止まらない（読み込みは `src/render/player-sprites.ts`）
 - 見本のイラスト（全身絵）と、そこから顔・全身絵を作る道具は `illust-asset-forge/`（Colab で生成する道具の写し。`characters/player_boy`・`player_girl` が主人公の見本）。色は `pixel-asset-forge/palette/` の `uses/unit.json`

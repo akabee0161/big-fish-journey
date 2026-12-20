@@ -279,18 +279,18 @@
     "kind": "cloth",
     "note": "男の子のリュック（暗）"
   },
-  "pack_black_hi": {
-    "swatch": "blackpack_hi",
+  "pack_teal_hi": {
+    "swatch": "tealpack_hi",
     "kind": "cloth",
     "note": "女の子のリュック（明）"
   },
-  "pack_black_base": {
-    "swatch": "blackpack_base",
+  "pack_teal_base": {
+    "swatch": "tealpack_base",
     "kind": "cloth",
     "note": "女の子のリュック（中）"
   },
-  "pack_black_shadow": {
-    "swatch": "blackpack_shadow",
+  "pack_teal_shadow": {
+    "swatch": "tealpack_shadow",
     "kind": "cloth",
     "note": "女の子のリュック（暗）"
   },

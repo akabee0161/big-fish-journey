@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  CAST_HIT_MS, CAST_WIND_MS, REEL_HAND, STAND_FRAME_MS, WALK_FRAME_MS, playerFrame, reelRodBase,
+  CAST_HIT_MS, CAST_WIND_MS, REEL_HAND, STAND_FRAME_MS, WALK_FRAME_MS, playerFrame, reelHandLevel, reelRodBase,
 } from './player-frame';
 
 describe('playerFrame', () => {
@@ -30,4 +30,18 @@ describe('playerFrame', () => {
 test('reelRodBase は REEL_HAND を scale 倍した位置（足元は x=16・y=30）', () => {
   const b = reelRodBase(42, 150, 2);
   expect(b).toEqual({ x: 42 + (REEL_HAND.x - 16) * 2, y: 150 + (REEL_HAND.y - 30) * 2 });
+});
+
+describe('reelHandLevel（糸の張りで前の手を下げる段）', () => {
+  test('ゆるいと 0、半分で 1、強く張ると 2', () => {
+    expect(reelHandLevel(0)).toBe(0);
+    expect(reelHandLevel(0.2)).toBe(0);
+    expect(reelHandLevel(0.5)).toBe(1);
+    expect(reelHandLevel(0.9)).toBe(2);
+    expect(reelHandLevel(1)).toBe(2);
+  });
+  test('範囲の外でも 0〜2', () => {
+    expect(reelHandLevel(-1)).toBe(0);
+    expect(reelHandLevel(5)).toBe(2);
+  });
 });
