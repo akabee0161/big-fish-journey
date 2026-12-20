@@ -1,0 +1,6 @@
+{
+  "sheets/player_boy.png": "boy.png",
+  "sheets/player_girl.png": "girl.png",
+  "unit/player_boy_reel/reel_hold.png": "boy_reel.png",
+  "unit/player_girl_reel/reel_hold.png": "girl_reel.png"
+}

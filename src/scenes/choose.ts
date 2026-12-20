@@ -15,6 +15,7 @@ export const GIRL_BUTTON: Rect = { x: 140, y: 150, w: 115, h: 210 };
 const SCALE = 4;
 
 export function createChooseScene(ctx: GameContext): Scene {
+  let time = 0;
   const pick = (look: Look) => {
     ctx.persist({ ...ctx.save, look });
     ctx.go('walk');
@@ -28,12 +29,14 @@ export function createChooseScene(ctx: GameContext): Scene {
     p.save();
     p.translate(r.x + r.w / 2, r.y + r.h / 2 + 52);
     p.scale(SCALE, SCALE);
-    drawPlayer(p, look, 0, 0, 'down', 'stand', 0);
+    drawPlayer(p, look, 0, 0, 'down', 'stand', time);
     p.restore();
   };
 
   return {
-    update() {},
+    update(dt) {
+      time += dt;
+    },
 
     draw(p, ui) {
       p.fillStyle = '#7ec8e3';

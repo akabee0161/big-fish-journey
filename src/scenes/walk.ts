@@ -55,7 +55,7 @@ export function createWalkScene(ctx: GameContext): Scene {
   let after: After = { kind: 'none' };
   let dir: Dir = 'down';
   let time = 0;
-  let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null } | null = null;
+  let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null; startedAt: number } | null = null;
   let bubble: Bubble | null = null;
 
   const cellOf = (p: Vec2): Vec2 => ({ x: Math.round(p.x), y: Math.round(p.y) });
@@ -77,7 +77,7 @@ export function createWalkScene(ctx: GameContext): Scene {
     after = { kind: 'none' };
     if (a.kind === 'cast') {
       faceToward(a.target.x - pos.x, a.target.y - pos.y);
-      casting = { target: a.target, timer: startBite(ctx.rng), sinkLeft: null, fish: null };
+      casting = { target: a.target, timer: startBite(ctx.rng), sinkLeft: null, fish: null, startedAt: time };
       playSfx('cast');
     } else if (a.kind === 'talk') {
       const r = talkTo(a.area, ctx.save);
@@ -206,7 +206,7 @@ export function createWalkScene(ctx: GameContext): Scene {
       }
       drawPlayer(
         p, ctx.save.look, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
-        casting ? 'cast' : path.length > 0 ? 'walk' : 'stand', time,
+        casting ? 'cast' : path.length > 0 ? 'walk' : 'stand', time, casting ? (time - casting.startedAt) * 1000 : 0,
       );
 
       // 図鑑の枠（本の絵）
