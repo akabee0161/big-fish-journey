@@ -1,6 +1,6 @@
 import type { Fish } from '../core/types';
 import { playVoice } from '../audio/voice';
-import { isCleared } from '../game/progress';
+import { isCleared, opensNewArea } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
 import { drawFish } from '../render/placeholder';
@@ -35,8 +35,8 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
         p.fillStyle = '#ffd54a';
         p.fillRect(16, 40, 112, 4);
       }
-      if (fish.big) {
-        // 大物を釣ると、つぎの場所へ通れるようになる: なおった橋の絵
+      if (opensNewArea(fish, firstTime)) {
+        // 大物をはじめて釣って、つぎの場所が開くとき: なおった橋の絵
         p.fillStyle = '#2a6fb0';
         p.fillRect(LOGICAL_W / 2 - 40, 330, 80, 22);
         p.fillStyle = '#a9794a';
