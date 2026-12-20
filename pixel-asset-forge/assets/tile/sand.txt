@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 砂浜の砂。明るい中間色に、短い明暗の線を不揃いに散らす。房は plain と同じ疎らさ。
+# map: g=ground_sand_base a=ground_sand_hi s=ground_sand_shadow
+gggggggggggggggg
+ggaagggggggggggg
+ggggggssgggggggg
+gggggggggggggggg
+gggggggggaaggggg
+gggggggggggggggg
+aaggggggggggssgg
+gggggggggggggggg
+gssggggggggggggg
+ggggggggssgggaag
+ggggaaaggggggggg
+gggggggggggggggg
+gggggggggggggggg
+ggggggggggaagssg
+ggggssgggggggggg
+gggggggggggggggg

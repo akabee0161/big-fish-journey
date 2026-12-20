@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 浅瀬。明るい水に、短い明暗の線を不揃いに置く。
+# map: b=water_fresh_shore_base h=water_fresh_shore_hi s=water_fresh_shore_shadow
+bbbbbbbbbbbbbbbb
+bbhhbbbbbbbbbbbb
+bbbbbbssbbbbbbbb
+bbbbbbbbbhhbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbssbb
+bbbbbbbbbbbbbbbb
+bbbbbhhhbbbbbbbb
+bbbbbbbbbbbbbhhb
+bssbbbbbbbbbbbbb
+bbbbbbbbbsssbbbb
+bbbbbbbbbbbbbbbb
+bhhbbbbbbbbbbbbb
+bbbbbbbbhhbbbbbb
+bbbbssbbbbbbbbbb
+bbbbbbbbbbbbbbss

@@ -1,0 +1,12 @@
+# big-fish-journey のマップのタイル（水・岸・海岸・谷・橋・出口）を全点置いた地図。tools/tilemap.py --layout で見る。
+#
+# 1 行目: 淡水の水 5 種と海水の水 4 種（色だけでも種類が見分けられること）。
+# 2〜5 行目: 岸の絵（水の上に重ねる絵。ここでは水が透明のまま並ぶ）。草・砂・泥・岩の 4 つ × h v outer inner。
+# 6 行目から: 陸と物。砂・泥・磯の岩場・葦・崖・橋・こわれた橋・出口と、草原のタイル。
+
+water_shore_fresh water_deep_fresh water_weed_fresh water_rock_fresh water_current_fresh water_shore_salt water_deep_salt water_weed_salt water_rock_salt
+shore_grass_h shore_grass_v shore_grass_outer shore_grass_inner shore_sand_h shore_sand_v shore_sand_outer shore_sand_inner .
+shore_mud_h shore_mud_v shore_mud_outer shore_mud_inner shore_rock_h shore_rock_v shore_rock_outer shore_rock_inner .
+sand sand mud mud rock_shore rock_shore cliff cliff reeds
+sand sand mud mud rock_shore rock_shore cliff cliff reeds
+bridge bridge_broken exit plain tree pine rock village reeds

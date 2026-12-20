@@ -593,5 +593,10 @@
     "swatch": "cliff_dark",
     "kind": "terrain",
     "note": "崖（最暗）"
+  },
+  "ground_mud_wet": {
+    "swatch": "mud_wet",
+    "kind": "terrain",
+    "note": "干潟の泥の水際（濡れた泥）"
   }
 }

@@ -1,0 +1,22 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 水の中の岩。岩は岩のタイルと同じ石の色で、まわりに波の明の線。水の色は石の色と離してある。
+# map: b=water_fresh_rock_base h=water_fresh_rock_hi s=water_fresh_rock_shadow
+# map: t=rock_hi n=rock_base d=rock_shadow
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bssbbbbbbbbbssbb
+bbbbbbbbbbbbbbbb
+bbbbttbbbbbbbbbb
+bbbttnbbhhhbbbbb
+bbbtnnnbbbbbbbbb
+bbbnnnndbbbbbbbb
+bbbbnnnddbbbbbbb
+bhhbbdddbssbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbtnbbb
+bbbbbhhbbbtnndbb
+bbbbbbbbbbbndhhb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb

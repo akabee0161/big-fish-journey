@@ -1,0 +1,22 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 水草。縦の葉の房を 3 か所。先が明るく根元が暗い。水の色は葉と離してある。
+# map: b=water_fresh_weed_base s=water_fresh_weed_shadow l=weed_blade_hi
+# map: m=weed_blade_base d=weed_blade_shadow
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbssbbblbbb
+bbbbbbbbbbbblbbb
+bbbbbbbbbbbmmbbb
+bbbbbbbbbbbmmbbb
+bbbblbbbbbbddbbb
+bbbbmbbbbbbddbbb
+bbbmlbbbbbbbbbbb
+bbbmmbbbbbbbbssb
+bbbmmbbbblbbbbbb
+bbbddbbbmbbbbbbb
+bbbddbbbmbbbbblb
+bssbbbbbdbbbbbmb
+bbbbbbbbdbssbbdb
+bbbbbbbbbbbbbbdb
