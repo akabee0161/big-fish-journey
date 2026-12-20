@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 流れ。縦（北から南）の明の筋に、すぐ右に暗の筋を添える。色が明るく鮮やかで、ほかの水と色だけでも見分けられる。
+# map: b=water_fresh_current_base h=water_fresh_current_hi s=water_fresh_current_shadow
+bbbbbbbbbbbbbhbb
+bbbhbbbbbbbbbhbb
+bbbhsbbbbbbbbhbb
+bbbhsbbbbbbbbbbb
+bbbhsbbbbbbbbbsb
+bbbhsbbbbbhbbbsb
+bbbbbbbbbbhsbbsb
+bbbbbbbbbbhsbbbb
+bsbbbbbbbbhsbbbb
+bsbbbbbbbbhsbbbb
+bsbbbbbbbbhsbbbb
+bsbbbbhbbbbbbbbb
+bbbbbbhsbbbbbbbb
+bbbbbbhsbbbbbbbb
+bbbbbbhsbbbbbhbb
+bbbbbbhsbbbbbhbb

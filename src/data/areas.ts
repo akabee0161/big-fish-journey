@@ -15,10 +15,10 @@ export type Area = {
 
 // 座標はマスの単位。world.json のマップに合わせてある
 export const AREAS: Record<AreaId, Area> = {
-  pond: { id: 'pond', name: 'ぬま', water: 'fresh', bigSpot: { x: 13, y: 74 }, requester: { x: 8, y: 74, wantFishId: 'namazu' } },
-  brook: { id: 'brook', name: 'かわ', water: 'fresh', bigSpot: { x: 21, y: 51 }, requester: { x: 17, y: 47, wantFishId: 'funa' } },
-  stream: { id: 'stream', name: 'けいりゅう', water: 'fresh', bigSpot: { x: 22, y: 13 }, requester: { x: 14, y: 10, wantFishId: 'dojo' } },
-  beach: { id: 'beach', name: 'すなはま', water: 'salt', bigSpot: { x: 6, y: 109 }, requester: { x: 7, y: 100, wantFishId: 'ayu' } },
-  tideflat: { id: 'tideflat', name: 'ひがた', water: 'salt', bigSpot: { x: 23, y: 108 }, requester: { x: 24, y: 100, wantFishId: 'shirogisu' } },
-  rocky: { id: 'rocky', name: 'いそ', water: 'salt', bigSpot: { x: 40, y: 109 }, requester: { x: 40, y: 100, wantFishId: 'mahaze' } },
+  pond: { id: 'pond', name: 'ぬま', water: 'fresh', bigSpot: { x: 22, y: 84 }, requester: { x: 18, y: 79, wantFishId: 'namazu' } },
+  brook: { id: 'brook', name: 'かわ', water: 'fresh', bigSpot: { x: 22, y: 52 }, requester: { x: 17, y: 52, wantFishId: 'funa' } },
+  stream: { id: 'stream', name: 'けいりゅう', water: 'fresh', bigSpot: { x: 22, y: 5 }, requester: { x: 27, y: 9, wantFishId: 'dojo' } },
+  beach: { id: 'beach', name: 'すなはま', water: 'salt', bigSpot: { x: 8, y: 124 }, requester: { x: 8, y: 112, wantFishId: 'ayu' } },
+  tideflat: { id: 'tideflat', name: 'ひがた', water: 'salt', bigSpot: { x: 28, y: 122 }, requester: { x: 30, y: 112, wantFishId: 'shirogisu' } },
+  rocky: { id: 'rocky', name: 'いそ', water: 'salt', bigSpot: { x: 43, y: 123 }, requester: { x: 42, y: 112, wantFishId: 'mahaze' } },
 };

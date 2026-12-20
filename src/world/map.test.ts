@@ -52,6 +52,22 @@ describe('loadWorld（小さなマップ）', () => {
   });
 });
 
+describe('loadWorld（足した地形の文字）', () => {
+  const m = loadWorld({ terrain: ['PYCmkX'], areas: ['000000'] });
+  test('P Y C X は歩けない block、m k は歩ける ground', () => {
+    for (const [i, kind] of [[0, 'block'], [1, 'block'], [2, 'block'], [3, 'ground'], [4, 'ground'], [5, 'block']] as const) {
+      expect(m.tile(i, 0)).toEqual({ kind, area: null });
+    }
+    expect(isWalkable(m, 3, 0, {})).toBe(true);
+    expect(isWalkable(m, 4, 0, {})).toBe(true);
+    for (const i of [0, 1, 2, 5]) expect(isWalkable(m, i, 0, {})).toBe(false);
+  });
+  test('glyph で絵を描き分けられる', () => {
+    expect(m.glyph(3, 0)).toBe('m');
+    expect(m.glyph(4, 0)).toBe('k');
+  });
+});
+
 describe('isWalkable', () => {
   const m = loadWorld({ terrain: ['.s=g~T'], areas: ['000200'] });
   test('地面・砂・橋は歩ける。水・壁は歩けない', () => {
@@ -154,6 +170,45 @@ describe('本物の world.json', () => {
     for (const area of AREA_ORDER) {
       const plan = findCastSpot(world, START_POS, AREAS[area].bigSpot, all);
       expect(plan?.kind, `${area} の bigSpot に投げられない`).toBe('cast');
+    }
+  });
+
+  test('場所が開いた時点で、その場所の bigSpot に投げられる（M9）', () => {
+    for (let i = 0; i < AREA_ORDER.length; i++) {
+      const caught = Object.fromEntries(AREA_ORDER.slice(0, i).map((id) => [bigFishOf(id).id, 1]));
+      const area = AREA_ORDER[i]!;
+      expect(findCastSpot(world, START_POS, AREAS[area].bigSpot, caught)?.kind, area).toBe('cast');
+    }
+  });
+
+  test('場所の水には、その場所の魚が使わない種類の水が無い', () => {
+    for (const area of AREA_ORDER) {
+      const wanted = new Set<SpotKind>();
+      for (const f of FISH.filter((x) => x.area === area)) {
+        for (const [k, w] of Object.entries(f.weights)) if ((w ?? 0) > 0) wanted.add(k as SpotKind);
+      }
+      for (const c of waterOf(area)) {
+        const spot = (world.tile(c.x, c.y) as { spot: SpotKind }).spot;
+        expect(wanted.has(spot), `${area} の ${c.x},${c.y} に使われない ${spot}`).toBe(true);
+      }
+    }
+  });
+
+  test('橋と門は、北と南か西と東の両側が水', () => {
+    const water = (x: number, y: number) => world.tile(x, y)?.kind === 'water';
+    for (const c of allCells().filter((c) => ['=', 'g'].includes(world.glyph(c.x, c.y)))) {
+      const ns = water(c.x, c.y - 1) && water(c.x, c.y + 1);
+      const we = water(c.x - 1, c.y) && water(c.x + 1, c.y);
+      expect(ns || we, `${c.x},${c.y}`).toBe(true);
+    }
+  });
+
+  test('出口 X があり、地図の端から 2 マス以内にある', () => {
+    const xs = allCells().filter((c) => world.glyph(c.x, c.y) === 'X');
+    expect(xs.length).toBeGreaterThanOrEqual(1);
+    for (const c of xs) {
+      const d = Math.min(c.x, c.y, world.width - 1 - c.x, world.height - 1 - c.y);
+      expect(d).toBeLessThanOrEqual(2);
     }
   });
 

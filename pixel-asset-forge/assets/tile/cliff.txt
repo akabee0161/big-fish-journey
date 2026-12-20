@@ -1,0 +1,22 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 崖。冷たい灰紫の岩肌。大きさのばらばらな岩の面を 5 枚、輪郭は描かず、面の左上側を明・右下側を暗にして継ぎ目なくつなぐ。谷の両側や海岸の岩壁に何マスも並ぶので、面の形を不揃いにして格子・レンガに見えないようにした。
+# map: b=cliffface_base h=cliffface_hi s=cliffface_shadow
+# map: d=cliffface_dark
+bbssshshbbbbbbsh
+sshhhsshhbbbbbsd
+hhbbbbssbbbbbbbs
+bbbbbbbshbbbbbsh
+bbbbbbbshbbbbbsh
+bbbsbbbshbhbbsds
+sbbbbbsdsdssshhs
+ssbbsshhhshhhbbb
+bsdshhbbbshbbbbb
+bbshbbbbbshbbbbb
+bsdhbbbbbssbbbbb
+shssbbbbbbshbbbb
+hbbshbbbbbshbbhs
+bbbssbbbbbdsdssh
+bbbbshbbsshhsshb
+bbbbdsdshhbbbssb

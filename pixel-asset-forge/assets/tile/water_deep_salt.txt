@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 深い水。暗く、明の線は少なく、暗の線を長めに置く。
+# map: b=water_salt_deep_base h=water_salt_deep_hi s=water_salt_deep_shadow
+bbbbbbbbbbbbbbbb
+bbbbbbbbbsssbbbb
+bbbhhbbbbbbbbbbb
+bbbbbbbbbbbbbhhh
+bbbbbbbhhhbbbbbb
+bsssbbbbbbbbbbbb
+bbbbbbbbbbbhhbbb
+bbbbbbbbbbbbbbbb
+bbbbbsssbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbhhhbbbbbbsssb
+bbbbbbhhbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbsssbbbbbbbbbhh
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbssbbbb

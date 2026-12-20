@@ -11,6 +11,8 @@ reviews:
     - "!pixel-asset-forge/tests/fixtures/**"
     # 書き出した魚の絵（画像）
     - "!assets/fish/**"
+    # 書き出したタイルの絵（画像）
+    - "!assets/tile/**"
     # 作成時点の作業ログ（後から更新しない）
     - "!pixel-asset-forge/docs/**"
     - "!docs/superpowers/**"

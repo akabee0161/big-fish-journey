@@ -1,0 +1,23 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 船着き場（今は通れない出口）。磯の岩場の上に木の桟橋と、ロープを掛けた杭。
+# map: g=ground_reef_base a=ground_reef_hi s=ground_reef_shadow
+# map: p=building_wood_hi q=building_wood_base r=building_wood_shadow
+# map: t=building_wood_dark o=contour k=ground_dirt_hi
+gggggggggggggggg
+gaaggggssggggggg
+gggggggggggggopg
+ggptpptpptppgtqg
+ggqtqptpqtqpgtqg
+ggqtqqtqqtqqgtqg
+ggqtqqtqqtqkkkqg
+ggqtqqtqqtqqgkqg
+ggqtqqtqqtqqgggg
+ggqtqqtqqtqqgggg
+ggqtqqtqqtqqgggg
+ggrtrrtrrtrrgggg
+ggoooooooooogggg
+gssgggggggggaagg
+ggaagggggggggggg
+gggggggggggggggg

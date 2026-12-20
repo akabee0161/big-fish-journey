@@ -33,6 +33,12 @@ export function isAreaOpen(area: AreaId, caught: Caught): boolean {
   return (caught[bigFishOf(AREA_ORDER[i - 1]!).id] ?? 0) > 0;
 }
 
+/** 釣った魚で、つぎの場所が新しく開くか。大物をはじめて釣り、しかもつぎの場所があるときだけ */
+export function opensNewArea(fish: Fish, firstTime: boolean): boolean {
+  if (!fish.big || !firstTime) return false;
+  return AREA_ORDER.indexOf(fish.area) < AREA_ORDER.length - 1;
+}
+
 export function isCleared(caught: Caught): boolean {
   return AREA_ORDER.every((a) => (caught[bigFishOf(a).id] ?? 0) > 0);
 }

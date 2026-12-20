@@ -2,7 +2,8 @@ import { describe, expect, test } from 'vitest';
 import { AREAS } from '../data/areas';
 import worldJson from '../data/world.json';
 import { bigFishOf } from '../game/progress';
-import { START_POS, loadWorld } from '../world/map';
+import { START_POS, isWalkable, loadWorld } from '../world/map';
+import { reachable } from '../world/path';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
 
 describe('isSameCast（待っている間に同じ水を押しても、待ちをやり直さない）', () => {
@@ -36,6 +37,20 @@ describe('startCellFor（保存された位置から始めてよいか）', () =
   test('歩けないマス・範囲の外は START_POS', () => {
     expect(startCellFor(world, { x: 0, y: 0 }, {})).toEqual(START_POS);
     expect(startCellFor(world, { x: 999, y: 999 }, {})).toEqual(START_POS);
+  });
+  test('前の地図で保存された位置は、新しい地図で水・木・閉じた場所になっても START_POS から行ける所に戻る', () => {
+    const before = [{ x: 30, y: 76 }, { x: 17, y: 47 }, { x: 22, y: 5 }, { x: 13, y: 74 }];
+    const opened = { [bigFishOf('pond').id]: 1, [bigFishOf('brook').id]: 1 };
+    for (const saved of before) {
+      for (const caught of [{}, opened]) {
+        const cell = startCellFor(world, saved, caught);
+        expect(isWalkable(world, cell.x, cell.y, caught), `${saved.x},${saved.y}`).toBe(true);
+        expect(reachable(world, START_POS, caught).has(cell.y * world.width + cell.x)).toBe(true);
+      }
+    }
+    // 前の地図の開始位置・ぬまの頼む人の位置は、新しい地図では崖の中。START_POS に戻る
+    expect(startCellFor(world, { x: 30, y: 76 }, {})).toEqual(START_POS);
+    expect(startCellFor(world, { x: 13, y: 74 }, {})).toEqual(START_POS);
   });
 });
 

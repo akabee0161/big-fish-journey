@@ -8,7 +8,7 @@ import { isAreaOpen, isBigAvailable } from '../game/progress';
 import { hintVisible, talkTo } from '../game/requests';
 import type { TalkResult } from '../game/requests';
 import {
-  drawFish, drawFloat, drawHintMark, drawPerson, drawPlayer, drawRipple, drawTile,
+  drawFish, drawFloat, drawHintMark, drawPerson, drawMapCell, drawPlayer, drawRipple,
 } from '../render/placeholder';
 import type { Dir } from '../render/placeholder';
 import { fishScale } from '../render/fish-sprites';
@@ -184,13 +184,7 @@ export function createWalkScene(ctx: GameContext): Scene {
       const y1 = Math.ceil((camY + LOGICAL_H) / TILE);
       for (let y = y0; y < y1; y++) {
         for (let x = x0; x < x1; x++) {
-          const tile = map.tile(x, y);
-          if (!tile) continue;
-          if (tile.kind === 'gate' && isWalkable(map, x, y, caught())) {
-            drawTile(p, { kind: 'bridge', area: tile.area }, x * TILE - camX, y * TILE - camY);
-          } else {
-            drawTile(p, tile, x * TILE - camX, y * TILE - camY, map.glyph(x, y));
-          }
+          drawMapCell(p, map, x, y, isWalkable(map, x, y, caught()), x * TILE - camX, y * TILE - camY);
         }
       }
 
