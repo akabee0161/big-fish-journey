@@ -148,5 +148,195 @@
     "swatch": "outline",
     "kind": "ornament",
     "note": "眼帯（目の部品 E5 の 2x2 の塊）。サンプルの絵には眼帯が無く、tests/test_eye_check.py が使う"
+  },
+  "hair_black_hi": {
+    "swatch": "jet_hair_hi",
+    "kind": "hair",
+    "note": "主人公の黒髪（明）"
+  },
+  "hair_black_base": {
+    "swatch": "jet_hair_base",
+    "kind": "hair",
+    "note": "主人公の黒髪（中）"
+  },
+  "hair_black_shadow": {
+    "swatch": "jet_hair_shadow",
+    "kind": "hair",
+    "note": "主人公の黒髪（暗）"
+  },
+  "hat_straw_hi": {
+    "swatch": "straw_hi",
+    "kind": "headgear",
+    "note": "麦わら帽子の山（明）男の子"
+  },
+  "hat_straw_base": {
+    "swatch": "straw_base",
+    "kind": "headgear",
+    "note": "麦わら帽子の山（中）男の子"
+  },
+  "hat_straw_shadow": {
+    "swatch": "straw_shadow",
+    "kind": "headgear",
+    "note": "麦わら帽子の山（暗）男の子"
+  },
+  "hat_white_hi": {
+    "swatch": "hatwhite_hi",
+    "kind": "headgear",
+    "note": "白い麦わら帽子の山（明）女の子"
+  },
+  "hat_white_base": {
+    "swatch": "hatwhite_base",
+    "kind": "headgear",
+    "note": "白い麦わら帽子の山（中）女の子"
+  },
+  "hat_white_shadow": {
+    "swatch": "hatwhite_shadow",
+    "kind": "headgear",
+    "note": "白い麦わら帽子の山（暗）女の子"
+  },
+  "hat_brim_hi": {
+    "swatch": "brim_hi",
+    "kind": "headgear",
+    "note": "麦わら帽子のつば（明）"
+  },
+  "hat_brim_base": {
+    "swatch": "brim_base",
+    "kind": "headgear",
+    "note": "麦わら帽子のつば（中）"
+  },
+  "hat_brim_shadow": {
+    "swatch": "brim_shadow",
+    "kind": "headgear",
+    "note": "麦わら帽子のつば（暗）"
+  },
+  "hat_band_blue": {
+    "swatch": "cloth_base",
+    "kind": "headgear",
+    "note": "男の子の帽子の青い帯"
+  },
+  "hat_band_dark": {
+    "swatch": "hatband_dark",
+    "kind": "headgear",
+    "note": "女の子の帽子の黒い帯"
+  },
+  "shirt_cream_hi": {
+    "swatch": "cream_hi",
+    "kind": "cloth",
+    "note": "男の子のシャツ（明）"
+  },
+  "shirt_cream_base": {
+    "swatch": "cream_base",
+    "kind": "cloth",
+    "note": "男の子のシャツ（中）"
+  },
+  "shirt_cream_shadow": {
+    "swatch": "cream_shadow",
+    "kind": "cloth",
+    "note": "男の子のシャツ（暗）"
+  },
+  "shirt_white_hi": {
+    "swatch": "hatwhite_hi",
+    "kind": "cloth",
+    "note": "女の子の白い長袖（明）"
+  },
+  "shirt_white_base": {
+    "swatch": "hatwhite_base",
+    "kind": "cloth",
+    "note": "女の子の白い長袖（中）"
+  },
+  "shirt_white_shadow": {
+    "swatch": "hatwhite_shadow",
+    "kind": "cloth",
+    "note": "女の子の白い長袖（暗）"
+  },
+  "trousers_tan_hi": {
+    "swatch": "tan_hi",
+    "kind": "cloth",
+    "note": "男の子のズボン（明）"
+  },
+  "trousers_tan_base": {
+    "swatch": "tan_base",
+    "kind": "cloth",
+    "note": "男の子のズボン（中）"
+  },
+  "trousers_tan_shadow": {
+    "swatch": "tan_shadow",
+    "kind": "cloth",
+    "note": "男の子のズボン（暗）"
+  },
+  "pack_navy_hi": {
+    "swatch": "navypack_hi",
+    "kind": "cloth",
+    "note": "男の子のリュック（明）"
+  },
+  "pack_navy_base": {
+    "swatch": "navypack_base",
+    "kind": "cloth",
+    "note": "男の子のリュック（中）"
+  },
+  "pack_navy_shadow": {
+    "swatch": "navypack_shadow",
+    "kind": "cloth",
+    "note": "男の子のリュック（暗）"
+  },
+  "pack_black_hi": {
+    "swatch": "blackpack_hi",
+    "kind": "cloth",
+    "note": "女の子のリュック（明）"
+  },
+  "pack_black_base": {
+    "swatch": "blackpack_base",
+    "kind": "cloth",
+    "note": "女の子のリュック（中）"
+  },
+  "pack_black_shadow": {
+    "swatch": "blackpack_shadow",
+    "kind": "cloth",
+    "note": "女の子のリュック（暗）"
+  },
+  "skirt_red_hi": {
+    "swatch": "skirtred_hi",
+    "kind": "cloth",
+    "note": "女の子のスカート（明）"
+  },
+  "skirt_red_base": {
+    "swatch": "skirtred_base",
+    "kind": "cloth",
+    "note": "女の子のスカート（中）"
+  },
+  "skirt_red_shadow": {
+    "swatch": "skirtred_shadow",
+    "kind": "cloth",
+    "note": "女の子のスカート（暗）"
+  },
+  "legging_base": {
+    "swatch": "spats_base",
+    "kind": "cloth",
+    "note": "女の子のスパッツ（中）"
+  },
+  "legging_shadow": {
+    "swatch": "spats_shadow",
+    "kind": "cloth",
+    "note": "女の子のスパッツ（暗）"
+  },
+  "shoe_brown": {
+    "swatch": "wood_base",
+    "kind": "cloth",
+    "note": "男の子の靴"
+  },
+  "rod_hi": {
+    "swatch": "rodwood_hi",
+    "kind": "weapon",
+    "note": "釣り竿（明）"
+  },
+  "rod_base": {
+    "swatch": "rodwood_base",
+    "kind": "weapon",
+    "note": "釣り竿（中）"
+  },
+  "rod_grip": {
+    "swatch": "rodwood_shadow",
+    "kind": "weapon",
+    "note": "釣り竿の握り"
   }
 }

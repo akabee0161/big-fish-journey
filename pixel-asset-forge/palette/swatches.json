@@ -518,5 +518,137 @@
   "mud_wet": {
     "hex": "#352c24",
     "note": "干潟の泥の水際（濡れた泥）"
+  },
+  "jet_hair_hi": {
+    "hex": "#6a6482",
+    "note": "黒髪の明（主人公）"
+  },
+  "jet_hair_base": {
+    "hex": "#484262",
+    "note": "黒髪の中（主人公）"
+  },
+  "jet_hair_shadow": {
+    "hex": "#302b48",
+    "note": "黒髪の暗（主人公）"
+  },
+  "straw_hi": {
+    "hex": "#f0dc98",
+    "note": "麦わらの明（男の子の帽子の山）"
+  },
+  "straw_base": {
+    "hex": "#d9b862",
+    "note": "麦わらの中"
+  },
+  "straw_shadow": {
+    "hex": "#b09450",
+    "note": "麦わらの暗"
+  },
+  "hatwhite_hi": {
+    "hex": "#ffffff",
+    "note": "白い帽子の山の明（女の子）"
+  },
+  "hatwhite_base": {
+    "hex": "#dae0ee",
+    "note": "白い服・白い帽子の中（女の子）"
+  },
+  "hatwhite_shadow": {
+    "hex": "#aeb8d0",
+    "note": "白い服・白い帽子の暗（女の子）"
+  },
+  "brim_hi": {
+    "hex": "#d9a870",
+    "note": "帽子のつばの明"
+  },
+  "brim_base": {
+    "hex": "#c08b52",
+    "note": "帽子のつばの中"
+  },
+  "brim_shadow": {
+    "hex": "#9a6a3a",
+    "note": "帽子のつばの暗"
+  },
+  "hatband_dark": {
+    "hex": "#3a3448",
+    "note": "女の子の帽子の帯"
+  },
+  "cream_hi": {
+    "hex": "#fffdf0",
+    "note": "生成りのシャツの明（男の子）"
+  },
+  "cream_base": {
+    "hex": "#eadfbd",
+    "note": "生成りのシャツの中"
+  },
+  "cream_shadow": {
+    "hex": "#c9b98f",
+    "note": "生成りのシャツの暗"
+  },
+  "tan_hi": {
+    "hex": "#dcb682",
+    "note": "ベージュのズボンの明（男の子）"
+  },
+  "tan_base": {
+    "hex": "#c49a5c",
+    "note": "ベージュのズボンの中"
+  },
+  "tan_shadow": {
+    "hex": "#9c7440",
+    "note": "ベージュのズボンの暗"
+  },
+  "navypack_hi": {
+    "hex": "#4f66a6",
+    "note": "紺のリュックの明（男の子）"
+  },
+  "navypack_base": {
+    "hex": "#33457a",
+    "note": "紺のリュックの中"
+  },
+  "navypack_shadow": {
+    "hex": "#232f58",
+    "note": "紺のリュックの暗"
+  },
+  "blackpack_hi": {
+    "hex": "#56526a",
+    "note": "黒いリュックの明（女の子）"
+  },
+  "blackpack_base": {
+    "hex": "#3a3650",
+    "note": "黒いリュックの中"
+  },
+  "blackpack_shadow": {
+    "hex": "#241f38",
+    "note": "黒いリュックの暗"
+  },
+  "skirtred_hi": {
+    "hex": "#e8707a",
+    "note": "赤いスカートの明（女の子）"
+  },
+  "skirtred_base": {
+    "hex": "#cc4a58",
+    "note": "赤いスカートの中"
+  },
+  "skirtred_shadow": {
+    "hex": "#9e3444",
+    "note": "赤いスカートの暗"
+  },
+  "spats_base": {
+    "hex": "#4a4660",
+    "note": "スパッツの中（女の子）"
+  },
+  "spats_shadow": {
+    "hex": "#2a263e",
+    "note": "スパッツの暗"
+  },
+  "rodwood_hi": {
+    "hex": "#e0884a",
+    "note": "釣り竿の明"
+  },
+  "rodwood_base": {
+    "hex": "#b05a2e",
+    "note": "釣り竿の中"
+  },
+  "rodwood_shadow": {
+    "hex": "#7a3a1e",
+    "note": "釣り竿の暗（握り）"
   }
 }
