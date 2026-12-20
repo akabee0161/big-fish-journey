@@ -1,4 +1,6 @@
+import { readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
+import worldJson from '../data/world.json';
 import { loadWorld } from '../world/map';
 import { cellLayers, shoreShape, type Layer } from './tile-art';
 
@@ -139,5 +141,20 @@ describe('cellLayers', () => {
       expect(cellLayers(m, -1, 0, false)).toEqual([]);
       expect(cellLayers(m, 0, 9, false)).toEqual([]);
     });
+  });
+});
+
+describe('本物の world.json の絵', () => {
+  const world = loadWorld(worldJson);
+  const used = new Set<string>();
+  for (const gate of [false, true]) {
+    for (let y = 0; y < world.height; y++) {
+      for (let x = 0; x < world.width; x++) for (const l of cellLayers(world, x, y, gate)) used.add(l.art);
+    }
+  }
+  const exported = new Set(readdirSync('assets/tile').filter((f) => f.endsWith('.png')).map((f) => f.replace(/\.png$/, '')));
+
+  test('地図が使う絵は全部 assets/tile に書き出してある（無いと、そのマスは仮の絵になる）', () => {
+    for (const art of used) expect(exported.has(art), art).toBe(true);
   });
 });

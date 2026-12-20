@@ -2,8 +2,10 @@
 // 本番の絵に差し替えるときは、この関数の中身だけを替える。座標は論理 px。
 import type { AreaId, Fish } from '../core/types';
 import { AREAS } from '../data/areas';
-import type { Tile } from '../world/map';
+import type { Tile, WorldMap } from '../world/map';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
+import { cellLayers, type Quarter } from './tile-art';
+import { tileSprite } from './tile-sprites';
 import { TILE } from './viewport';
 
 export type Dir = 'down' | 'up' | 'left' | 'right';
@@ -105,6 +107,38 @@ export function drawTile(ctx: CanvasRenderingContext2D, tile: Tile, x: number, y
       return;
     }
   }
+}
+
+const QUARTER_ORIGIN: Record<Quarter, [number, number]> = { nw: [0, 0], ne: [8, 0], sw: [0, 8], se: [8, 8] };
+
+/**
+ * マス (x, y) を、左上が (sx, sy) の位置に描く。tile-art.ts の cellLayers が選んだ絵を下から重ねる。
+ * 絵が 1 枚でも読めていなければ、そのマスは仮の絵（drawTile）で描く（PNG が無くても止まらない）
+ */
+export function drawMapCell(
+  ctx: CanvasRenderingContext2D, map: WorldMap, x: number, y: number, gateOpen: boolean, sx: number, sy: number,
+): void {
+  const tile = map.tile(x, y);
+  if (!tile) return;
+  const layers = cellLayers(map, x, y, gateOpen);
+  const images = layers.map((l) => tileSprite(l.art));
+  if (images.some((img) => img === null)) {
+    const shown: Tile = tile.kind === 'gate' && gateOpen ? { kind: 'bridge', area: tile.area } : tile;
+    drawTile(ctx, shown, sx, sy, map.glyph(x, y));
+    return;
+  }
+  const smoothing = ctx.imageSmoothingEnabled;
+  ctx.imageSmoothingEnabled = false;
+  layers.forEach((l, i) => {
+    const img = images[i]!;
+    if (l.quarter) {
+      const [qx, qy] = QUARTER_ORIGIN[l.quarter];
+      ctx.drawImage(img, qx, qy, 8, 8, sx + qx, sy + qy, 8, 8);
+    } else {
+      ctx.drawImage(img, sx, sy);
+    }
+  });
+  ctx.imageSmoothingEnabled = smoothing;
 }
 
 /** 主人公。x, y は足もとの中心 */

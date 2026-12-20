@@ -4,6 +4,7 @@ import worldJson from './data/world.json';
 import type { GameContext } from './scenes/context';
 import { unlockAudio } from './audio/sfx';
 import { loadFishSprites } from './render/fish-sprites';
+import { loadTileSprites } from './render/tile-sprites';
 import type { Fish } from './core/types';
 import { createCaughtScene } from './scenes/caught';
 import { createClearScene } from './scenes/clear';
@@ -102,8 +103,8 @@ const ctx: GameContext = {
   },
   rng: Math.random,
 };
-// 魚の絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
-void loadFishSprites().then(() => ctx.go('title'));
+// 魚とタイルの絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
+void Promise.all([loadFishSprites(), loadTileSprites()]).then(() => ctx.go('title'));
 
 let last = performance.now();
 function frame(now: number): void {
