@@ -75,6 +75,7 @@ const ctx: GameContext = {
     ctx.save = save;
     writeSave(storage, save);
   },
+  latestSave: () => loadSave(storage),
   go(to, arg) {
     switch (to) {
       case 'reel':

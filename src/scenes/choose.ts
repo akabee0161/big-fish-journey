@@ -18,7 +18,7 @@ const SCALE = 4;
 export function createChooseScene(ctx: GameContext): Scene {
   let time = 0;
   const pick = (look: Look) => {
-    ctx.persist({ ...ctx.save, look });
+    ctx.persist({ ...ctx.latestSave(), look }); // 別のタブの進み具合を消さないよう、保存済みの最新に look だけ足す
     ctx.go('walk');
   };
 
