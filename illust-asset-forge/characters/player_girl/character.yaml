@@ -1,0 +1,8 @@
+name: 主人公（女の子）
+subject: [1girl, solo, female child]
+appearance: [medium hair, black hair, black eyes]
+outfit: [straw hat, long sleeves, shirt, miniskirt, backpack, "(knee-length leggings:1.3)", black leggings under skirt, bare knees]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]

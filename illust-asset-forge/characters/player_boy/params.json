@@ -1,0 +1,57 @@
+{
+  "face.png": {
+    "adopted_from_sha256": "7bf3a21a9315d68a127f49e1f039531c429794d7843d9543b4331c6cf3fe2549",
+    "character": "player_boy",
+    "commit": "a6960f6+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1024,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, full body, cowboy shot, from behind, profile, head out of frame, cropped head, nsfw",
+    "num_inference_steps": 28,
+    "overrides": {
+      "extra_negative": [
+        "nsfw"
+      ]
+    },
+    "prompt": "1boy, solo, male child, short hair, black hair, black eyes, straw hat, long sleeves, shirt, long pants, backpack, upper body, looking to the side, simple background, white background, smile, closed mouth, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261220_053524",
+    "sampler": "Euler a",
+    "seed": 3096208605,
+    "style": "thick-line-flat",
+    "template": "face",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 1024
+  },
+  "fullbody.png": {
+    "character": "player_boy",
+    "commit": "a6960f6+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1216,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, close-up, portrait, cropped legs, out of frame, nsfw",
+    "num_inference_steps": 28,
+    "overrides": {
+      "extra_negative": [
+        "nsfw"
+      ]
+    },
+    "prompt": "1boy, solo, male child, short hair, black hair, black eyes, straw hat, long sleeves, shirt, long pants, backpack, full body, standing, front view, looking at viewer, simple background, white background, smile, closed mouth, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261220_061952",
+    "sampler": "Euler a",
+    "seed": 3617891101,
+    "style": "thick-line-flat",
+    "template": "fullbody",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 832
+  }
+}
