@@ -72,6 +72,21 @@ export function sheetRect(w: number, h: number, f: FishFrame): { sx: number; sy:
   return { sx: f.frame * w, sy: f.mouth ? h : 0, w, h };
 }
 
+/**
+ * 止まった 1 コマ（c3）の、いちばん左の不透明な画素の列（コマの中の x）。釣る画面で糸を頭の先に結ぶのに使う。
+ * rgba はシート全体の RGBA（ImageData.data）。c3 が透明なら 0
+ */
+export function headColumn(rgba: Uint8ClampedArray, sheetW: number, sheetH: number): number {
+  const { w, h } = frameSize(sheetW, sheetH);
+  const { sx, sy } = sheetRect(w, h, STILL_FRAME);
+  for (let x = 0; x < w; x++) {
+    for (let y = 0; y < h; y++) {
+      if ((rgba[((sy + y) * sheetW + sx + x) * 4 + 3] ?? 0) > 0) return x;
+    }
+  }
+  return 0;
+}
+
 export interface FishSprite {
   /** シート（4 列 × 2 段） */
   image: CanvasImageSource;
@@ -80,6 +95,8 @@ export interface FishSprite {
   /** 1 コマの幅・高さ */
   w: number;
   h: number;
+  /** 頭の先の列（headColumn） */
+  head: number;
 }
 
 const sprites = new Map<string, FishSprite>();
@@ -93,16 +110,18 @@ function spriteUrls(): Record<string, string> {
   return import.meta.glob('/assets/fish/*.png', { eager: true, query: '?url', import: 'default' });
 }
 
-function makeShadow(image: HTMLImageElement): HTMLCanvasElement {
+/** 影のシートと、頭の先の列 */
+function makeShadow(image: HTMLImageElement): { shadow: HTMLCanvasElement; head: number } {
   const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
   const c = canvas.getContext('2d')!;
   c.drawImage(image, 0, 0);
+  const head = headColumn(c.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
   c.globalCompositeOperation = 'source-in'; // 絵の不透明な画素だけに色を塗る
   c.fillStyle = SHADOW_COLOR;
   c.fillRect(0, 0, canvas.width, canvas.height);
-  return canvas;
+  return { shadow: canvas, head };
 }
 
 function loadOne(name: string, url: string): Promise<void> {
@@ -110,7 +129,7 @@ function loadOne(name: string, url: string): Promise<void> {
     const image = new Image();
     image.onload = () => {
       try {
-        sprites.set(name, { image, shadow: makeShadow(image), ...frameSize(image.naturalWidth, image.naturalHeight) });
+        sprites.set(name, { image, ...makeShadow(image), ...frameSize(image.naturalWidth, image.naturalHeight) });
       } catch {
         // 影が作れなければ、この魚は仮の絵で描く
       }

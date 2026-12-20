@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  FRAME_MS, STILL_FRAME, fishFrame, fishScale, fishSprite, frameSize, sheetRect, spriteNameFromUrl, type FishView,
+  FRAME_MS, STILL_FRAME, fishFrame, fishScale, fishSprite, frameSize, headColumn, sheetRect, spriteNameFromUrl,
+  type FishView,
 } from './fish-sprites';
 
 const VIEWS: FishView[] = ['caught', 'zukan', 'reel', 'bubble', 'clear'];
@@ -71,5 +72,21 @@ describe('sheetRect', () => {
   it('シートの大きさから 1 コマの大きさを出す', () => {
     expect(frameSize(128, 32)).toEqual({ w: 32, h: 16 });
     expect(frameSize(192, 48)).toEqual({ w: 48, h: 24 });
+  });
+});
+
+describe('headColumn', () => {
+  it('止まった 1 コマ（c3）で、いちばん左の不透明な画素の列（糸を結ぶ頭の先）', () => {
+    // 8×2 のシートを 4 列 × 2 段にした 2×1 のコマ。c3 は x=4〜5 の上の段
+    const alpha = new Uint8ClampedArray(8 * 2 * 4);
+    const set = (x: number, y: number) => { alpha[(y * 8 + x) * 4 + 3] = 255; };
+    set(0, 0); // c1 の左（数えない）
+    set(5, 0); // c3 の右の列
+    set(4, 1); // o3 の左（下の段は数えない）
+    expect(headColumn(alpha, 8, 2)).toBe(1);
+  });
+
+  it('c3 が透明なら 0', () => {
+    expect(headColumn(new Uint8ClampedArray(8 * 2 * 4), 8, 2)).toBe(0);
   });
 });

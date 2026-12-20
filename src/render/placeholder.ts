@@ -149,6 +149,13 @@ export function drawFish(
   drawPlaceholderFish(ctx, fish, x, y, scale, silhouette);
 }
 
+/** 魚の頭の先の x（drawFish と同じ x・scale で描いたとき）。釣る画面で糸を結ぶ位置 */
+export function fishHeadX(fish: Fish, x: number, scale: number): number {
+  const sprite = fishSprite(fish.id);
+  if (sprite) return Math.round(x - (sprite.w * scale) / 2) + sprite.head * scale;
+  return x - ((fish.big ? 36 : 24) * scale) / 2;
+}
+
 /** 仮の絵の魚（色の付いた四角）。PNG が無い魚の代わり */
 function drawPlaceholderFish(
   ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, scale: number, silhouette: boolean,
