@@ -1,4 +1,4 @@
-import { emptySave } from '../save/save';
+import { emptySave, type SaveData } from '../save/save';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
@@ -17,6 +17,11 @@ export const CONFIRM_OK: Rect = { x: 144, y: 262, w: 90, h: 44 };
 /** つづきがあるか（釣った魚が 1 種類でもあれば） */
 export function hasProgress(caught: Record<string, number>): boolean {
   return Object.keys(caught).length > 0;
+}
+
+/** 「はじめる」「つづきから」を押した後の行き先。look が無ければ選ぶ画面 */
+export function afterStart(save: Pick<SaveData, 'look'>): 'choose' | 'walk' {
+  return save.look === null ? 'choose' : 'walk';
 }
 
 /** 何もしない描画先 */
@@ -79,11 +84,11 @@ export function createTitleScene(ctx: GameContext): Scene {
         if (inRect(CONFIRM_CANCEL, e.x, e.y)) confirming = false;
         else if (inRect(CONFIRM_OK, e.x, e.y)) {
           ctx.persist(emptySave());
-          ctx.go('walk');
+          ctx.go(afterStart(ctx.save));
         }
         return;
       }
-      if (inRect(MAIN_BUTTON, e.x, e.y)) ctx.go('walk');
+      if (inRect(MAIN_BUTTON, e.x, e.y)) ctx.go(afterStart(ctx.save));
       else if (progress && inRect(RESTART_BUTTON, e.x, e.y)) confirming = true;
     },
   };

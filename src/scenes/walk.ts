@@ -205,7 +205,7 @@ export function createWalkScene(ctx: GameContext): Scene {
         drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
       }
       drawPlayer(
-        p, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
+        p, ctx.save.look, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
         casting ? 'cast' : path.length > 0 ? 'walk' : 'stand', time,
       );
 

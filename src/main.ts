@@ -8,6 +8,7 @@ import { loadTileSprites } from './render/tile-sprites';
 import type { Fish } from './core/types';
 import { createCaughtScene } from './scenes/caught';
 import { createClearScene } from './scenes/clear';
+import { createChooseScene } from './scenes/choose';
 import { createReelScene } from './scenes/reel';
 import { createZukanScene } from './scenes/zukan';
 import { createTitleScene } from './scenes/title';
@@ -89,6 +90,9 @@ const ctx: GameContext = {
         setScene(createCaughtScene(ctx, a.fish, a.firstTime));
         return;
       }
+      case 'choose':
+        setScene(createChooseScene(ctx));
+        return;
       case 'title':
         setScene(createTitleScene(ctx));
         return;

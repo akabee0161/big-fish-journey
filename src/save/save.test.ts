@@ -88,7 +88,7 @@ describe('writeSave / loadSave', () => {
 
   test('書いて読むと同じ中身に戻る', () => {
     const s = memory();
-    const data = { version: 2 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, clearSeen: true };
+    const data = { version: 2 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, clearSeen: true, look: 'girl' as const };
     writeSave(s, data);
     expect(loadSave(s)).toEqual(data);
   });
@@ -122,5 +122,29 @@ describe('safeStorage（localStorage を取り出すだけで例外になる環�
     const data = { ...emptySave(), caught: { medaka: 2 } };
     writeSave(st, data);
     expect(loadSave(st)).toEqual(data);
+  });
+});
+
+describe('look（男の子か女の子か）', () => {
+  test('look が無い version 2 のセーブは look が null', () => {
+    expect(parseSave(JSON.stringify({ version: 2, caught: {} })).look).toBeNull();
+  });
+  test('look が girl なら girl', () => {
+    expect(parseSave(JSON.stringify({ version: 2, look: 'girl' })).look).toBe('girl');
+  });
+  test('知らない look は null', () => {
+    expect(parseSave(JSON.stringify({ version: 2, look: 'cat' })).look).toBeNull();
+  });
+  test('version 1 のセーブは look が null', () => {
+    expect(parseSave(JSON.stringify({ version: 1, caught: {} })).look).toBeNull();
+  });
+  test('emptySave は look が null', () => {
+    expect(emptySave().look).toBeNull();
+  });
+  test('書いて読むと look が残る', () => {
+    const mem = new Map<string, string>();
+    const st = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) };
+    writeSave(st, { ...emptySave(), look: 'boy' });
+    expect(loadSave(st).look).toBe('boy');
   });
 });

@@ -82,7 +82,7 @@ export function createReelScene(ctx: GameContext, fish: Fish): Scene {
 
       // 釣り人と竿: 張るほど竿がしなる
       const bend = state.tension * 26;
-      drawPlayer(p, 42, SURFACE_Y, 'right', 'stand', 0);
+      drawPlayer(p, ctx.save.look, 42, SURFACE_Y, 'right', 'stand', 0);
       const baseX = 48;
       const baseY = SURFACE_Y - 26;
       const tipX = 125;

@@ -5,16 +5,20 @@ import { fishById } from '../data/fish';
 export const SAVE_KEY = 'big-fish-journey:save:v1';
 
 /** 開いた場所は保存しない（釣った大物から毎回出す） */
+export type Look = 'boy' | 'girl';
+
 export type SaveData = {
   version: 2;
   caught: Record<string, number>;
   requestsDone: AreaId[];
   player: Vec2 | null;
   clearSeen: boolean;
+  /** 選んだ主人公。まだ選んでいない・古いセーブは null（描くときは男の子） */
+  look: Look | null;
 };
 
 export function emptySave(): SaveData {
-  return { version: 2, caught: {}, requestsDone: [], player: null, clearSeen: false };
+  return { version: 2, caught: {}, requestsDone: [], player: null, clearSeen: false, look: null };
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
@@ -66,6 +70,7 @@ export function parseSave(raw: string | null): SaveData {
     out.player = { x: v.player.x, y: v.player.y };
   }
   if (typeof v.clearSeen === 'boolean') out.clearSeen = v.clearSeen;
+  if (v.look === 'boy' || v.look === 'girl') out.look = v.look;
   return out;
 }
 

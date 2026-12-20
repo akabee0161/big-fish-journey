@@ -1,6 +1,7 @@
 // 仮の絵。魚・タイル・主人公・人を ID で描き分ける唯一の場所。
 // 本番の絵に差し替えるときは、この関数の中身だけを替える。座標は論理 px。
 import type { AreaId, Fish } from '../core/types';
+import type { Look } from '../save/save';
 import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
@@ -143,10 +144,10 @@ export function drawMapCell(
 
 /** 主人公。x, y は足もとの中心 */
 export function drawPlayer(
-  ctx: CanvasRenderingContext2D, x: number, y: number, dir: Dir, pose: 'stand' | 'walk' | 'cast', t = 0,
+  ctx: CanvasRenderingContext2D, look: Look | null, x: number, y: number, dir: Dir, pose: 'stand' | 'walk' | 'cast', t = 0,
 ): void {
   const bob = pose === 'walk' ? Math.round(Math.sin(t * 14)) : 0;
-  ctx.fillStyle = '#2c3a6b';
+  ctx.fillStyle = look === 'girl' ? '#b8434f' : '#2c3a6b';
   ctx.fillRect(x - 4, y - 10 + bob, 8, 8); // からだ
   ctx.fillStyle = '#f2c9a0';
   ctx.fillRect(x - 3, y - 16 + bob, 6, 6); // あたま
