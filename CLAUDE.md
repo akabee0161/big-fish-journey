@@ -42,4 +42,5 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 ## 絵
 
 - `pixel-asset-forge/` は forge の写し（`UPSTREAM.md` に写した commit がある）。直したら `UPSTREAM.md` の「forge に戻す候補」に 1 行足す
-- 仕組みの工程の絵は仮。魚・タイル・主人公は `src/render/placeholder.ts` だけで描き、本番の絵に差し替えやすくする
+- タイルは本番の絵。どの絵を使うかは `src/render/tile-art.ts`（隣のマスで決まる純粋な関数）、描くのは `src/render/placeholder.ts` の `drawMapCell`。PNG が読めないマスは仮の色で描く。作り方は README.md「タイルの絵」
+- 魚・主人公・頼む人は仮の絵のものがあり、`src/render/placeholder.ts` だけで描いて、本番の絵に差し替えやすくする
