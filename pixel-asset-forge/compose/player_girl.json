@@ -231,18 +231,6 @@
       "body": "assets/part/body/player_girl/core_up_base.txt",
       "layers": [
         {
-          "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
-          "z": "front"
-        },
-        {
-          "part": "assets/part/hair/player_girl/hair_player_girl_up_base.txt",
-          "z": "front"
-        },
-        {
-          "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
-          "z": "front"
-        },
-        {
           "part": "assets/part/fist/player/free_hand_up_base.txt",
           "z": "front",
           "hand": true
@@ -255,12 +243,7 @@
           "part": "assets/part/fist/player/rod_hand_up_base.txt",
           "z": "front",
           "hand": true
-        }
-      ]
-    },
-    "up_idle2": {
-      "body": "assets/part/body/player_girl/core_up_idle2.txt",
-      "layers": [
+        },
         {
           "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
           "z": "front"
@@ -272,7 +255,12 @@
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
           "z": "front"
-        },
+        }
+      ]
+    },
+    "up_idle2": {
+      "body": "assets/part/body/player_girl/core_up_idle2.txt",
+      "layers": [
         {
           "part": "assets/part/fist/player/free_hand_up_base.txt",
           "z": "front",
@@ -286,6 +274,18 @@
           "part": "assets/part/fist/player/rod_hand_up_idle2.txt",
           "z": "front",
           "hand": true
+        },
+        {
+          "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/player_girl/hair_player_girl_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
+          "z": "front"
         }
       ]
     },
@@ -293,18 +293,6 @@
       "body": "assets/part/body/player_girl/core_up_walk_a.txt",
       "layers": [
         {
-          "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
-          "z": "front"
-        },
-        {
-          "part": "assets/part/hair/player_girl/hair_player_girl_up_base.txt",
-          "z": "front"
-        },
-        {
-          "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
-          "z": "front"
-        },
-        {
           "part": "assets/part/fist/player/free_hand_up_base.txt",
           "z": "front",
           "hand": true
@@ -317,6 +305,18 @@
           "part": "assets/part/fist/player/rod_hand_up_base.txt",
           "z": "front",
           "hand": true
+        },
+        {
+          "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/player_girl/hair_player_girl_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
+          "z": "front"
         }
       ]
     },
@@ -324,18 +324,6 @@
       "body": "assets/part/body/player_girl/core_up_walk_b.txt",
       "layers": [
         {
-          "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
-          "z": "front"
-        },
-        {
-          "part": "assets/part/hair/player_girl/hair_player_girl_up_base.txt",
-          "z": "front"
-        },
-        {
-          "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
-          "z": "front"
-        },
-        {
           "part": "assets/part/fist/player/free_hand_up_base.txt",
           "z": "front",
           "hand": true
@@ -348,12 +336,7 @@
           "part": "assets/part/fist/player/rod_hand_up_base.txt",
           "z": "front",
           "hand": true
-        }
-      ]
-    },
-    "up_atk_wind": {
-      "body": "assets/part/body/player_girl/core_up_base.txt",
-      "layers": [
+        },
         {
           "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
           "z": "front"
@@ -365,7 +348,12 @@
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
           "z": "front"
-        },
+        }
+      ]
+    },
+    "up_atk_wind": {
+      "body": "assets/part/body/player_girl/core_up_base.txt",
+      "layers": [
         {
           "part": "assets/part/fist/player/free_hand_up_base.txt",
           "z": "front",
@@ -382,12 +370,7 @@
           "keep": [
             "weapon"
           ]
-        }
-      ]
-    },
-    "up_atk_hit": {
-      "body": "assets/part/body/player_girl/core_up_base.txt",
-      "layers": [
+        },
         {
           "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
           "z": "front"
@@ -399,7 +382,12 @@
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
           "z": "front"
-        },
+        }
+      ]
+    },
+    "up_atk_hit": {
+      "body": "assets/part/body/player_girl/core_up_base.txt",
+      "layers": [
         {
           "part": "assets/part/fist/player/free_hand_up_base.txt",
           "z": "front",
@@ -416,12 +404,7 @@
           "keep": [
             "weapon"
           ]
-        }
-      ]
-    },
-    "up_cast_wait": {
-      "body": "assets/part/body/player_girl/core_up_base.txt",
-      "layers": [
+        },
         {
           "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
           "z": "front"
@@ -433,7 +416,12 @@
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
           "z": "front"
-        },
+        }
+      ]
+    },
+    "up_cast_wait": {
+      "body": "assets/part/body/player_girl/core_up_base.txt",
+      "layers": [
         {
           "part": "assets/part/fist/player/free_hand_up_base.txt",
           "z": "front",
@@ -450,6 +438,18 @@
           "keep": [
             "weapon"
           ]
+        },
+        {
+          "part": "assets/part/cloth/backpack/player_girl/pack_player_girl_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/player_girl/hair_player_girl_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/straw_hat/hat_player_girl_up_base.txt",
+          "z": "front"
         }
       ]
     },
@@ -475,11 +475,11 @@
         },
         {
           "part": "assets/part/equip/rod/rod_left_base.txt",
-          "z": "front"
+          "z": "back"
         },
         {
           "part": "assets/part/fist/player/rod_hand_left_base.txt",
-          "z": "front",
+          "z": "back",
           "hand": true
         }
       ]
@@ -506,11 +506,11 @@
         },
         {
           "part": "assets/part/equip/rod/rod_left_base.txt",
-          "z": "front"
+          "z": "back"
         },
         {
           "part": "assets/part/fist/player/rod_hand_left_idle2.txt",
-          "z": "front",
+          "z": "back",
           "hand": true
         }
       ]
@@ -537,11 +537,11 @@
         },
         {
           "part": "assets/part/equip/rod/rod_left_base.txt",
-          "z": "front"
+          "z": "back"
         },
         {
           "part": "assets/part/fist/player/rod_hand_left_base.txt",
-          "z": "front",
+          "z": "back",
           "hand": true
         }
       ]
@@ -568,11 +568,11 @@
         },
         {
           "part": "assets/part/equip/rod/rod_left_base.txt",
-          "z": "front"
+          "z": "back"
         },
         {
           "part": "assets/part/fist/player/rod_hand_left_base.txt",
-          "z": "front",
+          "z": "back",
           "hand": true
         }
       ]
@@ -599,11 +599,11 @@
         },
         {
           "part": "assets/part/equip/rod/rod_left_atk_wind.txt",
-          "z": "front"
+          "z": "back"
         },
         {
           "part": "assets/part/fist/player/rod_hand_left_atk_wind.txt",
-          "z": "front",
+          "z": "back",
           "hand": true,
           "keep": [
             "weapon"
@@ -633,11 +633,11 @@
         },
         {
           "part": "assets/part/equip/rod/rod_left_atk_hit.txt",
-          "z": "front"
+          "z": "back"
         },
         {
           "part": "assets/part/fist/player/rod_hand_left_atk_hit.txt",
-          "z": "front",
+          "z": "back",
           "hand": true,
           "keep": [
             "weapon"
@@ -667,11 +667,11 @@
         },
         {
           "part": "assets/part/equip/rod/rod_left_cast_wait.txt",
-          "z": "front"
+          "z": "back"
         },
         {
           "part": "assets/part/fist/player/rod_hand_left_cast_wait.txt",
-          "z": "front",
+          "z": "back",
           "hand": true,
           "keep": [
             "weapon"
@@ -687,17 +687,17 @@
           "z": "back"
         },
         {
+          "part": "assets/part/fist/player/free_hand_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
           "part": "assets/part/hair/player_girl/hair_player_girl_right_base.txt",
           "z": "front"
         },
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_right_base.txt",
           "z": "front"
-        },
-        {
-          "part": "assets/part/fist/player/free_hand_right_base.txt",
-          "z": "front",
-          "hand": true
         },
         {
           "part": "assets/part/equip/rod/rod_right_base.txt",
@@ -718,17 +718,17 @@
           "z": "back"
         },
         {
+          "part": "assets/part/fist/player/free_hand_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
           "part": "assets/part/hair/player_girl/hair_player_girl_right_base.txt",
           "z": "front"
         },
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_right_base.txt",
           "z": "front"
-        },
-        {
-          "part": "assets/part/fist/player/free_hand_right_base.txt",
-          "z": "front",
-          "hand": true
         },
         {
           "part": "assets/part/equip/rod/rod_right_base.txt",
@@ -749,17 +749,17 @@
           "z": "back"
         },
         {
+          "part": "assets/part/fist/player/free_hand_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
           "part": "assets/part/hair/player_girl/hair_player_girl_right_base.txt",
           "z": "front"
         },
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_right_base.txt",
           "z": "front"
-        },
-        {
-          "part": "assets/part/fist/player/free_hand_right_base.txt",
-          "z": "front",
-          "hand": true
         },
         {
           "part": "assets/part/equip/rod/rod_right_base.txt",
@@ -780,17 +780,17 @@
           "z": "back"
         },
         {
+          "part": "assets/part/fist/player/free_hand_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
           "part": "assets/part/hair/player_girl/hair_player_girl_right_base.txt",
           "z": "front"
         },
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_right_base.txt",
           "z": "front"
-        },
-        {
-          "part": "assets/part/fist/player/free_hand_right_base.txt",
-          "z": "front",
-          "hand": true
         },
         {
           "part": "assets/part/equip/rod/rod_right_base.txt",
@@ -811,17 +811,17 @@
           "z": "back"
         },
         {
+          "part": "assets/part/fist/player/free_hand_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
           "part": "assets/part/hair/player_girl/hair_player_girl_right_base.txt",
           "z": "front"
         },
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_right_base.txt",
           "z": "front"
-        },
-        {
-          "part": "assets/part/fist/player/free_hand_right_base.txt",
-          "z": "front",
-          "hand": true
         },
         {
           "part": "assets/part/equip/rod/rod_right_atk_wind.txt",
@@ -845,17 +845,17 @@
           "z": "back"
         },
         {
+          "part": "assets/part/fist/player/free_hand_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
           "part": "assets/part/hair/player_girl/hair_player_girl_right_base.txt",
           "z": "front"
         },
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_right_base.txt",
           "z": "front"
-        },
-        {
-          "part": "assets/part/fist/player/free_hand_right_base.txt",
-          "z": "front",
-          "hand": true
         },
         {
           "part": "assets/part/equip/rod/rod_right_atk_hit.txt",
@@ -879,17 +879,17 @@
           "z": "back"
         },
         {
+          "part": "assets/part/fist/player/free_hand_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
           "part": "assets/part/hair/player_girl/hair_player_girl_right_base.txt",
           "z": "front"
         },
         {
           "part": "assets/part/head/straw_hat/hat_player_girl_right_base.txt",
           "z": "front"
-        },
-        {
-          "part": "assets/part/fist/player/free_hand_right_base.txt",
-          "z": "front",
-          "hand": true
         },
         {
           "part": "assets/part/equip/rod/rod_right_cast_wait.txt",

@@ -44,28 +44,28 @@
     ],
     "up": [
       "CORE",
-      "pack_player_boy",
-      "hair_player_boy",
-      "hat_player_boy",
       "free_hand",
       "rod",
-      "rod_hand"
+      "rod_hand",
+      "pack_player_boy",
+      "hair_player_boy",
+      "hat_player_boy"
     ],
     "left": [
+      "rod_hand",
+      "rod",
       "pack_player_boy",
       "CORE",
       "hair_player_boy",
       "hat_player_boy",
-      "free_hand",
-      "rod",
-      "rod_hand"
+      "free_hand"
     ],
     "right": [
+      "free_hand",
       "pack_player_boy",
       "CORE",
       "hair_player_boy",
       "hat_player_boy",
-      "free_hand",
       "rod",
       "rod_hand"
     ]
