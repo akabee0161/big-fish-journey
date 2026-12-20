@@ -22,7 +22,7 @@ const WATER: Record<string, string> = {
 export function drawTile(ctx: CanvasRenderingContext2D, tile: Tile, x: number, y: number, glyph = ''): void {
   switch (tile.kind) {
     case 'ground':
-      ctx.fillStyle = GROUND;
+      ctx.fillStyle = glyph === 'm' ? '#8a7a5a' : glyph === 'k' ? '#9a9a96' : GROUND;
       ctx.fillRect(x, y, TILE, TILE);
       return;
     case 'sand':
@@ -53,6 +53,25 @@ export function drawTile(ctx: CanvasRenderingContext2D, tile: Tile, x: number, y
         ctx.fillRect(x, y, TILE, TILE);
         ctx.fillStyle = '#b5483a';
         ctx.fillRect(x, y, TILE, 6);
+      } else if (glyph === 'C') {
+        ctx.fillStyle = '#6a625a';
+        ctx.fillRect(x, y, TILE, TILE);
+      } else if (glyph === 'X') {
+        ctx.fillStyle = '#7d5530';
+        ctx.fillRect(x + 2, y + 6, TILE - 4, 4);
+        ctx.fillRect(x + 6, y + 2, 4, TILE - 4);
+      } else if (glyph === 'Y') {
+        ctx.fillStyle = '#b5a24a';
+        ctx.fillRect(x + 3, y + 2, 2, TILE - 3);
+        ctx.fillRect(x + 8, y + 4, 2, TILE - 5);
+        ctx.fillRect(x + 12, y + 1, 2, TILE - 2);
+      } else if (glyph === 'P') {
+        ctx.fillStyle = '#6b4a2b';
+        ctx.fillRect(x + 7, y + 11, 2, 5);
+        ctx.fillStyle = '#1f5a3a';
+        ctx.fillRect(x + 6, y + 1, 4, 3);
+        ctx.fillRect(x + 4, y + 4, 8, 4);
+        ctx.fillRect(x + 2, y + 8, 12, 4);
       } else if (glyph === 'R') {
         ctx.fillStyle = '#8a8a8a';
         ctx.fillRect(x + 2, y + 4, TILE - 4, TILE - 6);

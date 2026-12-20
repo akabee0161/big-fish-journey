@@ -3,7 +3,7 @@ import { AREA_ORDER } from '../data/areas';
 import { isAreaOpen } from '../game/progress';
 
 /** マスの座標（整数）。プレイヤーの位置もこの単位で、マス (i, j) の中心を (i, j) とみなす */
-export const START_POS: Vec2 = { x: 30, y: 76 };
+export const START_POS: Vec2 = { x: 8, y: 84 };
 
 export type Tile = {
   kind: 'ground' | 'sand' | 'block' | 'bridge' | 'gate' | 'water';
@@ -24,6 +24,12 @@ const TERRAIN: Record<string, Pick<Tile, 'kind' | 'spot'>> = {
   s: { kind: 'sand' },
   T: { kind: 'block' },
   R: { kind: 'block' },
+  P: { kind: 'block' }, // 針葉樹（けいりゅう）
+  Y: { kind: 'block' }, // 陸の葦（ぬまの岸）
+  C: { kind: 'block' }, // 崖（谷の両側・海岸）
+  X: { kind: 'block' }, // 今は通れない出口（船着き場）
+  m: { kind: 'ground' }, // 干潟の泥
+  k: { kind: 'ground' }, // 磯の岩場
   H: { kind: 'block' },
   '=': { kind: 'bridge' },
   g: { kind: 'gate' },
