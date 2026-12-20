@@ -1,0 +1,92 @@
+{
+  "fish_eye_white": {
+    "swatch": "eye_white",
+    "kind": "eye",
+    "note": "魚の目の白目"
+  },
+  "fish_eye_pupil": {
+    "swatch": "outline",
+    "kind": "eye",
+    "note": "魚の目の瞳。輪郭と同じ色見本（白目 eye_white の中に置くので輪郭と取り違えない。face_pupil と同じ扱い）"
+  },
+  "fish_gray_back": {
+    "swatch": "fishgray_back",
+    "kind": "creature",
+    "note": "型の灰色の背（暗）。型は灰色で描き、魚ごとに map の色の組を替える"
+  },
+  "fish_gray_base": {
+    "swatch": "fishgray_base",
+    "kind": "creature",
+    "note": "型の灰色の体（中）"
+  },
+  "fish_gray_belly": {
+    "swatch": "fishgray_belly",
+    "kind": "creature",
+    "note": "型の灰色の腹（明）"
+  },
+  "fish_gray_fin": {
+    "swatch": "fishgray_fin",
+    "kind": "creature",
+    "note": "型の灰色のひれ"
+  },
+  "koi_back": {
+    "swatch": "koiolive_back",
+    "kind": "creature",
+    "note": "コイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "koi_base": {
+    "swatch": "koiolive_base",
+    "kind": "creature",
+    "note": "コイの体"
+  },
+  "koi_mesh": {
+    "swatch": "koiolive_mesh",
+    "kind": "creature",
+    "note": "コイの網目（うろこの斜めの線。間隔 4 の斜め）"
+  },
+  "koi_belly": {
+    "swatch": "koiolive_belly",
+    "kind": "creature",
+    "note": "コイの腹"
+  },
+  "koi_fin_belly": {
+    "swatch": "koiolive_fin_belly",
+    "kind": "creature",
+    "note": "コイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "koi_lip": {
+    "swatch": "koiolive_lip",
+    "kind": "creature",
+    "note": "コイの口の筒（口を伸ばすコマだけに出る）"
+  },
+  "bass_back": {
+    "swatch": "bassgreen_back",
+    "kind": "creature",
+    "note": "ブラックバスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bass_base": {
+    "swatch": "bassgreen_base",
+    "kind": "creature",
+    "note": "ブラックバスの体"
+  },
+  "bass_band": {
+    "swatch": "bassgreen_band",
+    "kind": "creature",
+    "note": "ブラックバスの体の横の暗いまだらの帯（コイの網目の代わり）"
+  },
+  "bass_belly": {
+    "swatch": "bassgreen_belly",
+    "kind": "creature",
+    "note": "ブラックバスの腹"
+  },
+  "bass_fin_belly": {
+    "swatch": "bassgreen_fin_belly",
+    "kind": "creature",
+    "note": "ブラックバスの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "bass_mouth": {
+    "swatch": "bassgreen_mouth",
+    "kind": "creature",
+    "note": "ブラックバスの口の中（口を開くコマだけ。口の形は仮で、あとで依頼者と決め直す。2026-12-19）"
+  }
+}

@@ -1,0 +1,154 @@
+// 魚の絵（assets/fish/<魚の ID>.png、1 匹 1 枚のシート）の読み込みと、コマの選び方・画面ごとの拡大の決まり。
+// 絵は pixel-asset-forge の fish 型から書き出す（README「魚の絵」）。PNG が無い魚は、placeholder.ts の仮の絵で描く。
+import type { Fish } from '../core/types';
+
+/** 魚が出る画面の種類。拡大はここだけで決める（整数倍だけ。にじむのを防ぐ） */
+export type FishView = 'caught' | 'zukan' | 'reel' | 'bubble' | 'clear';
+
+/** 影の色（placeholder.ts の仮の影と同じ） */
+export const SHADOW_COLOR = '#10202c';
+
+/** 読み込みを待つ長さ（ミリ秒）。これを過ぎたら、読めた絵だけでタイトルへ進む */
+const LOAD_TIMEOUT_MS = 5000;
+
+/**
+ * 画面ごとの拡大（整数）。釣れた画面（図鑑の詳細も）は普通 4・大物 3、図鑑の一覧とクリア画面は 1、
+ * 釣る画面と歩く画面の吹き出しは 2。論理解像度 270×480 に、大物 3 倍（144×72）・普通 4 倍（128×64）が収まる
+ */
+export function fishScale(view: FishView, fish: Pick<Fish, 'big'>): number {
+  switch (view) {
+    case 'caught':
+      return fish.big ? 3 : 4;
+    case 'zukan':
+    case 'clear':
+      return 1;
+    case 'reel':
+    case 'bubble':
+      return 2;
+  }
+}
+
+/** '/…/assets/fish/funa.png?x' → 'funa' */
+export function spriteNameFromUrl(url: string): string {
+  const file = url.split('?')[0]!.split('#')[0]!.split('/').pop() ?? '';
+  return file.replace(/\.[^.]+$/, '');
+}
+
+/**
+ * 魚の絵は 1 匹 1 枚のシート（4 列 × 2 段）。上の段がコマ c1〜c4（口を閉じる）、下の段が o1〜o4（口を伸ばす）。
+ * 動くのは尾・ひれ・口だけ（pixel-asset-forge の types/fish/SPEC.md「コマの表」）
+ */
+export interface FishFrame {
+  /** 0〜3（コマ 1〜4） */
+  frame: 0 | 1 | 2 | 3;
+  /** 口を伸ばすか（シートの下の段） */
+  mouth: boolean;
+}
+
+/** 1 コマの長さ（ミリ秒）。forge の見せるページの「ふつう」と同じ */
+export const FRAME_MS = 120;
+const SHEET_COLUMNS = 4;
+const SHEET_ROWS = 2;
+
+/** 止まった 1 コマ（c3）。動かさない画面（図鑑の一覧・吹き出し・クリア画面）はこれで描く */
+export const STILL_FRAME: FishFrame = { frame: 2, mouth: false };
+
+/** 経った時間のコマ。4 コマを口を閉じて 1 周、伸ばして 1 周、と 1 周おきに切り替える */
+export function fishFrame(timeMs: number): FishFrame {
+  const step = Math.max(0, Math.floor(timeMs / FRAME_MS));
+  return {
+    frame: (step % SHEET_COLUMNS) as FishFrame['frame'],
+    mouth: Math.floor(step / SHEET_COLUMNS) % 2 === 1,
+  };
+}
+
+/** シートの大きさから 1 コマの大きさ */
+export function frameSize(sheetW: number, sheetH: number): { w: number; h: number } {
+  return { w: sheetW / SHEET_COLUMNS, h: sheetH / SHEET_ROWS };
+}
+
+/** シートの中の、そのコマの位置 */
+export function sheetRect(w: number, h: number, f: FishFrame): { sx: number; sy: number; w: number; h: number } {
+  return { sx: f.frame * w, sy: f.mouth ? h : 0, w, h };
+}
+
+/**
+ * 止まった 1 コマ（c3）の、いちばん左の不透明な画素の列（コマの中の x）。釣る画面で糸を頭の先に結ぶのに使う。
+ * rgba はシート全体の RGBA（ImageData.data）。c3 が透明なら 0
+ */
+export function headColumn(rgba: Uint8ClampedArray, sheetW: number, sheetH: number): number {
+  const { w, h } = frameSize(sheetW, sheetH);
+  const { sx, sy } = sheetRect(w, h, STILL_FRAME);
+  for (let x = 0; x < w; x++) {
+    for (let y = 0; y < h; y++) {
+      if ((rgba[((sy + y) * sheetW + sx + x) * 4 + 3] ?? 0) > 0) return x;
+    }
+  }
+  return 0;
+}
+
+export interface FishSprite {
+  /** シート（4 列 × 2 段） */
+  image: CanvasImageSource;
+  /** 不透明な画素だけを影の色にしたシート */
+  shadow: CanvasImageSource;
+  /** 1 コマの幅・高さ */
+  w: number;
+  h: number;
+  /** 頭の先の列（headColumn） */
+  head: number;
+}
+
+const sprites = new Map<string, FishSprite>();
+
+export function fishSprite(id: string): FishSprite | null {
+  return sprites.get(id) ?? null;
+}
+
+/** 絵の URL（ビルド時に取り込む。パス付きの base でも壊れない） */
+function spriteUrls(): Record<string, string> {
+  return import.meta.glob('/assets/fish/*.png', { eager: true, query: '?url', import: 'default' });
+}
+
+/** 影のシートと、頭の先の列 */
+function makeShadow(image: HTMLImageElement): { shadow: HTMLCanvasElement; head: number } {
+  const canvas = document.createElement('canvas');
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const c = canvas.getContext('2d')!;
+  c.drawImage(image, 0, 0);
+  const head = headColumn(c.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
+  c.globalCompositeOperation = 'source-in'; // 絵の不透明な画素だけに色を塗る
+  c.fillStyle = SHADOW_COLOR;
+  c.fillRect(0, 0, canvas.width, canvas.height);
+  return { shadow: canvas, head };
+}
+
+function loadOne(name: string, url: string): Promise<void> {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => {
+      try {
+        sprites.set(name, { image, ...makeShadow(image), ...frameSize(image.naturalWidth, image.naturalHeight) });
+      } catch {
+        // 影が作れなければ、この魚は仮の絵で描く
+      }
+      resolve();
+    };
+    image.onerror = () => resolve();
+    image.src = url;
+  });
+}
+
+/** assets/fish の PNG を読み込む。読めなかった魚は無かった扱い。例外は出さない。遅いときは待ちすぎない */
+export async function loadFishSprites(): Promise<void> {
+  const all = Promise.all(
+    Object.entries(spriteUrls()).map(([path, url]) => loadOne(spriteNameFromUrl(path), url)),
+  ).then(() => undefined);
+  const timeout = new Promise<void>((resolve) => setTimeout(resolve, LOAD_TIMEOUT_MS));
+  try {
+    await Promise.race([all, timeout]);
+  } catch {
+    // 読み込みの失敗でゲームを止めない
+  }
+}

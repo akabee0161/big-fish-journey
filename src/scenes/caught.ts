@@ -2,6 +2,7 @@ import type { Fish } from '../core/types';
 import { playVoice } from '../audio/voice';
 import { isCleared } from '../game/progress';
 import { fitFont } from '../render/fit-text';
+import { fishScale } from '../render/fish-sprites';
 import { drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
@@ -26,7 +27,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
         p.fillRect(Math.round(LOGICAL_W / 2 + Math.cos(a) * 100), Math.round(190 + Math.sin(a) * 100), 6, 6);
       }
       const bounce = Math.round(Math.sin(time * 4) * 4);
-      drawFish(p, fish, LOGICAL_W / 2 - 10, 190 + bounce, fish.big ? 3 : 4, false);
+      drawFish(p, fish, LOGICAL_W / 2 - 10, 190 + bounce, fishScale('caught', fish), false, time * 1000);
 
       if (firstTime) {
         p.fillStyle = '#e03a3a';

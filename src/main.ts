@@ -3,6 +3,7 @@ import { currentScene, setScene } from './scenes/scene';
 import worldJson from './data/world.json';
 import type { GameContext } from './scenes/context';
 import { unlockAudio } from './audio/sfx';
+import { loadFishSprites } from './render/fish-sprites';
 import type { Fish } from './core/types';
 import { createCaughtScene } from './scenes/caught';
 import { createClearScene } from './scenes/clear';
@@ -101,7 +102,8 @@ const ctx: GameContext = {
   },
   rng: Math.random,
 };
-ctx.go('title');
+// 魚の絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
+void loadFishSprites().then(() => ctx.go('title'));
 
 let last = performance.now();
 function frame(now: number): void {

@@ -3,6 +3,7 @@
 import type { AreaId, Fish } from '../core/types';
 import { AREAS } from '../data/areas';
 import type { Tile } from '../world/map';
+import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
 import { TILE } from './viewport';
 
 export type Dir = 'down' | 'up' | 'left' | 'right';
@@ -124,8 +125,39 @@ export function drawPerson(ctx: CanvasRenderingContext2D, area: AreaId, x: numbe
   ctx.fillRect(x - 3, y - 17, 6, 2);
 }
 
-/** 魚。x, y は中心。silhouette が true なら黒い影 */
+/**
+ * 魚。x, y は中心。silhouette が true なら黒い影。
+ * 本番の絵（assets/fish/<ID>.png のシート）があれば、整数倍で拡大してにじませずに描く。無ければ仮の絵。
+ * timeMs を渡すとその時間のコマで動かす（釣る画面・釣れた画面・図鑑の詳しい画面）。渡さなければ止まった 1 コマ（c3）
+ */
 export function drawFish(
+  ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, scale: number, silhouette: boolean,
+  timeMs?: number,
+): void {
+  const sprite = fishSprite(fish.id);
+  if (sprite) {
+    const w = sprite.w * scale;
+    const h = sprite.h * scale;
+    const src = sheetRect(sprite.w, sprite.h, timeMs === undefined ? STILL_FRAME : fishFrame(timeMs));
+    const smoothing = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(silhouette ? sprite.shadow : sprite.image, src.sx, src.sy, src.w, src.h,
+      Math.round(x - w / 2), Math.round(y - h / 2), w, h);
+    ctx.imageSmoothingEnabled = smoothing;
+    return;
+  }
+  drawPlaceholderFish(ctx, fish, x, y, scale, silhouette);
+}
+
+/** 魚の頭の先の x（drawFish と同じ x・scale で描いたとき）。釣る画面で糸を結ぶ位置 */
+export function fishHeadX(fish: Fish, x: number, scale: number): number {
+  const sprite = fishSprite(fish.id);
+  if (sprite) return Math.round(x - (sprite.w * scale) / 2) + sprite.head * scale;
+  return x - ((fish.big ? 36 : 24) * scale) / 2;
+}
+
+/** 仮の絵の魚（色の付いた四角）。PNG が無い魚の代わり */
+function drawPlaceholderFish(
   ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, scale: number, silhouette: boolean,
 ): void {
   const w = (fish.big ? 36 : 24) * scale;

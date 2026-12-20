@@ -1,5 +1,6 @@
 import { AREA_ORDER } from '../data/areas';
 import { bigFishOf } from '../game/progress';
+import { fishScale } from '../render/fish-sprites';
 import { AREA_COLORS, drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
@@ -30,7 +31,7 @@ export function createClearScene(ctx: GameContext): Scene {
         p.fillRect(x - 45, y - 24, 100, 48);
         p.fillStyle = '#ffffff';
         p.fillRect(x - 43, y - 22, 96, 44);
-        drawFish(p, bigFishOf(area), x, y, 0.9, false);
+        drawFish(p, bigFishOf(area), x, y, fishScale('clear', bigFishOf(area)), false);
       });
       ui.fillStyle = '#4a3200';
       ui.textAlign = 'center';

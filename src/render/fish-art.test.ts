@@ -1,0 +1,40 @@
+// 書き出した魚の絵（assets/fish/<魚の ID>.png のシート）が、ゲームの決まりに合うかを確かめる。
+// 絵の無い魚は仮の絵で出るので、全部の魚に絵があることは求めない（計画書「2026-12-19 の改訂 2」）。
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { FISH } from '../data/fish';
+
+const ROOT = join(__dirname, '..', '..');
+const DIR = join(ROOT, 'assets', 'fish');
+const sheets = readdirSync(DIR).filter((f) => f.endsWith('.png'));
+
+/** PNG の幅と高さ（IHDR の 16〜23 バイト目） */
+function pngSize(file: string): [number, number] {
+  const b = readFileSync(join(DIR, file));
+  return [b.readUInt32BE(16), b.readUInt32BE(20)];
+}
+
+describe('魚の絵のシート', () => {
+  it('シートがある', () => {
+    expect(sheets.length).toBeGreaterThan(0);
+  });
+
+  it('シートの名前がすべて魚の表の ID', () => {
+    const ids = new Set(FISH.map((f) => f.id));
+    for (const file of sheets) expect(ids.has(file.replace(/\.png$/, '')), file).toBe(true);
+  });
+
+  it('シートの大きさが 4 列 × 2 段（普通・珍しい魚は 128×32、大物は 192×48）', () => {
+    for (const file of sheets) {
+      const fish = FISH.find((f) => `${f.id}.png` === file);
+      expect(pngSize(file), file).toEqual(fish?.big ? [192, 48] : [128, 32]);
+    }
+  });
+
+  it('fish-sprites.json の対応が assets/fish の PNG と一致', () => {
+    const map = JSON.parse(readFileSync(join(ROOT, 'fish-sprites.json'), 'utf-8')) as Record<string, string>;
+    expect(Object.values(map).sort()).toEqual([...sheets].sort());
+    for (const [from, to] of Object.entries(map)) expect(from).toBe(`fish/${to}`);
+  });
+});

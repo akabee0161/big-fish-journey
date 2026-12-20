@@ -3,6 +3,7 @@ import type { Fish } from '../core/types';
 import { AREAS } from '../data/areas';
 import { areaCounts } from '../game/progress';
 import { fitFont } from '../render/fit-text';
+import { fishScale } from '../render/fish-sprites';
 import { AREA_COLORS, drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
@@ -26,9 +27,13 @@ export function createZukanScene(ctx: GameContext): Scene {
   let scroll = 0;
   let drag: { id: number; startX: number; startY: number; lastY: number } | null = null;
   let detail: Fish | null = null;
+  /** 詳しい画面を開いてからの時間（秒）。魚を動かす */
+  let detailTime = 0;
 
   return {
-    update() {},
+    update(dt) {
+      detailTime += dt;
+    },
 
     draw(p, uiReal) {
       // 詳細を開いている間は、下の一覧の文字を出さない（文字の層は絵の層の上に重なるため）
@@ -82,7 +87,7 @@ export function createZukanScene(ctx: GameContext): Scene {
           p.fillStyle = n > 0 ? '#ffffff' : '#e6dfca';
           p.fillRect(cell.x, cy, CELL_W, CELL_H);
           // 名前は、マスの幅いっぱいの上の段に置く（長い名前も読める大きさで収まるように）。絵と数は下の段
-          drawFish(p, cell.fish, cell.x + 34, cy + 40, 0.9, n === 0);
+          drawFish(p, cell.fish, cell.x + 34, cy + 40, fishScale('zukan', cell.fish), n === 0);
           if (n > 0) {
             ui.fillStyle = '#4a3200';
             ui.textAlign = 'center';
@@ -119,7 +124,7 @@ export function createZukanScene(ctx: GameContext): Scene {
         p.fillRect(d.x, d.y, d.w, d.h);
         p.fillStyle = AREA_COLORS[detail.area];
         p.fillRect(d.x, d.y, d.w, 6);
-        drawFish(p, detail, LOGICAL_W / 2 - 10, d.y + 80, detail.big ? 2.6 : 3.2, false);
+        drawFish(p, detail, LOGICAL_W / 2 - 10, d.y + 80, fishScale('caught', detail), false, detailTime * 1000);
         uiReal.fillStyle = '#4a3200';
         uiReal.textAlign = 'center';
         uiReal.textBaseline = 'middle';
@@ -156,7 +161,10 @@ export function createZukanScene(ctx: GameContext): Scene {
           for (const s of sections) {
             for (const cell of s.cells) {
               if (e.x >= cell.x && e.x < cell.x + CELL_W && cy >= cell.y && cy < cell.y + CELL_H) {
-                if ((caught[cell.fish.id] ?? 0) > 0) detail = cell.fish;
+                if ((caught[cell.fish.id] ?? 0) > 0) {
+                  detail = cell.fish;
+                  detailTime = 0;
+                }
               }
             }
           }

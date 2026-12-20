@@ -258,5 +258,69 @@
   "pale_shadow": {
     "hex": "#d8a592",
     "note": "白い肌色の暗"
+  },
+  "fishgray_back": {
+    "hex": "#566a7e",
+    "note": "魚の型の灰色（背・暗）。実物の色の付き方に合わせ、背を暗く腹を明るくする"
+  },
+  "fishgray_base": {
+    "hex": "#8aa0b4",
+    "note": "魚の型の灰色（体・中）"
+  },
+  "fishgray_belly": {
+    "hex": "#d6e0e8",
+    "note": "魚の型の灰色（腹・明）"
+  },
+  "fishgray_fin": {
+    "hex": "#a4bcd4",
+    "note": "魚の型の灰色（ひれ。体の中と区別するため少し明るく青い）"
+  },
+  "koiolive_back": {
+    "hex": "#434b3a",
+    "note": "コイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "koiolive_base": {
+    "hex": "#777b66",
+    "note": "コイの体"
+  },
+  "koiolive_mesh": {
+    "hex": "#4c4a40",
+    "note": "コイの網目（うろこの斜めの線）。たたんだ胸びれ（koiolive_fin_belly #5c604e）と差 0.8 で見分けられなかった #5a5e4c を、暗い灰色みに替えた（2026-12-19 依頼者）"
+  },
+  "koiolive_belly": {
+    "hex": "#b3b7a3",
+    "note": "コイの腹"
+  },
+  "koiolive_fin_belly": {
+    "hex": "#5c604e",
+    "note": "コイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "koiolive_lip": {
+    "hex": "#b1b59f",
+    "note": "コイの口の筒"
+  },
+  "bassgreen_back": {
+    "hex": "#4a4f33",
+    "note": "ブラックバスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bassgreen_base": {
+    "hex": "#8c8a5c",
+    "note": "ブラックバスの体"
+  },
+  "bassgreen_band": {
+    "hex": "#5e5f40",
+    "note": "ブラックバスの体の横の暗いまだらの帯（コイの網目の代わり）"
+  },
+  "bassgreen_belly": {
+    "hex": "#d4cfae",
+    "note": "ブラックバスの腹"
+  },
+  "bassgreen_fin_belly": {
+    "hex": "#b09c66",
+    "note": "ブラックバスの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "bassgreen_mouth": {
+    "hex": "#7a3434",
+    "note": "ブラックバスの口の中（口を開くコマだけ。口の形は仮で、あとで依頼者と決め直す。2026-12-19）"
   }
 }

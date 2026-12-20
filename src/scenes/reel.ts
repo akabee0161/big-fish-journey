@@ -2,7 +2,8 @@ import type { Fish } from '../core/types';
 import { isThrashing, startReel, stepReel } from '../game/reel';
 import type { ReelState } from '../game/reel';
 import { playSfx } from '../audio/sfx';
-import { drawFish, drawPlayer, drawReelBackground } from '../render/placeholder';
+import { fishScale } from '../render/fish-sprites';
+import { drawFish, drawPlayer, drawReelBackground, fishHeadX } from '../render/placeholder';
 import { LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
@@ -76,7 +77,7 @@ export function createReelScene(ctx: GameContext, fish: Fish): Scene {
       const fishY = SURFACE_Y + 12 + state.depth * (FLOOR_Y - SURFACE_Y - 12);
       const fled = state.result === 'snapped';
       if (!fled || snapTimer < SNAP_TIME * 0.6) {
-        drawFish(p, fish, fled ? fishX + snapTimer * 220 : fishX, fishY, 1.6, true);
+        drawFish(p, fish, fled ? fishX + snapTimer * 220 : fishX, fishY, fishScale('reel', fish), true, time * 1000);
       }
 
       // 釣り人と竿: 張るほど竿がしなる
@@ -96,7 +97,7 @@ export function createReelScene(ctx: GameContext, fish: Fish): Scene {
         const color = lineColor(state.tension);
         const jitter = state.tension >= 0.8 ? Math.round(Math.sin(time * 60) * 1.5) : 0;
         plot(p, tipX, tipY, tipX + jitter, SURFACE_Y, color);
-        plot(p, tipX + jitter, SURFACE_Y, fishX - 18 + jitter, fishY, color);
+        plot(p, tipX + jitter, SURFACE_Y, fishHeadX(fish, fishX, fishScale('reel', fish)) + jitter, fishY, color);
       }
 
       if (fled) {
