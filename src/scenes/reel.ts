@@ -8,7 +8,7 @@ import { reelRodBase } from '../render/player-frame';
 import { drawFish, drawPlayerReel, fishHeadX } from '../render/placeholder';
 import { drawReelBg } from '../render/reel-bg';
 import { LOGICAL_W } from '../render/viewport';
-import { ANGLER_X, BIG_HALF, SMALL_HALF, cameraX, fishPos, floorY, pickShape } from '../world/shore';
+import { ANGLER_X, BIG_HALF, SMALL_HALF, cameraX, fishPos, floorY, pickShape, restY } from '../world/shore';
 import type { GameContext } from './context';
 import { INTRO_TIME, introCamera } from './reel-intro';
 import type { Scene } from './scene';
@@ -97,7 +97,7 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
       const thrash = isThrashing(state);
       const sway = thrash ? Math.sin(time * 40) * 14 : Math.sin(time * 2) * 5;
       const fishX = base.x + sway + (fled ? snapTimer * FLEE_SPEED : 0);
-      const fishY = Math.min(base.y, floorY(fish.area, spot, fishX, shape) - half);
+      const fishY = restY(fish.area, spot, fishX, base.y, half, shape);
       const scale = fishScale('reel', fish);
       drawFish(p, fish, Math.round(fishX - camX), Math.round(fishY), scale, true, time * 1000);
 

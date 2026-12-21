@@ -3,7 +3,9 @@ import type { AreaId, SpotKind } from '../core/types';
 import { AREA_ORDER } from '../data/areas';
 import { FISH } from '../data/fish';
 import { SHORES } from '../data/shores';
-import { BIG_HALF, CATCH_X, cameraX, fishPos, floorY, pickShape, shapeCount, steepness, waterDepth } from './shore';
+import {
+  BIG_HALF, CATCH_X, SMALL_HALF, bodyReach, cameraX, fishPos, floorY, pickShape, restY, shapeCount, steepness, waterDepth,
+} from './shore';
 
 type Combo = [AreaId, SpotKind];
 
@@ -207,22 +209,33 @@ describe('底の形の違い（投げるたびに選ぶ）', () => {
     }
   });
 
-  test('魚の体の頭の側も、底の高まりにめり込まない', () => {
-    for (const [area, spot, v] of ALL) {
-      for (const d of DEPTHS) {
-        const p = fishPos(area, spot, d, BIG_HALF, v);
-        for (let x = p.x - 40; x <= p.x; x += 2) {
-          if (floorY(area, spot, x, v) >= floorY(area, spot, x, 0)) continue; // 高まりの所だけ
-          expect(p.y + BIG_HALF, `${area} ${spot} ${v} ${d} ${x}`).toBeLessThanOrEqual(floorY(area, spot, x, v) + 0.001);
-        }
-      }
-    }
-  });
-
   test('pickShape は乱数で形を選ぶ', () => {
     expect(pickShape('pond', 'weed', () => 0)).toBe(0);
     expect(pickShape('pond', 'weed', () => 0.5)).toBe(1);
     expect(pickShape('pond', 'weed', () => 0.99)).toBe(2);
     expect(pickShape('brook', 'weed', () => 0.99)).toBe(0);
   });
+});
+
+test('魚の体は、頭から尾まで底にめり込まない（左右の揺れを含む）', () => {
+  const sunk: string[] = [];
+  for (const [area, spot, v] of ALL) {
+    for (const half of [SMALL_HALF, BIG_HALF]) {
+      const { head, tail } = bodyReach(half);
+      for (const d of DEPTHS) {
+        const p = fishPos(area, spot, d, half, v);
+        for (const sway of [-14, -5, 0, 5, 14]) {
+          const fx = p.x + sway;
+          const y = restY(area, spot, fx, p.y, half, v);
+          for (let x = fx - head; x <= fx + tail; x += 2) {
+            const floor = floorY(area, spot, x, v);
+            // 体が入らないほど浅い所（釣れる直前の岸ぎわ）は除く
+            if (floor - SHORES[area].surfaceY < half * 2) continue;
+            if (y + half > floor + 0.001) sunk.push(`${area} ${spot} ${v} ${half} ${d} ${sway}`);
+          }
+        }
+      }
+    }
+  }
+  expect([...new Set(sunk.map((s) => s.split(' ').slice(0, 3).join(' ')))]).toEqual([]);
 });

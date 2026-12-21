@@ -22,11 +22,6 @@ const DEEP_DROP = 30;
 const DEEP_FLAT = 60;
 const DEEP_SLOPE = 180;
 
-/** 体の中心から頭の側へ、底の高まりを見る幅 */
-const HEAD_REACH = 44;
-/** 底の形を変えるのは、始まりからこの幅の内側 */
-const SHAPE_REACH = 140;
-
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 const USED = new Set(FISH.flatMap((f) => Object.keys(f.weights).map((spot) => `${f.area} ${spot}`)));
@@ -86,16 +81,24 @@ export function fishPos(area: AreaId, spot: SpotKind, depth: number, half: numbe
   const x = CATCH_X + distance * depth;
   const k = Math.min(1, depth / rise);
   const y = surfaceY + 12 + k * (waterDepth(area, spot, x, shape) - half - 14);
-  let low = floorY(area, spot, x, shape);
-  // 形を変えた底は、体の頭の側（糸が付く所まで）でいちばん高い所の上に乗せる。
-  // 形を変えた範囲より岸の側は、離れるほど効かなくする（魚の高さを飛ばさないため）
-  if (shape > 0) {
-    const from = CATCH_X + distance - SHAPE_REACH;
-    for (let dx = 2; dx <= HEAD_REACH; dx += 2) {
-      low = Math.min(low, floorY(area, spot, x - dx, shape) + Math.max(0, from - (x - dx)));
-    }
-  }
-  return { x, y: Math.min(y, low - half) };
+  return { x, y: restY(area, spot, x, y, half, shape) };
+}
+
+/** 影の中心から、頭の先と尾の先まで（half は影の高さの半分） */
+export function bodyReach(half: number): { head: number; tail: number } {
+  return half >= BIG_HALF ? { head: 40, tail: 58 } : { head: 32, tail: 32 };
+}
+
+/**
+ * 中心が x にある魚を、体の幅のどこも底に潜らない高さにする。y は底を考えないときの高さ。
+ * 岸ぎわの浅い所では、水面の下の高さ（水面 + half）より上へは持ち上げない（体が入らないため）
+ */
+export function restY(area: AreaId, spot: SpotKind, x: number, y: number, half: number, shape = 0): number {
+  const { head, tail } = bodyReach(half);
+  let low = floorY(area, spot, x + tail, shape);
+  for (let dx = -head; dx < tail; dx += 2) low = Math.min(low, floorY(area, spot, x + dx, shape));
+  const lifted = Math.max(low - half, Math.min(y, SHORES[area].surfaceY + half));
+  return Math.min(y, lifted, floorY(area, spot, x, shape) - half);
 }
 
 /** 画面の左端の x。背景のドットがずれないように 2 の倍数にそろえる */
