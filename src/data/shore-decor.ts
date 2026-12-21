@@ -96,8 +96,7 @@ const OUTSIDE: Record<AreaId, Placed[]> = {
     ...floor('shell_b', 236, 452, 716, 1224),
   ],
   tideflat: [
-    ...land('bank_reed', 10, 34),
-    ...floor('reed', 82, 98, 134),
+    ...land('bank_reed', 24),
     ...floor('burrow', 172, 218, 344, 418, 906),
     ...floor('eelgrass', 522, 546, 872),
     ...floor('pebble', 262),

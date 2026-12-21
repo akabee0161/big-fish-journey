@@ -47,6 +47,20 @@ function drawWater(p: CanvasRenderingContext2D, area: AreaId): void {
   });
 }
 
+/** 水の通り道（みぞ）は、まわりの底より下の水を一段暗くして、深い所だと分かるようにする */
+function drawChannel(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, camX: number): void {
+  const { channel } = SHORES[area];
+  if (!channel) return;
+  const lip = even(floorAt(channel[0]));
+  p.fillStyle = 'rgba(0, 0, 0, 0.14)';
+  for (let sx = 0; sx < LOGICAL_W; sx += 2) {
+    const x = camX + sx;
+    if (x < channel[0] || x > channel[1]) continue;
+    const fy = even(floorAt(x));
+    if (fy > lip) p.fillRect(sx, lip, 2, fy - lip);
+  }
+}
+
 /** 流れの筋（すなはま は底の近くの砂の舞い）。岸の側へ流れる */
 function drawFlow(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, camX: number, t: number): void {
   const { surfaceY } = SHORES[area];
@@ -154,6 +168,7 @@ export function drawReelBg(
   p.fillRect(0, 0, LOGICAL_W, surfaceY);
   drawFar(p, area, camX);
   drawWater(p, area);
+  drawChannel(p, area, floorAt, camX);
   if (usedSpot(area, spot) === 'current') drawFlow(p, area, floorAt, camX, t);
   drawFloor(p, area, floorAt, camX);
   for (const placed of decorFor(area, spot)) drawPart(p, area, spot, floorAt, placed, camX, t);
