@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { SAVE_KEY, emptySave, loadSave, parseSave, safeStorage, writeSave } from './save';
+import { SAVE_KEY, emptySave, latestSave, loadSave, parseSave, safeStorage, writeSave } from './save';
 
 describe('parseSave', () => {
   test('null と壊れた JSON は emptySave', () => {
@@ -146,5 +146,29 @@ describe('look（男の子か女の子か）', () => {
     const st = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) };
     writeSave(st, { ...emptySave(), look: 'boy' });
     expect(loadSave(st).look).toBe('boy');
+  });
+});
+
+describe('latestSave（選ぶ操作が読み直す、保存済みの最新）', () => {
+  const store = (raw: string | null | 'throw') => ({
+    getItem: () => {
+      if (raw === 'throw') throw new Error('読めない');
+      return raw;
+    },
+  });
+  const memory = { ...emptySave(), caught: { funa: 2 } };
+  test('保存されているものがあればそれを返す（別のタブで進んだ分）', () => {
+    const saved = { ...emptySave(), caught: { koi: 5 } };
+    expect(latestSave(store(JSON.stringify(saved)), memory, false).caught).toEqual({ koi: 5 });
+  });
+  test('読めなかったときは、空のセーブでなくメモリの中の最新を返す', () => {
+    expect(latestSave(store('throw'), memory, false)).toBe(memory);
+  });
+  test('何も保存されていなければメモリの中の最新を返す', () => {
+    expect(latestSave(store(null), memory, false)).toBe(memory);
+  });
+  test('直前の書き込みが失敗していたら、古い保存を読まずメモリの中の最新を返す', () => {
+    const old = { ...emptySave(), caught: { koi: 5 } };
+    expect(latestSave(store(JSON.stringify(old)), memory, true)).toBe(memory);
   });
 });

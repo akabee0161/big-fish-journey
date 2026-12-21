@@ -98,10 +98,26 @@ export function loadSave(storage: Pick<Storage, 'getItem'>): SaveData {
   }
 }
 
-export function writeSave(storage: Pick<Storage, 'setItem'>, data: SaveData): void {
+/** 書き込む。書けたら true。保存できなくても遊びは続ける（false を返すだけ） */
+export function writeSave(storage: Pick<Storage, 'setItem'>, data: SaveData): boolean {
   try {
     storage.setItem(SAVE_KEY, JSON.stringify(data));
+    return true;
   } catch {
-    // 保存できなくても遊びは続ける
+    return false;
+  }
+}
+
+/**
+ * いま保存されている最新のセーブ（別のタブで進んだ分を上書きしないために、書き足す前に読み直す）。
+ * 読めない・何も保存されていない・直前の書き込みが失敗していた（保存より memory の方が新しい）ときは、空のセーブにせず memory を返す
+ */
+export function latestSave(storage: Pick<Storage, 'getItem'>, memory: SaveData, lastWriteFailed: boolean): SaveData {
+  if (lastWriteFailed) return memory;
+  try {
+    const raw = storage.getItem(SAVE_KEY);
+    return raw === null ? memory : parseSave(raw);
+  } catch {
+    return memory;
   }
 }

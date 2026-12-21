@@ -14,7 +14,7 @@ import { createReelScene } from './scenes/reel';
 import { createZukanScene } from './scenes/zukan';
 import { createTitleScene } from './scenes/title';
 import { createWalkScene } from './scenes/walk';
-import { loadSave, safeStorage, writeSave } from './save/save';
+import { latestSave, loadSave, safeStorage, writeSave } from './save/save';
 import { loadWorld } from './world/map';
 
 /** 1 フレームの最大の時間（秒）。別のアプリから戻ったときに一気に進まないため */
@@ -68,14 +68,17 @@ canvas.addEventListener('pointerleave', forward('up'));
 
 const storage = safeStorage(() => localStorage);
 
+/** 直前の書き込みが失敗したか（失敗したら、保存より memory の方が新しい） */
+let lastWriteFailed = false;
+
 const ctx: GameContext = {
   map: loadWorld(worldJson),
   save: loadSave(storage),
   persist(save) {
     ctx.save = save;
-    writeSave(storage, save);
+    lastWriteFailed = !writeSave(storage, save);
   },
-  latestSave: () => loadSave(storage),
+  latestSave: () => latestSave(storage, ctx.save, lastWriteFailed),
   go(to, arg) {
     switch (to) {
       case 'reel':
