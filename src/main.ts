@@ -10,7 +10,7 @@ import type { Fish } from './core/types';
 import { createCaughtScene } from './scenes/caught';
 import { createClearScene } from './scenes/clear';
 import { createChooseScene } from './scenes/choose';
-import { createReelScene } from './scenes/reel';
+import { createReelScene, type ReelArg } from './scenes/reel';
 import { createZukanScene } from './scenes/zukan';
 import { createTitleScene } from './scenes/title';
 import { createWalkScene } from './scenes/walk';
@@ -82,7 +82,7 @@ const ctx: GameContext = {
   go(to, arg) {
     switch (to) {
       case 'reel':
-        setScene(createReelScene(ctx, arg as Fish));
+        setScene(createReelScene(ctx, arg as ReelArg));
         return;
       case 'zukan':
         setScene(createZukanScene(ctx));
