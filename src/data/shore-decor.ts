@@ -90,7 +90,7 @@ const OUTSIDE: Record<AreaId, Placed[]> = {
     ...floor('crag_c', 250, 414),
   ],
   beach: [
-    ...land('beach_pine', 12),
+    ...land('beach_pine', 42),
     ...surface('beach_wave', 80),
     ...floor('shell_a', 152, 322, 592, 1162),
     ...floor('shell_b', 236, 452, 716, 1224),

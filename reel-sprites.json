@@ -1,4 +1,6 @@
 {
+  "scene/beach_pine.png": "beach_pine.png",
+  "scene/beach_wave.png": "beach_wave.png",
   "scene/big_boulder.png": "big_boulder.png",
   "scene/crag_a.png": "crag_a.png",
   "scene/crag_b.png": "crag_b.png",
@@ -6,6 +8,7 @@
   "scene/crag_c.png": "crag_c.png",
   "scene/crag_land.png": "crag_land.png",
   "scene/crag_top.png": "crag_top.png",
+  "scene/far_beach.png": "far_beach.png",
   "scene/far_brook.png": "far_brook.png",
   "scene/far_pond.png": "far_pond.png",
   "scene/far_stream.png": "far_stream.png",
@@ -26,6 +29,11 @@
   "scene/round_rock_a.png": "round_rock_a.png",
   "scene/round_rock_b.png": "round_rock_b.png",
   "scene/round_rock_c.png": "round_rock_c.png",
+  "scene/sand_body.png": "sand_body.png",
+  "scene/sand_land.png": "sand_land.png",
+  "scene/sand_top.png": "sand_top.png",
+  "scene/shell_a.png": "shell_a.png",
+  "scene/shell_b.png": "shell_b.png",
   "scene/sunk_branch.png": "sunk_branch.png",
   "scene/waterfall.png": "waterfall.png"
 }

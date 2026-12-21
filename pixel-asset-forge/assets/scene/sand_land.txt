@@ -1,0 +1,13 @@
+# type: scene
+# size: 16x8
+# light: upper-left
+# 岸の砂
+# map: a=scene_sand_base b=scene_sand_hi c=scene_sand_shadow
+bbbaaaabbaaabaaa
+aaaaaaaaaaaaaaaa
+aaaabbaaaaacaaaa
+aaacaaaaaabaaaaa
+aaaaaaaaaaaaaaba
+aaaaaaacaaaaaaaa
+acaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaca
