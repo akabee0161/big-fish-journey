@@ -1,0 +1,14 @@
+# type: scene
+# size: 16x8
+# light: upper-left
+# 丸い石と砂利の底の表面
+# map: a=scene_dirt_base b=scene_dirt_hi c=scene_dirt_shadow d=scene_stone_base
+# map: e=scene_stone_hi f=scene_stone_shadow
+eeedaaaaaaaededa
+dddddcbabaaddddd
+ddddddaaaaaddddd
+dddddcaaaaaddddd
+cdddccccacccdddc
+ccccaacccdfdffcc
+cccccccccfffffcc
+cccccccccfffffcc

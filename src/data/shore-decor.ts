@@ -121,7 +121,7 @@ const AROUND_START: Record<AreaId, { shore: Placed[] } & Partial<Record<SpotKind
     deep: [...floor('hornwort', 640), ...floor('sunk_branch', 752)],
   },
   brook: {
-    shore: [...floor('river_weed', 640), ...floor('round_rock_b', 762)],
+    shore: [...floor('round_rock_c', 562), ...floor('river_weed', 640), ...floor('round_rock_a', 690), ...floor('round_rock_b', 762)],
     weed: [...floor('river_weed', 590, 618, 652, 690, 736, 786, 822), ...floor('round_rock_b', 762)],
     current: [...floor('river_weed', 606, 668, 746, 810), ...floor('round_rock_c', 704)],
   },
@@ -157,11 +157,11 @@ export function decorFor(area: AreaId, spot: SpotKind): Placed[] {
 /** 底の表面・中身・岸の上の PNG と、読めないときの色 */
 export const MATERIALS: Record<AreaId, { top: string; body: string; land: string; color: string; landColor: string }> = {
   pond: { top: 'mud_top', body: 'mud_body', land: 'grass_land', color: '#7e7060', landColor: '#4f8c36' },
-  brook: { top: 'pebble_top', body: 'pebble_body', land: 'gravel_land', color: '#7d7360', landColor: '#9fa8b4' },
-  stream: { top: 'crag_top', body: 'crag_body', land: 'crag_land', color: '#6b6f78', landColor: '#8a8f98' },
-  beach: { top: 'sand_top', body: 'sand_body', land: 'sand_land', color: '#d8c48c', landColor: '#e8d9a0' },
-  tideflat: { top: 'flat_top', body: 'flat_body', land: 'flat_land', color: '#7a6a4a', landColor: '#8a7a5a' },
-  rocky: { top: 'reef_top', body: 'reef_body', land: 'reef_land', color: '#4a4f5a', landColor: '#7a7a78' },
+  brook: { top: 'pebble_top', body: 'pebble_body', land: 'gravel_land', color: '#6b7380', landColor: '#9fa8b4' },
+  stream: { top: 'crag_top', body: 'crag_body', land: 'crag_land', color: '#6e6478', landColor: '#8a8f98' },
+  beach: { top: 'sand_top', body: 'sand_body', land: 'sand_land', color: '#c4ac6a', landColor: '#e8d9a0' },
+  tideflat: { top: 'flat_top', body: 'flat_body', land: 'flat_land', color: '#a48e58', landColor: '#8a7a5a' },
+  rocky: { top: 'reef_top', body: 'reef_body', land: 'reef_land', color: '#58565c', landColor: '#7a7a78' },
 };
 
 /** 遠くの景色の PNG */

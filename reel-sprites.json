@@ -1,13 +1,22 @@
 {
+  "scene/far_brook.png": "far_brook.png",
   "scene/far_pond.png": "far_pond.png",
   "scene/floating_leaf.png": "floating_leaf.png",
   "scene/grass_land.png": "grass_land.png",
   "scene/grass_tuft.png": "grass_tuft.png",
+  "scene/gravel_land.png": "gravel_land.png",
   "scene/hornwort.png": "hornwort.png",
   "scene/mud_body.png": "mud_body.png",
   "scene/mud_top.png": "mud_top.png",
   "scene/pebble.png": "pebble.png",
+  "scene/pebble_body.png": "pebble_body.png",
+  "scene/pebble_top.png": "pebble_top.png",
   "scene/pond_weed.png": "pond_weed.png",
   "scene/reed.png": "reed.png",
+  "scene/river_stone.png": "river_stone.png",
+  "scene/river_weed.png": "river_weed.png",
+  "scene/round_rock_a.png": "round_rock_a.png",
+  "scene/round_rock_b.png": "round_rock_b.png",
+  "scene/round_rock_c.png": "round_rock_c.png",
   "scene/sunk_branch.png": "sunk_branch.png"
 }
