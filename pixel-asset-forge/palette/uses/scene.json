@@ -1,4 +1,9 @@
 {
+  "scene_haze_green_hi": { "swatch": "haze_green_hi", "kind": "plant", "note": "遠くの林・丘（明）" },
+  "scene_haze_green_base": { "swatch": "haze_green_base", "kind": "plant", "note": "遠くの林・丘（中）" },
+  "scene_haze_green_shadow": { "swatch": "haze_green_shadow", "kind": "plant", "note": "遠くの林・丘（暗）" },
+  "scene_haze_blue_hi": { "swatch": "haze_blue_hi", "kind": "terrain", "note": "遠くの山・水平線（明）" },
+  "scene_haze_blue_base": { "swatch": "haze_blue_base", "kind": "terrain", "note": "遠くの山・水平線（中）" },
   "scene_mud_hi": { "swatch": "mud_hi", "kind": "terrain", "note": "釣る画面の泥の底（明）" },
   "scene_mud_base": { "swatch": "mud_base", "kind": "terrain", "note": "釣る画面の泥の底（中）" },
   "scene_mud_shadow": { "swatch": "mud_shadow", "kind": "terrain", "note": "釣る画面の泥の底（暗）" },

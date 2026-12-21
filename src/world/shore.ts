@@ -14,6 +14,8 @@ export const FISH_SCREEN_X = 215;
 /** 大物の影の高さの半分 */
 export const BIG_HALF = 22;
 export const SMALL_HALF = 16;
+/** 大物は横に長いので、その分だけ画面の左に置く */
+export const BIG_SHIFT = 36;
 
 /** 深い位置で底を下げる量と、下げ切る幅・もとに戻す幅（始まりの x から） */
 const DEEP_DROP = 30;
@@ -59,8 +61,8 @@ export function fishPos(area: AreaId, spot: SpotKind, depth: number, half: numbe
 }
 
 /** 画面の左端の x。背景のドットがずれないように 2 の倍数にそろえる */
-export function cameraX(area: AreaId, fishX: number): number {
-  const x = clamp(fishX - FISH_SCREEN_X, 0, SHORES[area].width - LOGICAL_W);
+export function cameraX(area: AreaId, fishX: number, big = false): number {
+  const x = clamp(fishX - FISH_SCREEN_X + (big ? BIG_SHIFT : 0), 0, SHORES[area].width - LOGICAL_W);
   return Math.floor(x / 2) * 2;
 }
 

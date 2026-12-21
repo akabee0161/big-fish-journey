@@ -88,7 +88,7 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
       const fled = state.result === 'snapped';
       const base = fishPos(fish.area, spot, state.depth, half);
       // 画面は揺れに付いて行かない。切れたら depth が変わらないので止まる
-      const camX = introCamera(intro, cameraX(fish.area, base.x));
+      const camX = introCamera(intro, cameraX(fish.area, base.x, fish.big));
       drawReelBg(p, fish.area, spot, camX, time);
 
       // 魚: 釣れるまで黒い影。暴れている間は左右に大きく揺らし、底にめり込まないようにする

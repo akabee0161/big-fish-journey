@@ -16,6 +16,10 @@ const FAR_SPEED = 0.2;
 /** 2px の格子にそろえる */
 const even = (v: number) => Math.round(v / 2) * 2;
 const wrap = (v: number, n: number) => ((v % n) + n) % n;
+/** 場所で決まる、ばらけた数（毎回同じ絵になる） */
+const scatter = (a: number, b: number) => (Math.imul(a * 73 + b * 151 + 11, 2654435761) >>> 16) & 0xff;
+/** 底の表面から、暗くし始めるまで */
+const STRATUM = 56;
 
 function drawFar(p: CanvasRenderingContext2D, area: AreaId, camX: number): void {
   const img = reelSprite(FAR[area]);
@@ -70,11 +74,18 @@ function drawFloor(p: CanvasRenderingContext2D, area: AreaId, spot: SpotKind, ca
     p.fillRect(sx, fy, 2, LOGICAL_H - fy);
     if (body) {
       const h = body.height * 2;
+      const cell = Math.floor((camX + sx) / (body.width * 2));
       for (let y = Math.floor(fy / h) * h; y < LOGICAL_H; y += h) {
+        // 模様は場所で決まる一部の升にだけ貼る。全部に貼ると格子に並んで見える
+        if (scatter(cell, y / h) % 5 > 1) continue;
         const from = Math.max(y, fy);
         p.drawImage(body, u, (from - y) / 2, 1, (y + h - from) / 2, sx, from, 2, y + h - from);
       }
     }
+    // 底の深い所は一段暗くする（地面の線に沿わせて、厚みを出す）
+    const deep = fy + STRATUM + (scatter(Math.floor((camX + sx) / 6), 0) % 3) * 2;
+    p.fillStyle = 'rgba(0, 0, 0, 0.12)';
+    p.fillRect(sx, deep, 2, Math.max(0, LOGICAL_H - deep));
     const dry = fy < surfaceY;
     const cap = dry ? land : top;
     if (!cap) {
@@ -112,7 +123,11 @@ function drawPart(
   const slice = (row: number, rows: number, dx: number) =>
     p.drawImage(img, frame * w, row, w, rows, left + dx, top + row * 2, w * 2, rows * 2);
   if (!part.sway) {
-    slice(0, h, 0);
+    // 水面の草の茎は、底より下を描かない
+    const rows = placed.at === 'surface' && part.kind === 'plant'
+      ? Math.min(h, Math.floor((even(floorY(area, spot, placed.x)) + 2 - top) / 2))
+      : h;
+    slice(0, rows, 0);
     return;
   }
   // 根元を止めて上半分を 1 画素ゆらす。流れの中では岸の側へなびく

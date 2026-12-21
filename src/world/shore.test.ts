@@ -115,6 +115,15 @@ test('画面は世界の外に出ない・2 の倍数・魚は画面の中', () 
   }
 });
 
+test('大物は尾が切れないように、画面の少し左に置く', () => {
+  for (const area of AREA_ORDER) {
+    const { x } = fishPos(area, 'shore', 1, BIG_HALF);
+    // 仮の絵の大物は、中心から尾の先まで 88px
+    expect(x - cameraX(area, x, true) + 88, area).toBeLessThanOrEqual(270);
+    expect(cameraX(area, CATCH_X, true)).toBe(0);
+  }
+});
+
 test('使わない位置の種類は岸と同じ', () => {
   expect(waterDepth('pond', 'current', 700)).toBe(waterDepth('pond', 'shore', 700));
 });

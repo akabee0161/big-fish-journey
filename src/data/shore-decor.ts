@@ -156,7 +156,7 @@ export function decorFor(area: AreaId, spot: SpotKind): Placed[] {
 
 /** 底の表面・中身・岸の上の PNG と、読めないときの色 */
 export const MATERIALS: Record<AreaId, { top: string; body: string; land: string; color: string; landColor: string }> = {
-  pond: { top: 'mud_top', body: 'mud_body', land: 'grass_land', color: '#5a4a32', landColor: '#4f8c36' },
+  pond: { top: 'mud_top', body: 'mud_body', land: 'grass_land', color: '#7e7060', landColor: '#4f8c36' },
   brook: { top: 'pebble_top', body: 'pebble_body', land: 'gravel_land', color: '#7d7360', landColor: '#9fa8b4' },
   stream: { top: 'crag_top', body: 'crag_body', land: 'crag_land', color: '#6b6f78', landColor: '#8a8f98' },
   beach: { top: 'sand_top', body: 'sand_body', land: 'sand_land', color: '#d8c48c', landColor: '#e8d9a0' },
