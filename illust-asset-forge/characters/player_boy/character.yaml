@@ -1,0 +1,8 @@
+name: 主人公（男の子）
+subject: [1boy, solo, male child]
+appearance: [short hair, black hair, black eyes]
+outfit: [straw hat, long sleeves, shirt, long pants, backpack]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]

@@ -1,9 +1,12 @@
 // 仮の絵。魚・タイル・主人公・人を ID で描き分ける唯一の場所。
 // 本番の絵に差し替えるときは、この関数の中身だけを替える。座標は論理 px。
 import type { AreaId, Fish } from '../core/types';
+import type { Look } from '../save/save';
 import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
+import { FOOT_X, FOOT_Y, FRAME, playerFrame, reelHandLevel, type Pose } from './player-frame';
+import { playerReel, playerSheet } from './player-sprites';
 import { cellLayers, type Quarter } from './tile-art';
 import { tileSprite } from './tile-sprites';
 import { TILE } from './viewport';
@@ -141,12 +144,46 @@ export function drawMapCell(
   ctx.imageSmoothingEnabled = smoothing;
 }
 
-/** 主人公。x, y は足もとの中心 */
+/**
+ * 主人公。x, y は足もとの中心。t は秒、castMs は投げ始めからの時間。
+ * 本番の絵（assets/player のシート）があれば等倍で描く。無ければ仮の絵（女の子は服の色だけ変える）。look が null なら男の子
+ */
 export function drawPlayer(
-  ctx: CanvasRenderingContext2D, x: number, y: number, dir: Dir, pose: 'stand' | 'walk' | 'cast', t = 0,
+  ctx: CanvasRenderingContext2D, look: Look | null, x: number, y: number, dir: Dir, pose: Pose, t = 0, castMs = 0,
+): void {
+  const sheet = playerSheet(look ?? 'boy');
+  if (sheet) {
+    const { row, col } = playerFrame(pose, dir, t * 1000, castMs);
+    const smoothing = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(sheet, col * FRAME, row * FRAME, FRAME, FRAME, Math.round(x - FOOT_X), Math.round(y - FOOT_Y), FRAME, FRAME);
+    ctx.imageSmoothingEnabled = smoothing;
+    return;
+  }
+  drawPlaceholderPlayer(ctx, look, x, y, dir, pose, t);
+}
+
+/** 釣る画面の主人公（竿を持った 1 コマ）。x, foot は足もとの中心、scale は整数倍、tension は糸の張り（前の手が竿のしなりに沿って下がる） */
+export function drawPlayerReel(
+  ctx: CanvasRenderingContext2D, look: Look | null, x: number, foot: number, scale: number, tension = 0,
+): void {
+  const img = playerReel(look ?? 'boy', reelHandLevel(tension));
+  if (img) {
+    const smoothing = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, Math.round(x - FOOT_X * scale), Math.round(foot - FOOT_Y * scale), FRAME * scale, FRAME * scale);
+    ctx.imageSmoothingEnabled = smoothing;
+    return;
+  }
+  drawPlaceholderPlayer(ctx, look, x, foot, 'right', 'stand', 0);
+}
+
+/** 仮の絵の主人公（PNG が無いとき） */
+function drawPlaceholderPlayer(
+  ctx: CanvasRenderingContext2D, look: Look | null, x: number, y: number, dir: Dir, pose: Pose, t: number,
 ): void {
   const bob = pose === 'walk' ? Math.round(Math.sin(t * 14)) : 0;
-  ctx.fillStyle = '#2c3a6b';
+  ctx.fillStyle = look === 'girl' ? '#b8434f' : '#2c3a6b';
   ctx.fillRect(x - 4, y - 10 + bob, 8, 8); // からだ
   ctx.fillStyle = '#f2c9a0';
   ctx.fillRect(x - 3, y - 16 + bob, 6, 6); // あたま

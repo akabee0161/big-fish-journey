@@ -5,16 +5,20 @@ import { fishById } from '../data/fish';
 export const SAVE_KEY = 'big-fish-journey:save:v1';
 
 /** 開いた場所は保存しない（釣った大物から毎回出す） */
+export type Look = 'boy' | 'girl';
+
 export type SaveData = {
   version: 2;
   caught: Record<string, number>;
   requestsDone: AreaId[];
   player: Vec2 | null;
   clearSeen: boolean;
+  /** 選んだ主人公。まだ選んでいない・古いセーブは null（描くときは男の子） */
+  look: Look | null;
 };
 
 export function emptySave(): SaveData {
-  return { version: 2, caught: {}, requestsDone: [], player: null, clearSeen: false };
+  return { version: 2, caught: {}, requestsDone: [], player: null, clearSeen: false, look: null };
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
@@ -66,6 +70,7 @@ export function parseSave(raw: string | null): SaveData {
     out.player = { x: v.player.x, y: v.player.y };
   }
   if (typeof v.clearSeen === 'boolean') out.clearSeen = v.clearSeen;
+  if (v.look === 'boy' || v.look === 'girl') out.look = v.look;
   return out;
 }
 
@@ -93,10 +98,26 @@ export function loadSave(storage: Pick<Storage, 'getItem'>): SaveData {
   }
 }
 
-export function writeSave(storage: Pick<Storage, 'setItem'>, data: SaveData): void {
+/** 書き込む。書けたら true。保存できなくても遊びは続ける（false を返すだけ） */
+export function writeSave(storage: Pick<Storage, 'setItem'>, data: SaveData): boolean {
   try {
     storage.setItem(SAVE_KEY, JSON.stringify(data));
+    return true;
   } catch {
-    // 保存できなくても遊びは続ける
+    return false;
+  }
+}
+
+/**
+ * いま保存されている最新のセーブ（別のタブで進んだ分を上書きしないために、書き足す前に読み直す）。
+ * 読めない・何も保存されていない・直前の書き込みが失敗していた（保存より memory の方が新しい）ときは、空のセーブにせず memory を返す
+ */
+export function latestSave(storage: Pick<Storage, 'getItem'>, memory: SaveData, lastWriteFailed: boolean): SaveData {
+  if (lastWriteFailed) return memory;
+  try {
+    const raw = storage.getItem(SAVE_KEY);
+    return raw === null ? memory : parseSave(raw);
+  } catch {
+    return memory;
   }
 }

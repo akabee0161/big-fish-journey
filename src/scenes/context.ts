@@ -2,7 +2,7 @@ import type { Rng } from '../core/rng';
 import type { SaveData } from '../save/save';
 import type { WorldMap } from '../world/map';
 
-export type SceneName = 'walk' | 'reel' | 'caught' | 'zukan' | 'clear' | 'title';
+export type SceneName = 'walk' | 'reel' | 'caught' | 'zukan' | 'clear' | 'title' | 'choose';
 
 /** main.ts が持ち、各場面へ渡す */
 export type GameContext = {
@@ -11,6 +11,8 @@ export type GameContext = {
   save: SaveData;
   /** セーブを置き換えて、localStorage に書く */
   persist(save: SaveData): void;
+  /** いま保存されている最新のセーブを読み直す（別のタブで進んだ分を上書きしないため。保存できない環境ではメモリの中の最新） */
+  latestSave(): SaveData;
   go(to: SceneName, arg?: unknown): void;
   rng: Rng;
 };

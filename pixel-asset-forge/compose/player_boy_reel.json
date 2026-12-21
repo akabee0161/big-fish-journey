@@ -1,0 +1,86 @@
+{
+  "unit": "player_boy_reel",
+  "frames": {
+    "reel_hold": {
+      "body": "assets/part/body/player_boy/core_right_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/cloth/backpack/player_boy/pack_player_boy_right_base.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/hair/player_boy/hair_player_boy_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/straw_hat/hat_player_boy_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/player/free_hand_right_reel_hold.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/fist/player/rod_hand_right_reel_hold.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "reel_mid": {
+      "body": "assets/part/body/player_boy/core_right_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/cloth/backpack/player_boy/pack_player_boy_right_base.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/hair/player_boy/hair_player_boy_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/straw_hat/hat_player_boy_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/player/free_hand_right_reel_hold.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/fist/player/rod_hand_right_reel_mid.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "reel_high": {
+      "body": "assets/part/body/player_boy/core_right_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/cloth/backpack/player_boy/pack_player_boy_right_base.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/hair/player_boy/hair_player_boy_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/straw_hat/hat_player_boy_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/player/free_hand_right_reel_hold.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/fist/player/rod_hand_right_reel_high.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    }
+  }
+}

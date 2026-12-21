@@ -3,7 +3,8 @@ import { isThrashing, startReel, stepReel } from '../game/reel';
 import type { ReelState } from '../game/reel';
 import { playSfx } from '../audio/sfx';
 import { fishScale } from '../render/fish-sprites';
-import { drawFish, drawPlayer, drawReelBackground, fishHeadX } from '../render/placeholder';
+import { reelRodBase } from '../render/player-frame';
+import { drawFish, drawPlayerReel, drawReelBackground, fishHeadX } from '../render/placeholder';
 import { LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
@@ -82,15 +83,15 @@ export function createReelScene(ctx: GameContext, fish: Fish): Scene {
 
       // 釣り人と竿: 張るほど竿がしなる
       const bend = state.tension * 26;
-      drawPlayer(p, 42, SURFACE_Y, 'right', 'stand', 0);
-      const baseX = 48;
-      const baseY = SURFACE_Y - 26;
+      const { x: baseX, y: baseY } = reelRodBase(42, SURFACE_Y, 2);
       const tipX = 125;
       const tipY = SURFACE_Y - 85 + bend;
       const midX = (baseX + tipX) / 2;
       const midY = (baseY + tipY) / 2 - 10 + bend * 0.4;
+      // 竿を先に描き、拳をその上に重ねる（握っているので、拳が竿の後ろに見えない）
       plot(p, baseX, baseY, midX, midY, '#7d5530', 2);
       plot(p, midX, midY, tipX, tipY, '#7d5530', 2);
+      drawPlayerReel(p, ctx.save.look, 42, SURFACE_Y, 2, state.tension);
 
       // 糸: 白 → 黄 → 赤。赤のときは震わせる
       if (!fled) {

@@ -16,3 +16,7 @@ reviews:
     # 作成時点の作業ログ（後から更新しない）
     - "!pixel-asset-forge/docs/**"
     - "!docs/superpowers/**"
+    # illust-asset-forge/ は別リポジトリの写し。見本のイラスト・作業ログ・生成の道具のコードはレビューしない（主人公の絵の PR で 100 ファイルの上限を超えた）
+    - "!illust-asset-forge/characters/**"
+    - "!illust-asset-forge/docs/**"
+    - "!illust-asset-forge/src/**"

@@ -4,15 +4,17 @@ import worldJson from './data/world.json';
 import type { GameContext } from './scenes/context';
 import { unlockAudio } from './audio/sfx';
 import { loadFishSprites } from './render/fish-sprites';
+import { loadPlayerSprites } from './render/player-sprites';
 import { loadTileSprites } from './render/tile-sprites';
 import type { Fish } from './core/types';
 import { createCaughtScene } from './scenes/caught';
 import { createClearScene } from './scenes/clear';
+import { createChooseScene } from './scenes/choose';
 import { createReelScene } from './scenes/reel';
 import { createZukanScene } from './scenes/zukan';
 import { createTitleScene } from './scenes/title';
 import { createWalkScene } from './scenes/walk';
-import { loadSave, safeStorage, writeSave } from './save/save';
+import { latestSave, loadSave, safeStorage, writeSave } from './save/save';
 import { loadWorld } from './world/map';
 
 /** 1 フレームの最大の時間（秒）。別のアプリから戻ったときに一気に進まないため */
@@ -66,13 +68,17 @@ canvas.addEventListener('pointerleave', forward('up'));
 
 const storage = safeStorage(() => localStorage);
 
+/** 直前の書き込みが失敗したか（失敗したら、保存より memory の方が新しい） */
+let lastWriteFailed = false;
+
 const ctx: GameContext = {
   map: loadWorld(worldJson),
   save: loadSave(storage),
   persist(save) {
     ctx.save = save;
-    writeSave(storage, save);
+    lastWriteFailed = !writeSave(storage, save);
   },
+  latestSave: () => latestSave(storage, ctx.save, lastWriteFailed),
   go(to, arg) {
     switch (to) {
       case 'reel':
@@ -89,6 +95,9 @@ const ctx: GameContext = {
         setScene(createCaughtScene(ctx, a.fish, a.firstTime));
         return;
       }
+      case 'choose':
+        setScene(createChooseScene(ctx));
+        return;
       case 'title':
         setScene(createTitleScene(ctx));
         return;
@@ -103,8 +112,8 @@ const ctx: GameContext = {
   },
   rng: Math.random,
 };
-// 魚とタイルの絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
-void Promise.all([loadFishSprites(), loadTileSprites()]).then(() => ctx.go('title'));
+// 魚・タイル・主人公の絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
+void Promise.all([loadFishSprites(), loadTileSprites(), loadPlayerSprites()]).then(() => ctx.go('title'));
 
 let last = performance.now();
 function frame(now: number): void {

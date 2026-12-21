@@ -1,0 +1,62 @@
+{
+  "face.png": {
+    "adopted_from_sha256": "2e3e00d3be9c18db6935117329e39dd1fee90aa3ddbf02e5787c19f82547fbbf",
+    "character": "player_girl",
+    "commit": "a6960f6+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1024,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, full body, cowboy shot, from behind, profile, head out of frame, cropped head, nsfw",
+    "num_inference_steps": 28,
+    "overrides": {
+      "extra_negative": [
+        "nsfw"
+      ]
+    },
+    "prompt": "1girl, solo, female child, medium hair, black hair, black eyes, straw hat, long sleeves, shirt, miniskirt, bike shorts under skirt, upper body, looking to the side, simple background, white background, smile, closed mouth, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261220_053739",
+    "sampler": "Euler a",
+    "seed": 1796239217,
+    "style": "thick-line-flat",
+    "template": "face",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 1024
+  },
+  "fullbody.png": {
+    "character": "player_girl",
+    "commit": "a6960f6+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1216,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, close-up, portrait, cropped legs, out of frame, nsfw",
+    "num_inference_steps": 28,
+    "overrides": {
+      "extra": [
+        "(knee-length leggings:1.3)",
+        "black leggings under skirt",
+        "bare knees"
+      ],
+      "extra_negative": [
+        "nsfw"
+      ]
+    },
+    "prompt": "1girl, solo, female child, medium hair, black hair, black eyes, straw hat, long sleeves, shirt, miniskirt, backpack, full body, standing, front view, looking at viewer, simple background, white background, smile, closed mouth, (knee-length leggings:1.3), black leggings under skirt, bare knees, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261220_064123",
+    "sampler": "Euler a",
+    "seed": 3597274205,
+    "style": "thick-line-flat",
+    "template": "fullbody",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 832
+  }
+}
