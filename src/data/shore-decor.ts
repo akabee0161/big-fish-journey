@@ -126,10 +126,10 @@ const AROUND_START: Record<AreaId, { shore: Placed[] } & Partial<Record<SpotKind
     current: [...floor('river_weed', 606, 668, 746, 810), ...floor('round_rock_c', 704)],
   },
   stream: {
-    shore: [...floor('crag_b', 500), ...surface('waterfall', 632)],
-    deep: [...floor('crag_c', 520), ...surface('waterfall', 632)],
-    current: [...floor('crag_b', 486), ...surface('waterfall', 632), ...floor('crag_c', 678)],
-    rock: [...floor('crag_a', 468, 612), ...floor('crag_b', 516, 670), ...floor('crag_c', 560), ...surface('waterfall', 632)],
+    shore: [...floor('crag_b', 500), ...surface('waterfall', 604)],
+    deep: [...floor('crag_c', 520), ...surface('waterfall', 604)],
+    current: [...floor('crag_b', 486), ...surface('waterfall', 604), ...floor('crag_c', 678)],
+    rock: [...floor('crag_a', 468, 612), ...floor('crag_b', 516, 670), ...floor('crag_c', 560), ...surface('waterfall', 604)],
   },
   beach: {
     shore: [...floor('shell_a', 930), ...floor('shell_b', 1060)],
