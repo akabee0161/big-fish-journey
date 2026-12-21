@@ -21,6 +21,9 @@ const scatter = (a: number, b: number) => (Math.imul(a * 73 + b * 151 + 11, 2654
 /** 底の表面から、暗くし始めるまで */
 const STRATUM = 56;
 
+/** 世界の x の位置の、底の画面の y */
+type FloorAt = (x: number) => number;
+
 function drawFar(p: CanvasRenderingContext2D, area: AreaId, camX: number): void {
   const img = reelSprite(FAR[area]);
   if (!img) return;
@@ -45,13 +48,13 @@ function drawWater(p: CanvasRenderingContext2D, area: AreaId): void {
 }
 
 /** 流れの筋（すなはま は底の近くの砂の舞い）。岸の側へ流れる */
-function drawFlow(p: CanvasRenderingContext2D, area: AreaId, spot: SpotKind, camX: number, t: number): void {
+function drawFlow(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, camX: number, t: number): void {
   const { surfaceY } = SHORES[area];
   const sand = area === 'beach';
   p.fillStyle = sand ? 'rgba(244, 234, 188, 0.8)' : 'rgba(255, 255, 255, 0.3)';
   for (let i = 0; i < 14; i++) {
     const x = even(wrap(i * 97 - t * 60 - camX, 424)) - 40;
-    const floor = floorY(area, spot, camX + x);
+    const floor = floorAt(camX + x);
     const y = sand ? even(floor - 4 - ((i * 7) % 18)) : surfaceY + 14 + even((i * 37) % 110);
     if (floor <= y || y <= surfaceY) continue;
     if (sand) p.fillRect(x, y, 4, 2);
@@ -60,13 +63,13 @@ function drawFlow(p: CanvasRenderingContext2D, area: AreaId, spot: SpotKind, cam
 }
 
 /** 底と岸: 2px の列ごとに、中身を積み、地面の線に表面を貼る。崖の面も表面の絵で覆う */
-function drawFloor(p: CanvasRenderingContext2D, area: AreaId, spot: SpotKind, camX: number): void {
+function drawFloor(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, camX: number): void {
   const { surfaceY } = SHORES[area];
   const material = MATERIALS[area];
   const body = reelSprite(material.body);
   const top = reelSprite(material.top);
   const land = reelSprite(material.land);
-  const heightAt = (sx: number) => even(floorY(area, spot, camX + sx));
+  const heightAt = (sx: number) => even(floorAt(camX + sx));
   for (let sx = 0; sx < LOGICAL_W; sx += 2) {
     const fy = heightAt(sx);
     const u = wrap((camX + sx) / 2, 16);
@@ -105,7 +108,7 @@ function drawFloor(p: CanvasRenderingContext2D, area: AreaId, spot: SpotKind, ca
 }
 
 function drawPart(
-  p: CanvasRenderingContext2D, area: AreaId, spot: SpotKind, placed: Placed, camX: number, t: number,
+  p: CanvasRenderingContext2D, area: AreaId, spot: SpotKind, floorAt: FloorAt, placed: Placed, camX: number, t: number,
 ): void {
   const part = PARTS[placed.part]!;
   const img = reelSprite(placed.part);
@@ -119,13 +122,13 @@ function drawPart(
   // 坂では低い方に根元を合わせて、浮かないようにする
   const top = placed.at === 'surface'
     ? SHORES[area].surfaceY - (part.lift ?? 0) * 2
-    : even(Math.max(...[-w / 2, 0, w / 2].map((d) => floorY(area, spot, placed.x + d)))) + 2 - h * 2;
+    : even(Math.max(...[-w / 2, 0, w / 2].map((d) => floorAt(placed.x + d)))) + 2 - h * 2;
   const slice = (row: number, rows: number, dx: number) =>
     p.drawImage(img, frame * w, row, w, rows, left + dx, top + row * 2, w * 2, rows * 2);
   if (!part.sway) {
     // 水面の草の茎は、底より下を描かない
     const rows = placed.at === 'surface' && part.kind === 'plant'
-      ? Math.min(h, Math.floor((even(floorY(area, spot, placed.x)) + 2 - top) / 2))
+      ? Math.min(h, Math.floor((even(floorAt(placed.x)) + 2 - top) / 2))
       : h;
     slice(0, rows, 0);
     return;
@@ -139,26 +142,27 @@ function drawPart(
   slice(q * 2, h - q * 2, 0);
 }
 
-/** camX は画面の左端の世界の x（2 の倍数） */
+/** camX は画面の左端の世界の x（2 の倍数）。shape は底の形の番号 */
 export function drawReelBg(
-  p: CanvasRenderingContext2D, area: AreaId, spot: SpotKind, camX: number, t: number,
+  p: CanvasRenderingContext2D, area: AreaId, spot: SpotKind, camX: number, t: number, shape = 0,
 ): void {
   const { surfaceY } = SHORES[area];
+  const floorAt: FloorAt = (x) => floorY(area, spot, x, shape);
   const smoothing = p.imageSmoothingEnabled;
   p.imageSmoothingEnabled = false;
   p.fillStyle = SKY;
   p.fillRect(0, 0, LOGICAL_W, surfaceY);
   drawFar(p, area, camX);
   drawWater(p, area);
-  if (usedSpot(area, spot) === 'current') drawFlow(p, area, spot, camX, t);
-  drawFloor(p, area, spot, camX);
-  for (const placed of decorFor(area, spot)) drawPart(p, area, spot, placed, camX, t);
+  if (usedSpot(area, spot) === 'current') drawFlow(p, area, floorAt, camX, t);
+  drawFloor(p, area, floorAt, camX);
+  for (const placed of decorFor(area, spot)) drawPart(p, area, spot, floorAt, placed, camX, t);
 
   // 水面のきらめき（水のある所だけ）
   p.fillStyle = 'rgba(255, 255, 255, 0.6)';
   for (let i = 0; i < 8; i++) {
     const x = even(wrap(i * 53 + t * 20 - camX, 424)) - 40;
-    if (floorY(area, spot, camX + x) > surfaceY + 8) p.fillRect(x, surfaceY + 2 + (i % 2) * 4, 12, 2);
+    if (floorAt(camX + x) > surfaceY + 8) p.fillRect(x, surfaceY + 2 + (i % 2) * 4, 12, 2);
   }
   p.imageSmoothingEnabled = smoothing;
 }

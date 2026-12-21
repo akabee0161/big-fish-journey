@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { AreaId, SpotKind } from '../core/types';
-import { CATCH_X, waterDepth } from '../world/shore';
+import { CATCH_X, shapeCount, waterDepth } from '../world/shore';
 import { AREA_ORDER } from './areas';
 import { FAR, MATERIALS, PARTS, decorFor, type PartKind } from './shore-decor';
 import { SHORES } from './shores';
@@ -25,12 +25,12 @@ test('置いた部品はどれも部品の表にあり、世界の中の 2 の�
 });
 
 test('草は決めた深さに生えている', () => {
-  for (const [area, spot] of ALL) {
+  for (const [area, spot] of ALL) for (let v = 0; v < shapeCount(area, spot); v++) {
     for (const d of decorFor(area, spot)) {
       const range = PARTS[d.part]!.depth;
       if (PARTS[d.part]!.kind !== 'plant') continue;
       expect(range, d.part).toBeDefined();
-      const depth = waterDepth(area, spot, d.x);
+      const depth = waterDepth(area, spot, d.x, v);
       expect(depth, `${area} ${spot} ${d.part} ${d.x}`).toBeGreaterThanOrEqual(range![0]);
       expect(depth, `${area} ${spot} ${d.part} ${d.x}`).toBeLessThanOrEqual(range![1]);
     }
@@ -38,9 +38,9 @@ test('草は決めた深さに生えている', () => {
 });
 
 test('陸の物は陸に、底と水面の物は水の中にある', () => {
-  for (const [area, spot] of ALL) {
+  for (const [area, spot] of ALL) for (let v = 0; v < shapeCount(area, spot); v++) {
     for (const d of decorFor(area, spot)) {
-      const depth = waterDepth(area, spot, d.x);
+      const depth = waterDepth(area, spot, d.x, v);
       if (d.at === 'land') expect(depth, `${area} ${d.part} ${d.x}`).toBeLessThan(0);
       else expect(depth, `${area} ${d.part} ${d.x}`).toBeGreaterThanOrEqual(0);
     }

@@ -22,6 +22,11 @@ const DEEP_DROP = 30;
 const DEEP_FLAT = 60;
 const DEEP_SLOPE = 180;
 
+/** 体の中心から頭の側へ、底の高まりを見る幅 */
+const HEAD_REACH = 44;
+/** 底の形を変えるのは、始まりからこの幅の内側 */
+const SHAPE_REACH = 140;
+
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 const USED = new Set(FISH.flatMap((f) => Object.keys(f.weights).map((spot) => `${f.area} ${spot}`)));
@@ -31,8 +36,32 @@ export function usedSpot(area: AreaId, spot: SpotKind): SpotKind {
   return USED.has(`${area} ${spot}`) ? spot : 'shore';
 }
 
+/** その場所と位置の種類で選べる底の形の数 */
+export function shapeCount(area: AreaId, spot: SpotKind): number {
+  return 1 + (SHORES[area].shapes?.[usedSpot(area, spot)]?.length ?? 0);
+}
+
+export function pickShape(area: AreaId, spot: SpotKind, rng: () => number): number {
+  return Math.floor(rng() * shapeCount(area, spot));
+}
+
+/** 折れ線の x の位置の値。両端の外は端の値 */
+function along(line: [number, number][], x: number): number {
+  let i = 1;
+  while (i < line.length - 1 && x > line[i]![0]) i++;
+  const [x0, y0] = line[i - 1]!;
+  const [x1, y1] = line[i]!;
+  return y0 + ((y1 - y0) * (clamp(x, x0, x1) - x0)) / (x1 - x0);
+}
+
+/** 底の形の違いで足す深さ。shape 0 は足さない */
+function shapeOffset(area: AreaId, spot: SpotKind, x: number, shape: number): number {
+  const line = SHORES[area].shapes?.[usedSpot(area, spot)]?.[shape - 1];
+  return line ? along(line, x - (CATCH_X + SHORES[area].distance)) : 0;
+}
+
 /** 水面から底までの深さ（負は陸） */
-export function waterDepth(area: AreaId, spot: SpotKind, x: number): number {
+export function waterDepth(area: AreaId, spot: SpotKind, x: number, shape = 0): number {
   const { floor, distance } = SHORES[area];
   let i = 1;
   while (i < floor.length - 1 && x > floor[i]![0]) i++;
@@ -43,21 +72,30 @@ export function waterDepth(area: AreaId, spot: SpotKind, x: number): number {
     const away = Math.abs(x - (CATCH_X + distance)) - DEEP_FLAT;
     depth += DEEP_DROP * clamp(1 - away / DEEP_SLOPE, 0, 1);
   }
-  return depth;
+  return depth + shapeOffset(area, spot, x, shape);
 }
 
 /** 底の画面の y */
-export function floorY(area: AreaId, spot: SpotKind, x: number): number {
-  return SHORES[area].surfaceY + waterDepth(area, spot, x);
+export function floorY(area: AreaId, spot: SpotKind, x: number, shape = 0): number {
+  return SHORES[area].surfaceY + waterDepth(area, spot, x, shape);
 }
 
 /** 魚の中心（世界の座標）。half は影の高さの半分 */
-export function fishPos(area: AreaId, spot: SpotKind, depth: number, half: number): Vec2 {
+export function fishPos(area: AreaId, spot: SpotKind, depth: number, half: number, shape = 0): Vec2 {
   const { surfaceY, distance, rise } = SHORES[area];
   const x = CATCH_X + distance * depth;
   const k = Math.min(1, depth / rise);
-  const y = surfaceY + 12 + k * (waterDepth(area, spot, x) - half - 14);
-  return { x, y: Math.min(y, floorY(area, spot, x) - half) };
+  const y = surfaceY + 12 + k * (waterDepth(area, spot, x, shape) - half - 14);
+  let low = floorY(area, spot, x, shape);
+  // 形を変えた底は、体の頭の側（糸が付く所まで）でいちばん高い所の上に乗せる。
+  // 形を変えた範囲より岸の側は、離れるほど効かなくする（魚の高さを飛ばさないため）
+  if (shape > 0) {
+    const from = CATCH_X + distance - SHAPE_REACH;
+    for (let dx = 2; dx <= HEAD_REACH; dx += 2) {
+      low = Math.min(low, floorY(area, spot, x - dx, shape) + Math.max(0, from - (x - dx)));
+    }
+  }
+  return { x, y: Math.min(y, low - half) };
 }
 
 /** 画面の左端の x。背景のドットがずれないように 2 の倍数にそろえる */
@@ -67,13 +105,13 @@ export function cameraX(area: AreaId, fishX: number, big = false): number {
 }
 
 /** 水ぎわから始まりまでの急さ（水の通り道は除く） */
-export function steepness(area: AreaId): number {
+export function steepness(area: AreaId, shape = 0): number {
   const { waterlineX, distance, channel } = SHORES[area];
   const end = CATCH_X + distance;
   let max = 0;
   for (let x = waterlineX; x <= end; x++) {
     if (channel && x >= channel[0] && x <= channel[1]) continue;
-    max = Math.max(max, waterDepth(area, 'shore', x));
+    max = Math.max(max, waterDepth(area, 'shore', x, shape));
   }
   return max / (end - waterlineX);
 }

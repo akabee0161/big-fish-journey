@@ -8,7 +8,7 @@ import { reelRodBase } from '../render/player-frame';
 import { drawFish, drawPlayerReel, fishHeadX } from '../render/placeholder';
 import { drawReelBg } from '../render/reel-bg';
 import { LOGICAL_W } from '../render/viewport';
-import { ANGLER_X, BIG_HALF, SMALL_HALF, cameraX, fishPos, floorY } from '../world/shore';
+import { ANGLER_X, BIG_HALF, SMALL_HALF, cameraX, fishPos, floorY, pickShape } from '../world/shore';
 import type { GameContext } from './context';
 import { INTRO_TIME, introCamera } from './reel-intro';
 import type { Scene } from './scene';
@@ -43,6 +43,8 @@ function plot(p: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y
 
 export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scene {
   let state: ReelState = startReel(fish.fight, ctx.rng);
+  // 底の形は投げるたびに選ぶ
+  const shape = pickShape(fish.area, spot, ctx.rng);
   const pressed = new Set<number>();
   let time = 0;
   let intro = 0;
@@ -86,22 +88,22 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
 
     draw(p, ui) {
       const fled = state.result === 'snapped';
-      const base = fishPos(fish.area, spot, state.depth, half);
+      const base = fishPos(fish.area, spot, state.depth, half, shape);
       // 画面は揺れに付いて行かない。切れたら depth が変わらないので止まる
       const camX = introCamera(intro, cameraX(fish.area, base.x, fish.big));
-      drawReelBg(p, fish.area, spot, camX, time);
+      drawReelBg(p, fish.area, spot, camX, time, shape);
 
       // 魚: 釣れるまで黒い影。暴れている間は左右に大きく揺らし、底にめり込まないようにする
       const thrash = isThrashing(state);
       const sway = thrash ? Math.sin(time * 40) * 14 : Math.sin(time * 2) * 5;
       const fishX = base.x + sway + (fled ? snapTimer * FLEE_SPEED : 0);
-      const fishY = Math.min(base.y, floorY(fish.area, spot, fishX) - half);
+      const fishY = Math.min(base.y, floorY(fish.area, spot, fishX, shape) - half);
       const scale = fishScale('reel', fish);
       drawFish(p, fish, Math.round(fishX - camX), Math.round(fishY), scale, true, time * 1000);
 
       // 釣り人と竿: 張るほど竿がしなる
       const anglerX = ANGLER_X - camX;
-      const foot = Math.round(floorY(fish.area, spot, ANGLER_X));
+      const foot = Math.round(floorY(fish.area, spot, ANGLER_X, shape));
       const bend = state.tension * 26;
       const { x: baseX, y: baseY } = reelRodBase(anglerX, foot, 2);
       const tipX = TIP_X - camX;
