@@ -1,0 +1,155 @@
+import { describe, expect, test } from 'vitest';
+import type { AreaId, SpotKind } from '../core/types';
+import { AREA_ORDER } from '../data/areas';
+import { FISH } from '../data/fish';
+import { SHORES } from '../data/shores';
+import { BIG_HALF, CATCH_X, cameraX, fishPos, floorY, steepness, waterDepth } from './shore';
+
+type Combo = [AreaId, SpotKind];
+
+/** 魚の表の位置の種類（18 通り） */
+const AREA_SPOTS: Combo[] = AREA_ORDER.flatMap((area) =>
+  [...new Set(FISH.filter((f) => f.area === area).flatMap((f) => Object.keys(f.weights) as SpotKind[]))]
+    .map((spot): Combo => [area, spot]));
+/** マップの水には岸もあるので、表に岸の無い場所の岸も確かめる */
+const ALL: Combo[] = [
+  ...AREA_SPOTS,
+  ...AREA_ORDER.filter((a) => !AREA_SPOTS.some(([x, s]) => x === a && s === 'shore')).map((a): Combo => [a, 'shore']),
+];
+const DEPTHS = Array.from({ length: 251 }, (_, i) => i * 0.005);
+const startX = (area: AreaId) => CATCH_X + SHORES[area].distance;
+
+/** 水ぎわから始まりまでの、1px ごとの深さの増え方の最大 */
+function maxRise(area: AreaId, spot: SpotKind, from: number, to: number): number {
+  let max = 0;
+  for (let x = from; x < to; x++) max = Math.max(max, waterDepth(area, spot, x + 1) - waterDepth(area, spot, x));
+  return max;
+}
+
+test('魚の表の位置の種類は 18 通り', () => {
+  expect(AREA_SPOTS).toHaveLength(18);
+});
+
+test('急な順は いそ > けいりゅう > ぬま > かわ > すなはま > ひがた', () => {
+  const s = (['rocky', 'stream', 'pond', 'brook', 'beach', 'tideflat'] as const).map(steepness);
+  for (let i = 1; i < s.length; i++) expect(s[i - 1]!).toBeGreaterThan(s[i]!);
+});
+
+test('ぬま・かわ・すなはま・ひがた に崖が無い', () => {
+  for (const [area, spot] of ALL) {
+    if (area === 'rocky' || area === 'stream') continue;
+    expect(maxRise(area, spot, SHORES[area].waterlineX, startX(area)), `${area} ${spot}`).toBeLessThan(1);
+  }
+});
+
+test('いそ・けいりゅう の足もとは崖', () => {
+  for (const [area, spot] of ALL) {
+    if (area !== 'rocky' && area !== 'stream') continue;
+    const w = SHORES[area].waterlineX;
+    expect(maxRise(area, spot, w, w + 40), `${area} ${spot}`).toBeGreaterThanOrEqual(2);
+  }
+});
+
+test('魚は底にめり込まない（大物の高さ）', () => {
+  for (const [area, spot] of ALL) {
+    for (const d of DEPTHS) {
+      const p = fishPos(area, spot, d, BIG_HALF);
+      expect(p.y + BIG_HALF, `${area} ${spot} ${d}`).toBeLessThanOrEqual(floorY(area, spot, p.x));
+    }
+  }
+});
+
+test('釣れる手前のほかは水面の下', () => {
+  for (const [area, spot] of ALL) {
+    for (const d of DEPTHS) {
+      const top = fishPos(area, spot, d, BIG_HALF).y - BIG_HALF;
+      const limit = SHORES[area].surfaceY - (d > 0.36 ? 0 : 12);
+      expect(top, `${area} ${spot} ${d}`).toBeGreaterThanOrEqual(limit);
+    }
+  }
+});
+
+test('糸が底の下を通らない', () => {
+  const under: string[] = [];
+  for (const [area, spot] of ALL) {
+    for (const d of DEPTHS) {
+      const p = fishPos(area, spot, d, BIG_HALF);
+      const tip = { x: 125, y: SHORES[area].surfaceY - 85 };
+      const head = { x: p.x - 40, y: p.y };
+      for (let x = 126; x <= head.x; x += 4) {
+        const y = tip.y + ((head.y - tip.y) * (x - tip.x)) / (head.x - tip.x);
+        if (y > floorY(area, spot, x)) under.push(`${area} ${spot} ${d} x=${x}`);
+      }
+    }
+  }
+  expect(under).toEqual([]);
+});
+
+test('depth が増えると x も増え、少しの変化で飛ばない（1.25 まで）', () => {
+  for (const [area, spot] of ALL) {
+    for (let i = 1; i < DEPTHS.length; i++) {
+      const a = fishPos(area, spot, DEPTHS[i - 1]!, BIG_HALF);
+      const b = fishPos(area, spot, DEPTHS[i]!, BIG_HALF);
+      expect(b.x).toBeGreaterThan(a.x);
+      expect(b.x - a.x).toBeLessThan(8);
+      expect(Math.abs(b.y - a.y), `${area} ${spot} ${DEPTHS[i]}`).toBeLessThan(8);
+    }
+  }
+});
+
+test('釣れるとき画面は左端', () => {
+  for (const area of AREA_ORDER) expect(cameraX(area, CATCH_X)).toBe(0);
+});
+
+test('画面は世界の外に出ない・2 の倍数・魚は画面の中', () => {
+  for (const [area, spot] of ALL) {
+    for (const d of DEPTHS) {
+      const { x } = fishPos(area, spot, d, BIG_HALF);
+      const cam = cameraX(area, x);
+      expect(cam).toBeGreaterThanOrEqual(0);
+      expect(cam).toBeLessThanOrEqual(SHORES[area].width - 270);
+      expect(cam % 2).toBe(0);
+      expect(x - cam, `${area} ${d}`).toBeGreaterThanOrEqual(170);
+      expect(x - cam, `${area} ${d}`).toBeLessThanOrEqual(227);
+    }
+  }
+});
+
+test('使わない位置の種類は岸と同じ', () => {
+  expect(waterDepth('pond', 'current', 700)).toBe(waterDepth('pond', 'shore', 700));
+});
+
+test('深い位置は、始まりのまわりの底が下がる', () => {
+  const x = startX('pond');
+  expect(waterDepth('pond', 'deep', x)).toBe(waterDepth('pond', 'shore', x) + 30);
+  expect(waterDepth('pond', 'deep', x + 60)).toBe(waterDepth('pond', 'shore', x + 60) + 30);
+  expect(waterDepth('pond', 'deep', x - 240)).toBe(waterDepth('pond', 'shore', x - 240));
+});
+
+describe('色', () => {
+  const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  function lab(hex: string): [number, number, number] {
+    const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255)) as [number, number, number];
+    const x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047);
+    const y = f(0.2126 * r + 0.7152 * g + 0.0722 * b);
+    const z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  }
+  const de = (a: string, b: string) => {
+    const p = lab(a);
+    const q = lab(b);
+    return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+  };
+
+  test('魚の影と水の明るさの差、糸の 3 色と水の色の違い', () => {
+    for (const area of AREA_ORDER) {
+      for (const water of SHORES[area].water) {
+        expect(lab(water)[0], `${area} ${water}`).toBeGreaterThanOrEqual(lab('#10202c')[0] + 22);
+        for (const line of ['#ffffff', '#ffe14a', '#ff3b30']) {
+          expect(de(line, water), `${area} ${water} ${line}`).toBeGreaterThanOrEqual(25);
+        }
+      }
+    }
+  });
+});
