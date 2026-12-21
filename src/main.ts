@@ -5,6 +5,7 @@ import type { GameContext } from './scenes/context';
 import { unlockAudio } from './audio/sfx';
 import { loadFishSprites } from './render/fish-sprites';
 import { loadPlayerSprites } from './render/player-sprites';
+import { loadReelSprites } from './render/reel-sprites';
 import { loadTileSprites } from './render/tile-sprites';
 import type { Fish } from './core/types';
 import { createCaughtScene } from './scenes/caught';
@@ -112,8 +113,8 @@ const ctx: GameContext = {
   },
   rng: Math.random,
 };
-// 魚・タイル・主人公の絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
-void Promise.all([loadFishSprites(), loadTileSprites(), loadPlayerSprites()]).then(() => ctx.go('title'));
+// 魚・タイル・主人公・背景の絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
+void Promise.all([loadFishSprites(), loadTileSprites(), loadPlayerSprites(), loadReelSprites()]).then(() => ctx.go('title'));
 
 let last = performance.now();
 function frame(now: number): void {

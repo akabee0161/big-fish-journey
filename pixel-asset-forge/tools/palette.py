@@ -16,7 +16,7 @@ from pathlib import Path
 from gridfile import HEX_RE, REPO_ROOT, GridError, hex_to_rgb
 
 PALETTE_DIR = REPO_ROOT / "palette"
-TYPES = ("common", "unit", "tile", "face", "item", "fish")
+TYPES = ("common", "unit", "tile", "face", "item", "fish", "scene")
 
 
 @dataclass(frozen=True)

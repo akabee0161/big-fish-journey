@@ -1,0 +1,170 @@
+// 釣る画面に置く部品。名前は assets/reel の PNG の名前と同じ（絵は pixel-asset-forge の scene 型）。
+// x は世界の座標（2 の倍数）。毎回同じ絵になるように、並びは決めて書く。物は魚より奥に描く。
+import type { AreaId, SpotKind } from '../core/types';
+import { usedSpot } from '../world/shore';
+
+export type PartKind = 'plant' | 'rock' | 'small' | 'land' | 'fall';
+
+export type Part = {
+  kind: PartKind;
+  /** 根元を止めて、上をゆらす */
+  sway?: boolean;
+  /** 生えてよい水の深さ */
+  depth?: [min: number, max: number];
+  /** 横に並べたコマの数（波と滝） */
+  frames?: number;
+  /** 水面に置く部品の、水面より上に出る高さ（絵の画素） */
+  lift?: number;
+};
+
+export const PARTS: Record<string, Part> = {
+  // ぬま
+  grass_tuft: { kind: 'land' },
+  reed: { kind: 'plant', sway: true, depth: [0, 45] },
+  floating_leaf: { kind: 'plant', depth: [45, 92], lift: 3 },
+  pond_weed: { kind: 'plant', sway: true, depth: [92, 220] },
+  hornwort: { kind: 'plant', sway: true, depth: [92, 220] },
+  sunk_branch: { kind: 'small' },
+  pebble: { kind: 'small' },
+  // かわ
+  river_weed: { kind: 'plant', sway: true, depth: [40, 160] },
+  round_rock_a: { kind: 'rock' },
+  round_rock_b: { kind: 'rock' },
+  round_rock_c: { kind: 'rock' },
+  river_stone: { kind: 'land' },
+  // けいりゅう
+  big_boulder: { kind: 'land' },
+  crag_a: { kind: 'rock' },
+  crag_b: { kind: 'rock' },
+  crag_c: { kind: 'rock' },
+  waterfall: { kind: 'fall', frames: 2, lift: 44 },
+  // すなはま
+  beach_pine: { kind: 'land' },
+  shell_a: { kind: 'small' },
+  shell_b: { kind: 'small' },
+  beach_wave: { kind: 'small', frames: 2, lift: 4 },
+  // ひがた
+  bank_reed: { kind: 'land', sway: true },
+  burrow: { kind: 'small' },
+  eelgrass: { kind: 'plant', sway: true, depth: [40, 100] },
+  // いそ
+  reef_crag: { kind: 'land' },
+  reef_a: { kind: 'rock' },
+  reef_b: { kind: 'rock' },
+  reef_c: { kind: 'rock' },
+  kelp: { kind: 'plant', sway: true, depth: [60, 310] },
+  sargassum: { kind: 'plant', sway: true, depth: [60, 310] },
+  rock_wave: { kind: 'small', frames: 2, lift: 12 },
+};
+
+export type Placed = { part: string; x: number; at: 'floor' | 'surface' | 'land' };
+
+const on = (at: Placed['at'], part: string, ...xs: number[]): Placed[] => xs.map((x) => ({ part, x, at }));
+const floor = (part: string, ...xs: number[]) => on('floor', part, ...xs);
+const surface = (part: string, ...xs: number[]) => on('surface', part, ...xs);
+const land = (part: string, ...xs: number[]) => on('land', part, ...xs);
+
+/** どの位置の種類でも同じ所（始まりのまわりの外） */
+const OUTSIDE: Record<AreaId, Placed[]> = {
+  pond: [
+    ...land('grass_tuft', 10, 40),
+    ...floor('reed', 96, 110, 142, 158),
+    ...surface('floating_leaf', 190, 228, 282),
+    ...floor('pond_weed', 334, 392, 418, 502, 866, 952),
+    ...floor('hornwort', 362, 468, 544, 908),
+    ...floor('sunk_branch', 452),
+    ...floor('pebble', 214, 522),
+  ],
+  brook: [
+    ...land('river_stone', 20, 58),
+    ...floor('round_rock_a', 130, 556),
+    ...floor('round_rock_b', 262, 906),
+    ...floor('round_rock_c', 372),
+    ...floor('river_weed', 236, 330, 440, 522, 870, 948),
+    ...floor('pebble', 158, 488),
+  ],
+  stream: [
+    ...land('big_boulder', 18),
+    ...floor('crag_a', 352, 812),
+    ...floor('crag_b', 152, 740),
+    ...floor('crag_c', 250, 414),
+  ],
+  beach: [
+    ...land('beach_pine', 12),
+    ...surface('beach_wave', 80),
+    ...floor('shell_a', 152, 322, 592, 1162),
+    ...floor('shell_b', 236, 452, 716, 1224),
+  ],
+  tideflat: [
+    ...land('bank_reed', 10, 34),
+    ...floor('reed', 82, 98, 134),
+    ...floor('burrow', 172, 218, 344, 418, 906),
+    ...floor('eelgrass', 522, 546, 872),
+    ...floor('pebble', 262),
+  ],
+  rocky: [
+    ...land('reef_crag', 20),
+    ...surface('rock_wave', 98),
+    ...floor('kelp', 102, 116, 178, 232, 470, 882, 962),
+    ...floor('sargassum', 302, 414),
+    ...floor('reef_a', 372, 924),
+    ...floor('reef_b', 528),
+    ...floor('reef_c', 200),
+  ],
+};
+
+/** 始まりのまわり（始まりの x ± 135）の、位置の種類ごとの並び */
+const AROUND_START: Record<AreaId, { shore: Placed[] } & Partial<Record<SpotKind, Placed[]>>> = {
+  pond: {
+    shore: [...floor('pond_weed', 610), ...floor('hornwort', 702), ...floor('pebble', 780)],
+    weed: [...floor('pond_weed', 592, 618, 660, 694, 752, 800), ...floor('hornwort', 640, 726, 776, 828)],
+    deep: [...floor('hornwort', 640), ...floor('sunk_branch', 752)],
+  },
+  brook: {
+    shore: [...floor('river_weed', 640), ...floor('round_rock_b', 762)],
+    weed: [...floor('river_weed', 590, 618, 652, 690, 736, 786, 822), ...floor('round_rock_b', 762)],
+    current: [...floor('river_weed', 606, 668, 746, 810), ...floor('round_rock_c', 704)],
+  },
+  stream: {
+    shore: [...floor('crag_b', 500), ...surface('waterfall', 632)],
+    deep: [...floor('crag_c', 520), ...surface('waterfall', 632)],
+    current: [...floor('crag_b', 486), ...surface('waterfall', 632), ...floor('crag_c', 678)],
+    rock: [...floor('crag_a', 468, 612), ...floor('crag_b', 516, 670), ...floor('crag_c', 560), ...surface('waterfall', 632)],
+  },
+  beach: {
+    shore: [...floor('shell_a', 930), ...floor('shell_b', 1060)],
+    deep: [...floor('shell_b', 1008)],
+    current: [...floor('shell_a', 900), ...floor('shell_b', 1048)],
+  },
+  tideflat: {
+    shore: [...floor('eelgrass', 600), ...floor('burrow', 722)],
+    weed: [...floor('eelgrass', 584, 612, 642, 678, 724, 772, 826)],
+    current: [...floor('eelgrass', 590, 636, 804), ...floor('burrow', 722)],
+  },
+  rocky: {
+    shore: [...floor('kelp', 640), ...floor('reef_b', 772)],
+    weed: [...floor('kelp', 588, 662, 750, 830), ...floor('sargassum', 620, 700, 792)],
+    deep: [...floor('reef_a', 772)],
+    rock: [...floor('reef_a', 590, 776), ...floor('reef_b', 650, 830), ...floor('reef_c', 712)],
+  },
+};
+
+export function decorFor(area: AreaId, spot: SpotKind): Placed[] {
+  const around = AROUND_START[area];
+  return [...OUTSIDE[area], ...(around[usedSpot(area, spot)] ?? around.shore)];
+}
+
+/** 底の表面・中身・岸の上の PNG と、読めないときの色 */
+export const MATERIALS: Record<AreaId, { top: string; body: string; land: string; color: string; landColor: string }> = {
+  pond: { top: 'mud_top', body: 'mud_body', land: 'grass_land', color: '#5a4a32', landColor: '#4f8c36' },
+  brook: { top: 'pebble_top', body: 'pebble_body', land: 'gravel_land', color: '#7d7360', landColor: '#9fa8b4' },
+  stream: { top: 'crag_top', body: 'crag_body', land: 'crag_land', color: '#6b6f78', landColor: '#8a8f98' },
+  beach: { top: 'sand_top', body: 'sand_body', land: 'sand_land', color: '#d8c48c', landColor: '#e8d9a0' },
+  tideflat: { top: 'flat_top', body: 'flat_body', land: 'flat_land', color: '#7a6a4a', landColor: '#8a7a5a' },
+  rocky: { top: 'reef_top', body: 'reef_body', land: 'reef_land', color: '#4a4f5a', landColor: '#7a7a78' },
+};
+
+/** 遠くの景色の PNG */
+export const FAR: Record<AreaId, string> = {
+  pond: 'far_pond', brook: 'far_brook', stream: 'far_stream', beach: 'far_beach', tideflat: 'far_tideflat', rocky: 'far_rocky',
+};
