@@ -1,0 +1,59 @@
+{
+  "unit": "requester_stream",
+  "frames": {
+    "down_base": {
+      "body": "assets/part/body/requester_stream/core_down_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/requester_stream/hair_requester_stream_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/requester_stream/hat_requester_stream_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/requester_stream/stick_requester_stream_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/requester_stream/free_hand_requester_stream_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/fist/requester_stream/hold_hand_requester_stream_down_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "down_idle2": {
+      "body": "assets/part/body/requester_stream/core_down_idle2.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/requester_stream/hair_requester_stream_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/requester_stream/hat_requester_stream_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/requester_stream/stick_requester_stream_down_idle2.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/requester_stream/free_hand_requester_stream_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/fist/requester_stream/hold_hand_requester_stream_down_idle2.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    }
+  }
+}

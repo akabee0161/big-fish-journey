@@ -670,5 +670,97 @@
   "haze_blue_base": {
     "hex": "#8aa8c8",
     "note": "遠くの山・水平線の中"
+  },
+  "vestorange_hi": {
+    "hex": "#f6a85a",
+    "note": "だいだい色のベストの明（頼む人）"
+  },
+  "vestorange_base": {
+    "hex": "#e08a3a",
+    "note": "だいだい色のベストの中（頼む人）"
+  },
+  "vestorange_shadow": {
+    "hex": "#a85c26",
+    "note": "だいだい色のベストの暗（頼む人）"
+  },
+  "dressgreen_hi": {
+    "hex": "#b6e08c",
+    "note": "緑のワンピースの明（頼む人）"
+  },
+  "dressgreen_base": {
+    "hex": "#8ec870",
+    "note": "緑のワンピースの中（頼む人）"
+  },
+  "dressgreen_shadow": {
+    "hex": "#5e9450",
+    "note": "緑のワンピースの暗（頼む人）"
+  },
+  "jacketblue_hi": {
+    "hex": "#94c4ee",
+    "note": "青い上着の明（頼む人）"
+  },
+  "jacketblue_base": {
+    "hex": "#6aa0d8",
+    "note": "青い上着の中（頼む人）"
+  },
+  "jacketblue_shadow": {
+    "hex": "#44709c",
+    "note": "青い上着の暗（頼む人）"
+  },
+  "hoodie_hi": {
+    "hex": "#ffe060",
+    "note": "黄色いパーカーの明（頼む人）"
+  },
+  "hoodie_base": {
+    "hex": "#f0b828",
+    "note": "黄色いパーカーの中（頼む人）"
+  },
+  "hoodie_shadow": {
+    "hex": "#b87e18",
+    "note": "黄色いパーカーの暗（頼む人）"
+  },
+  "apronpurple_hi": {
+    "hex": "#c4a2de",
+    "note": "紫のかっぽう着の明（頼む人）"
+  },
+  "apronpurple_base": {
+    "hex": "#a07ac0",
+    "note": "紫のかっぽう着の中（頼む人）"
+  },
+  "apronpurple_shadow": {
+    "hex": "#70528e",
+    "note": "紫のかっぽう着の暗（頼む人）"
+  },
+  "waderred_hi": {
+    "hex": "#ee8e86",
+    "note": "赤い防水ズボンの明（頼む人）"
+  },
+  "waderred_base": {
+    "hex": "#d86a6a",
+    "note": "赤い防水ズボンの中（頼む人）"
+  },
+  "waderred_shadow": {
+    "hex": "#a04448",
+    "note": "赤い防水ズボンの暗（頼む人）"
+  },
+  "khaki_hi": {
+    "hex": "#cdbb8a",
+    "note": "山歩きの帽子の明（頼む人）"
+  },
+  "khaki_base": {
+    "hex": "#a89460",
+    "note": "山歩きの帽子の中（頼む人）"
+  },
+  "khaki_shadow": {
+    "hex": "#7c6a44",
+    "note": "山歩きの帽子の暗（頼む人）"
+  },
+  "sage_base": {
+    "hex": "#98b4a4",
+    "note": "薄い緑のズボンの中（頼む人）"
+  },
+  "sage_shadow": {
+    "hex": "#6e887c",
+    "note": "薄い緑のズボンの暗（頼む人）"
   }
 }

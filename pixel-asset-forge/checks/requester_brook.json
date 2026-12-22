@@ -1,0 +1,57 @@
+{
+  "unit": "requester_brook",
+  "compose": "compose/requester_brook.json",
+  "body": "female",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_requester_brook": {
+      "head": true
+    },
+    "net_requester_brook": {
+      "moves": true
+    },
+    "free_hand_requester_brook": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hold_hand_requester_brook": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true,
+      "grips": "net_requester_brook"
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_requester_brook",
+      "net_requester_brook",
+      "free_hand_requester_brook",
+      "hold_hand_requester_brook"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        15,
+        16
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true,
+  "height": [
+    20,
+    22
+  ]
+}

@@ -33,6 +33,40 @@ class HeightCheckTest(unittest.TestCase):
                 self.assertIn(f"FAIL down_walk_a: 背丈 {height}px（芯の上端 y={top}。24〜26px にする）", out)
 
 
+class HeightRangeInConfigTest(unittest.TestCase):
+    """設定の height（[低い値, 高い値]）で、子供の背丈を書ける。"""
+
+    def setUp(self):
+        self.fx = UnitFixture()
+        self.addCleanup(self.fx.close)
+        self.fx.checks["height"] = [20, 22]
+
+    def test_the_configured_range_passes(self):
+        for top in (9, 10, 11):  # 22・21・20px
+            with self.subTest(top=top):
+                for frame in self.fx.frames.values():
+                    frame["core"] = core(top)
+                code, out = self.fx.run(main)
+                self.assertEqual(code, 0, out)
+
+    def test_outside_the_configured_range_fails(self):
+        for frame in self.fx.frames.values():
+            frame["core"] = core(10)
+        for top, height in ((8, 23), (12, 19)):
+            with self.subTest(top=top):
+                self.fx.frames["down_walk_a"]["core"] = core(top)
+                code, out = self.fx.run(main)
+                self.assertEqual(code, 1)
+                self.assertIn(f"FAIL down_walk_a: 背丈 {height}px（芯の上端 y={top}。20〜22px にする）", out)
+
+    def test_a_malformed_range_stops(self):
+        for value in ([22, 20], [20], [20, 22, 24], ["20", "22"], [True, 22], 21):
+            with self.subTest(value=value):
+                self.fx.checks["height"] = value
+                code, out = self.fx.run(main)
+                self.assertEqual(code, 2, out)
+
+
 class HeightCheck48Test(unittest.TestCase):
     def setUp(self):
         self.fx = UnitFixture(size=48)

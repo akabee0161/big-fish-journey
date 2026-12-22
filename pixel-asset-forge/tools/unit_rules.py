@@ -78,7 +78,7 @@ def plan(cfg: UnitConfig, config: Path, root: Path,
         ("validate", ["-q", str(cfg.unit_dir), *grids]),
         ("compose", [str(cfg.compose), "--check", "--out", str(cfg.unit_dir)]),
         ("body_check", body_check),
-        ("hand_mirror", [str(cfg.compose), "--root", str(root)]),
+        ("hand_mirror", None if cfg.front_only else [str(cfg.compose), "--root", str(root)]),
         ("unit_check", [str(cfg.unit_dir), "--items", cfg.items, "--core", core_dir]),  # 脚の中心は芯で測る
     ]
     wc = cfg.weapon_check

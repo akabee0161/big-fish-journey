@@ -35,6 +35,39 @@ def exception(check="height_check", frames=("down_base",), what="背丈 27px"):
     return {"check": check, "frames": list(frames), "what": what, "why": "テスト", "approved": "2026-10-16 依頼者"}
 
 
+class FrontOnlyTest(unittest.TestCase):
+    """正面だけのユニット（立っているだけの人）。設定の front_only で、組を比べる確認を走らせない。"""
+
+    def setUp(self):
+        self.fx = UnitFixture()
+        self.addCleanup(self.fx.close)
+        for name in [n for n in self.fx.frames if not n.startswith("down_")]:
+            del self.fx.frames[name]
+        for key in ("orders", "eyes"):
+            self.fx.checks[key] = {"down": self.fx.checks[key]["down"]}
+
+    def test_front_only_skips_the_pair_check(self):
+        self.fx.checks["front_only"] = True
+        code, out = self.fx.run(main)
+        self.assertEqual(code, 0, out)
+        self.assertIn("--   hand_mirror", out)
+
+    def test_without_the_flag_the_pair_check_still_fails(self):
+        code, out = self.fx.run(main)
+        self.assertNotEqual(code, 0)
+        self.assertIn("up_base", out)
+
+    def test_the_flag_with_another_direction_stops(self):
+        self.fx.checks["front_only"] = True
+        frame = self.fx.frames["down_base"]
+        self.fx.frames["up_base"] = frame
+        for key in ("orders", "eyes"):
+            self.fx.checks[key]["up"] = self.fx.checks[key]["down"]
+        code, out = self.fx.run(main)
+        self.assertEqual(code, 2, out)
+        self.assertIn("front_only", out)
+
+
 class UnitRulesTest(unittest.TestCase):
     def setUp(self):
         self.fx = UnitFixture()

@@ -338,5 +338,295 @@
     "swatch": "rodwood_shadow",
     "kind": "weapon",
     "note": "釣り竿の握り"
+  },
+  "vest_orange_hi": {
+    "swatch": "vestorange_hi",
+    "kind": "cloth",
+    "note": "頼む人: おじいさんのベスト"
+  },
+  "dress_green_hi": {
+    "swatch": "dressgreen_hi",
+    "kind": "cloth",
+    "note": "頼む人: 女の子のワンピース"
+  },
+  "jacket_blue_hi": {
+    "swatch": "jacketblue_hi",
+    "kind": "cloth",
+    "note": "頼む人: 山歩きの上着"
+  },
+  "hoodie_yellow_hi": {
+    "swatch": "hoodie_hi",
+    "kind": "cloth",
+    "note": "頼む人: お姉さんのパーカー"
+  },
+  "apron_purple_hi": {
+    "swatch": "apronpurple_hi",
+    "kind": "cloth",
+    "note": "頼む人: おばあさんのかっぽう着"
+  },
+  "wader_red_hi": {
+    "swatch": "waderred_hi",
+    "kind": "cloth",
+    "note": "頼む人: 漁師の防水ズボン"
+  },
+  "hat_khaki_hi": {
+    "swatch": "khaki_hi",
+    "kind": "headgear",
+    "note": "頼む人: 山歩きの帽子"
+  },
+  "scarf_white_hi": {
+    "swatch": "hatwhite_hi",
+    "kind": "headgear",
+    "note": "頼む人: おばあさんのほおかむり"
+  },
+  "hair_white_hi": {
+    "swatch": "hatwhite_hi",
+    "kind": "hair",
+    "note": "頼む人: 白い髪とひげ"
+  },
+  "vest_orange_base": {
+    "swatch": "vestorange_base",
+    "kind": "cloth",
+    "note": "頼む人: おじいさんのベスト"
+  },
+  "dress_green_base": {
+    "swatch": "dressgreen_base",
+    "kind": "cloth",
+    "note": "頼む人: 女の子のワンピース"
+  },
+  "jacket_blue_base": {
+    "swatch": "jacketblue_base",
+    "kind": "cloth",
+    "note": "頼む人: 山歩きの上着"
+  },
+  "hoodie_yellow_base": {
+    "swatch": "hoodie_base",
+    "kind": "cloth",
+    "note": "頼む人: お姉さんのパーカー"
+  },
+  "apron_purple_base": {
+    "swatch": "apronpurple_base",
+    "kind": "cloth",
+    "note": "頼む人: おばあさんのかっぽう着"
+  },
+  "wader_red_base": {
+    "swatch": "waderred_base",
+    "kind": "cloth",
+    "note": "頼む人: 漁師の防水ズボン"
+  },
+  "hat_khaki_base": {
+    "swatch": "khaki_base",
+    "kind": "headgear",
+    "note": "頼む人: 山歩きの帽子"
+  },
+  "scarf_white_base": {
+    "swatch": "hatwhite_base",
+    "kind": "headgear",
+    "note": "頼む人: おばあさんのほおかむり"
+  },
+  "hair_white_base": {
+    "swatch": "hatwhite_base",
+    "kind": "hair",
+    "note": "頼む人: 白い髪とひげ"
+  },
+  "vest_orange_shadow": {
+    "swatch": "vestorange_shadow",
+    "kind": "cloth",
+    "note": "頼む人: おじいさんのベスト"
+  },
+  "dress_green_shadow": {
+    "swatch": "dressgreen_shadow",
+    "kind": "cloth",
+    "note": "頼む人: 女の子のワンピース"
+  },
+  "jacket_blue_shadow": {
+    "swatch": "jacketblue_shadow",
+    "kind": "cloth",
+    "note": "頼む人: 山歩きの上着"
+  },
+  "hoodie_yellow_shadow": {
+    "swatch": "hoodie_shadow",
+    "kind": "cloth",
+    "note": "頼む人: お姉さんのパーカー"
+  },
+  "apron_purple_shadow": {
+    "swatch": "apronpurple_shadow",
+    "kind": "cloth",
+    "note": "頼む人: おばあさんのかっぽう着"
+  },
+  "wader_red_shadow": {
+    "swatch": "waderred_shadow",
+    "kind": "cloth",
+    "note": "頼む人: 漁師の防水ズボン"
+  },
+  "hat_khaki_shadow": {
+    "swatch": "khaki_shadow",
+    "kind": "headgear",
+    "note": "頼む人: 山歩きの帽子"
+  },
+  "scarf_white_shadow": {
+    "swatch": "hatwhite_shadow",
+    "kind": "headgear",
+    "note": "頼む人: おばあさんのほおかむり"
+  },
+  "hair_white_shadow": {
+    "swatch": "hatwhite_shadow",
+    "kind": "hair",
+    "note": "頼む人: 白い髪とひげ"
+  },
+  "pants_sage_base": {
+    "swatch": "sage_base",
+    "kind": "cloth",
+    "note": "頼む人: お姉さんのズボン"
+  },
+  "pants_sage_shadow": {
+    "swatch": "sage_shadow",
+    "kind": "cloth",
+    "note": "頼む人: お姉さんのズボン"
+  },
+  "pants_grey_base": {
+    "swatch": "stone_base",
+    "kind": "cloth",
+    "note": "頼む人: 山歩きのズボン"
+  },
+  "pants_grey_shadow": {
+    "swatch": "stone_shadow",
+    "kind": "cloth",
+    "note": "頼む人: 山歩きのズボン"
+  },
+  "boot_brown_hi": {
+    "swatch": "wood_base",
+    "kind": "cloth",
+    "note": "頼む人: 茶色の長靴・靴"
+  },
+  "boot_brown_base": {
+    "swatch": "wood_shadow",
+    "kind": "cloth",
+    "note": "頼む人: 茶色の長靴・靴"
+  },
+  "boot_dark_base": {
+    "swatch": "stone_dark",
+    "kind": "cloth",
+    "note": "頼む人: 漁師の長靴"
+  },
+  "boot_dark_shadow": {
+    "swatch": "floor_dark",
+    "kind": "cloth",
+    "note": "頼む人: 漁師の長靴"
+  },
+  "boot_yellow_base": {
+    "swatch": "hoodie_base",
+    "kind": "cloth",
+    "note": "頼む人: おばあさんの長靴"
+  },
+  "boot_yellow_shadow": {
+    "swatch": "hoodie_shadow",
+    "kind": "cloth",
+    "note": "頼む人: おばあさんの長靴"
+  },
+  "sandal_brown": {
+    "swatch": "wood_base",
+    "kind": "cloth",
+    "note": "頼む人: サンダル"
+  },
+  "hair_grey_base": {
+    "swatch": "steel_base",
+    "kind": "hair",
+    "note": "頼む人: おばあさんの髪"
+  },
+  "hair_grey_shadow": {
+    "swatch": "steel_shadow",
+    "kind": "hair",
+    "note": "頼む人: おばあさんの髪"
+  },
+  "hair_brown_hi": {
+    "swatch": "wood_hi",
+    "kind": "hair",
+    "note": "頼む人: 髪"
+  },
+  "hair_brown_base": {
+    "swatch": "wood_base",
+    "kind": "hair",
+    "note": "頼む人: 髪"
+  },
+  "hair_brown_shadow": {
+    "swatch": "wood_shadow",
+    "kind": "hair",
+    "note": "頼む人: 髪"
+  },
+  "hair_light_hi": {
+    "swatch": "brim_hi",
+    "kind": "hair",
+    "note": "頼む人: 髪"
+  },
+  "hair_light_base": {
+    "swatch": "brim_base",
+    "kind": "hair",
+    "note": "頼む人: 髪"
+  },
+  "hair_light_shadow": {
+    "swatch": "brim_shadow",
+    "kind": "hair",
+    "note": "頼む人: 髪"
+  },
+  "hair_darkbrown_base": {
+    "swatch": "wood_shadow",
+    "kind": "hair",
+    "note": "頼む人: 山歩きの髪"
+  },
+  "hair_darkbrown_shadow": {
+    "swatch": "wood_dark",
+    "kind": "hair",
+    "note": "頼む人: 山歩きの髪"
+  },
+  "glass_lens": {
+    "swatch": "haze_blue_hi",
+    "kind": "ornament",
+    "note": "頼む人: 眼鏡のレンズ"
+  },
+  "glass_frame": {
+    "swatch": "steel_shadow",
+    "kind": "ornament",
+    "note": "頼む人: 眼鏡・サングラスの縁"
+  },
+  "glass_dark": {
+    "swatch": "stone_dark",
+    "kind": "ornament",
+    "note": "頼む人: サングラスのレンズ"
+  },
+  "band_red_hi": {
+    "swatch": "waderred_base",
+    "kind": "ornament",
+    "note": "頼む人: 漁師のはちまき"
+  },
+  "band_red_base": {
+    "swatch": "waderred_shadow",
+    "kind": "ornament",
+    "note": "頼む人: 漁師のはちまき"
+  },
+  "gear_wood_hi": {
+    "swatch": "wood_hi",
+    "kind": "ornament",
+    "note": "頼む人: 虫とり網・つえ・かごの木（武器ではない）"
+  },
+  "gear_wood_base": {
+    "swatch": "wood_base",
+    "kind": "ornament",
+    "note": "頼む人: 虫とり網・つえ・かごの木（武器ではない）"
+  },
+  "net_rim": {
+    "swatch": "hatwhite_base",
+    "kind": "ornament",
+    "note": "頼む人: 虫とり網の輪"
+  },
+  "net_mesh": {
+    "swatch": "steel_base",
+    "kind": "ornament",
+    "note": "頼む人: 虫とり網の網"
+  },
+  "shell_white": {
+    "swatch": "hatwhite_hi",
+    "kind": "ornament",
+    "note": "頼む人: かごの貝"
   }
 }

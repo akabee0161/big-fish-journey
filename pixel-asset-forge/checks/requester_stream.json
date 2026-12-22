@@ -1,0 +1,57 @@
+{
+  "unit": "requester_stream",
+  "compose": "compose/requester_stream.json",
+  "body": "male",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_requester_stream": {
+      "head": true
+    },
+    "hat_requester_stream": {
+      "head": true
+    },
+    "stick_requester_stream": {
+      "moves": true
+    },
+    "free_hand_requester_stream": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hold_hand_requester_stream": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true,
+      "grips": "stick_requester_stream"
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_requester_stream",
+      "hat_requester_stream",
+      "stick_requester_stream",
+      "free_hand_requester_stream",
+      "hold_hand_requester_stream"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        11,
+        12
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true
+}
