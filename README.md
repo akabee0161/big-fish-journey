@@ -29,6 +29,8 @@
 
 場所ごとに 1 人、マップに立っている。頼まれた魚が**図鑑に載っていれば**、話しかけるだけで達成（魚は持ち歩かない）。ごほうびは、その場所の大物が出る位置の印（マップに黄色い「!」）。頼まれごとはクリアに要らない。ぬまの人はぬまの魚を、ほかの人は前の場所の魚を頼む（ぬまが開いている間、ほかの場所は開いていないため）。
 
+話すと、頼む人（左）と主人公（右）の立ち絵が出て、話していない方は暗くなる。頼むときと、はじめてのお礼には主人公が返事をする（押すと返事、もう一度押すと閉じる）。2 回目以降のお礼は返事がなく、押すと閉じる。会話中は画面のどこを押しても会話が進むだけで、図鑑は開かず、主人公も歩かない。
+
 ## セーブ
 
 localStorage のキー `big-fish-journey:save:v1`。主人公の見た目（`look`。`boy` か `girl`。無い・知らない値は未選択として扱い、絵は男の子で描く）・釣った魚の数・済ませた頼まれごと・主人公の位置・クリアの場面を見たかを保存する（開いた場所は大物から毎回求める）。壊れた・古い・知らない魚の ID が入ったデータでも起動する。不正な JSON と非対応の版（`version` が 1・2 でない）は全部初期化し、対応版のときだけ、読める項目を残す。魚の表の差し替え前（`version` 1）のセーブは、旧い大物（コイ・ソウギョ・サクラマス・イシダイ）の記録を、同じ場所の今の大物（ライギョ・ニホンウナギ・オオサンショウウオ・クエ）の記録として引き継ぎ、開いた場所が閉じないようにする（読むと `version` 2 になる）。保存を禁止したブラウザ（`localStorage` を取り出すだけで例外になる）では、メモリの中だけで保存を続ける（閉じると消える）。保存した位置は地図の版を持たず、地図の座標を変えたときの旧いセーブとの互換は取らない（旧い位置が別の場所を指すことがある。2026-12-20 に依頼者が了承）。最初の画面の「つづきから」で再開、「はじめから」は確かめの枠のあとに消す。
@@ -83,6 +85,15 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 - PNG が読めない人は、`src/render/placeholder.ts` の仮の絵で描く
 - 見本のイラスト（全身絵）は `illust-asset-forge/characters/requester_<場所の ID>/`
 
+## 会話の立ち絵
+
+頼む人 6 人と主人公 2 人の、背景を切り抜いた全身絵。ドット絵の元にした見本のイラストを使う。
+
+- 絵の元は `illust-asset-forge/characters/<ID>/`（`<ID>` は `requester_<場所の ID>`・`player_boy`・`player_girl`）
+- `character.yaml` の `cutouts` の `suffix: "-talk"`（余白を切り、高さ 900px に縮める）を、`illust-asset-forge/` で `.venv/bin/python -m artgen.export <ID>` で書き出し、`fullbody-talk.png` を `assets/illust/<場所の ID または player_boy・player_girl>.png` にコピーする。2 つが同じ中身であることは `src/render/illust-art.test.ts` が見る
+- 画面での高さと置く位置は `src/render/portrait-layout.ts`、せりふと順番は `src/game/talk-steps.ts`
+- ゲームは `src/render/illust-sprites.ts` で読む。読み込みはタイトルへ進んだ後に始め、待たない。読めていない絵の人は出さず、吹き出しだけで会話は進む
+
 ## 釣る画面の背景
 
 6 か所それぞれを、横に長い 1 つの水辺として持つ（左端が主人公の側）。地形は数字、絵は部品で、描くのは `src/render/reel-bg.ts`。
@@ -101,12 +112,13 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 |---|---|
 | `src/core/` | 共通の型・乱数 |
 | `src/data/` | 場所（`areas.ts`）・魚の表（`fish.json` と検査 `fish.ts`）・マップ（`world.json`） |
-| `src/game/` | 規則: 釣れる魚の抽選・糸の張り・大物の条件と開く場所・頼まれごと・ウキが沈むまで |
+| `src/game/` | 規則: 釣れる魚の抽選・糸の張り・大物の条件と開く場所・頼まれごと・会話の順番（`talk-steps.ts`）・ウキが沈むまで |
 | `src/world/` | マップの読み込み・道探し・投げる場所・カメラ・釣る画面の地形と魚の位置（`shore.ts`） |
 | `src/save/` | セーブ |
-| `src/render/` | 論理解像度と拡大（270×480）、仮の絵と地図の描画（`placeholder.ts`）、タイルの選び方（`tile-art.ts`）と読み込み（`tile-sprites.ts`）、釣る画面の背景（`reel-bg.ts`・`reel-sprites.ts`）、主人公のコマの選び方（`player-frame.ts`）と読み込み（`player-sprites.ts`）、頼む人のコマと描く順（`person-frame.ts`）と読み込み（`people-sprites.ts`） |
+| `src/render/` | 論理解像度と拡大（270×480）、仮の絵と地図の描画（`placeholder.ts`）、タイルの選び方（`tile-art.ts`）と読み込み（`tile-sprites.ts`）、釣る画面の背景（`reel-bg.ts`・`reel-sprites.ts`）、主人公のコマの選び方（`player-frame.ts`）と読み込み（`player-sprites.ts`）、頼む人のコマと描く順（`person-frame.ts`）と読み込み（`people-sprites.ts`）、会話の立ち絵の位置（`portrait-layout.ts`）と読み込み（`illust-sprites.ts`） |
 | `src/scenes/` | 最初の画面・男女を選ぶ（`choose.ts`）・歩く・釣り上げる・釣れた・図鑑・クリア |
 | `src/audio/` | 効果音（Web Audio で合成）・声 |
+| `assets/` | ゲームが読む PNG。会話の立ち絵は `assets/illust/` |
 | `pixel-asset-forge/` | ドット絵の道具（forge の写し。本番の絵の工程で使う） |
 | `illust-asset-forge/` | イラスト（顔・全身絵）を作る道具の写し（主人公と頼む人の見本のイラストの置き場） |
 
