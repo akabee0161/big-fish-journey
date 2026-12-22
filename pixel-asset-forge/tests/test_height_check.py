@@ -60,7 +60,7 @@ class HeightRangeInConfigTest(unittest.TestCase):
                 self.assertIn(f"FAIL down_walk_a: 背丈 {height}px（芯の上端 y={top}。20〜22px にする）", out)
 
     def test_a_malformed_range_stops(self):
-        for value in ([22, 20], [20], [20, 22, 24], ["20", "22"], [True, 22], 21):
+        for value in ([22, 20], [20], [20, 22, 24], ["20", "22"], [True, 22], 21, [0, 22], [20, 27]):  # 上限は 32px の決まりの 26 まで
             with self.subTest(value=value):
                 self.fx.checks["height"] = value
                 code, out = self.fx.run(main)

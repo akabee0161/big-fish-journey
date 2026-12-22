@@ -50,7 +50,7 @@ class FrontOnlyTest(unittest.TestCase):
         self.fx.checks["front_only"] = True
         code, out = self.fx.run(main)
         self.assertEqual(code, 0, out)
-        self.assertIn("--   hand_mirror", out)
+        self.assertIn("--   hand_mirror: front_only のため走らせない", out)
 
     def test_without_the_flag_the_pair_check_still_fails(self):
         code, out = self.fx.run(main)

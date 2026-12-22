@@ -397,8 +397,8 @@ def load_unit_config(path: Path, root: Path = REPO_ROOT) -> UnitConfig:
     height = data.get("height")
     if height is not None:
         if not (isinstance(height, list) and len(height) == 2 and all(_coord(v, frame_size) for v in height)
-                and height[0] <= height[1]):
-            raise UnitConfigError(f"{path.name} の height: [低い値, 高い値] でない: {height!r}")
+                and 1 <= height[0] <= height[1] <= scale.max_height):  # 背丈の確認を丸ごと外せないように上限を置く
+            raise UnitConfigError(f"{path.name} の height: [低い値, 高い値]（1〜{scale.max_height}）でない: {height!r}")
         height = (height[0], height[1])
 
     return UnitConfig(path, data["unit"], compose_path, hand, data["body"], head_chars, data["items"], data["parts"], orders, eyes,

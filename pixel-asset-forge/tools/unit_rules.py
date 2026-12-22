@@ -172,7 +172,8 @@ def main(argv: list[str] | None = None) -> int:
     worst = 0
     for name, tool_argv in steps:
         if tool_argv is None:
-            print(f"--   {name}: 設定に無いので走らせない")
+            why = "front_only のため" if name == "hand_mirror" and cfg.front_only else "設定に無いので"
+            print(f"--   {name}: {why}走らせない")
             continue
         code, text = run(name, tool_argv)
         if code not in (0, 1):
