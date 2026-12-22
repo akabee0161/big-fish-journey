@@ -1,0 +1,57 @@
+{
+  "unit": "requester_tideflat",
+  "compose": "compose/requester_tideflat.json",
+  "body": "female",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_requester_tideflat": {
+      "head": true
+    },
+    "scarf_requester_tideflat": {
+      "head": true
+    },
+    "basket_requester_tideflat": {
+      "moves": true
+    },
+    "free_hand_requester_tideflat": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hold_hand_requester_tideflat": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true,
+      "grips": "basket_requester_tideflat"
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_requester_tideflat",
+      "scarf_requester_tideflat",
+      "basket_requester_tideflat",
+      "free_hand_requester_tideflat",
+      "hold_hand_requester_tideflat"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        12,
+        13
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true
+}

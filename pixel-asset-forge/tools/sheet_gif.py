@@ -161,7 +161,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"FAIL {exc}", file=sys.stderr)
         return 1
 
-    states = sheet.STATES if args.state == "all" else (args.state,)
+    # 正面の 1 行だけのシート（歩かない人）には idle しか無い
+    every = (sheet.STANDING,) if len(rows) == 1 else sheet.STATES
+    states = every if args.state == "all" else (args.state,)
     args.outdir.mkdir(parents=True, exist_ok=True)
     for state in states:
         try:

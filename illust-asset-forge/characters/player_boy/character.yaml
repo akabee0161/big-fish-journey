@@ -6,3 +6,9 @@ negative: [nsfw]
 default_expression: normal
 expressions:
   normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    outputs:
+      - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [233, 166, 644, 1181], width: 364}

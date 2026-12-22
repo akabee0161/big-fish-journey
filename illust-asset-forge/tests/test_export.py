@@ -281,6 +281,18 @@ def test_export_matte_uses_mask_and_erase(repo):
     assert out.getpixel((8, 2))[3] == 0  # erase の多角形の中
 
 
+def test_export_matte_restore_keeps_pixels_the_mask_dropped(repo):
+    put(repo, "face.png", (1024, 1024), "face")
+    make_matte(repo, ["face.png"])
+    restore = [[[760, 360], [840, 360], [840, 440], [760, 440]]]  # マスクが透明にした所
+    cfg = {"background": "matte", "restore": restore, "outputs": [{"suffix": "", "width": 256}]}
+    set_cutouts(repo, {"face": cfg})
+    export_character(repo, "c1")
+    assert Image.open(repo / "characters/c1/face.png").getpixel((200, 100))[3] == 255
+    params = json.loads((repo / "characters/c1/params.json").read_text(encoding="utf-8"))
+    assert params["cutouts"]["face"]["restore"] == restore
+
+
 def test_export_stops_when_matte_is_missing(repo):
     put(repo, "face.png", (1024, 1024), "face")
     set_cutouts(repo, {"face": two_outputs("matte")})

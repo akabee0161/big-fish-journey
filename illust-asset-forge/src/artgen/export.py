@@ -46,6 +46,8 @@ def cutout_record(
             for c in cutout.clear_colors
         ],
         "erase": [[list(p) for p in poly] for poly in cutout.erase],
+        # restore は書いたときだけ記録する
+        **({"restore": [[list(p) for p in poly] for poly in cutout.restore]} if cutout.restore else {}),
         "outputs": [
             {"suffix": o.suffix, "box": list(o.box) if o.box is not None else None, "width": o.width}
             for o in cutout.outputs
@@ -193,7 +195,7 @@ def export_character(root: Path, char_id: str) -> list[Path]:
             loaded, mask_shas[src.name] = load_matte_with_sha(
                 root, char_id, src.name, source_sha=source_shas[src.name]
             )
-            masks[src.name] = prepared_mask(loaded, cutout.erase)
+            masks[src.name] = prepared_mask(loaded, cutout.erase, cutout.restore)
 
     # 書く絵は、何かを消す前に全部作る
     rendered: list[tuple[Path, Image.Image, Path | None, Image.Image | None]] = []

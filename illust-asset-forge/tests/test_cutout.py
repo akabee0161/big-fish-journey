@@ -45,6 +45,13 @@ def test_prepared_mask_hardens_and_erases_polygons():
     assert out.getpixel((4, 4)) == 0
 
 
+def test_prepared_mask_restores_polygons():
+    mask = Image.new("L", (20, 20), 0)
+    out = prepared_mask(mask, (), (((0, 0), (9, 0), (9, 9), (0, 9)),))
+    assert out.getpixel((4, 4)) == 255
+    assert out.getpixel((15, 15)) == 0
+
+
 def test_clear_background_outer_white_only():
     im = canvas()
     d = ImageDraw.Draw(im)

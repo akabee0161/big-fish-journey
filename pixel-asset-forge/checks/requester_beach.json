@@ -1,0 +1,52 @@
+{
+  "unit": "requester_beach",
+  "compose": "compose/requester_beach.json",
+  "body": "female",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_requester_beach": {
+      "head": true
+    },
+    "sunglasses_requester_beach": {
+      "head": true
+    },
+    "free_hand_requester_beach": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hold_hand_requester_beach": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_requester_beach",
+      "sunglasses_requester_beach",
+      "free_hand_requester_beach",
+      "hold_hand_requester_beach"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        11,
+        12
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true
+}

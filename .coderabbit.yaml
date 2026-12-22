@@ -13,6 +13,8 @@ reviews:
     - "!assets/fish/**"
     # 書き出したタイルの絵（画像）
     - "!assets/tile/**"
+    # 書き出した頼む人の絵（画像）
+    - "!assets/people/**"
     # 作成時点の作業ログ（後から更新しない）
     - "!pixel-asset-forge/docs/**"
     - "!docs/superpowers/**"

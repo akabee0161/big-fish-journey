@@ -1,0 +1,4 @@
+# 頼む人のシート定義。正面の 2 コマ（idle）だけ
+# frames: idle=2
+
+down_base  down_idle2

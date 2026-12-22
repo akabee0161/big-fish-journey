@@ -1,4 +1,97 @@
 {
+  "cutouts": {
+    "fullbody": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [
+        [
+          [
+            380,
+            1110
+          ],
+          [
+            447,
+            1112
+          ],
+          [
+            452,
+            1128
+          ],
+          [
+            465,
+            1141
+          ],
+          [
+            485,
+            1153
+          ],
+          [
+            515,
+            1153
+          ],
+          [
+            534,
+            1148
+          ],
+          [
+            550,
+            1154
+          ],
+          [
+            570,
+            1157
+          ],
+          [
+            588,
+            1148
+          ],
+          [
+            596,
+            1128
+          ],
+          [
+            598,
+            1112
+          ],
+          [
+            760,
+            1110
+          ],
+          [
+            760,
+            1215
+          ],
+          [
+            380,
+            1215
+          ]
+        ]
+      ],
+      "matte_sha256": {
+        "fullbody.png": "5413b37c0859414c977b9ad20040ab3425151931b6da4e90133771feccc51e91"
+      },
+      "outputs": [
+        {
+          "box": null,
+          "suffix": "",
+          "width": null
+        },
+        {
+          "box": [
+            203,
+            38,
+            672,
+            1157
+          ],
+          "suffix": "-talk",
+          "width": 377
+        }
+      ],
+      "source_sha256": {
+        "fullbody.png": "7d6bbc9af889d97cadaef4dac143f98a0a9f8f00be87ce07b195cd4ffe5e291e"
+      }
+    }
+  },
   "face.png": {
     "adopted_from_sha256": "2e3e00d3be9c18db6935117329e39dd1fee90aa3ddbf02e5787c19f82547fbbf",
     "character": "player_girl",

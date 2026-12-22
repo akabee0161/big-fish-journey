@@ -4,6 +4,8 @@ import type { AreaId, Fish } from '../core/types';
 import type { Look } from '../save/save';
 import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
+import { personSheet } from './people-sprites';
+import { personFrame } from './person-frame';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
 import { placeholderFishSize } from './placeholder-fish';
 import { FOOT_X, FOOT_Y, FRAME, playerFrame, reelHandLevel, type Pose } from './player-frame';
@@ -206,8 +208,18 @@ export const AREA_COLORS: Record<AreaId, string> = {
   pond: '#e08a3a', brook: '#7fb36a', stream: '#6aa0d8', beach: '#e0c05a', tideflat: '#a07ac0', rocky: '#d86a6a',
 };
 
-/** 頼む人。x, y は足もとの中心 */
-export function drawPerson(ctx: CanvasRenderingContext2D, area: AreaId, x: number, y: number): void {
+/** 頼む人。x, y は足もとの中心。timeMs は止まる絵の時計。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */
+export function drawPerson(
+  ctx: CanvasRenderingContext2D, area: AreaId, x: number, y: number, timeMs: number,
+): void {
+  const sheet = personSheet(area);
+  if (sheet) {
+    const smoothing = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(sheet, personFrame(timeMs) * FRAME, 0, FRAME, FRAME, Math.round(x - FOOT_X), Math.round(y - FOOT_Y), FRAME, FRAME);
+    ctx.imageSmoothingEnabled = smoothing;
+    return;
+  }
   ctx.fillStyle = AREA_COLORS[area];
   ctx.fillRect(x - 4, y - 10, 8, 8);
   ctx.fillStyle = '#f2c9a0';

@@ -20,6 +20,9 @@ An optional `# frames: idle=2 walk=4 attack=3` line declares how many frames
 each state has (copy them from the game's JSON). When it is there, a state
 that uses a different number of columns, or a definition whose width is not
 the largest count, fails - the game sizes the sheet from those counts.
+
+A unit that only stands (big-fish-journey's requesters) declares `idle`
+alone, e.g. `# frames: idle=2`, and then has exactly one row (down).
 """
 from __future__ import annotations
 
@@ -46,6 +49,7 @@ OUTPUT_DIR = REPO_ROOT / "build" / "sheets"
 
 ROWS = 12
 STATES = ("idle", "walk", "attack")
+STANDING = "idle"  # `# frames:` がこれだけなら、正面の 1 行だけのシート
 DIRECTIONS = ("down", "up", "left", "right")
 
 # The feet sit FOOT_INSET rows above the bottom edge of the frame: y=30 in a
@@ -61,6 +65,11 @@ def foot_y(frame: int) -> int:
 
 def read_sheet(path: Path) -> list[list[str | None]]:
     rows = read_layout(path)
+    declared = read_frames_declaration(path)
+    if declared is not None and set(declared) == {STANDING}:
+        if len(rows) != 1:
+            raise SystemExit(f"error: {path}: {len(rows)} rows, expected 1 (only {STANDING} is declared)")
+        return rows
     if len(rows) != ROWS:
         raise SystemExit(
             f"error: {path}: {len(rows)} rows, expected {ROWS} "
@@ -90,7 +99,7 @@ def read_frames_declaration(path: Path) -> dict[str, int] | None:
                 raise SystemExit(f"error: {path}: '# frames:' の {token!r} が読めない（例: idle=2 walk=4 attack=3）")
             declared[state] = int(count)
         missing = [s for s in STATES if s not in declared]
-        if missing:
+        if missing and set(declared) != {STANDING}:
             raise SystemExit(f"error: {path}: '# frames:' に {', '.join(missing)} が無い")
         return declared
     return None
@@ -101,11 +110,15 @@ def check_columns(rows: list[list[str | None]], declared: dict[str, int]) -> lis
     problems = []
     used = columns_per_state(rows)
     for index, state in enumerate(STATES):
+        if state not in declared:
+            continue
         if used[state] != declared[state]:
             problems.append(f"{state}: 宣言は {declared[state]} コマ、定義は {used[state]} 列を使っている")
             continue
         # 一番右の列は4方向のどれかが使えば数えるので、向きごとの抜けも見る（抜けたコマはゲームで透明になる）
         for d, direction in enumerate(DIRECTIONS):
+            if index * len(DIRECTIONS) + d >= len(rows):
+                break  # 正面だけのシートは 1 行
             row = rows[index * len(DIRECTIONS) + d]
             missing = [x for x in range(min(declared[state], len(row))) if row[x] is None]
             if missing:

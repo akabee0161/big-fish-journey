@@ -27,6 +27,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - `tests/test_notebook.py`: 既定値のテストを、このゲームの値に合わせた
 - `tests/test_repo_configs.py`: 見本 4 人だけを前提にしたテスト 1 件を、見本 4 人が含まれることだけを見る形にした（`characters/` に `player_boy`・`player_girl` が増えたため）
 - `characters/player_boy/`・`characters/player_girl/`: 主人公の設定と、採用した顔・全身絵（ドット絵の見本）
+- `cutouts` に `restore`（マスクが落とした所を戻す多角形）を足した（`config.py`・`cutout.py`・`export.py`・README 11 章）。白い虫とり網の袋と細い杖が背景として落ちたため
 
 ## ゲームの開発が終わったら
 

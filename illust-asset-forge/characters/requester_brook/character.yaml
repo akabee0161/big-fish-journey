@@ -1,0 +1,15 @@
+name: 頼む人（かわの女の子）
+subject: [1girl, solo, female child]
+appearance: [brown hair, twin braids, brown eyes]
+outfit: [green dress, short sleeves, white socks, shoes, holding butterfly net]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    restore: [[[668, 350], [679, 360], [688, 380], [695, 400], [697, 420], [696, 440], [692, 460], [688, 480], [682, 500], [678, 515], [672, 528], [664, 537], [655, 541], [645, 540], [636, 534], [628, 523], [625, 505], [633, 495], [636, 492], [646, 472], [656, 452], [666, 434], [672, 420], [668, 390]]]
+    outputs:
+      - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [173, 46, 700, 1187], width: 416}

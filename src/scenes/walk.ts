@@ -6,10 +6,14 @@ import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
 import { isAreaOpen, isBigAvailable } from '../game/progress';
 import { hintVisible, talkTo } from '../game/requests';
-import type { TalkResult } from '../game/requests';
+import { nextStep, talkSteps } from '../game/talk-steps';
+import type { TalkStep } from '../game/talk-steps';
+import { portrait, portraitSize } from '../render/illust-sprites';
+import { BUBBLE_TOP, playerPortrait, portraitRect } from '../render/portrait-layout';
 import {
   drawFish, drawFloat, drawHintMark, drawPerson, drawMapCell, drawPlayer, drawRipple,
 } from '../render/placeholder';
+import { standingOrder } from '../render/person-frame';
 import type { Dir } from '../render/placeholder';
 import { fishScale } from '../render/fish-sprites';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
@@ -33,7 +37,7 @@ type After =
   | { kind: 'cast'; target: Vec2 }
   | { kind: 'talk'; area: AreaId };
 
-type Bubble = { result: TalkResult; area: AreaId };
+type Bubble = { steps: TalkStep[]; index: number; area: AreaId };
 
 const inRect = (r: { x: number; y: number; w: number; h: number }, x: number, y: number) =>
   x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
@@ -61,6 +65,28 @@ export function createWalkScene(ctx: GameContext): Scene {
   const cellOf = (p: Vec2): Vec2 => ({ x: Math.round(p.x), y: Math.round(p.y) });
   const px = (cell: number) => (cell + 0.5) * TILE;
 
+  /** 会話の立ち絵（左に頼む人・右に主人公）。文字の層はドット絵の層より手前に貼られるので、吹き出しの上端で切る */
+  function drawPortraits(ui: CanvasRenderingContext2D, area: AreaId, speaker: TalkStep['speaker']): void {
+    ui.save();
+    ui.beginPath();
+    ui.rect(0, 0, LOGICAL_W, BUBBLE_TOP);
+    ui.clip();
+    ui.imageSmoothingEnabled = true;
+    ui.imageSmoothingQuality = 'high';
+    const people = [
+      { name: area, side: 'left', talking: speaker === 'requester' },
+      { name: playerPortrait(ctx.save.look), side: 'right', talking: speaker === 'player' },
+    ] as const;
+    for (const { name, side, talking } of people) {
+      const image = portrait(name, !talking);
+      const size = portraitSize(name);
+      if (!image || !size) continue;
+      const r = portraitRect(name, side, size.w, size.h);
+      ui.drawImage(image, r.x, r.y, r.w, r.h);
+    }
+    ui.restore();
+  }
+
   function persistPosition(): void {
     const c = cellOf(pos);
     ctx.persist({ ...ctx.save, player: { x: c.x, y: c.y } });
@@ -84,7 +110,7 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (r.save !== ctx.save) ctx.persist(r.save);
       const req = AREAS[a.area].requester;
       faceToward(req.x - pos.x, req.y - pos.y);
-      bubble = { result: r.result, area: a.area };
+      bubble = { steps: talkSteps(r.result), index: 0, area: a.area };
     }
   }
 
@@ -196,19 +222,22 @@ export function createWalkScene(ctx: GameContext): Scene {
         if (isBigAvailable(id, caught())) drawRipple(p, sx, sy, time);
         if (hintVisible(id, ctx.save)) drawHintMark(p, sx, sy, time);
       }
-      for (const id of AREA_ORDER) {
-        if (!isAreaOpen(id, caught())) continue;
-        const r = AREAS[id].requester;
-        drawPerson(p, id, px(r.x) - camX, px(r.y) - camY + TILE / 2);
-      }
-
+      // ウキは水面にあるので、人より先に描く
       if (casting) {
         drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
       }
-      drawPlayer(
-        p, ctx.save.look, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
-        casting ? 'cast' : path.length > 0 ? 'walk' : 'stand', time, casting ? (time - casting.startedAt) * 1000 : 0,
-      );
+      // 頼む人と主人公は、奥にいる方から描く
+      for (const s of standingOrder(pos.y, AREA_ORDER.filter((id) => isAreaOpen(id, caught())))) {
+        if (s.kind === 'person') {
+          const r = AREAS[s.area].requester;
+          drawPerson(p, s.area, px(r.x) - camX, px(r.y) - camY + TILE / 2, time * 1000);
+        } else {
+          drawPlayer(
+            p, ctx.save.look, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
+            casting ? 'cast' : path.length > 0 ? 'walk' : 'stand', time, casting ? (time - casting.startedAt) * 1000 : 0,
+          );
+        }
+      }
 
       // 図鑑の枠（本の絵）
       const z = ZUKAN_BUTTON;
@@ -222,31 +251,30 @@ export function createWalkScene(ctx: GameContext): Scene {
       p.fillRect(z.x + 8, z.y + 21, z.w - 16, 3);
 
       if (bubble) {
-        const by = LOGICAL_H - 150;
+        const step = bubble.steps[bubble.index]!;
+        drawPortraits(ui, bubble.area, step.speaker);
+        const by = BUBBLE_TOP;
         p.fillStyle = '#ffffff';
         p.fillRect(12, by, LOGICAL_W - 24, 130);
         p.fillStyle = '#4a3200';
         p.fillRect(12, by, LOGICAL_W - 24, 3);
         p.fillRect(12, by + 127, LOGICAL_W - 24, 3);
-        let lines: string[];
-        if (bubble.result.kind === 'ask') {
-          drawFish(p, bubble.result.fish, LOGICAL_W / 2, by + 90, fishScale('bubble', bubble.result.fish), true);
-          lines = [`${bubble.result.fish.name}を`, 'つって きて！'];
-        } else {
-          lines = bubble.result.firstTime ? ['ありがとう！', 'おおものは', 'ここに いるよ'] : ['おおものは', 'ここに いるよ'];
-        }
+        if (step.fish) drawFish(p, step.fish, LOGICAL_W / 2, by + 90, fishScale('bubble', step.fish), true);
         ui.fillStyle = '#4a3200';
         ui.textAlign = 'center';
         ui.textBaseline = 'middle';
         ui.font = 'bold 18px sans-serif';
-        lines.flatMap((l) => wrap(l, 12)).forEach((l, i) => ui.fillText(l, LOGICAL_W / 2, by + 22 + i * 24));
+        step.lines.flatMap((l) => wrap(l, 12)).forEach((l, i) => ui.fillText(l, LOGICAL_W / 2, by + 22 + i * 24));
       }
     },
 
     onPointer(e) {
       if (e.kind !== 'down') return;
       if (bubble) {
-        bubble = null;
+        // 会話中は、どこを押しても会話が 1 つ進む（または閉じる）だけ
+        const next = nextStep(bubble.steps, bubble.index);
+        if (next === null) bubble = null;
+        else bubble.index = next;
         return;
       }
       if (inRect(ZUKAN_BUTTON, e.x, e.y)) {

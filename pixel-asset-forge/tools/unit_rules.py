@@ -78,7 +78,7 @@ def plan(cfg: UnitConfig, config: Path, root: Path,
         ("validate", ["-q", str(cfg.unit_dir), *grids]),
         ("compose", [str(cfg.compose), "--check", "--out", str(cfg.unit_dir)]),
         ("body_check", body_check),
-        ("hand_mirror", [str(cfg.compose), "--root", str(root)]),
+        ("hand_mirror", None if cfg.front_only else [str(cfg.compose), "--root", str(root)]),
         ("unit_check", [str(cfg.unit_dir), "--items", cfg.items, "--core", core_dir]),  # 脚の中心は芯で測る
     ]
     wc = cfg.weapon_check
@@ -172,7 +172,8 @@ def main(argv: list[str] | None = None) -> int:
     worst = 0
     for name, tool_argv in steps:
         if tool_argv is None:
-            print(f"--   {name}: 設定に無いので走らせない")
+            why = "front_only のため" if name == "hand_mirror" and cfg.front_only else "設定に無いので"
+            print(f"--   {name}: {why}走らせない")
             continue
         code, text = run(name, tool_argv)
         if code not in (0, 1):
