@@ -36,6 +36,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - `scene` 型（`types/scene/SPEC.md`・`palette/uses/scene.json`・`tools/palette.py` の `TYPES`）を足した。釣る画面の背景の部品は大きさが自由で透明を使い、`tile` 型の決まりに入らないため。big-fish-journey（2026-12-21）
 - ユニットの設定に `height`（背丈の下限・上限の上書き）と `front_only`（正面だけのユニット。拳の左右反転を見ない）を足し、`types/unit/SPEC.md` に「正面だけのユニット」の節を足した。歩かない子供と大人を描くため。big-fish-journey（2026-12-22）
 - 頼む人の色（服・帽子・髪・靴・眼鏡・持ち物。用途の色は `palette/uses/unit.json` の `vest_orange_*`・`dress_green_*`・`jacket_blue_*`・`hoodie_yellow_*`・`apron_purple_*`・`wader_red_*`・`net_*` など）を足した。頼む人 6 人を描くため。big-fish-journey（2026-12-22）
+- `tools/sheet.py` で、`# frames:` に `idle` だけを書いた定義を正面の 1 行のシートとして受け付けるようにした。歩かない人の 2 コマのシート（`sheets/requester_*.txt`）を書き出すため。big-fish-journey（2026-12-22）
 
 ## ゲームの開発が終わったら
 

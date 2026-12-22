@@ -10,6 +10,7 @@ import type { TalkResult } from '../game/requests';
 import {
   drawFish, drawFloat, drawHintMark, drawPerson, drawMapCell, drawPlayer, drawRipple,
 } from '../render/placeholder';
+import { standingOrder } from '../render/person-frame';
 import type { Dir } from '../render/placeholder';
 import { fishScale } from '../render/fish-sprites';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
@@ -196,19 +197,22 @@ export function createWalkScene(ctx: GameContext): Scene {
         if (isBigAvailable(id, caught())) drawRipple(p, sx, sy, time);
         if (hintVisible(id, ctx.save)) drawHintMark(p, sx, sy, time);
       }
-      for (const id of AREA_ORDER) {
-        if (!isAreaOpen(id, caught())) continue;
-        const r = AREAS[id].requester;
-        drawPerson(p, id, px(r.x) - camX, px(r.y) - camY + TILE / 2);
-      }
-
+      // ウキは水面にあるので、人より先に描く
       if (casting) {
         drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
       }
-      drawPlayer(
-        p, ctx.save.look, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
-        casting ? 'cast' : path.length > 0 ? 'walk' : 'stand', time, casting ? (time - casting.startedAt) * 1000 : 0,
-      );
+      // 頼む人と主人公は、奥にいる方から描く
+      for (const s of standingOrder(pos.y, AREA_ORDER.filter((id) => isAreaOpen(id, caught())))) {
+        if (s.kind === 'person') {
+          const r = AREAS[s.area].requester;
+          drawPerson(p, s.area, px(r.x) - camX, px(r.y) - camY + TILE / 2, time * 1000);
+        } else {
+          drawPlayer(
+            p, ctx.save.look, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
+            casting ? 'cast' : path.length > 0 ? 'walk' : 'stand', time, casting ? (time - casting.startedAt) * 1000 : 0,
+          );
+        }
+      }
 
       // 図鑑の枠（本の絵）
       const z = ZUKAN_BUTTON;

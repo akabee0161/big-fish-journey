@@ -114,6 +114,36 @@ class FramesDeclarationTest(unittest.TestCase):
         self.assertTrue(any("4" in p and "3" in p for p in problems))
 
 
+class StandingSheetTest(unittest.TestCase):
+    """`# frames:` に idle だけを書いた定義は、正面の 1 行だけのシート（歩かない人）。"""
+
+    ROW = ["# frames: idle=2", "sheet_dot sheet_block"]
+
+    def test_one_row_is_accepted_when_only_idle_is_declared(self):
+        self.assertEqual(sheet.read_sheet(definition(self.ROW)), [["sheet_dot", "sheet_block"]])
+
+    def test_one_row_without_the_declaration_is_rejected(self):
+        with self.assertRaises(SystemExit):
+            sheet.read_sheet(definition(self.ROW[1:]))
+
+    def test_two_rows_are_rejected(self):
+        with self.assertRaises(SystemExit):
+            sheet.read_sheet(definition(self.ROW + ["sheet_dot sheet_block"]))
+
+    def test_main_writes_a_two_frame_sheet(self):
+        out = Path(tempfile.mkdtemp())
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = sheet.main([str(definition(self.ROW)), "--unitdir", str(FIXTURES), "-o", str(out), "--scale", "1"])
+        self.assertEqual(code, 0)
+        (png,) = out.glob("*.png")
+        self.assertEqual(Image.open(png).size, (8, 4))
+
+    def test_a_missing_frame_is_reported(self):
+        rows = [["sheet_dot", None]]
+        problems = sheet.check_columns(rows, {"idle": 2})
+        self.assertTrue(problems)
+
+
 class ComposeTest(unittest.TestCase):
     def setUp(self):
         self.palette = load_palette()
