@@ -12,6 +12,14 @@ export type VoicePlayer = {
   cancelPending(): void;
 };
 
+/** 古い Safari（iOS 14.4 まで）はコールバックでしか返さないので、コールバックで受ける */
+function decode(context: AudioContext, data: ArrayBuffer): Promise<AudioBuffer> {
+  return new Promise((resolve, reject) => {
+    // 今のブラウザは約束も返すので、そちらの失敗も受けておく
+    context.decodeAudioData(data, resolve, reject)?.catch(reject);
+  });
+}
+
 /** 頼まれた 1 回分の声。source は鳴らす予約をした後だけある */
 type Playing = { source: AudioBufferSourceNode | null; startAt: number };
 
@@ -30,7 +38,7 @@ export function createVoicePlayer(deps: {
     try {
       const res = await deps.fetchFn(`${deps.baseUrl}voice/${fishId}.wav`, { signal: abort.signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await context.decodeAudioData(await res.arrayBuffer());
+      return await decode(context, await res.arrayBuffer());
     } finally {
       clearTimeout(timer);
     }

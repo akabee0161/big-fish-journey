@@ -1,4 +1,4 @@
-import { playVoice, preloadVoice } from '../audio/voice';
+import { cancelPendingVoice, playVoice, preloadVoice } from '../audio/voice';
 import type { Fish } from '../core/types';
 import { AREAS } from '../data/areas';
 import { areaCounts } from '../game/progress';
@@ -141,7 +141,10 @@ export function createZukanScene(ctx: GameContext): Scene {
       if (detail) {
         if (e.kind !== 'down') return;
         if (inRect(DETAIL_NAME, e.x, e.y)) playVoice(detail.id);
-        else detail = null;
+        else {
+          detail = null;
+          cancelPendingVoice(); // 読み込みが遅いと、次の魚の画面で前の名前が鳴る
+        }
         return;
       }
       if (e.kind === 'down') {

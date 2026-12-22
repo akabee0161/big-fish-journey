@@ -16,7 +16,11 @@ class FakeContext {
   resume = vi.fn(async () => {
     this.state = 'running';
   });
-  decodeAudioData = vi.fn(async (data: ArrayBuffer) => ({ bytes: data.byteLength }));
+  // 古い Safari はコールバックでしか返さない
+  decodeAudioData = vi.fn((data: ArrayBuffer, done?: (buffer: unknown) => void): unknown => {
+    done?.({ bytes: data.byteLength });
+    return undefined;
+  });
   createBufferSource() {
     const source = new FakeSource();
     this.sources.push(source);
