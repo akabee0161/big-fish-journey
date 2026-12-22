@@ -119,21 +119,32 @@ class StandingSheetTest(unittest.TestCase):
 
     ROW = ["# frames: idle=2", "sheet_dot sheet_block"]
 
+    def setUp(self):
+        # 定義と出力の置き場。失敗しても消える
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+
+    def definition(self, rows: list[str]) -> Path:
+        path = self.tmp / "standing.txt"
+        path.write_text("".join(f"{row}\n" for row in rows), encoding="utf-8")
+        return path
+
     def test_one_row_is_accepted_when_only_idle_is_declared(self):
-        self.assertEqual(sheet.read_sheet(definition(self.ROW)), [["sheet_dot", "sheet_block"]])
+        self.assertEqual(sheet.read_sheet(self.definition(self.ROW)), [["sheet_dot", "sheet_block"]])
 
     def test_one_row_without_the_declaration_is_rejected(self):
         with self.assertRaises(SystemExit):
-            sheet.read_sheet(definition(self.ROW[1:]))
+            sheet.read_sheet(self.definition(self.ROW[1:]))
 
     def test_two_rows_are_rejected(self):
         with self.assertRaises(SystemExit):
-            sheet.read_sheet(definition(self.ROW + ["sheet_dot sheet_block"]))
+            sheet.read_sheet(self.definition(self.ROW + ["sheet_dot sheet_block"]))
 
     def test_main_writes_a_two_frame_sheet(self):
-        out = Path(tempfile.mkdtemp())
+        out = self.tmp / "out"
         with contextlib.redirect_stdout(io.StringIO()):
-            code = sheet.main([str(definition(self.ROW)), "--unitdir", str(FIXTURES), "-o", str(out), "--scale", "1"])
+            code = sheet.main([str(self.definition(self.ROW)), "--unitdir", str(FIXTURES), "-o", str(out), "--scale", "1"])
         self.assertEqual(code, 0)
         (png,) = out.glob("*.png")
         self.assertEqual(Image.open(png).size, (8, 4))

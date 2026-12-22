@@ -169,6 +169,12 @@ class MainTest(unittest.TestCase):
             self.assertEqual(sheet_gif.main([str(path), "--state", "walk", "--unitdir", str(FIXTURES), "-o", out]), 0)
             self.assertEqual(sorted(p.name for p in Path(out).iterdir()), [f"{path.stem}_walk.gif"])
 
+    def test_standing_sheet_writes_only_idle_by_default(self):
+        with tempfile.TemporaryDirectory() as out:
+            path = definition(["# frames: idle=2", "sheet_dot sheet_block"], self)
+            self.assertEqual(sheet_gif.main([str(path), "--unitdir", str(FIXTURES), "-o", out]), 0)
+            self.assertEqual(sorted(p.name for p in Path(out).iterdir()), [f"{path.stem}_idle.gif"])
+
     def test_bad_scale_is_rejected(self):
         with self.assertRaises(SystemExit):
             sheet_gif.main([str(definition(ROWS, self)), "--scale", "0", "--unitdir", str(FIXTURES)])
