@@ -3,6 +3,7 @@ import { SHORES } from '../data/shores';
 import { isThrashing, startReel, stepReel } from '../game/reel';
 import type { ReelState } from '../game/reel';
 import { playSfx } from '../audio/sfx';
+import { preloadVoice } from '../audio/voice';
 import { fishScale } from '../render/fish-sprites';
 import { reelRodBase } from '../render/player-frame';
 import { drawFish, drawPlayerReel, fishHeadX } from '../render/placeholder';
@@ -42,6 +43,7 @@ function plot(p: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y
 }
 
 export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scene {
+  preloadVoice(fish.id);
   let state: ReelState = startReel(fish.fight, ctx.rng);
   // 底の形は投げるたびに選ぶ
   const shape = pickShape(fish.area, spot, ctx.rng);

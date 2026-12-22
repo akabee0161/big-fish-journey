@@ -1,4 +1,4 @@
-import { playVoice } from '../audio/voice';
+import { playVoice, preloadVoice } from '../audio/voice';
 import type { Fish } from '../core/types';
 import { AREAS } from '../data/areas';
 import { areaCounts } from '../game/progress';
@@ -163,6 +163,7 @@ export function createZukanScene(ctx: GameContext): Scene {
               if (e.x >= cell.x && e.x < cell.x + CELL_W && cy >= cell.y && cy < cell.y + CELL_H) {
                 if ((caught[cell.fish.id] ?? 0) > 0) {
                   detail = cell.fish;
+                  preloadVoice(cell.fish.id);
                   detailTime = 0;
                 }
               }

@@ -1,21 +1,7 @@
 // 効果音は Web Audio で合成する（音のファイルは使わない）。
+import { audioContext } from './context';
+
 export type SfxName = 'cast' | 'bite' | 'reel' | 'caught' | 'snap';
-
-let audio: AudioContext | null = null;
-
-/** 最初のタッチで呼ぶ（ブラウザは画面に触れるまで音を出せない） */
-export function unlockAudio(): void {
-  try {
-    if (!audio) {
-      const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctor) return;
-      audio = new Ctor();
-    }
-    if (audio.state === 'suspended') void audio.resume();
-  } catch {
-    audio = null;
-  }
-}
 
 /** [開始の周波数, 終わりの周波数, 長さ（秒）, 音量, 波形] を、前の音の終わりから順に鳴らす */
 type Tone = [number, number, number, number, OscillatorType];
@@ -28,7 +14,13 @@ const SOUNDS: Record<SfxName, Tone[]> = {
   snap: [[500, 90, 0.25, 0.16, 'sawtooth']],
 };
 
+/** 効果音の長さ（秒） */
+export function sfxSeconds(name: SfxName): number {
+  return SOUNDS[name].reduce((sum, [, , len]) => sum + len, 0);
+}
+
 export function playSfx(name: SfxName): void {
+  const audio = audioContext();
   if (!audio || audio.state !== 'running') return;
   try {
     let t = audio.currentTime;

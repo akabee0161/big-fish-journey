@@ -1,5 +1,6 @@
 import type { Fish } from '../core/types';
-import { playVoice } from '../audio/voice';
+import { sfxSeconds } from '../audio/sfx';
+import { cancelPendingVoice, playVoice } from '../audio/voice';
 import { isCleared, opensNewArea } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
@@ -11,7 +12,8 @@ import type { Scene } from './scene';
 
 export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boolean): Scene {
   let time = 0;
-  playVoice(fish.id);
+  // 釣れたときの効果音が終わってから読み上げる
+  playVoice(fish.id, sfxSeconds('caught'));
   return {
     update(dt) {
       time += dt;
@@ -63,6 +65,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
 
     onPointer(e) {
       if (e.kind !== 'down' || !canDismiss(time)) return;
+      cancelPendingVoice(); // 鳴り始める前に先へ進んだら鳴らさない
       if (isCleared(ctx.save.caught) && !ctx.save.clearSeen) ctx.go('clear');
       else ctx.go('walk');
     },
