@@ -3,6 +3,8 @@ import type { AreaId, SpotKind } from '../core/types';
 import { AREA_ORDER } from '../data/areas';
 import { FISH } from '../data/fish';
 import { SHORES } from '../data/shores';
+import { fishScale } from '../render/fish-sprites';
+import { drawFish } from '../render/placeholder';
 import {
   BIG_HALF, CATCH_X, SMALL_HALF, bodyReach, cameraX, fishPos, floorY, pickShape, restY, shapeCount, steepness, waterDepth,
 } from './shore';
@@ -238,4 +240,15 @@ test('魚の体は、頭から尾まで底にめり込まない（左右の揺�
     }
   }
   expect([...new Set(sunk.map((s) => s.split(' ').slice(0, 3).join(' ')))]).toEqual([]);
+});
+
+test('体の幅は、絵の無い小さい魚の仮の絵（尾の先まで）を含む', () => {
+  const fish = FISH.find((f) => !f.big)!;
+  const xs: number[] = [];
+  const ctx = { fillRect: (x: number, _y: number, w: number) => xs.push(x, x + w) };
+  // テストでは PNG を読み込まないので、仮の絵が描かれる
+  drawFish(ctx as unknown as CanvasRenderingContext2D, fish, 0, 0, fishScale('reel', fish), true);
+  const { head, tail } = bodyReach(SMALL_HALF);
+  expect(head).toBeGreaterThanOrEqual(-Math.min(...xs));
+  expect(tail).toBeGreaterThanOrEqual(Math.max(...xs));
 });
