@@ -5,6 +5,7 @@ import type { Look } from '../save/save';
 import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
+import { placeholderFishSize } from './placeholder-fish';
 import { FOOT_X, FOOT_Y, FRAME, playerFrame, reelHandLevel, type Pose } from './player-frame';
 import { playerReel, playerSheet } from './player-sprites';
 import { cellLayers, type Quarter } from './tile-art';
@@ -243,18 +244,17 @@ export function drawFish(
 export function fishHeadX(fish: Fish, x: number, scale: number): number {
   const sprite = fishSprite(fish.id);
   if (sprite) return Math.round(x - (sprite.w * scale) / 2) + sprite.head * scale;
-  return x - ((fish.big ? 36 : 24) * scale) / 2;
+  return x - placeholderFishSize(!!fish.big, scale).w / 2;
 }
 
 /** 仮の絵の魚（色の付いた四角）。PNG が無い魚の代わり */
 function drawPlaceholderFish(
   ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, scale: number, silhouette: boolean,
 ): void {
-  const w = (fish.big ? 36 : 24) * scale;
-  const h = (fish.big ? 16 : 10) * scale;
+  const { w, h, tailW, tailH } = placeholderFishSize(!!fish.big, scale);
   ctx.fillStyle = silhouette ? '#10202c' : fish.color;
   ctx.fillRect(x - w / 2, y - h / 2, w, h); // からだ
-  ctx.fillRect(x + w / 2, y - h / 2 - h * 0.2, h * 0.7, h * 1.4); // 尾
+  ctx.fillRect(x + w / 2, y - h / 2 - h * 0.2, tailW, tailH); // 尾
   if (!silhouette) {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(x - w / 2 + w * 0.15, y - h * 0.25, h * 0.3, h * 0.3);
