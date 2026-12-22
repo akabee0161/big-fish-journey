@@ -134,6 +134,12 @@ class PaletteLoadTest(unittest.TestCase):
         _write(self.root, "uses/foo.json", {})
         self.assertRejects("foo.json")
 
+    def test_loads_scene_uses(self) -> None:
+        _write(self.root, "uses/scene.json", {"scene_reed": self.use()})
+        p = load(self.root)
+        self.assertIn("scene_reed", p.allowed("scene"))
+        self.assertNotIn("scene_reed", p.allowed("tile"))
+
 
 if __name__ == "__main__":
     unittest.main()

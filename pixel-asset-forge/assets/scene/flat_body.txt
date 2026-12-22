@@ -1,0 +1,21 @@
+# type: scene
+# size: 16x16
+# light: upper-left
+# 泥まじりの砂の底の中身
+# map: a=scene_mud_base b=scene_mud_shadow c=scene_sand_shadow d=scene_sand_wet
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddbdd
+ddaaaddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+ddddbddddddddddd
+ddddddddddaaaadd
+dddddddddddddddd
+dddddddddddddddd
+dddddddddddddddd
+ddddddccdddddddd
+dddddddddddddddd
+dddddddddddddddd

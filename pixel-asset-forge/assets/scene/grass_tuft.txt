@@ -1,0 +1,17 @@
+# type: scene
+# size: 18x12
+# light: upper-left
+# 岸の草の株
+# map: a=scene_grass_base b=scene_grass_hi c=scene_grass_shadow
+.........b........
+....b....a........
+....a....a.....b..
+....a...ba.....a..
+.....a..aa....ba..
+b....a..a....aa...
+.a...a.a.a...a...b
+.a...a.a.a....a..a
+..a..a.a.a..a.a...
+..ac.aca.ac.aca.a.
+..ac.aca.ac.aca.a.
+..ccccccccccccccc.

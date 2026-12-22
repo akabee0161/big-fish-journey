@@ -1,0 +1,21 @@
+# type: scene
+# size: 16x16
+# light: upper-left
+# 岩の底の中身
+# map: a=scene_reef_base b=scene_reef_hi c=scene_reef_shadow
+cccccccccccccccc
+cccccccccccccccc
+cccaaaccaccccccc
+ccabaaaccacccccc
+caaaaaccccaccccc
+ccaaccccccaccccc
+ccccccccccaccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccbaacc
+ccccccccccaaaacc
+cccccccccccacccc
+cccccccccccccccc
+cccccccccccccccc
+cccccccccccccccc

@@ -33,6 +33,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - タイルに、水（淡水 5 種・海水 4 種）・岸（水の上に重ねる絵 16 点）・砂・干潟の泥・磯の岩場・葦・崖・橋・こわれた橋・船着き場を足し、tile の「背景を使わない」に岸・橋の例外（`# bg` 透明）を書いた（`types/tile/SPEC.md`、`layouts/big_fish.txt`）。マップの水と海岸をタイルで描くため。big-fish-journey（2026-12-20）
 - 主人公の色を足した（髪の黒・麦わら帽子・白い帽子・帽子の帯・クリーム色と白のシャツ・ズボンの茶・リュックの紺と青緑・赤いスカート・スパッツ・くつ・竿の木と握り。用途の色は `palette/uses/unit.json` の `hair_black_*`・`hat_*`・`shirt_*`・`trousers_tan_*`・`pack_*`・`skirt_red_*`・`legging_*`・`shoe_brown`・`rod_*`）。主人公の男の子と女の子を描くため。big-fish-journey（2026-12-20）
 - 主人公の部品（麦わら帽子 `part/head/straw_hat/`・リュック `part/cloth/backpack/`・竿 `part/equip/rod/`）と、attack の段を「投げる」に使う並びを足した。竿は武器と同じ専用色の部品で、止まる・歩くコマには空の竿の部品を置いて順序の検査を通した。釣る絵のコマ（糸の張り 3 段）は別ユニット `player_*_reel` にした（左右対の検査のため）。右手で竿を持つので、左向きは竿と竿の手を体の奥（back）、右向きは空き手を奥に重ね（compose の back は後に積むほど奥）、背面は拳と竿をリュックの後ろに重ねた。big-fish-journey（2026-12-20）
+- `scene` 型（`types/scene/SPEC.md`・`palette/uses/scene.json`・`tools/palette.py` の `TYPES`）を足した。釣る画面の背景の部品は大きさが自由で透明を使い、`tile` 型の決まりに入らないため。big-fish-journey（2026-12-21）
 
 ## ゲームの開発が終わったら
 

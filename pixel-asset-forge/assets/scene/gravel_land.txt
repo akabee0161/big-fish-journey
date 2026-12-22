@@ -1,0 +1,14 @@
+# type: scene
+# size: 16x8
+# light: upper-left
+# 石の河原
+# map: a=scene_dirt_base b=scene_dirt_hi c=scene_stone_base d=scene_stone_hi
+# map: e=scene_stone_shadow
+ddcdccddcdccbabc
+ccccceccccceaaaa
+ccccceccccceaaaa
+eccceeeccceeeaae
+eeecceceeddcdeee
+eeeeeeeeecccccee
+eeeeeeeeecccccee
+eeeeeeeeeeccceee

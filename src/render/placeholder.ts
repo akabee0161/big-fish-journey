@@ -5,6 +5,7 @@ import type { Look } from '../save/save';
 import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
+import { placeholderFishSize } from './placeholder-fish';
 import { FOOT_X, FOOT_Y, FRAME, playerFrame, reelHandLevel, type Pose } from './player-frame';
 import { playerReel, playerSheet } from './player-sprites';
 import { cellLayers, type Quarter } from './tile-art';
@@ -243,18 +244,17 @@ export function drawFish(
 export function fishHeadX(fish: Fish, x: number, scale: number): number {
   const sprite = fishSprite(fish.id);
   if (sprite) return Math.round(x - (sprite.w * scale) / 2) + sprite.head * scale;
-  return x - ((fish.big ? 36 : 24) * scale) / 2;
+  return x - placeholderFishSize(!!fish.big, scale).w / 2;
 }
 
 /** 仮の絵の魚（色の付いた四角）。PNG が無い魚の代わり */
 function drawPlaceholderFish(
   ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, scale: number, silhouette: boolean,
 ): void {
-  const w = (fish.big ? 36 : 24) * scale;
-  const h = (fish.big ? 16 : 10) * scale;
+  const { w, h, tailW, tailH } = placeholderFishSize(!!fish.big, scale);
   ctx.fillStyle = silhouette ? '#10202c' : fish.color;
   ctx.fillRect(x - w / 2, y - h / 2, w, h); // からだ
-  ctx.fillRect(x + w / 2, y - h / 2 - h * 0.2, h * 0.7, h * 1.4); // 尾
+  ctx.fillRect(x + w / 2, y - h / 2 - h * 0.2, tailW, tailH); // 尾
   if (!silhouette) {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(x - w / 2 + w * 0.15, y - h * 0.25, h * 0.3, h * 0.3);
@@ -300,51 +300,3 @@ export function drawRipple(ctx: CanvasRenderingContext2D, x: number, y: number, 
   ctx.strokeRect(x - r + 0.5, y - r / 2 + 0.5, r * 2, r);
 }
 
-/** 釣り上げる画面の背景（水面は y = 150。上は空と岸、下が水の中）。場所ごとに水底が違う */
-export function drawReelBackground(ctx: CanvasRenderingContext2D, area: AreaId, t: number): void {
-  const W = 270;
-  const H = 480;
-  const SURFACE = 150;
-  const WATER_COLORS: Record<AreaId, [string, string]> = {
-    pond: ['#4a9a9a', '#1f5a66'],
-    brook: ['#5ab0d0', '#2a6f95'],
-    stream: ['#6ab8e0', '#2f7fb0'],
-    beach: ['#7fd0e8', '#2f8fc0'],
-    tideflat: ['#8aa89a', '#566f66'],
-    rocky: ['#3f8fbf', '#14507f'],
-  };
-  const [top, bottom] = WATER_COLORS[area];
-  ctx.fillStyle = '#bfe6f5';
-  ctx.fillRect(0, 0, W, SURFACE);
-  ctx.fillStyle = top;
-  ctx.fillRect(0, SURFACE, W, 120);
-  ctx.fillStyle = bottom;
-  ctx.fillRect(0, SURFACE + 120, W, H - SURFACE - 120);
-  // 水面のきらめき
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-  for (let i = 0; i < 6; i++) ctx.fillRect(((i * 53 + t * 20) % W) | 0, SURFACE + 2 + (i % 2) * 3, 12, 1);
-  // 岸（左）
-  ctx.fillStyle = area === 'beach' || area === 'tideflat' ? '#e8d9a0' : GROUND;
-  ctx.fillRect(0, SURFACE - 30, 84, 30);
-  ctx.fillRect(0, SURFACE, 22, H - SURFACE);
-
-  // 水底
-  const floorY = H - 50;
-  const floor: Record<AreaId, string> = {
-    pond: '#5a4a32', brook: '#7d7360', stream: '#6b6f78', beach: '#e6d3a1', tideflat: '#7a6a4a', rocky: '#4a4f5a',
-  };
-  ctx.fillStyle = floor[area];
-  ctx.fillRect(0, floorY, W, 50);
-  if (area === 'pond' || area === 'rocky' || area === 'tideflat') {
-    ctx.fillStyle = area === 'rocky' ? '#2f6a4a' : '#2f7d4a';
-    for (let x = 30; x < W; x += 34) ctx.fillRect(x, floorY - 34 - ((x / 34) % 3) * 8, 3, 36);
-  }
-  if (area === 'brook' || area === 'stream' || area === 'rocky') {
-    ctx.fillStyle = area === 'stream' ? '#8a8f98' : '#9a9080';
-    for (let x = 10; x < W; x += 46) ctx.fillRect(x, floorY - 10 - (x % 3) * 4, 26, 16);
-  }
-  if (area === 'beach') {
-    ctx.fillStyle = '#f5ebd0';
-    for (let x = 24; x < W; x += 52) ctx.fillRect(x, floorY + 12, 6, 4);
-  }
-}

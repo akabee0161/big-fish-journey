@@ -1,0 +1,41 @@
+# type: scene
+# size: 135x36
+# light: upper-left
+# 低い林の遠景
+# map: a=scene_haze_green_base b=scene_haze_green_hi c=scene_haze_green_shadow
+.......................................................................................................................................
+.......................................................................................................................................
+.......................................................................................................................................
+.......................................................................................................................................
+.....................................................................................aaaaaaaa..........................................
+....................................................................................bbbbbaaaaaa...............................a........
+..................................................................................abbbbbbbaaaaaa..........................abaaaaaaa....
+............................................aaaaaaaaaaaaaa........................bbbbbbbbbaaaaaa..aaaaa................bbbbbbaaaaaa...
+a..........................................bbbbbabbbbbaaaaaa.....aaaaaa....aa....abbbbbbbbbaaaaaabbbbaaaaaa............bbbbbbbbaaaaaaaa
+aaa.......................................bbbbbbbbbbbbbaaaaaa..bbbbbaaaabbbaaaaaaabbbbbbbbbaaaabbbbbbbaaaaaa..........abbbbbbbbbaaaaaaa
+aaaa......baaaa...aaaa........aaaaa......bbbbbbbbbbbbbbbaaaaaabbbbbbbaabbbbbbaaaaabbbbbbbbbaaaabbbbbbbbaaaaaa...aaaaa.abbbbbbbbbaaaaaaa
+aaaaa...bbbbbaaabbbbaaaa....bbbbaaaaa...abbbbbabbbbbbbbbaaaaaabbbbbbbbbbbbbbbbaaaabbbbbbbbbaaabbbbbbbbbaaaaaaabbbbaaaabbbbbbbbbbaaaaaaa
+aaaaaa.abbbbbaabbbbbbaaaa..bbbbbbaaaaa..abbbbbabbbbbbbbbaaaaabbbbbbbbabbbbbbbbaaaaabbbbbbbaaaabbbbbbbbbaaaaaabbbbbbaaaabbbbbbbbbaaaaaaa
+aaaaaa.bbbbbbbbbbbbbbaaaaabbbbbbbbaaaaaaabbbbaabbbbbbbbbaaaaabbbbbbbbabbbbbbbbaaaaaabbbbbaaaaabbbbbbbbbaaaaaabbbbbbbaaabbbbbbbbbaaaaaaa
+aaaaaaaabbbbbabbbbbbbaaaaabbbbbbbbaaaaaaaabbbaabbbbbbbbbaaaaabbbbbbbaabbbbbbbbaaaaaaaaaaaaaaaabbbbbbbbbaaaaabbbbbbbbaaaabbbbbbbaaaaaaaa
+aaaaaaaabbbbbabbbbbbbaaaaabbbbbbbbaaaaaaaaabbaaabbbbbbbaaaaaaabbbbbbaabbbbbbbbaaaaaaaaaaaaaaaaabbbbbbbbaaaaabbbbbbbbaaaaabbbbbaaaaaaaaa
+aaaaaaaaabbbaaabbbbbaaaaaaabbbbbbbaaaaaaaaaaaaaaabbbbbbbaaaaaaabbbbbaaabbbbbbaaaaaaaaaaaaaaaaaaabbbbbbaaaaaaabbbbbbaaaaaaaabbabbaaaaaaa
+aaaaaaaaaaaaaaaabbbaaaaaaaabbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaabbabbaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaabbbbbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacccccaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaaaaaaaa
+cccaaaaaaaaaaaaaaaaaaaaaaacccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaaaaacc
+ccccacaccccaaaccccaaaaaaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacccaaaaaaaaccccaaaaaaaaaaaacaaaaaaaaaaaaacaccaaaaaaccccaaaaaaaaaaaaaaaaaaa
+acccaaaaaccaaaaacccaacaaaaaccccccaaccccccaaaaaaaaaaaacaaaaacaaaccccaaaaaaccccaaccccaaaaaacccaaaaaccaaaaaacaaaaaacccccaaaaaaaaaaaaaaaaaa
+aaccaaaaacaaaaaaccccacaaaaaaaaacccaaaaccccaaaaaaaccaaacccaaaaaaacccaaaaaaaccaaaaacccaaaaaccccaaaaacccaaaccaaaaaccccccccccaaaaaaaacaaaaa
+aaccaaaaacaaaaaaccccaccaacaaaaaccaaaaaaccccaaaaaaaaaaaaccaaaaaaccccaaaaaacccaaaaaccccaaaaaccccaaaaaccaaacccaaaccccccaaaacccaaaaacccaaaa
+acccaaaaacaaaaaacccccccccaaaaaaacaaaaaacccccaaaaaaaaaaaccccccaaccccaaaaaccccaaaaaccccaaaaccccaaaaaacccaacccccccccccaaaaaccccaaaaaacccaa
+accccaaaaccaaaacccccccccccaaaaaccaaaaaacccccccaaaccaaaccccccccccccccaaacccccaaaaacccccaacccccaaaaaaccccccccccccccccaaaaaacccaacaaaaccaa
+ccccccccccccaaccccccccccccaaaaaccaaaaaaccccccccacccccccccccccccccccccccccccccaaacccccccccccccaaaaaaccccccccccccccccaaaaaccccaacaaaaccca
+ccccccccccccccccccccccccccccaccccaaaaaccccccccccccccccccccccccccccccccccccccccccccccccccccccccaaaaacccccccccccccccccaaacccccaaccacaaccc
+cccccccccccccccccccccccccccccccccccaaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccaaaccccccccccccccccccccccccccaaccccccccc
+ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc

@@ -650,5 +650,25 @@
   "rodwood_shadow": {
     "hex": "#7a3a1e",
     "note": "釣り竿の暗（握り）"
+  },
+  "haze_green_hi": {
+    "hex": "#a6d0ae",
+    "note": "遠くの林・丘の明（空にかすむ緑）"
+  },
+  "haze_green_base": {
+    "hex": "#84b498",
+    "note": "遠くの林・丘の中"
+  },
+  "haze_green_shadow": {
+    "hex": "#689a88",
+    "note": "遠くの林・丘の暗"
+  },
+  "haze_blue_hi": {
+    "hex": "#abc8e0",
+    "note": "遠くの山・水平線の明"
+  },
+  "haze_blue_base": {
+    "hex": "#8aa8c8",
+    "note": "遠くの山・水平線の中"
   }
 }

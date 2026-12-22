@@ -1,4 +1,4 @@
-import type { AreaId, Fish, Vec2 } from '../core/types';
+import type { AreaId, Fish, SpotKind, Vec2 } from '../core/types';
 import { AREAS, AREA_ORDER } from '../data/areas';
 import { startBite, tickBite } from '../game/bite';
 import type { BiteTimer } from '../game/bite';
@@ -55,7 +55,7 @@ export function createWalkScene(ctx: GameContext): Scene {
   let after: After = { kind: 'none' };
   let dir: Dir = 'down';
   let time = 0;
-  let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null; startedAt: number } | null = null;
+  let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null; spot: SpotKind; startedAt: number } | null = null;
   let bubble: Bubble | null = null;
 
   const cellOf = (p: Vec2): Vec2 => ({ x: Math.round(p.x), y: Math.round(p.y) });
@@ -77,7 +77,7 @@ export function createWalkScene(ctx: GameContext): Scene {
     after = { kind: 'none' };
     if (a.kind === 'cast') {
       faceToward(a.target.x - pos.x, a.target.y - pos.y);
-      casting = { target: a.target, timer: startBite(ctx.rng), sinkLeft: null, fish: null, startedAt: time };
+      casting = { target: a.target, timer: startBite(ctx.rng), sinkLeft: null, fish: null, spot: 'shore', startedAt: time };
       playSfx('cast');
     } else if (a.kind === 'talk') {
       const r = talkTo(a.area, ctx.save);
@@ -139,11 +139,12 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (casting) {
         if (casting.sinkLeft !== null) {
           casting.sinkLeft -= dt;
-          if (casting.sinkLeft <= 0 && casting.fish) ctx.go('reel', casting.fish);
+          if (casting.sinkLeft <= 0 && casting.fish) ctx.go('reel', { fish: casting.fish, spot: casting.spot });
         } else if (tickBite(casting.timer, dt)) {
           const t = map.tile(casting.target.x, casting.target.y);
           const area = t?.area ?? 'pond';
           const spot = t?.spot ?? 'shore';
+          casting.spot = spot;
           casting.fish = pickFish(area, spot, casting.target, caught(), ctx.rng);
           casting.sinkLeft = SINK_TIME;
           playSfx('bite');
