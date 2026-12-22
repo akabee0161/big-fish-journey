@@ -1,0 +1,8 @@
+name: 頼む人（すなはまのお姉さん）
+subject: [1girl, solo, adult female]
+appearance: [medium hair, light brown hair]
+outfit: [sunglasses on head, yellow hoodie, long sleeves, blue long pants, sandals]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]

@@ -1,0 +1,8 @@
+name: 頼む人（けいりゅうのおじさん）
+subject: [1boy, solo, mature male]
+appearance: [short hair, dark brown hair, stubble]
+outfit: [bucket hat, blue jacket, zipped jacket, grey pants, hiking boots, holding walking stick]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]

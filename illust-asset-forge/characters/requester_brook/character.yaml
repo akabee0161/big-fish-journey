@@ -1,0 +1,8 @@
+name: 頼む人（かわの女の子）
+subject: [1girl, solo, female child]
+appearance: [brown hair, twin braids, brown eyes]
+outfit: [green dress, short sleeves, white socks, shoes, holding butterfly net]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]

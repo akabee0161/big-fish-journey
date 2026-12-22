@@ -1,0 +1,8 @@
+name: 頼む人（いその漁師）
+subject: [1boy, solo, mature male]
+appearance: [short hair, black hair, tan, muscular]
+outfit: [red hachimaki, white shirt, long sleeves, dark blue chest waders, rubber boots]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]

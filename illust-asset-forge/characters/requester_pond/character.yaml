@@ -1,0 +1,8 @@
+name: 頼む人（ぬまのおじいさん）
+subject: [1boy, solo, old man]
+appearance: [white hair, short hair, white beard, mustache]
+outfit: [orange vest, long sleeves, white shirt, brown pants, rubber boots]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]

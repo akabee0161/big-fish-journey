@@ -1,0 +1,8 @@
+name: 頼む人（ひがたのおばあさん）
+subject: [1girl, solo, old woman]
+appearance: [grey hair, wrinkles]
+outfit: [white headscarf, purple kappougi, long sleeves, dark pants, rubber boots, holding basket, seashells in basket]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]
