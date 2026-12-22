@@ -37,10 +37,13 @@ def output_size(box: tuple[int, int, int, int], width: int | None) -> tuple[int,
     return (width, round(width * (y1 - y0) / (x1 - x0)))
 
 
-def prepared_mask(mask: Image.Image, erase) -> Image.Image:
-    """マスクを harden し、erase の多角形の中を透明（0）にする。"""
+def prepared_mask(mask: Image.Image, erase, restore=()) -> Image.Image:
+    """マスクを harden し、restore の多角形の中を不透明（255）に、erase の多角形の中を透明（0）にする。
+    重なる所は erase が勝つ。"""
     out = harden(mask)
     draw = ImageDraw.Draw(out)
+    for polygon in restore:
+        draw.polygon(list(polygon), fill=255)
     for polygon in erase:
         draw.polygon(list(polygon), fill=0)
     return out

@@ -68,6 +68,7 @@ class Cutout:
     clear_colors: tuple[ClearColor, ...]
     erase: tuple[tuple[tuple[int, int], ...], ...]
     outputs: tuple[CutoutOutput, ...]
+    restore: tuple[tuple[tuple[int, int], ...], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -340,7 +341,7 @@ def _parse_cutouts(r: _Reader, root: Path, raw: Any) -> dict[str, Cutout]:
 def _parse_cutout(r: _Reader, where: str, template: str, raw: Any) -> Cutout:
     if not isinstance(raw, dict):
         raise r.fail(where, "キーと値の組でない")
-    unknown = set(raw) - {"background", "clear_colors", "erase", "outputs"}
+    unknown = set(raw) - {"background", "clear_colors", "erase", "restore", "outputs"}
     if unknown:
         raise r.fail(where, f"知らないキー: {', '.join(sorted(map(str, unknown)))}")
     if "background" not in raw:
@@ -354,10 +355,13 @@ def _parse_cutout(r: _Reader, where: str, template: str, raw: Any) -> Cutout:
     erase = _parse_erase(r, f"{where}.erase", raw.get("erase"))
     if erase and background != "matte":
         raise r.fail(f"{where}.erase", "background: matte のときだけ書ける（マスクから消す多角形）")
+    restore = _parse_erase(r, f"{where}.restore", raw.get("restore"))  # 形は erase と同じ
+    if restore and background != "matte":
+        raise r.fail(f"{where}.restore", "background: matte のときだけ書ける（マスクに戻す多角形）")
     if "outputs" not in raw:
         raise r.fail(f"{where}.outputs", "必須のキーが無い")
     outputs = _parse_outputs(r, f"{where}.outputs", raw["outputs"])
-    return Cutout(template, background, colors, erase, outputs)
+    return Cutout(template, background, colors, erase, outputs, restore)
 
 
 def _parse_clear_colors(r: _Reader, where: str, raw: Any) -> tuple[ClearColor, ...]:

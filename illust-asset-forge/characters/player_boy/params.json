@@ -1,4 +1,24 @@
 {
+  "cutouts": {
+    "fullbody": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [],
+      "matte_sha256": {
+        "fullbody.png": "85a85c74dd6adb5aefa0add88d0530dc0eed89b6dece5291ef448888c7aef06d"
+      },
+      "outputs": [
+        {
+          "box": null,
+          "suffix": "",
+          "width": null
+        }
+      ],
+      "source_sha256": {
+        "fullbody.png": "83162bfb6e5884ff1fcea8e70f4653224ccfc5bbba067b83b4a2d7afb7e50b1c"
+      }
+    }
+  },
   "face.png": {
     "adopted_from_sha256": "7bf3a21a9315d68a127f49e1f039531c429794d7843d9543b4331c6cf3fe2549",
     "character": "player_boy",

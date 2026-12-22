@@ -314,6 +314,11 @@ def test_cutouts_are_read_per_template(repo):
     assert c.cutouts["fullbody"].background == "none"
 
 
+def test_cutout_restore_is_read(repo):
+    with_cutouts(repo, "cutouts:\n  face:\n    background: matte\n    restore: [[[1, 2], [8, 2], [6, 9]]]\n    outputs: [{suffix: ''}]\n")
+    assert load_character(repo, "c1").cutouts["face"].restore == (((1, 2), (8, 2), (6, 9)),)
+
+
 def test_character_without_cutouts_has_empty_dict(repo):
     assert load_character(repo, "c1").cutouts == {}
 
@@ -325,6 +330,7 @@ def test_character_without_cutouts_has_empty_dict(repo):
         ("{face: {background: blur, outputs: [{suffix: ''}]}}", "cutouts.face.background"),
         ("{face: {background: matte, clear_colors: [{min: 200, max_rg: 10, max_gb: 10}], outputs: [{suffix: ''}]}}", "cutouts.face.clear_colors"),
         ("{face: {background: colors, erase: [[[0,0],[1,0],[1,1]]], outputs: [{suffix: ''}]}}", "cutouts.face.erase"),
+        ("{face: {background: colors, restore: [[[0,0],[1,0],[1,1]]], outputs: [{suffix: ''}]}}", "cutouts.face.restore"),
         ("{face: {background: none, outputs: []}}", "cutouts.face.outputs"),
         ("{face: {background: none, outputs: [{suffix: ''}, {suffix: ''}]}}", "cutouts.face.outputs[1].suffix"),
         ("{face: {background: none, outputs: [{suffix: 'a/b'}]}}", "cutouts.face.outputs[0].suffix"),

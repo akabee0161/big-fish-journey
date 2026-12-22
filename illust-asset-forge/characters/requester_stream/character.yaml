@@ -6,3 +6,9 @@ negative: [nsfw]
 default_expression: normal
 expressions:
   normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    restore: [[[230, 830], [246, 830], [292, 1082], [281, 1082]]]
+    outputs:
+      - {suffix: "", box: null, width: null}

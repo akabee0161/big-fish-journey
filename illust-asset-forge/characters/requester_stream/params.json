@@ -1,4 +1,44 @@
 {
+  "cutouts": {
+    "fullbody": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [],
+      "matte_sha256": {
+        "fullbody.png": "e7baba53820ad2368db785a9f3baad719f4aa974ee09f3edf1f9227740c58a43"
+      },
+      "outputs": [
+        {
+          "box": null,
+          "suffix": "",
+          "width": null
+        }
+      ],
+      "restore": [
+        [
+          [
+            230,
+            830
+          ],
+          [
+            246,
+            830
+          ],
+          [
+            292,
+            1082
+          ],
+          [
+            281,
+            1082
+          ]
+        ]
+      ],
+      "source_sha256": {
+        "fullbody.png": "0c148525d2b0786fa719b4c0a1fa9618cf8b17c950ea0b2486fdf20bccb0be24"
+      }
+    }
+  },
   "fullbody.png": {
     "character": "requester_stream",
     "commit": "dc0ca16+dirty",
