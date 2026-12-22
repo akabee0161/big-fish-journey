@@ -37,9 +37,9 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - ユニットの設定に `height`（背丈の下限・上限の上書き）と `front_only`（正面だけのユニット。拳の左右反転を見ない）を足し、`types/unit/SPEC.md` に「正面だけのユニット」の節を足した。歩かない子供と大人を描くため。big-fish-journey（2026-12-22）
 - 頼む人の色（服・帽子・髪・靴・眼鏡・持ち物。用途の色は `palette/uses/unit.json` の `vest_orange_*`・`dress_green_*`・`jacket_blue_*`・`hoodie_yellow_*`・`apron_purple_*`・`wader_red_*`・`net_*` など）を足した。頼む人 6 人を描くため。big-fish-journey（2026-12-22）
 - `tools/sheet.py` で、`# frames:` に `idle` だけを書いた定義を正面の 1 行のシートとして受け付けるようにした。歩かない人の 2 コマのシート（`sheets/requester_*.txt`）を書き出すため。big-fish-journey（2026-12-22）
+- `tools/sheet_gif.py` の既定（`--state all`）を、正面の 1 行だけのシートでは `idle` だけにした。無い `walk` を作ろうとして失敗で終わっていたため。あわせて `tests/test_sheet.py` の正面の 1 行のテストが一時ファイルを残さないようにした（2026-12-22）
 
 ## ゲームの開発が終わったら
-- `tools/sheet_gif.py` の既定（`--state all`）を、正面の 1 行だけのシートでは `idle` だけにした。無い `walk` を作ろうとして失敗で終わっていたため。あわせて `tests/test_sheet.py` の正面の 1 行のテストが一時ファイルを残さないようにした（2026-12-22）
 
 上の候補と、このフォルダを足したコミットからの差分を材料に、forge の issue を出す。
 差分は `git diff $(git log --format=%H --diff-filter=A -1 -- pixel-asset-forge/UPSTREAM.md) -- pixel-asset-forge/` で見られる。
