@@ -75,6 +75,16 @@
           "box": null,
           "suffix": "",
           "width": null
+        },
+        {
+          "box": [
+            203,
+            38,
+            672,
+            1157
+          ],
+          "suffix": "-talk",
+          "width": 377
         }
       ],
       "source_sha256": {

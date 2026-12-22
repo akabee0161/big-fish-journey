@@ -12,6 +12,16 @@
           "box": null,
           "suffix": "",
           "width": null
+        },
+        {
+          "box": [
+            154,
+            52,
+            638,
+            1200
+          ],
+          "suffix": "-talk",
+          "width": 379
         }
       ],
       "restore": [

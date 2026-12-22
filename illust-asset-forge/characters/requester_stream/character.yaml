@@ -12,3 +12,4 @@ cutouts:
     restore: [[[230, 830], [246, 830], [292, 1082], [281, 1082]]]
     outputs:
       - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [154, 52, 638, 1200], width: 379}
