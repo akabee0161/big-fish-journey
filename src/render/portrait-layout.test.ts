@@ -1,0 +1,49 @@
+import { describe, expect, test } from 'vitest';
+import { BUBBLE_TOP, playerPortrait, portraitHeight, portraitRect, type PortraitName } from './portrait-layout';
+import { LOGICAL_W } from './viewport';
+
+const HEIGHTS = {
+  pond: 280, brook: 225, stream: 280, beach: 270, tideflat: 240, rocky: 285, player_boy: 230, player_girl: 230,
+} as const;
+/** 書き出した立ち絵の実際の幅（高さは 900） */
+const WIDTHS = {
+  pond: 373, brook: 416, stream: 379, beach: 321, tideflat: 306, rocky: 384, player_boy: 364, player_girl: 377,
+} as const;
+
+describe('立ち絵の位置', () => {
+  test('高さは設計書のとおり', () => {
+    for (const [name, h] of Object.entries(HEIGHTS)) expect(portraitHeight(name as PortraitName), name).toBe(h);
+  });
+
+  test('未選択なら男の子', () => {
+    expect(playerPortrait(null)).toBe('player_boy');
+    expect(playerPortrait('boy')).toBe('player_boy');
+    expect(playerPortrait('girl')).toBe('player_girl');
+  });
+
+  test('足元は吹き出しの上端より 15 下、縦横の比は変わらない', () => {
+    const r = portraitRect('rocky', 'left', 384, 900);
+    expect(r.h).toBe(285);
+    expect(r.y + r.h).toBe(BUBBLE_TOP + 15);
+    expect(r.w / r.h).toBeCloseTo(384 / 900, 5);
+    expect(r.x).toBe(8);
+  });
+
+  test('右の立ち絵は右端から 8 空ける', () => {
+    const r = portraitRect('player_girl', 'right', 377, 900);
+    expect(r.x + r.w).toBeCloseTo(LOGICAL_W - 8, 5);
+  });
+
+  test('どの組でも 2 人が重ならず、画面の上にはみ出さない', () => {
+    const requesters = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'] as const;
+    for (const who of requesters) {
+      for (const player of ['player_boy', 'player_girl'] as const) {
+        const l = portraitRect(who, 'left', WIDTHS[who], 900);
+        const r = portraitRect(player, 'right', WIDTHS[player], 900);
+        expect(l.x + l.w, `${who} と ${player}`).toBeLessThanOrEqual(r.x);
+        expect(l.y, who).toBeGreaterThanOrEqual(0);
+        expect(r.y, player).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
+});
