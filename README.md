@@ -6,7 +6,7 @@
 
 ## 今の状態（仕組みの工程）
 
-仕組みは一通り遊べる。**タイル（地面・水・岸・橋など）は本番の絵**（forge の `tile` 型で作った 16×16。下の「タイルの絵」）、**主人公も本番の絵**（男の子・女の子の 2 種、32×32。下の「主人公の絵」）、**釣る画面の背景も本番の絵**（6 か所。下の「釣る画面の背景」）、**頼む人の絵は仮**（色の四角と簡単な形）、**魚の本番の絵はコイとブラックバスの 2 種**（ほかは仮の絵。下の「魚の絵」）、**魚は 49 種類の表**（岐阜県・愛知県の水辺の、実在の魚・タコ・イカ・ザリガニ・オオサンショウウオ。場所ごと・魚ごとの出どころは `docs/fish-table.md`。愛知・岐阜での記録までは確かめておらず、図鑑の分布の範囲を根拠にしている。確かめきれない項目は同じ文書に「未確認」と書いてある。ほかの地域・外国は別の作業で、別の表を足す）、**名前の声は無い**（`public/voice/<魚の ID>.wav` を置くと鳴る。本番の絵と声の工程で作る）。
+仕組みは一通り遊べる。**タイル（地面・水・岸・橋など）は本番の絵**（forge の `tile` 型で作った 16×16。下の「タイルの絵」）、**主人公も本番の絵**（男の子・女の子の 2 種、32×32。下の「主人公の絵」）、**釣る画面の背景も本番の絵**（6 か所。下の「釣る画面の背景」）、**頼む人も本番の絵**（6 人、32×32。下の「頼む人の絵」）、**魚の本番の絵はコイとブラックバスの 2 種**（ほかは仮の絵。下の「魚の絵」）、**魚は 49 種類の表**（岐阜県・愛知県の水辺の、実在の魚・タコ・イカ・ザリガニ・オオサンショウウオ。場所ごと・魚ごとの出どころは `docs/fish-table.md`。愛知・岐阜での記録までは確かめておらず、図鑑の分布の範囲を根拠にしている。確かめきれない項目は同じ文書に「未確認」と書いてある。ほかの地域・外国は別の作業で、別の表を足す）、**名前の声は無い**（`public/voice/<魚の ID>.wav` を置くと鳴る。本番の絵と声の工程で作る）。
 
 ## 遊び方
 
@@ -73,6 +73,16 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 - 描くのは `src/render/placeholder.ts` の `drawPlayer`・`drawPlayerReel`。PNG が読めなければ仮の絵で描き、ゲームは止まらない（読み込みは `src/render/player-sprites.ts`）
 - 見本のイラスト（全身絵）と、そこから顔・全身絵を作る道具は `illust-asset-forge/`（Colab で生成する道具の写し。`characters/player_boy`・`player_girl` が主人公の見本）。色は `pixel-asset-forge/palette/` の `uses/unit.json`
 
+## 頼む人の絵
+
+頼む人（6 か所に 1 人ずつ）は `pixel-asset-forge/` の `unit` 型で作った 32×32 の絵。正面の 2 コマ（止まる）だけで、歩かない（決まりは `pixel-asset-forge/types/unit/SPEC.md`「正面だけのユニット」）。
+
+- 1 人の絵は部品を重ねて組む。部品は `pixel-asset-forge/assets/part/<種類>/requester_<場所の ID>/`、組み方は `compose/requester_<場所の ID>.json`、検査は `checks/requester_<場所の ID>.json`（`tools/unit_rules.py` で通す）。かわの人は子供なので、背丈の範囲を検査の設定の `height` で下げている
+- `pixel-asset-forge/` で `.venv/bin/python tools/export.py ../person-sprites.json ../assets/people` を走らせると、`sheets/requester_<場所の ID>.txt` どおりの 2 コマを横に並べたシート（64×32）を `assets/people/<場所の ID>.png` に書き出す
+- ゲームは `src/render/people-sprites.ts` で読み、500 ミリ秒ごとにコマを入れ替える（`src/render/person-frame.ts`）。主人公とは、足もとが奥の方から描く（同じ高さなら主人公が手前。`standingOrder`）
+- PNG が読めない人は、`src/render/placeholder.ts` の仮の絵で描く
+- 見本のイラスト（全身絵）は `illust-asset-forge/characters/requester_<場所の ID>/`
+
 ## 釣る画面の背景
 
 6 か所それぞれを、横に長い 1 つの水辺として持つ（左端が主人公の側）。地形は数字、絵は部品で、描くのは `src/render/reel-bg.ts`。
@@ -94,10 +104,10 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 | `src/game/` | 規則: 釣れる魚の抽選・糸の張り・大物の条件と開く場所・頼まれごと・ウキが沈むまで |
 | `src/world/` | マップの読み込み・道探し・投げる場所・カメラ・釣る画面の地形と魚の位置（`shore.ts`） |
 | `src/save/` | セーブ |
-| `src/render/` | 論理解像度と拡大（270×480）、仮の絵と地図の描画（`placeholder.ts`）、タイルの選び方（`tile-art.ts`）と読み込み（`tile-sprites.ts`）、釣る画面の背景（`reel-bg.ts`・`reel-sprites.ts`）、主人公のコマの選び方（`player-frame.ts`）と読み込み（`player-sprites.ts`） |
+| `src/render/` | 論理解像度と拡大（270×480）、仮の絵と地図の描画（`placeholder.ts`）、タイルの選び方（`tile-art.ts`）と読み込み（`tile-sprites.ts`）、釣る画面の背景（`reel-bg.ts`・`reel-sprites.ts`）、主人公のコマの選び方（`player-frame.ts`）と読み込み（`player-sprites.ts`）、頼む人のコマと描く順（`person-frame.ts`）と読み込み（`people-sprites.ts`） |
 | `src/scenes/` | 最初の画面・男女を選ぶ（`choose.ts`）・歩く・釣り上げる・釣れた・図鑑・クリア |
 | `src/audio/` | 効果音（Web Audio で合成）・声 |
 | `pixel-asset-forge/` | ドット絵の道具（forge の写し。本番の絵の工程で使う） |
-| `illust-asset-forge/` | イラスト（顔・全身絵）を作る道具の写し（主人公の見本のイラストの置き場） |
+| `illust-asset-forge/` | イラスト（顔・全身絵）を作る道具の写し（主人公と頼む人の見本のイラストの置き場） |
 
 `world.json` は、`terrain` の文字（`.` 地面 `s` 砂 `m` 泥 `k` 磯の岩場（歩ける） `T` 木 `P` 松 `Y` アシ `R` 岩 `C` がけ `H` 家 `X` 出口（東の端） `=` 橋 `g` 門、水は `~` 岸 `w` 深い `v` 草 `r` 岩 `c` 流れ）と、`areas` の数字（`1`〜`6` が開く順の場所、`0` が村・道。門は開く場所の数字）の 2 つの行の配列。

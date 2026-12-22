@@ -45,4 +45,5 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 - タイルは本番の絵。どの絵を使うかは `src/render/tile-art.ts`（隣のマスで決まる純粋な関数）、描くのは `src/render/placeholder.ts` の `drawMapCell`。PNG が読めないマスは仮の色で描く。作り方は README.md「タイルの絵」
 - 主人公は本番の絵（男の子・女の子の 2 種）。どのコマを使うかは `src/render/player-frame.ts`、描くのは `placeholder.ts` の `drawPlayer`・`drawPlayerReel`（PNG が無ければ仮の絵）。作り方は README.md「主人公の絵」。見本のイラストと生成の道具の写しは `illust-asset-forge/`（`UPSTREAM.md` に写した commit がある）
 - 釣る画面の背景は `src/render/reel-bg.ts` が描く。地形は `src/data/shores.ts` の数字で、直したら `src/world/shore.test.ts` を通す。置く部品は `src/data/shore-decor.ts`。作り方は README.md「釣る画面の背景」
-- 魚・頼む人は仮の絵のものがあり、`src/render/placeholder.ts` だけで描いて、本番の絵に差し替えやすくする
+- 頼む人は本番の絵（6 人、正面の 2 コマ）。描くのは `placeholder.ts` の `drawPerson`（PNG が無ければ仮の絵）。主人公との描く順は `src/render/person-frame.ts`。作り方は README.md「頼む人の絵」
+- 仮の絵が残るのは魚だけ。`src/render/placeholder.ts` だけで描いて、本番の絵に差し替えやすくする
