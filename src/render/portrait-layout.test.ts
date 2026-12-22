@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { BUBBLE_TOP, playerPortrait, portraitHeight, portraitRect, type PortraitName } from './portrait-layout';
 import { LOGICAL_W } from './viewport';
@@ -5,10 +7,11 @@ import { LOGICAL_W } from './viewport';
 const HEIGHTS = {
   pond: 280, brook: 225, stream: 280, beach: 270, tideflat: 240, rocky: 285, player_boy: 230, player_girl: 230,
 } as const;
-/** 書き出した立ち絵の実際の幅（高さは 900） */
-const WIDTHS = {
-  pond: 373, brook: 416, stream: 379, beach: 321, tideflat: 306, rocky: 384, player_boy: 364, player_girl: 377,
-} as const;
+/** 書き出した立ち絵の実際の大きさ（IHDR の幅と高さ）。書き出し直して広くなっても、重なりを見逃さない */
+function imageSize(name: PortraitName): [number, number] {
+  const b = readFileSync(join(__dirname, '..', '..', 'assets', 'illust', `${name}.png`));
+  return [b.readUInt32BE(16), b.readUInt32BE(20)];
+}
 
 describe('立ち絵の位置', () => {
   test('高さは設計書のとおり', () => {
@@ -38,8 +41,8 @@ describe('立ち絵の位置', () => {
     const requesters = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'] as const;
     for (const who of requesters) {
       for (const player of ['player_boy', 'player_girl'] as const) {
-        const l = portraitRect(who, 'left', WIDTHS[who], 900);
-        const r = portraitRect(player, 'right', WIDTHS[player], 900);
+        const l = portraitRect(who, 'left', ...imageSize(who));
+        const r = portraitRect(player, 'right', ...imageSize(player));
         expect(l.x + l.w, `${who} と ${player}`).toBeLessThanOrEqual(r.x);
         expect(l.y, who).toBeGreaterThanOrEqual(0);
         expect(r.y, player).toBeGreaterThanOrEqual(0);
