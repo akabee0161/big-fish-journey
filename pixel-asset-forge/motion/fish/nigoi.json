@@ -1,0 +1,55 @@
+{
+  "id": "nigoi",
+  "name": "ニゴイ",
+  "note": "手本はニゴイと同じコイの仲間のナーゼで、本種ではありません。斜め上から見た、浅い川底の近くを泳ぐ場面です。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Common_nase_(Chondrostoma_nasus)_swimming_in_the_shallow_water_close_up.webm",
+      "title": "Common nase (Chondrostoma nasus) swimming in the shallow water close up.webm",
+      "author": "Liquid Art",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:0fd00d1416f3d4a2e0bb95d52875ccccd2ad7a8f",
+      "species": "Chondrostoma nasus（ニゴイと同じコイの仲間の別の種類）",
+      "fps": 25,
+      "start": 0,
+      "frames": 576,
+      "seconds": 25.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "約 1 秒で 1 往復。2 度続けて細くなったあと、広げたまま滑る。",
+      "loop": [246, 269, 1],
+      "box": [200, 60, 1600, 900],
+      "stills": [
+        [246, "細い"],
+        [254, "広い"],
+        [270, "また細い"],
+        [278, "広い"],
+        [286, "細い"],
+        [310, "広げたまま滑る"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "滑る間は下へ大きく開き、尾をあおぐ間は後ろへたたむ。",
+      "loop": [234, 301, 2],
+      "box": [200, 60, 1600, 900],
+      "stills": [
+        [234, "下へ開く"],
+        [250, "後ろへたたむ"],
+        [278, "少し開く"],
+        [302, "また下へ開く"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}
