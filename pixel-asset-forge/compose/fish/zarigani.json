@@ -1,0 +1,19 @@
+{
+  "fish": "zarigani",
+  "order": ["body", "antenna", "claw", "leg", "tail", "eye"],
+  "frames": {
+    "1": {"antenna": "antenna_left", "claw": "claw_low", "leg": "leg_stand"},
+    "2": {"antenna": "antenna_left", "claw": "claw_low", "leg": "leg_stand"},
+    "3": {"antenna": "antenna_left", "claw": "claw_low", "leg": "leg_stand"},
+    "4": {"antenna": "antenna_left", "claw": "claw_low", "leg": "leg_back"},
+    "5": {"antenna": "antenna_right", "claw": "claw_high", "leg": "leg_back"},
+    "6": {"antenna": "antenna_right", "claw": "claw_high", "leg": "leg_back"},
+    "7": {"antenna": "antenna_right", "claw": "claw_high", "leg": "leg_front_up"},
+    "8": {"antenna": "antenna_right", "claw": "claw_high", "leg": "leg_front_up"},
+    "9": {"antenna": "antenna_right", "claw": "claw_low", "leg": "leg_rear_up"},
+    "10": {"antenna": "antenna_left", "claw": "claw_low", "leg": "leg_rear_up"},
+    "11": {"antenna": "antenna_left", "claw": "claw_low", "leg": "leg_stand"},
+    "12": {"antenna": "antenna_left", "claw": "claw_low", "leg": "leg_stand"}
+  },
+  "mouth": null
+}

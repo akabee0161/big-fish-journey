@@ -1,0 +1,47 @@
+{
+  "id": "zarigani",
+  "name": "ザリガニ",
+  "note": "本種です。斜め上から撮った動画で、絵のように横からは写っていません。浅い水の底を、岩の前でゆっくり歩く場面です。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Procambarus_clarkii_-_Louisiana_Crayfish_video.webm",
+      "title": "Procambarus clarkii - Louisiana Crayfish video.webm",
+      "author": "https://www.flickr.com/photos/gails_pictures/",
+      "license": "CC BY 2.0",
+      "hash": "sha1:7d4cdad759e3cf894466969a17c59028ca4e90fe",
+      "species": "Procambarus clarkii",
+      "fps": 25,
+      "start": 0,
+      "frames": 373
+    }
+  },
+  "parts": [
+    {
+      "name": "足",
+      "video": "swim",
+      "summary": "約 40 コマ（1.6 秒）で 1 歩。後ろへ向いた足が、前へ運ばれてまた後ろへ下がる。何本もの足が、少しずつずれて動く。",
+      "loop": [36, 74, 2],
+      "box": [300, 60, 1300, 1000],
+      "stills": [
+        [36, "後ろを向く"],
+        [56, "上げて前へ"],
+        [66, "前に着く"],
+        [76, "後ろへ下がり始める"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "はさみの 1 往復",
+      "reason": "手前のはさみが約 2 秒かけて上がるところ（36〜81 コマ目）は見えるが、同じ向きで戻るまでを確かめられなかった。大きくは開かない。"
+    },
+    {
+      "name": "横から見た足の上げ方",
+      "reason": "斜め上からの動画なので、どれだけ持ち上げるかが見えない。絵では推測した。"
+    },
+    {
+      "name": "触角の 1 往復",
+      "reason": "ゆっくり前から横へ振れるが、戻るまでが写っていない。"
+    }
+  ]
+}
