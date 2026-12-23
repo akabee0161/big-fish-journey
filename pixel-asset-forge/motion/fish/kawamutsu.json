@@ -1,0 +1,66 @@
+{
+  "id": "kawamutsu",
+  "name": "カワムツ",
+  "note": "手本はカワムツと同じコイの仲間のレッドラインバルブで、本種ではありません。色は違います。タモロコと同じ動画の、別の個体です。胸びれの手本はオイカワと同じ動画（レッドシャイナー）です。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Wuppertal_-_Zoo_-_Puntius_denisonii+Trigonostigma_heteromorpha_01_(0)_ies.webm",
+      "title": "Wuppertal - Zoo - Puntius denisonii+Trigonostigma heteromorpha 01 (0) ies.webm",
+      "author": "Frank Vincentz",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:b7276368145153d5bbdcb04bc3f5a284435683a3",
+      "species": "Sahyadria denisonii（カワムツと同じコイの仲間の別の種類）",
+      "fps": 25,
+      "start": 0,
+      "frames": 789,
+      "seconds": 60.0
+    },
+    "fin": {
+      "page": "https://commons.wikimedia.org/wiki/File:Cyprinella_lutrensis_en_el_río_Santa_Catarina.webm",
+      "title": "Cyprinella lutrensis en el río Santa Catarina.webm",
+      "author": "Viaje al microcosmos de Nuevo León",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:8d43b03274f5f976c49f738f961af3b4abfd9b61",
+      "species": "Cyprinella lutrensis（同じコイの仲間の別の種類）",
+      "fps": 24,
+      "start": 0,
+      "frames": 56,
+      "seconds": 60.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "長く広げたまま進み、一度ゆっくり細くなって、また広がる。約 2.5 秒。",
+      "loop": [206, 268, 3],
+      "box": [1080, 480, 1720, 780],
+      "stills": [
+        [209, "広い（先の白い印が上下に離れる）"],
+        [227, "狭くなり始める"],
+        [248, "短い"],
+        [257, "丸く短い"],
+        [269, "また長い"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "fin",
+      "summary": "約 0.4 秒ごとに、たたんで開く。体が止まっていても続ける。",
+      "loop": [14, 22, 1],
+      "box": [1900, 1100, 3300, 2000],
+      "stills": [
+        [14, "細くたたむ"],
+        [17, "開き始める"],
+        [19, "下へ開く"],
+        [23, "またたたむ"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}
