@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""部品から組んだ魚の 8 コマを、ゲームが読む 1 枚のシート（4 列 × 2 段）にする（2026-12-19）。
+"""部品から組んだ魚のコマを、ゲームが読む 1 枚のシート（4 列か 12 列 × 2 段）にする（2026-12-19）。
 
     tools/fish_sheet.py                       # assets/fish/<ID>/ のすべて → build/fish/<ID>.png
     tools/fish_sheet.py assets/fish/koi --out /tmp/sheets
 
-上の段がコマ c1〜c4（口を閉じる）、下の段が o1〜o4（口を伸ばす）。背景は透明。
-大きさは普通・珍しい魚（32x16 のコマ）が 128×32、大物（48x24）が 192×48。
+上の段がコマ c1〜（口を閉じる）、下の段が o1〜（口を伸ばすか開く）。背景は透明。
+列の数は 4 か 12（5 以上の番号のコマがある魚は 12）。ゲームは列の数で 1 コマの長さを決める（FRAME_MS）。
+大きさは普通・珍しい魚（32x16 のコマ）が 128×32、大物（48x24）が 192×48。12 列なら 384×32・576×48。
 コマは tools/fish_compose.py が書く assets/fish/<ID>/<ID>_<コマ>.txt。1 枚だけの魚（assets/fish/<ID>.txt）は対象外
 （render.py が今までどおり build/fish/<ID>.png に描く）。
 tools/export.py の組み立てで呼ばれるので、書き出しの対応表には "fish/<ID>.png" と書く。
@@ -24,9 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gridfile import REPO_ROOT, GridError, check, display, load_palette, parse  # noqa: E402
 from render import to_image  # noqa: E402
 
-COLUMNS = ("1", "2", "3", "4")
+FRAME_MS = {4: 120, 12: 150}  # 列の数 → 1 コマの長さ（ミリ秒。src/render/fish-sprites.ts の FRAME_MS と同じ）
 ROWS = ("c", "o")  # 上の段が口を閉じる、下の段が伸ばす
-NAMES = tuple(f"{mouth}{n}" for mouth in ROWS for n in COLUMNS)
 FRAME_SIZES = ((32, 16), (48, 24))
 
 
@@ -34,20 +34,32 @@ class SheetError(Exception):
     pass
 
 
+def names(columns: int) -> list[str]:
+    """シートに並べる順のコマの名前。"""
+    return [f"{mouth}{n}" for mouth in ROWS for n in range(1, columns + 1)]
+
+
+def columns_of(frames) -> int:
+    """コマの名前から、シートの列の数。4 コマの組に収まらなければ 12。"""
+    return min(FRAME_MS) if set(frames) <= set(names(min(FRAME_MS))) else max(FRAME_MS)
+
+
 def build(frames: dict[str, Image.Image]) -> Image.Image:
-    """コマの名前（c1〜c4・o1〜o4）→ 絵 から、4 列 × 2 段のシート。"""
-    missing = [name for name in NAMES if name not in frames]
+    """コマの名前 → 絵 から、4 列か 12 列 × 2 段のシート。"""
+    columns = columns_of(frames)
+    order = names(columns)
+    missing = [name for name in order if name not in frames]
     if missing:
         raise SheetError(f"コマが足りない: {', '.join(missing)}")
-    sizes = {frames[name].size for name in NAMES}
+    sizes = {frames[name].size for name in order}
     if len(sizes) != 1:
         raise SheetError(f"コマの大きさがそろっていない: {sorted(sizes)}")
     (width, height), = sizes
     if (width, height) not in FRAME_SIZES:
         raise SheetError(f"コマの大きさ {width}x{height} が 32x16・48x24 のどちらでもない")
-    sheet = Image.new("RGBA", (width * len(COLUMNS), height * len(ROWS)), (0, 0, 0, 0))
-    for i, name in enumerate(NAMES):
-        sheet.paste(frames[name].convert("RGBA"), ((i % len(COLUMNS)) * width, (i // len(COLUMNS)) * height))
+    sheet = Image.new("RGBA", (width * columns, height * len(ROWS)), (0, 0, 0, 0))
+    for i, name in enumerate(order):
+        sheet.paste(frames[name].convert("RGBA"), ((i % columns) * width, (i // columns) * height))
     return sheet
 
 
@@ -58,7 +70,7 @@ def fish_folders(root: Path) -> list[Path]:
 
 def load_frames(folder: Path, palette) -> dict[str, Image.Image]:
     frames = {}
-    for name in NAMES:
+    for name in names(max(FRAME_MS)):
         path = folder / f"{folder.name}_{name}.txt"
         if not path.exists():
             continue

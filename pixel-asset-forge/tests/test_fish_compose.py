@@ -78,6 +78,39 @@ class FishComposeTest(unittest.TestCase):
         self.assertEqual(self.rows(frames["o1"]), ["obobbe", "fhehhh"])
         self.assertEqual(self.rows(frames["o2"]), ["obobbb", "fhhehe"])
 
+    def twelve(self) -> dict:
+        """12 コマの設定。口は、開いた体（body_open）に差し替えるコマだけを書く。"""
+        data = json.loads(json.dumps(CONFIG))
+        data["order"].remove("mouth")
+        data["frames"] = {str(n): CONFIG["frames"]["1" if n % 2 else "2"] for n in range(1, 13)}
+        data["mouth"] = {"6": "body_open"}
+        parts = self.root / "assets" / "part" / "fish" / "tiny"
+        (parts / "body_open.txt").write_text(HEADER + ".bbbbb\nfhhhhh\n", encoding="utf-8")
+        return data
+
+    def test_twelve_frames_with_an_open_body_on_the_listed_frames(self):
+        self.write_config(self.twelve())
+        frames = self.frames()
+        self.assertEqual(sorted(frames), sorted(f"{m}{n}" for m in "co" for n in range(1, 13)))
+        self.assertEqual(self.rows(frames["c6"]), ["obobbb", "hhhehe"])
+        self.assertEqual(self.rows(frames["o6"]), ["obobbb", "fhhehe"])  # 体ごと差し替わり、ひれ・目は同じ
+        self.assertEqual(self.rows(frames["o5"]), self.rows(frames["c5"]))  # 書いていないコマは閉じたまま
+
+    def test_a_broken_open_body_list_stops_with_2(self):
+        for change in (
+            lambda d: d.update(mouth={}),                    # 1 コマも開かない
+            lambda d: d.update(mouth={"13": "body_open"}),   # 無いコマ
+            lambda d: d.update(mouth={"6": ""}),
+            lambda d: d["order"].append("mouth"),            # 重ねる口が無いのに並びにある
+            lambda d: d["frames"].pop("12"),                 # 12 コマに足りない
+        ):
+            data = self.twelve()
+            change(data)
+            with self.subTest(data=data):
+                config = self.write_config(data)
+                with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(fish_compose.main([str(config), "--root", str(self.root)]), 2)
+
     def test_a_frame_keeps_the_part_headers(self):
         grid_text = self.frames()["c1"]
         self.assertIn("# type: fish", grid_text)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""魚の部品を重ねて、fish のコマ（4 コマ × 口 2 通り = 8 コマ）を組む。
+"""魚の部品を重ねて、fish のコマ（4 コマか 12 コマ × 口 2 通り）を組む。
 
     tools/fish_compose.py compose/fish/koi.json             # assets/fish/koi/koi_{c,o}{1-4}.txt に書く
     tools/fish_compose.py compose/fish/koi.json --check     # 書いてあるコマが部品から組んだものと同じか（違えば終了 1）
@@ -16,8 +16,11 @@
      "mouth": "mouth"}
 
 - order は奥→手前の欄の並び。先頭は body。欄の名前がそのまま部品の名前になる（body → body.txt）
-- frames はコマの番号（"1"〜"4" の過不足ない組）ごとに、変わる欄の部品の名前。どのコマも同じ欄を書く
+- frames はコマの番号（"1"〜"4" か "1"〜"12" の過不足ない組）ごとに、変わる欄の部品の名前。どのコマも同じ欄を書く
 - mouth は口の部品。口を閉じるコマ c<番号> には重ねず、伸ばすコマ o<番号> には order の位置に重ねる
+- 口を開くと頭の輪郭まで変わる魚は、mouth を「コマの番号: 口を開いた体の部品の名前」にする（重ねる方法では、体の画素を
+  透明に戻せないため）。書いたコマの o<番号> は body をその部品に差し替え、書いていないコマは口を閉じたまま。
+  このとき order に mouth は書かない:  "mouth": {"6": "body_small", "7": "body_max"}
 
 重ねる計算は tools/compose.py の compose_frame（体の上に、すべて手前へ重ねる）。
 設定の誤り・無い部品は、1 枚も書かずに終了 2 で止まる。
@@ -39,7 +42,8 @@ CONFIG_KEYS = {"fish", "order", "frames", "mouth"}
 BODY = "body"
 MOUTH_SLOT = "mouth"
 MOUTHS = ("c", "o")  # 口を閉じる・伸ばす
-FRAME_NUMBERS = ("1", "2", "3", "4")  # types/fish/SPEC.md「コマの表」
+# types/fish/SPEC.md「コマの表」。シート（tools/fish_sheet.py）の列の数と同じ
+FRAME_SETS = tuple(tuple(str(n) for n in range(1, count + 1)) for count in (4, 12))
 
 
 @dataclass(frozen=True)
@@ -47,7 +51,8 @@ class FishConfig:
     fish: str
     order: tuple[str, ...]
     frames: dict[str, dict[str, str]]
-    mouth: str
+    mouth: str | None  # 重ねる口の部品（体を差し替える魚は None）
+    open_bodies: dict[str, str]  # コマの番号 → 口を開いた体（口を重ねる魚は空）
     parts_dir: Path
     name: str  # 設定ファイルの名前（コマの注記に書く）
 
@@ -70,15 +75,22 @@ def load_config(path: Path, root: Path = REPO_ROOT) -> FishConfig:
         raise ComposeError(f"{path.name}: order は重ならない欄の名前の並び")
     if not order or order[0] != BODY:
         raise ComposeError(f"{path.name}: order の先頭は {BODY}")
-    if MOUTH_SLOT not in order:
+    if isinstance(mouth, dict):
+        if not mouth or not all(isinstance(v, str) and v for v in mouth.values()):
+            raise ComposeError(f"{path.name}: mouth は「コマの番号: 口を開いた体の部品の名前」で 1 つ以上")
+        if MOUTH_SLOT in order:
+            raise ComposeError(f"{path.name}: 体を差し替える魚は、order に {MOUTH_SLOT} を書かない")
+    elif not isinstance(mouth, str) or not mouth:
+        raise ComposeError(f"{path.name}: mouth は口の部品の名前か、コマごとの体の部品の名前")
+    elif MOUTH_SLOT not in order:
         raise ComposeError(f"{path.name}: order に {MOUTH_SLOT} が無い（口を重ねる位置が決まらない）")
-    if not isinstance(mouth, str) or not mouth:
-        raise ComposeError(f"{path.name}: mouth は口の部品の名前")
     if not isinstance(frames, dict) or not frames:
         raise ComposeError(f"{path.name}: frames はコマの番号をキーにしたオブジェクト")
-    if set(frames) != set(FRAME_NUMBERS):  # シート（tools/fish_sheet.py）は 1〜4 だけを読む
-        raise ComposeError(f"{path.name}: frames のコマの番号は {'・'.join(FRAME_NUMBERS)} の過不足ない組"
-                           f"（今は {'・'.join(sorted(frames))}）")
+    if set(frames) not in [set(numbers) for numbers in FRAME_SETS]:
+        ranges = " か ".join(f"1〜{len(numbers)}" for numbers in FRAME_SETS)
+        raise ComposeError(f"{path.name}: frames のコマの番号は {ranges} の過不足ない組（今は {'・'.join(sorted(frames))}）")
+    if isinstance(mouth, dict) and not set(mouth) <= set(frames):
+        raise ComposeError(f"{path.name}: mouth に無いコマの番号がある: {'・'.join(sorted(set(mouth) - set(frames)))}")
 
     varying: set[str] | None = None
     for number, slots in frames.items():
@@ -92,7 +104,8 @@ def load_config(path: Path, root: Path = REPO_ROOT) -> FishConfig:
         elif set(slots) != varying:
             raise ComposeError(f"{path.name}: コマ {number} の欄 {sorted(slots)} がほかのコマ {sorted(varying)} と違う")
 
-    return FishConfig(fish, tuple(order), {str(k): dict(v) for k, v in frames.items()}, mouth,
+    return FishConfig(fish, tuple(order), {str(k): dict(v) for k, v in frames.items()},
+                      None if isinstance(mouth, dict) else mouth, dict(mouth) if isinstance(mouth, dict) else {},
                       root / "assets" / "part" / "fish" / fish, path.name)
 
 
@@ -102,6 +115,8 @@ def _part_names(config: FishConfig, number: str, with_mouth: bool) -> list[str]:
         if slot == MOUTH_SLOT:
             if with_mouth:
                 names.append(config.mouth)
+        elif slot == BODY and with_mouth:
+            names.append(config.open_bodies.get(number, BODY))
         else:
             names.append(config.frames[number].get(slot, slot))
     return names
@@ -109,7 +124,8 @@ def _part_names(config: FishConfig, number: str, with_mouth: bool) -> list[str]:
 
 def compose(config: FishConfig) -> dict[str, str]:
     """コマの名前（c1〜・o1〜）→ グリッドの文字列。無い部品があれば 1 枚も組まずに ComposeError。"""
-    wanted = {name for number in config.frames for name in _part_names(config, number, True)}
+    wanted = {name for number in config.frames for with_mouth in (False, True)
+              for name in _part_names(config, number, with_mouth)}
     missing = sorted(name for name in wanted if not (config.parts_dir / f"{name}.txt").exists())
     if missing:
         raise ComposeError(f"{config.name}: 部品が無い: {', '.join(missing)}（{config.parts_dir}）")

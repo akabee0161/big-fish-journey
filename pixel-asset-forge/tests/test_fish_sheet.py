@@ -24,7 +24,7 @@ NAMES = ("c1", "c2", "c3", "c4", "o1", "o2", "o3", "o4")
 def frame(size: tuple[int, int], index: int) -> Image.Image:
     """左上の 1 画素だけに、コマごとに違う色を置いたコマ。"""
     image = Image.new("RGBA", size, (0, 0, 0, 0))
-    image.putpixel((0, 0), (index * 20, 100, 200, 255))
+    image.putpixel((0, 0), (index * 20 % 256, 100, 200, 255))
     return image
 
 
@@ -48,6 +48,17 @@ class BuildTest(unittest.TestCase):
     def test_big_fish_sheet_is_192_by_48(self):
         frames = {name: frame((48, 24), i) for i, name in enumerate(NAMES)}
         self.assertEqual(fish_sheet.build(frames).size, (192, 48))
+
+    def test_twelve_columns_when_the_fish_has_twelve_frames(self):
+        names = [f"{m}{n}" for m in "co" for n in range(1, 13)]
+        frames = {name: frame((32, 16), i) for i, name in enumerate(names)}
+        sheet = fish_sheet.build(frames)
+        self.assertEqual(sheet.size, (384, 32))
+        for i, name in enumerate(names):
+            self.assertEqual(sheet.getpixel(((i % 12) * 32, (i // 12) * 16))[0], (i * 20) % 256, name)
+        del frames["c12"]
+        with self.assertRaises(fish_sheet.SheetError):
+            fish_sheet.build(frames)
 
     def test_background_is_transparent(self):
         frames = {name: frame((32, 16), i) for i, name in enumerate(NAMES)}

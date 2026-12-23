@@ -20,6 +20,8 @@ class FishFramesTest(unittest.TestCase):
     def test_a_frame_in_its_own_folder_is_named_by_the_folder(self):
         self.assertEqual(fish_id(Path("assets/fish/koi/koi_c3.txt")), "koi")
         self.assertEqual(fish_id(Path("assets/fish/koi/koi_o1.txt")), "koi")
+        self.assertEqual(fish_id(Path("assets/fish/koi/koi_o12.txt")), "koi")
+        self.assertEqual(fish_id(Path("assets/fish/koi/koi_o13.txt")), "koi_o13")  # コマは 12 まで
 
     def test_a_single_file_fish_keeps_its_name(self):
         self.assertEqual(fish_id(Path("assets/fish/funa.txt")), "funa")
@@ -29,7 +31,7 @@ class FishFramesTest(unittest.TestCase):
     def test_still_paths_keep_c3_and_single_files_only(self):
         root = Path(tempfile.mkdtemp())
         (root / "koi").mkdir()
-        for name in ("koi/koi_c1.txt", "koi/koi_c3.txt", "koi/koi_o3.txt", "funa.txt"):
+        for name in ("koi/koi_c1.txt", "koi/koi_c3.txt", "koi/koi_c12.txt", "koi/koi_o3.txt", "funa.txt"):
             (root / name).write_text("", encoding="utf-8")
         self.assertEqual([p.relative_to(root).as_posix() for p in still_paths(root)], ["funa.txt", "koi/koi_c3.txt"])
 
