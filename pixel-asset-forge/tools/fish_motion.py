@@ -64,16 +64,28 @@ def shown(url: str) -> str:
     return re.sub(r"([?&]key=)[^&]*", r"\1***", url)
 
 
-def get_bytes(url: str, limit: int = MAX_BYTES) -> bytes:
+def check_host(url: str) -> None:
     parts = urlsplit(url)
     if parts.scheme != "https" or parts.hostname not in HOSTS:
         raise MotionError(f"知らない場所: {shown(url)}")
+
+
+class CheckedRedirect(urllib.request.HTTPRedirectHandler):
+    """転送先へつなぐ前に、知っている場所かを確かめる。"""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_host(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+OPENER = urllib.request.build_opener(CheckedRedirect)
+
+
+def get_bytes(url: str, limit: int = MAX_BYTES) -> bytes:
+    check_host(url)
     request = urllib.request.Request(url, headers={"User-Agent": "fish-motion/1.0"})
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
-            final = urlsplit(response.geturl())
-            if final.scheme != "https" or final.hostname not in HOSTS:
-                raise MotionError(f"知らない場所へ転送された: {final.hostname}")
+        with OPENER.open(request, timeout=60) as response:
             body = response.read(limit + 1)
     except (urllib.error.URLError, TimeoutError) as error:
         raise MotionError(f"取れない: {shown(url)}（{error}）") from error
@@ -425,7 +437,8 @@ def build_page(data: dict) -> str:
     for part in data["parts"]:
         name = part["video"]
         video = videos[name]
-        used.append(name) if name not in used else None
+        if name not in used:
+            used.append(name)
         first, last, step = part["loop"]
         frames = [jpeg_uri(frame(fid, name, n, part["box"], PAGE_WIDTH)) for n in range(first, last + 1, step)]
         if not frames:
@@ -521,6 +534,9 @@ def main(argv: list[str] | None = None) -> int:
         args.run(args)
     except (MotionError, OSError, subprocess.TimeoutExpired) as error:
         print(error, file=sys.stderr)
+        return 2
+    except (KeyError, IndexError, TypeError, ValueError) as error:
+        print(f"公開元の答えか記録の形が、思っていたものと違う: {type(error).__name__} {error}", file=sys.stderr)
         return 2
     return 0
 

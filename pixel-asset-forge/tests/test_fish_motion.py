@@ -198,7 +198,7 @@ class PixabayTest(Base):
         self.assertIn("pixabay.key", err)
 
     def test_the_key_is_hidden_when_the_request_fails(self):
-        with mock.patch.object(fm.urllib.request, "urlopen", side_effect=fm.urllib.error.URLError("down")):
+        with mock.patch.object(fm.OPENER, "open", side_effect=fm.urllib.error.URLError("down")):
             code, _, err = self.run_main("search", "bluegill")
         self.assertEqual(code, 2)
         self.assertIn("key=***", err)
@@ -227,11 +227,26 @@ class PixabayTest(Base):
 
 class HostTest(Base):
     def test_a_file_on_an_unknown_host_is_not_requested(self):
-        with mock.patch.object(fm.urllib.request, "urlopen") as opened:
+        with mock.patch.object(fm.OPENER, "open") as opened:
             for url in ("https://example.com/a.mp4", "http://cdn.pixabay.com/a.mp4", "file:///etc/hosts"):
                 with self.subTest(url), self.assertRaises(fm.MotionError):
                     fm.get_bytes(url)
         opened.assert_not_called()
+
+
+    def test_a_redirect_to_an_unknown_host_is_stopped_before_connecting(self):
+        request = fm.urllib.request.Request("https://zenodo.org/a")
+        handler = fm.CheckedRedirect()
+        with self.assertRaisesRegex(fm.MotionError, "知らない場所"):
+            handler.redirect_request(request, None, 302, "", {}, "https://example.com/a")
+        self.assertIsNotNone(handler.redirect_request(request, None, 302, "", {}, "https://zenodo.org/b"))
+
+    def test_an_answer_of_another_shape_is_explained(self):
+        (self.root / "pixabay.key").write_text("k\n")
+        with mock.patch.object(fm, "get_json", return_value={"hits": [{"id": 1}]}):
+            code, _, err = self.run_main("search", "bluegill")
+        self.assertEqual(code, 2)
+        self.assertIn("videos", err)
 
 
 class FramesTest(Base):
