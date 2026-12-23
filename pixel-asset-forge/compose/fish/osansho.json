@@ -1,0 +1,19 @@
+{
+  "fish": "osansho",
+  "order": ["body", "leg_rear", "leg_front", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_C", "leg_front": "leg_front_stand", "leg_rear": "leg_rear_ahead"},
+    "2": {"tail": "tail_B", "leg_front": "leg_front_stand", "leg_rear": "leg_rear_ahead"},
+    "3": {"tail": "tail_A", "leg_front": "leg_front_stand", "leg_rear": "leg_rear_stand"},
+    "4": {"tail": "tail_A", "leg_front": "leg_front_back", "leg_rear": "leg_rear_stand"},
+    "5": {"tail": "tail_B", "leg_front": "leg_front_back", "leg_rear": "leg_rear_stand"},
+    "6": {"tail": "tail_C", "leg_front": "leg_front_lift", "leg_rear": "leg_rear_stand"},
+    "7": {"tail": "tail_C", "leg_front": "leg_front_lift", "leg_rear": "leg_rear_back"},
+    "8": {"tail": "tail_B", "leg_front": "leg_front_ahead", "leg_rear": "leg_rear_back"},
+    "9": {"tail": "tail_A", "leg_front": "leg_front_ahead", "leg_rear": "leg_rear_back"},
+    "10": {"tail": "tail_A", "leg_front": "leg_front_ahead", "leg_rear": "leg_rear_back"},
+    "11": {"tail": "tail_B", "leg_front": "leg_front_stand", "leg_rear": "leg_rear_lift"},
+    "12": {"tail": "tail_C", "leg_front": "leg_front_stand", "leg_rear": "leg_rear_lift"}
+  },
+  "mouth": {"4": "body_small", "5": "body_max", "6": "body_max", "7": "body_small"}
+}

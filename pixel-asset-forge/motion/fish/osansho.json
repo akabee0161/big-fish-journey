@@ -1,0 +1,66 @@
+{
+  "id": "osansho",
+  "name": "オオサンショウウオ",
+  "note": "手本は体の形が近いウーパールーパー（足の動き）と、サラマンダー（歩く順）で、本種ではありません。使える条件のオオサンショウウオの動画は、骨の計算図しか見つかりませんでした。",
+  "videos": {
+    "cand1": {
+      "page": "https://commons.wikimedia.org/wiki/File:Axolotl (Ambystoma mexicanum).webm",
+      "title": "Axolotl (Ambystoma mexicanum).webm",
+      "author": "kori monster from portland",
+      "license": "CC BY 2.0",
+      "hash": "sha1:08dfcad5ca9db08377cf123a16f7bc9da409793c",
+      "species": "Ambystoma mexicanum（ウーパールーパー。別の科の両生類）",
+      "fps": 29.97,
+      "start": 0.0,
+      "frames": 1199,
+      "seconds": 40.0
+    },
+    "walk": {
+      "page": "https://commons.wikimedia.org/wiki/File:Salamandra salamandra terrestris walkingstudy.ogv",
+      "title": "Salamandra salamandra terrestris walkingstudy.ogv",
+      "author": "Conny",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:7190618faa68362083de86fc5a0046d7dd18bb68",
+      "species": "Salamandra salamandra（ファイアサラマンダー。別の科の両生類）",
+      "fps": 20,
+      "start": 0.0,
+      "frames": 36,
+      "seconds": 40.0
+    }
+  },
+  "parts": [
+    {
+      "name": "足",
+      "video": "cand1",
+      "summary": "前足を前へ振り出して下ろし、長く踏んだまま体が前へ進み、足が後ろに残ったら持ち上げる。",
+      "loop": [23, 125, 3],
+      "box": [180, 150, 640, 480],
+      "stills": [
+        [23, "前へ下ろす"],
+        [39, "踏む"],
+        [87, "後ろに残る"],
+        [99, "持ち上げる"],
+        [115, "前へ振り出す"]
+      ]
+    },
+    {
+      "name": "歩く順としっぽ",
+      "video": "walk",
+      "summary": "前足と後ろ足を、ずらして交互に出す。1 周は約 1 秒。体としっぽが左右にくねる。",
+      "loop": [6, 26, 1],
+      "box": [90, 40, 250, 220],
+      "stills": [
+        [6, "後ろ足を出す"],
+        [11, "前足を出す"],
+        [17, "反対の足"],
+        [26, "1 周"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "使える条件の動画では、口を開くところが見つからない。絵の口は推測で、形と速さの手本は無い。"
+    }
+  ]
+}

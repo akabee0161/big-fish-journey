@@ -846,5 +846,189 @@
   "sage_shadow": {
     "hex": "#6e887c",
     "note": "薄い緑のズボンの暗（頼む人）"
+  },
+  "daceblue_back": {
+    "hex": "#3f5450",
+    "note": "ウグイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "daceblue_base": {
+    "hex": "#93a8a4",
+    "note": "ウグイの体"
+  },
+  "daceblue_band": {
+    "hex": "#5c7470",
+    "note": "ウグイの体の横の細い帯"
+  },
+  "daceblue_belly": {
+    "hex": "#e2e8e4",
+    "note": "ウグイの腹"
+  },
+  "daceblue_fin_belly": {
+    "hex": "#d07a38",
+    "note": "ウグイの胸びれ・腹びれ・尻びれ（だいだい）"
+  },
+  "daceblue_tail": {
+    "hex": "#86966e",
+    "note": "ウグイの尾の下半分"
+  },
+  "minnowband_back": {
+    "hex": "#56523a",
+    "note": "アブラハヤの背と、背びれ"
+  },
+  "minnowband_base": {
+    "hex": "#b0a470",
+    "note": "アブラハヤの体"
+  },
+  "minnowband_band": {
+    "hex": "#34322e",
+    "note": "アブラハヤの体の横の黒い帯"
+  },
+  "minnowband_belly": {
+    "hex": "#ece6cc",
+    "note": "アブラハヤの腹"
+  },
+  "minnowband_fin_back": {
+    "hex": "#a05a28",
+    "note": "アブラハヤの尾の上半分"
+  },
+  "minnowband_fin_belly": {
+    "hex": "#d8963c",
+    "note": "アブラハヤの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "minnowtan_back": {
+    "hex": "#4e4226",
+    "note": "タカハヤの背と、背びれ"
+  },
+  "minnowtan_base": {
+    "hex": "#9c8a50",
+    "note": "タカハヤの体"
+  },
+  "minnowtan_spot": {
+    "hex": "#66562e",
+    "note": "タカハヤの体の細かい斑"
+  },
+  "minnowtan_belly": {
+    "hex": "#dac890",
+    "note": "タカハヤの腹"
+  },
+  "minnowtan_fin_back": {
+    "hex": "#8c4a20",
+    "note": "タカハヤの尾の上半分"
+  },
+  "minnowtan_fin_belly": {
+    "hex": "#c87a34",
+    "note": "タカハヤの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "gudgeonsand_back": {
+    "hex": "#80694a",
+    "note": "カマツカの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "gudgeonsand_base": {
+    "hex": "#b8a076",
+    "note": "カマツカの体"
+  },
+  "gudgeonsand_spot": {
+    "hex": "#4a3c2c",
+    "note": "カマツカの体とひれの暗い点"
+  },
+  "gudgeonsand_belly": {
+    "hex": "#eadfc0",
+    "note": "カマツカの腹とひげ"
+  },
+  "gudgeonsand_fin_belly": {
+    "hex": "#9a7e50",
+    "note": "カマツカの腹側のひれ（胸びれ・腹びれ・尾の下半分）"
+  },
+  "troutpink_back": {
+    "hex": "#56664e",
+    "note": "ニジマスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "troutpink_base": {
+    "hex": "#9aa69a",
+    "note": "ニジマスの体"
+  },
+  "troutpink_band": {
+    "hex": "#d4607a",
+    "note": "ニジマスの体の横と頬の桃色の帯"
+  },
+  "troutpink_spot": {
+    "hex": "#2c3830",
+    "note": "ニジマスの背と尾の黒い点"
+  },
+  "troutpink_belly": {
+    "hex": "#e4e8e0",
+    "note": "ニジマスの腹"
+  },
+  "troutpink_fin_belly": {
+    "hex": "#a86e5e",
+    "note": "ニジマスの胸びれ・腹びれ・尻びれ"
+  },
+  "troutpink_tail": {
+    "hex": "#7c8a70",
+    "note": "ニジマスの尾の下半分"
+  },
+  "charrolive_back": {
+    "hex": "#464628",
+    "note": "イワナの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "charrolive_base": {
+    "hex": "#847a42",
+    "note": "イワナの体"
+  },
+  "charrolive_spot": {
+    "hex": "#f09a48",
+    "note": "イワナの体の横のだいだいの点"
+  },
+  "charrolive_belly": {
+    "hex": "#dcae58",
+    "note": "イワナの腹"
+  },
+  "charrolive_fin_belly": {
+    "hex": "#b85a2c",
+    "note": "イワナの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "charrolive_fin_tip": {
+    "hex": "#f4ead0",
+    "note": "イワナの腹びれ・尻びれの前のふちの白"
+  },
+  "parrsilver_back": {
+    "hex": "#4c5a54",
+    "note": "アマゴの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "parrsilver_base": {
+    "hex": "#aebcba",
+    "note": "アマゴの体"
+  },
+  "parrsilver_parr": {
+    "hex": "#5c7a92",
+    "note": "アマゴの体の横の小判形の模様"
+  },
+  "parrsilver_spot": {
+    "hex": "#d83c30",
+    "note": "アマゴの体の横の赤い点"
+  },
+  "parrsilver_belly": {
+    "hex": "#eef0e8",
+    "note": "アマゴの腹"
+  },
+  "parrsilver_fin_belly": {
+    "hex": "#d08a50",
+    "note": "アマゴの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "giantbrown_back": {
+    "hex": "#7a4a36",
+    "note": "オオサンショウウオの背と尾の背側"
+  },
+  "giantbrown_base": {
+    "hex": "#a87058",
+    "note": "オオサンショウウオの体と足"
+  },
+  "giantbrown_spot": {
+    "hex": "#3e2822",
+    "note": "オオサンショウウオの黒い斑"
+  },
+  "giantbrown_belly": {
+    "hex": "#cc9c80",
+    "note": "オオサンショウウオの腹"
   }
 }

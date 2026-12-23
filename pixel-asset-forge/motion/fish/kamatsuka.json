@@ -1,0 +1,76 @@
+{
+  "id": "kamatsuka",
+  "name": "カマツカ",
+  "note": "手本はカマツカと同じコイの仲間のナーゼとバーベルで、本種ではありません。どちらも川底の近くにいる場面です。",
+  "videos": {
+    "nase": {
+      "page": "https://commons.wikimedia.org/wiki/File:Common_nase_(Chondrostoma_nasus)_swimming_in_the_shallow_water_close_up.webm",
+      "title": "Common nase (Chondrostoma nasus) swimming in the shallow water close up.webm",
+      "author": "Liquid Art",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:0fd00d1416f3d4a2e0bb95d52875ccccd2ad7a8f",
+      "species": "Chondrostoma nasus（カマツカと同じコイの仲間の別の種類）",
+      "fps": 25,
+      "start": 0,
+      "frames": 576
+    },
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Barbe-im-Main-P8317901.webm",
+      "title": "Barbe-im-Main-P8317901.webm",
+      "author": "Ermell",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:19d0cda406dd8c3a3de46d651141ad2d045c6bf2",
+      "species": "Barbus barbus（底で暮らす、ひげのあるコイの仲間）",
+      "fps": 50,
+      "start": 0.0,
+      "frames": 2000,
+      "seconds": 40.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "nase",
+      "summary": "約 1 秒で 1 度細くなって広がる。広げて止まっている間も長い。",
+      "loop": [508, 532, 1],
+      "box": [0, 250, 700, 600],
+      "stills": [
+        [508, "広い"],
+        [516, "細くなる"],
+        [520, "いちばん細い"],
+        [532, "また広い"]
+      ]
+    },
+    {
+      "name": "胸びれ（あおぐ）",
+      "video": "nase",
+      "summary": "下へ開いた扇を、後ろへ寄せてから、また下へ開く。",
+      "loop": [524, 556, 1],
+      "box": [850, 450, 1500, 850],
+      "stills": [
+        [524, "下へ開く"],
+        [534, "後ろへ寄る"],
+        [540, "後ろ"],
+        [556, "また下へ開く"]
+      ]
+    },
+    {
+      "name": "胸びれ（底で広げる）",
+      "video": "swim",
+      "summary": "底では、胸びれを広げたまま体を支える。",
+      "loop": [1651, 1741, 5],
+      "box": [700, 250, 1400, 1080],
+      "stills": [
+        [1651, "広げたまま"],
+        [1700, "広げたまま"],
+        [1741, "広げたまま"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

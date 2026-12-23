@@ -1,0 +1,51 @@
+{
+  "id": "takahaya",
+  "name": "タカハヤ",
+  "note": "手本はタカハヤに近い仲間の小魚（ヨーロッパの種類）で、本種ではありません。模様は違います。アブラハヤと同じ動画の、別の場面です。動画の中では小さく写っています。",
+  "videos": {
+    "minnow": {
+      "page": "https://commons.wikimedia.org/wiki/File:Common_minnow_(Phoxinus_phoxinus)_searching_for_food_at_the_confluence_of_the_Tara_and_Piva_rivers.webm",
+      "title": "Common minnow (Phoxinus phoxinus) searching for food at the confluence of the Tara and Piva rivers.webm",
+      "author": "Liquid Art",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:b70d1b7aea34a19b16351d82113877a2af6012ec",
+      "species": "Phoxinus phoxinus（タカハヤに近い仲間の別の種類）",
+      "fps": 25,
+      "start": 0,
+      "frames": 550
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "minnow",
+      "summary": "約 0.3 秒ごとに、ぱっと広げてすぐ細くなる小さな振りを、続けて繰り返す。",
+      "loop": [305, 313, 1],
+      "box": [440, 430, 780, 620],
+      "stills": [
+        [305, "広がる"],
+        [307, "細くなる"],
+        [310, "細い"],
+        [313, "また広がる"]
+      ]
+    },
+    {
+      "name": "胸びれ・腹のひれ",
+      "video": "minnow",
+      "summary": "尾を振るときに体が少し傾き、腹の下のひれが見える。",
+      "loop": [313, 322, 1],
+      "box": [410, 430, 750, 620],
+      "stills": [
+        [313, "開く"],
+        [317, "体に沿う"],
+        [322, "また開く"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}
