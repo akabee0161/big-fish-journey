@@ -1030,5 +1030,137 @@
   "giantbrown_belly": {
     "hex": "#cc9c80",
     "note": "オオサンショウウオの腹"
+  },
+  "pearlsand_back": {
+    "hex": "#8c7a66",
+    "note": "シロギスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "pearlsand_base": {
+    "hex": "#dcc4c0",
+    "note": "シロギスの体（うすい桃色）"
+  },
+  "pearlsand_belly": {
+    "hex": "#f6f2ea",
+    "note": "シロギスの腹"
+  },
+  "pearlsand_fin_belly": {
+    "hex": "#c2a878",
+    "note": "シロギスの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "stonebrown_back": {
+    "hex": "#4e3230",
+    "note": "イシガレイの体の下側の影"
+  },
+  "stonebrown_base": {
+    "hex": "#7a5046",
+    "note": "イシガレイの体（赤みのある茶）"
+  },
+  "stonebrown_spot": {
+    "hex": "#dcc49a",
+    "note": "イシガレイの体の石のような斑"
+  },
+  "stonebrown_fin": {
+    "hex": "#b08a58",
+    "note": "イシガレイのふちのひれと尾"
+  },
+  "flatheadsand_back": {
+    "hex": "#6a5034",
+    "note": "マゴチの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "flatheadsand_base": {
+    "hex": "#a08054",
+    "note": "マゴチの体"
+  },
+  "flatheadsand_spot": {
+    "hex": "#46341f",
+    "note": "マゴチの体の暗い斑"
+  },
+  "flatheadsand_belly": {
+    "hex": "#e6d8b8",
+    "note": "マゴチの腹と下あご"
+  },
+  "flatheadsand_fin_belly": {
+    "hex": "#c49c5c",
+    "note": "マゴチの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "jacksilver_back": {
+    "hex": "#4a6670",
+    "note": "マアジの背と背びれ"
+  },
+  "jacksilver_base": {
+    "hex": "#a9bfc6",
+    "note": "マアジの体"
+  },
+  "jacksilver_mark": {
+    "hex": "#d6cfa6",
+    "note": "マアジの体の横のぜいご（とげのあるうろこ）"
+  },
+  "jacksilver_spot": {
+    "hex": "#24343c",
+    "note": "マアジのえらの上の黒い点"
+  },
+  "jacksilver_belly": {
+    "hex": "#eef2ee",
+    "note": "マアジの腹"
+  },
+  "jacksilver_fin_belly": {
+    "hex": "#b89a48",
+    "note": "マアジの黄色いひれ（尾・胸びれ・腹びれ・尻びれ）"
+  },
+  "sardineblue_back": {
+    "hex": "#1f5a94",
+    "note": "イワシの背（青）と背びれ・尾の上半分"
+  },
+  "sardineblue_base": {
+    "hex": "#a6c2d8",
+    "note": "イワシの体"
+  },
+  "sardineblue_spot": {
+    "hex": "#2a4058",
+    "note": "イワシの体の横に並ぶ黒い点"
+  },
+  "sardineblue_belly": {
+    "hex": "#f0f4f4",
+    "note": "イワシの腹"
+  },
+  "sardineblue_fin_belly": {
+    "hex": "#7690a0",
+    "note": "イワシの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "flounderolive_back": {
+    "hex": "#443e2a",
+    "note": "ヒラメの体の暗いまだら"
+  },
+  "flounderolive_base": {
+    "hex": "#746a46",
+    "note": "ヒラメの体"
+  },
+  "flounderolive_spot": {
+    "hex": "#dcd6b4",
+    "note": "ヒラメの体の白い点"
+  },
+  "flounderolive_fin": {
+    "hex": "#a08e5c",
+    "note": "ヒラメのふちのひれ・尾・胸びれ"
+  },
+  "starumber_back": {
+    "hex": "#3e3626",
+    "note": "ホシガレイの体の下側の影"
+  },
+  "starumber_base": {
+    "hex": "#6c5c42",
+    "note": "ホシガレイの体"
+  },
+  "starumber_light": {
+    "hex": "#988862",
+    "note": "ホシガレイの体の細かい明るい点"
+  },
+  "starumber_spot": {
+    "hex": "#33222c",
+    "note": "ホシガレイのふちのひれと尾の黒い丸い斑（星）"
+  },
+  "starumber_fin": {
+    "hex": "#d08c34",
+    "note": "ホシガレイのだいだいのふちのひれと尾"
   }
 }

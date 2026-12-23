@@ -1,0 +1,19 @@
+{
+  "fish": "ishigarei",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_B", "dorsal": "dorsal_W2", "anal": "anal_W3"},
+    "2": {"tail": "tail_A", "dorsal": "dorsal_W3", "anal": "anal_W3"},
+    "3": {"tail": "tail_A", "dorsal": "dorsal_A", "anal": "anal_A"},
+    "4": {"tail": "tail_A", "dorsal": "dorsal_A", "anal": "anal_W1"},
+    "5": {"tail": "tail_A", "dorsal": "dorsal_W1", "anal": "anal_W1"},
+    "6": {"tail": "tail_A", "dorsal": "dorsal_W1", "anal": "anal_W2"},
+    "7": {"tail": "tail_B", "dorsal": "dorsal_W2", "anal": "anal_W2"},
+    "8": {"tail": "tail_C", "dorsal": "dorsal_W2", "anal": "anal_W3"},
+    "9": {"tail": "tail_D", "dorsal": "dorsal_W3", "anal": "anal_W3"},
+    "10": {"tail": "tail_D", "dorsal": "dorsal_W3", "anal": "anal_W1"},
+    "11": {"tail": "tail_C", "dorsal": "dorsal_W1", "anal": "anal_W2"},
+    "12": {"tail": "tail_B", "dorsal": "dorsal_W1", "anal": "anal_W2"}
+  },
+  "mouth": null
+}

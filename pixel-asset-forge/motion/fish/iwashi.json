@@ -1,0 +1,44 @@
+{
+  "id": "iwashi",
+  "name": "イワシ",
+  "note": "手本はマイワシの仲間（同じ属）です。水槽の群れを真横から写しています。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Sardines.ogv",
+      "title": "Sardines.ogv",
+      "author": "James Kilfiger",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:8869d33b418cb8f248d6206a84f9316a7d3bc221",
+      "species": "Sardinops sagax",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 345
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "二またの尾が、細くなって開く。1 回は約 0.6 秒。体の前半は動かない。",
+      "loop": [200, 216, 1],
+      "box": [80, 150, 640, 480],
+      "stills": [
+        [200, "細い"],
+        [206, "開いている"],
+        [212, "下へ曲がる"],
+        [217, "また細い"],
+        [224, "また開く"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれ",
+      "reason": "体の色と重なり、動きを読み取れるコマが無い。絵では動かさない。"
+    },
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

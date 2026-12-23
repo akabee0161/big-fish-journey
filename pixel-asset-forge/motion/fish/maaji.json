@@ -1,0 +1,67 @@
+{
+  "id": "maaji",
+  "name": "マアジ",
+  "note": "手本はニシマアジ（同じ属の別の種類）です。左を向いて真横から写り、ゆっくり進んでいます。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Horsmakrelen_zwemmen_rond_boven_een_wrak-4885745.webm",
+      "title": "Horsmakrelen zwemmen rond boven een wrak-4885745.webm",
+      "author": "Klaudie Bartelink",
+      "license": "CC BY-SA 3.0 nl",
+      "hash": "sha1:0c3b256ea4d161d55f21aa84f70606aa485a59c8",
+      "species": "Trachurus trachurus",
+      "fps": 25,
+      "start": 0,
+      "frames": 804
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "深い二またの尾は、上下の高さをほぼ保ったまま、前後に細くなって広がる。細くなるのは約 0.5 秒おき。",
+      "loop": [545, 568, 1],
+      "box": [0, 0, 720, 576],
+      "stills": [
+        [545, "細い"],
+        [553, "広い"],
+        [557, "細い"],
+        [565, "広い"],
+        [569, "細い"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "長い鎌形のひれの先が少し下がり、約 1 秒で体に沿う位置へ戻る。",
+      "loop": [501, 536, 1],
+      "box": [100, 60, 460, 330],
+      "stills": [
+        [501, "体に沿う"],
+        [513, "先が下がる"],
+        [521, "戻り始める"],
+        [541, "体に沿う"]
+      ]
+    },
+    {
+      "name": "腹びれ",
+      "video": "swim",
+      "summary": "ふだんは腹に付けてたたみ、ときどき下へ開く。1 回は約 0.8 秒。",
+      "loop": [505, 532, 1],
+      "box": [100, 60, 460, 330],
+      "stills": [
+        [501, "たたむ"],
+        [509, "開く"],
+        [521, "開いている"],
+        [533, "たたむ"],
+        [565, "また開く"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

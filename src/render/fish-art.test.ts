@@ -35,7 +35,11 @@ describe('魚の絵のシート', () => {
 
   it('コイは 4 コマ、ほかは 12 コマ', () => {
     expect(sheetLayout(...pngSize('koi.png')).columns).toBe(4);
-    const twelve = ['aburahaya', 'amago', 'blackbass', 'bluegill', 'funa', 'iwana', 'kamatsuka', 'medaka', 'nijimasu', 'osansho', 'raigyo', 'takahaya', 'ugui', 'zarigani'];
+    const twelve = [
+      'aburahaya', 'amago', 'blackbass', 'bluegill', 'funa', 'hirame', 'hoshigarei', 'ishigarei',
+      'iwana', 'iwashi', 'kamatsuka', 'maaji', 'magochi', 'medaka', 'nijimasu', 'osansho',
+      'raigyo', 'shirogisu', 'takahaya', 'ugui', 'zarigani',
+    ];
     for (const id of twelve) expect(sheetLayout(...pngSize(`${id}.png`)).columns, id).toBe(12);
   });
 
