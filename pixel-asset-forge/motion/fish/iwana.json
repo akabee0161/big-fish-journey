@@ -1,0 +1,70 @@
+{
+  "id": "iwana",
+  "name": "イワナ",
+  "note": "尾の手本はイワナと同じサケの仲間のトラウトで、本種ではありません。スロー再生と書かれた動画なので、秒数は読みません。口の手本はイワナ本種（ヤマトイワナ）の頭の大写しです。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-171881/",
+      "title": "fish, trout, freshwater, river, stream, underwater, swimming, scale, fin, wildlife, aquatic life, riverbed, gravel, clear water, natural habitat, side view, slow motion, shadow, camouflage, brown, rocky bottom, freshwater fish",
+      "author": "NickyPe",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2023/07/17/171881-846103522_small.mp4",
+      "hash": "sha256:25767bd2bcfb2b966d42e2fe78c890009e42464bffc00ad477baeb5aee696edd",
+      "species": "trout（イワナと同じサケの仲間。種類は書かれていない）",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 605,
+      "slow": true
+    },
+    "real": {
+      "page": "https://commons.wikimedia.org/wiki/File:Salvelinus leucomaenis japonicus in Kiso, -2011 a.ogv",
+      "title": "Salvelinus leucomaenis japonicus in Kiso, -2011 a.ogv",
+      "author": "BYS488 from Japan",
+      "license": "CC BY 3.0",
+      "hash": "sha1:ee0de207b4aea006bdc09ea0a9120fb0b3a127df",
+      "species": "Salvelinus leucomaenis japonicus（イワナ本種の亜種、ヤマトイワナ）",
+      "fps": 29.97,
+      "start": 0.0,
+      "frames": 1049,
+      "seconds": 35.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "長く伸ばしたまま進み、1 度だけ短くなって戻る。高さはほとんど変わらない。",
+      "loop": [73, 112, 1],
+      "box": [480, 180, 760, 340],
+      "stills": [
+        [73, "短い"],
+        [88, "長い"],
+        [100, "長いまま"],
+        [112, "また短い"]
+      ]
+    },
+    {
+      "name": "口",
+      "video": "real",
+      "summary": "息をするときに、下あごの先だけを小さく開けて閉じる。約 0.2 秒。",
+      "loop": [604, 624, 1],
+      "box": [150, 60, 850, 460],
+      "stills": [
+        [606, "閉じている"],
+        [610, "開き始める"],
+        [614, "いちばん開く"],
+        [618, "閉じる"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれ",
+      "reason": "泳ぐ動画では小さくて、形の変わり方が読めない。絵の開く動きは、同じサケの仲間のニジマスの動画を手本にした。"
+    },
+    {
+      "name": "大きく開いた口",
+      "reason": "本種の動画では、小さく開くところしか写っていない。大きく開く形は、同じサケの仲間のニジマスの動画を手本にした。"
+    }
+  ]
+}

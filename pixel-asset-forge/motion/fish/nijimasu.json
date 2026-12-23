@@ -1,0 +1,63 @@
+{
+  "id": "nijimasu",
+  "name": "ニジマス",
+  "note": "手本はニジマス本種です。横を向いて泳ぎながら、口を 1 度大きく開けて閉じます。魚とカメラが少しずつ動くので、再生のつなぎ目で位置が戻ります。",
+  "videos": {
+    "real": {
+      "page": "https://commons.wikimedia.org/wiki/File:Rainbow trout underwater (Oncorhynchus mykiss).webm",
+      "title": "Rainbow trout underwater (Oncorhynchus mykiss).webm",
+      "author": "Liquid Art",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:60e91faf96e713d069bc2957511500f753c62728",
+      "species": "Oncorhynchus mykiss（ニジマス本種）",
+      "fps": 25,
+      "start": 0.0,
+      "frames": 399,
+      "seconds": 30.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "real",
+      "summary": "約 1.8 秒で 2 度細くなって広がる。1 度目はゆっくり、2 度目は速い。",
+      "loop": [321, 365, 1],
+      "box": [200, 0, 1700, 700],
+      "stills": [
+        [321, "広い"],
+        [333, "いちばん細い"],
+        [348, "広い"],
+        [357, "また細い"],
+        [365, "また広い"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "real",
+      "summary": "ふだんは体に沿わせ、口を閉じたあとに 1 度、下へ開く。",
+      "loop": [336, 356, 1],
+      "box": [800, 150, 1600, 750],
+      "stills": [
+        [336, "体に沿う"],
+        [345, "開く"],
+        [348, "開いたまま"],
+        [356, "戻る"]
+      ]
+    },
+    {
+      "name": "口",
+      "video": "real",
+      "summary": "約 0.2 秒で大きく開いて閉じる。下あごが下がって前へ出て、えらぶたも膨らむ。",
+      "loop": [335, 344, 1],
+      "box": [1200, 0, 1920, 450],
+      "stills": [
+        [335, "閉じている"],
+        [337, "少し開く"],
+        [338, "いちばん大きい"],
+        [340, "閉じかける"],
+        [342, "閉じる"]
+      ]
+    }
+  ],
+  "unread": []
+}

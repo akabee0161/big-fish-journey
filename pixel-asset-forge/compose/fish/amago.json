@@ -1,0 +1,19 @@
+{
+  "fish": "amago",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_B", "pectoral": "pectoral_along"},
+    "2": {"tail": "tail_A", "pectoral": "pectoral_along"},
+    "3": {"tail": "tail_A", "pectoral": "pectoral_along"},
+    "4": {"tail": "tail_A", "pectoral": "pectoral_along"},
+    "5": {"tail": "tail_A", "pectoral": "pectoral_along"},
+    "6": {"tail": "tail_B", "pectoral": "pectoral_along"},
+    "7": {"tail": "tail_B", "pectoral": "pectoral_along"},
+    "8": {"tail": "tail_C", "pectoral": "pectoral_mid"},
+    "9": {"tail": "tail_C", "pectoral": "pectoral_open"},
+    "10": {"tail": "tail_C", "pectoral": "pectoral_open"},
+    "11": {"tail": "tail_C", "pectoral": "pectoral_mid"},
+    "12": {"tail": "tail_B", "pectoral": "pectoral_along"}
+  },
+  "mouth": {"7": "body_small", "8": "body_max", "9": "body_max", "10": "body_small"}
+}
