@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import argparse
 import base64
+import contextlib
+import fcntl
 import hashlib
 import html
 import io
@@ -30,6 +32,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -59,9 +62,9 @@ class MotionError(Exception):
 
 # --- 通信 ---
 
-def shown(url: str) -> str:
-    """人に見せる URL。キーを伏せる。"""
-    return re.sub(r"([?&]key=)[^&]*", r"\1***", url)
+def shown(text: str) -> str:
+    """人に見せる URL とエラー文。キーを伏せる。"""
+    return re.sub(r"([?&]key=)[^&\s'\"]*", r"\1***", text)
 
 
 def check_host(url: str) -> None:
@@ -88,7 +91,7 @@ def get_bytes(url: str, limit: int = MAX_BYTES) -> bytes:
         with OPENER.open(request, timeout=60) as response:
             body = response.read(limit + 1)
     except (urllib.error.URLError, TimeoutError) as error:
-        raise MotionError(f"取れない: {shown(url)}（{error}）") from error
+        raise MotionError(f"取れない: {shown(url)}（{shown(str(error))}）") from error
     if len(body) > limit:
         raise MotionError(f"大きすぎる（上限 {limit // 1024 // 1024}MB）: {shown(url)}")
     return body
@@ -96,9 +99,12 @@ def get_bytes(url: str, limit: int = MAX_BYTES) -> bytes:
 
 def get_json(url: str) -> dict:
     try:
-        return json.loads(get_bytes(url, 5 * 1024 * 1024))
+        data = json.loads(get_bytes(url, 5 * 1024 * 1024))
     except ValueError as error:
         raise MotionError(f"答えが JSON でない: {shown(url)}") from error
+    if not isinstance(data, dict):
+        raise MotionError(f"答えの形が思っていたものと違う: {shown(url)}")
+    return data
 
 
 # --- 出どころ ---
@@ -113,19 +119,27 @@ def check_license(name: str, page: str) -> str:
     return name
 
 
+def pixabay_number(page: str) -> str | None:
+    """Pixabay の動画のページなら、その番号。番号の前の言葉は、同じ動画でも違うことがある。"""
+    parts = urlsplit(page)
+    if parts.scheme != "https" or parts.hostname != "pixabay.com":
+        return None
+    found = re.fullmatch(r"/videos/(?:[^/]*-)?(\d+)/?", unquote(parts.path))
+    return found[1] if found else None
+
+
 def resolve(page: str) -> dict:
     """動画のページの URL から、ファイルの場所・ハッシュ・作者・利用条件を調べる。"""
     parts = urlsplit(page)
     path = unquote(parts.path)
     commons = re.fullmatch(r"/wiki/File:(.+)", path)
     zenodo = re.fullmatch(r"/records?/(\d+)/files/(.+)", path)
-    pixabay = re.fullmatch(r"/videos/(?:[^/]*-)?(\d+)/?", path)
     if parts.scheme == "https" and parts.hostname == "commons.wikimedia.org" and commons:
         return _commons(page, commons[1].replace("_", " "))
     if parts.scheme == "https" and parts.hostname == "zenodo.org" and zenodo:
         return _zenodo(page, zenodo[1], zenodo[2])
-    if parts.scheme == "https" and parts.hostname == "pixabay.com" and pixabay:
-        return _pixabay(page, pixabay[1])
+    if number := pixabay_number(page):
+        return _pixabay(page, number)
     raise MotionError("使えるのは https://commons.wikimedia.org/wiki/File:… と https://zenodo.org/records/<番号>/files/… と "
                       "https://pixabay.com/videos/…-<番号>/ だけ: " + page)
 
@@ -225,9 +239,22 @@ def load_record(fid: str) -> dict | None:
     if not path.exists():
         return None
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except ValueError as error:
         raise MotionError(f"記録が JSON として読めない: {path}（{error}）") from error
+    if not isinstance(data, dict):
+        raise MotionError(f"記録の形が違う: {path}")
+    return data
+
+
+@contextlib.contextmanager
+def record_lock(fid: str):
+    """記録を読み直して書くまで、同じ魚のほかの処理を待たせる。"""
+    folder = WORK / fid
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / ".lock").open("w") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
 
 
 def save_record(fid: str, data: dict) -> None:
@@ -237,7 +264,13 @@ def save_record(fid: str, data: dict) -> None:
     # 数字だけの並び（loop・box）と [番号, 説明] は 1 行にする
     text = re.sub(r"\[\s+(-?\d+(?:,\s+-?\d+)*)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m[1]) + "]", text)
     text = re.sub(r'\[\s+(\d+),\s+("(?:[^"\\]|\\.)*")\s+\]', r"[\1, \2]", text)
-    path.write_text(text + "\n", encoding="utf-8")
+    # 書いている途中で失敗しても、手で書いた読み取りを失わないように、書き終えてから置き換える
+    fresh = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        fresh.write_text(text + "\n", encoding="utf-8")
+        os.replace(fresh, path)
+    finally:
+        fresh.unlink(missing_ok=True)
 
 
 def record_and_video(fid: str, name: str) -> tuple[dict, dict]:
@@ -249,20 +282,28 @@ def record_and_video(fid: str, name: str) -> tuple[dict, dict]:
 
 # --- fetch ---
 
-def cmd_fetch(args) -> None:
-    folder = WORK / args.id / args.video
+def record_for_fetch(args) -> dict:
     data = load_record(args.id)
     if data is None:
         if not args.name:
             raise MotionError("初めての魚は --name（魚の名前）が要る")
         data = {"id": args.id, "name": args.name, "note": "", "videos": {}, "parts": [], "unread": []}
-    old = data["videos"].get(args.video)
-    if old and "file" in old and old["page"] == args.page:
+    return data
+
+
+def check_same(old: dict | None, source: dict, name: str) -> None:
+    if old and (old["page"] != source["page"] or old["hash"] != source.get("hash", old["hash"])):
+        raise MotionError(f"記録にある動画と違う（別の動画なら、別の名前で fetch する）: {name}")
+
+
+def cmd_fetch(args) -> None:
+    folder = WORK / args.id / args.video
+    old = record_for_fetch(args)["videos"].get(args.video)
+    if old and "file" in old and pixabay_number(old["page"]) == pixabay_number(args.page):
         source = {k: old[k] for k in ("page", "title", "author", "license", "hash", "file")}  # Pixabay の 2 回目から。キーは要らない
     else:
         source = resolve(args.page)
-    if old and (old["page"] != source["page"] or old["hash"] != source.get("hash", old["hash"])):
-        raise MotionError(f"記録にある動画と違う（別の動画なら、別の名前で fetch する）: {args.video}")
+    check_same(old, source, args.video)
     named = args.page if "hash" in source and "file" not in (old or {}) else source["file"]
     suffix = Path(unquote(urlsplit(named).path)).suffix.lower()
     if suffix not in SUFFIXES:
@@ -275,15 +316,21 @@ def cmd_fetch(args) -> None:
     kind, _, digest = source["hash"].partition(":")
     if kind not in ("sha1", "md5", "sha256") or hashlib.new(kind, body).hexdigest() != digest:
         raise MotionError("保存した中身が、ハッシュと合わない")
-    folder.mkdir(parents=True, exist_ok=True)
-    for stale in folder.glob("video.*"):
-        stale.unlink()
-    path = folder / f"video{suffix}"
-    path.write_bytes(body)
     if args.species:
         source["species"] = args.species
-    data["videos"][args.video] = {**(old or {}), **source}
-    save_record(args.id, data)
+    if args.slow:
+        source["slow"] = True
+    path = folder / f"video{suffix}"
+    with record_lock(args.id):
+        data = record_for_fetch(args)  # 保存している間に、ほかの動画や読み取りが書き足されていることがある
+        old = data["videos"].get(args.video)
+        check_same(old, source, args.video)
+        folder.mkdir(parents=True, exist_ok=True)
+        for stale in folder.glob("video.*"):
+            stale.unlink()
+        path.write_bytes(body)
+        data["videos"][args.video] = {**(old or {}), **source}
+        save_record(args.id, data)
     print(f"{path}（{len(body) / 1024 / 1024:.1f}MB、{source['license']}、{source['author']}）")
 
 
@@ -294,10 +341,10 @@ def find_ffmpeg() -> Path:
     if named:
         if not Path(named).is_file():
             raise MotionError(f"FFMPEG の場所にファイルが無い: {named}")
-        return Path(named)
+        return Path(named).absolute()  # ./ffmpeg のままだと、PATH にある別の ffmpeg が動く
     found = shutil.which("ffmpeg")
     if found:
-        return Path(found)
+        return Path(found).absolute()
     try:
         import imageio_ffmpeg
     except ImportError:
@@ -322,7 +369,7 @@ def fps_of(report: str) -> float:
 
 
 def cmd_frames(args) -> None:
-    data, video = record_and_video(args.id, args.video)
+    _, video = record_and_video(args.id, args.video)
     folder = WORK / args.id / args.video
     movies = sorted(folder.glob("video.*"))
     if not movies:
@@ -334,11 +381,36 @@ def cmd_frames(args) -> None:
     # 何も指定しなければ、記録にある範囲をもう一度作る（番号が記録と合うように）
     start = args.start if args.start is not None else video.get("start", 0)
     seconds = args.seconds if args.seconds is not None else (None if args.start is not None else video.get("seconds"))
-    out = folder / "frames"
-    out.mkdir(exist_ok=True)
-    for stale in out.glob("*.jpg"):
-        stale.unlink()
-    command = [str(exe), "-hide_banner", "-v", "error", "-ss", str(start), "-i", str(movies[0])]
+    # 失敗したときに、新しいコマと古い記録が組にならないように、別の場所で作り終えてから入れ替える
+    with tempfile.TemporaryDirectory(dir=folder, prefix="new-") as work:
+        fresh = Path(work) / "frames"
+        fresh.mkdir()
+        count = extract(exe, env, movies[0], fresh, fps, start, seconds)
+        with record_lock(args.id):
+            data, latest = record_and_video(args.id, args.video)
+            if latest["hash"] != video["hash"]:
+                raise MotionError(f"コマに分けている間に、記録の動画が変わった: {args.video}")
+            latest.update(fps=fps, start=start, frames=count)
+            latest.pop("seconds", None)
+            if seconds is not None:
+                latest["seconds"] = seconds
+            out, old = folder / "frames", Path(work) / "old"
+            if out.exists():
+                out.rename(old)
+            fresh.rename(out)
+            try:
+                save_record(args.id, data)
+            except BaseException:
+                out.rename(fresh)
+                if old.exists():
+                    old.rename(out)
+                raise
+    print(f"{out}（{count} コマ、1 秒 {fps} コマ）")
+
+
+def extract(exe: Path, env: dict[str, str], movie: Path, out: Path, fps: float, start: float, seconds: float | None) -> int:
+    """動画の範囲を out の下の 00001.jpg〜 に分け、枚数を返す。"""
+    command = [str(exe), "-hide_banner", "-v", "error", "-ss", str(start), "-i", str(movie)]
     if seconds is not None:
         command += ["-t", str(seconds)]
     command += ["-an", "-r", str(fps), "-frames:v", str(MAX_FRAMES + 1), "-q:v", "2", str(out / "%05d.jpg")]
@@ -348,12 +420,7 @@ def cmd_frames(args) -> None:
         raise MotionError(f"コマに分けられない: {done.stderr.strip()[-500:]}")
     if count > MAX_FRAMES:
         raise MotionError(f"コマが {MAX_FRAMES} を超える。--start と --seconds で範囲を決める")
-    video.update(fps=fps, start=start, frames=count)
-    video.pop("seconds", None)
-    if seconds is not None:
-        video["seconds"] = seconds
-    save_record(args.id, data)
-    print(f"{out}（{count} コマ、1 秒 {fps} コマ）")
+    return count
 
 
 # --- sheet ---
@@ -444,10 +511,14 @@ def build_page(data: dict) -> str:
         if not frames:
             raise MotionError(f"loop にコマが無い: {part['name']} {part['loop']}")
         ms = step / video["fps"] * 1000
+        slow = video.get("slow", False)
+        if not isinstance(slow, bool):
+            raise MotionError(f"slow は true か false: {name}")
+        period = "1往復（スロー再生のため秒数は不明）" if slow else f"約{len(frames) * ms / 1000:.1f}秒で1往復"
         stills = "".join(
             f'<figure><img alt="{esc(text)}" src="{jpeg_uri(frame(fid, name, n, part.get("still_box", part["box"]), STILL_WIDTH))}">'
-            f"<figcaption><b>{seconds_at(video, n):.2f}秒</b> {esc(text)}</figcaption></figure>" for n, text in part["stills"])
-        sections.append(f"<h2>{esc(part['name'])}：約{len(frames) * ms / 1000:.1f}秒で1往復</h2><p>{esc(part['summary'])}</p>"
+            f"<figcaption><b>{f'コマ {n}' if slow else f'{seconds_at(video, n):.2f}秒'}</b> {esc(text)}</figcaption></figure>" for n, text in part["stills"])
+        sections.append(f"<h2>{esc(part['name'])}：{period}</h2><p>{esc(part['summary'])}</p>"
                         f'<img id="loop{len(loops)}" alt="{esc(data["name"])}の{esc(part["name"])}の動き" src="{frames[0]}">'
                         f'<div class="row">{stills}</div>')
         loops.append({"ms": ms, "frames": frames})
@@ -512,6 +583,7 @@ def main(argv: list[str] | None = None) -> int:
     fetch.add_argument("page", help="動画のページの URL")
     fetch.add_argument("--name", help="魚の名前（初めての魚だけ）")
     fetch.add_argument("--species", help="動画に写っている種類の学名")
+    fetch.add_argument("--slow", action="store_true", help="スロー再生の動画（ページに秒数を出さない）")
     frames = add("frames", cmd_frames)
     frames.add_argument("--start", type=float)
     frames.add_argument("--seconds", type=float)
@@ -535,8 +607,8 @@ def main(argv: list[str] | None = None) -> int:
     except (MotionError, OSError, subprocess.TimeoutExpired) as error:
         print(error, file=sys.stderr)
         return 2
-    except (KeyError, IndexError, TypeError, ValueError) as error:
-        print(f"公開元の答えか記録の形が、思っていたものと違う: {type(error).__name__} {error}", file=sys.stderr)
+    except (AttributeError, KeyError, IndexError, TypeError, ValueError) as error:
+        print(f"公開元の答えか記録の形が、思っていたものと違う: {type(error).__name__} {shown(str(error))}", file=sys.stderr)
         return 2
     return 0
 

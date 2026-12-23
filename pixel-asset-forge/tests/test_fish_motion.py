@@ -224,6 +224,27 @@ class PixabayTest(Base):
         self.assertEqual(code, 2)
         self.assertIn("ハッシュ", err)
 
+    def test_fetching_again_by_another_form_of_the_url_needs_no_key(self):
+        self.fetch(BODY, "--name", "アア")
+        with mock.patch.object(fm, "get_json") as get, mock.patch.object(fm, "get_bytes", return_value=BODY):
+            code, _, err = self.run_main("fetch", "aaa", "swim", "https://pixabay.com/videos/blue-gill-fish-125/")
+        self.assertEqual((code, err), (0, ""))
+        get.assert_not_called()
+
+    def test_the_key_in_an_error_message_is_hidden(self):
+        error = fm.urllib.error.HTTPError("https://pixabay.com/", 302, f"moved to file:///tmp/?key={self.KEY}", {}, None)
+        with mock.patch.object(fm.OPENER, "open", side_effect=error):
+            code, _, err = self.run_main("search", "bluegill")
+        self.assertEqual(code, 2)
+        self.assertNotIn(self.KEY, err)
+
+    def test_an_answer_that_is_not_an_object_is_explained(self):
+        for body in (b"null", b"[]", b'"x"'):
+            with self.subTest(body), mock.patch.object(fm, "get_bytes", return_value=body):
+                code, _, err = self.run_main("search", "bluegill")
+                self.assertEqual(code, 2)
+                self.assertIn("形", err)
+
 
 class HostTest(Base):
     def test_a_file_on_an_unknown_host_is_not_requested(self):
@@ -249,7 +270,80 @@ class HostTest(Base):
         self.assertIn("videos", err)
 
 
+class RecordTest(Base):
+    def test_what_was_written_during_the_download_is_kept(self):
+        self.write_record({"id": "aaa", "name": "アア", "note": "", "videos": {}, "parts": [], "unread": []})
+
+        def download(*_):
+            data = self.record()
+            data["videos"]["mouth"] = {"page": "x", "hash": "sha1:0"}
+            data["parts"] = [{"name": "尾びれ"}]
+            self.write_record(data)
+            return BODY
+
+        with mock.patch.object(fm, "get_json", return_value=commons()), mock.patch.object(fm, "get_bytes", side_effect=download):
+            self.assertEqual(self.run_main("fetch", "aaa", "swim", PAGE)[0], 0)
+        self.assertEqual(sorted(self.record()["videos"]), ["mouth", "swim"])
+        self.assertEqual(self.record()["parts"], [{"name": "尾びれ"}])
+
+    def test_a_failed_write_leaves_the_old_record(self):
+        self.write_record({"id": "aaa", "name": "前の記録"})
+        with mock.patch.object(fm.os, "replace", side_effect=OSError("容量不足")), self.assertRaises(OSError):
+            fm.save_record("aaa", {"id": "aaa", "name": "新しい記録"})
+        self.assertEqual(self.record()["name"], "前の記録")
+        self.assertEqual([p.name for p in (self.root / "motion").iterdir()], ["aaa.json"])
+
+    def test_a_record_that_is_not_an_object_is_explained(self):
+        self.write_record([1])
+        code, _, err = self.run_main("page", "aaa")
+        self.assertEqual(code, 2)
+        self.assertIn("aaa.json", err)
+
+
 class FramesTest(Base):
+    def cut(self, count, *extra):
+        """ffmpeg の代わりに count 枚の空のコマを書いて、frames を走らせる。"""
+        def run(command, **_):
+            if "-frames:v" in command:
+                for n in range(1, count + 1):
+                    Path(command[-1] % n).write_text(f"new{n}")
+            return mock.Mock(returncode=0, stderr="Stream #0:0: Video: vp9, 25 fps")
+        with mock.patch.object(fm, "find_ffmpeg", return_value=self.root / "ffmpeg"), mock.patch.object(fm.subprocess, "run", side_effect=run):
+            return self.run_main("frames", "aaa", "swim", *extra)
+
+    def prepare(self):
+        self.write_record({"id": "aaa", "name": "アア", "note": "", "parts": [], "unread": [],
+                           "videos": {"swim": {"page": PAGE, "hash": "sha1:0", "fps": 25, "start": 0, "frames": 2, "seconds": 1}}})
+        folder = self.root / "build/aaa/swim"
+        (folder / "frames").mkdir(parents=True)
+        (folder / "video.webm").write_bytes(BODY)
+        for n in (1, 2):
+            (folder / f"frames/{n:05d}.jpg").write_text(f"old{n}")
+        return folder
+
+    def test_new_frames_replace_the_old_ones_with_the_record(self):
+        folder = self.prepare()
+        self.assertEqual(self.cut(1, "--start", 10)[0], 0)
+        self.assertEqual([p.read_text() for p in (folder / "frames").iterdir()], ["new1"])
+        video = self.record()["videos"]["swim"]
+        self.assertEqual((video["start"], video["frames"], "seconds" in video), (10, 1, False))
+        self.assertEqual(sorted(p.name for p in folder.iterdir()), ["frames", "video.webm"])
+
+    def test_a_failed_cut_keeps_the_old_frames_and_record(self):
+        folder = self.prepare()
+        before = self.record()
+        with mock.patch.object(fm, "MAX_FRAMES", 3):
+            self.assertEqual(self.cut(4, "--start", 10)[0], 2)
+        with mock.patch.object(fm, "save_record", side_effect=OSError("容量不足")):
+            self.assertEqual(self.cut(1, "--start", 10)[0], 2)
+        self.assertEqual(sorted(p.read_text() for p in (folder / "frames").iterdir()), ["old1", "old2"])
+        self.assertEqual(self.record(), before)
+
+    def test_a_relative_ffmpeg_becomes_absolute(self):
+        (self.root / "ffmpeg").write_text("")
+        with contextlib.chdir(self.root), mock.patch.dict(fm.os.environ, {"FFMPEG": "./ffmpeg"}):
+            self.assertTrue(fm.find_ffmpeg().is_absolute())
+
     def test_fps_is_read_from_the_ffmpeg_report(self):
         self.assertEqual(fm.fps_of("Stream #0:1: Video: theora, yuv420p, 1024x576, 25 fps, 25 tbr"), 25)
         self.assertEqual(fm.fps_of("Stream #0:0: Video: vp9, 1920x1080, 29.97 fps, 1k tbn"), 29.97)
@@ -307,6 +401,15 @@ class SheetAndPageTest(Base):
         self.assertIn("Some &amp; One", text)
         self.assertNotIn("アア<b>", text)
         self.assertEqual(text.count("</script>"), 1)
+
+    def test_page_of_a_slow_motion_video_shows_no_seconds(self):
+        self.data["videos"]["swim"]["slow"] = True
+        self.write_record(self.data)
+        self.assertEqual(self.run_main("page", "aaa")[0], 0)
+        text = (self.root / "build/aaa/index.html").read_text(encoding="utf-8")
+        self.assertIn("秒数は不明", text)
+        self.assertIn("コマ 7", text)
+        self.assertNotRegex(text, r"\d秒")
 
     def test_page_names_the_missing_frame(self):
         (self.frames / "00007.jpg").unlink()
