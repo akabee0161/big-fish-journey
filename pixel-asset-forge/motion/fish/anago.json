@@ -1,0 +1,100 @@
+{
+  "id": "anago",
+  "name": "アナゴ",
+  "note": "泳ぎの手本はアメリカウナギ（同じウナギ目の別の種類）、口の手本はマアナゴ本種です。",
+  "videos": {
+    "mouth": {
+      "page": "https://commons.wikimedia.org/wiki/File:Conger_myriaster_2010.ogv",
+      "title": "Conger myriaster 2010.ogv",
+      "author": "Nesnad",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:531dac0b8b6525987987157f1f08cdf53dfe3085",
+      "species": "Conger myriaster",
+      "fps": 30,
+      "start": 0,
+      "frames": 555
+    },
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:American_eel_in_Long_Pond,_Littleton_Massachusetts_2021.webm",
+      "title": "American eel in Long Pond, Littleton Massachusetts 2021.webm",
+      "author": "Victor Grigas",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:805a64e977e12ac8f52f19e3c65d9859b270e4bf",
+      "species": "Anguilla rostrata",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 1017
+    }
+  },
+  "parts": [
+    {
+      "name": "体の波",
+      "video": "swim",
+      "summary": "頭から体の 1/3 はほとんど動かず、後ろほど大きく波打つ。波は頭の側から尾の先へ進む。1 往復は約 90 コマ（3 秒）。絵は 1 周 1.8 秒に速めた。",
+      "loop": [
+        511,
+        625,
+        3
+      ],
+      "box": [
+        0,
+        0,
+        568,
+        320
+      ],
+      "stills": [
+        [
+          511,
+          "始め"
+        ],
+        [
+          541,
+          "波が後ろへ進む"
+        ],
+        [
+          571,
+          "さらに後ろへ"
+        ],
+        [
+          601,
+          "元の形に戻る"
+        ]
+      ]
+    },
+    {
+      "name": "口",
+      "video": "mouth",
+      "summary": "息をするたびに小さく開いて閉じる。1 回は約 60〜70 コマ（2.2 秒）。下あごが少し下がるだけで、大きくは開かない。",
+      "loop": [
+        1,
+        191,
+        5
+      ],
+      "box": [
+        300,
+        80,
+        900,
+        480
+      ],
+      "stills": [
+        [
+          11,
+          "閉じている"
+        ],
+        [
+          41,
+          "開く"
+        ],
+        [
+          71,
+          "閉じる"
+        ],
+        [
+          106,
+          "また開く"
+        ]
+      ]
+    }
+  ],
+  "unread": []
+}

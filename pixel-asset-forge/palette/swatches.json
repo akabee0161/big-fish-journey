@@ -1031,6 +1031,514 @@
     "hex": "#cc9c80",
     "note": "オオサンショウウオの腹"
   },
+  "chubteal_back": {
+    "hex": "#3f4a5c",
+    "note": "オイカワの背と頭と背びれのふち（婚姻色のオスの暗い色）"
+  },
+  "chubteal_base": {
+    "hex": "#3fb4bd",
+    "note": "オイカワの体の青緑（婚姻色のオス）"
+  },
+  "chubteal_stripe": {
+    "hex": "#f0898c",
+    "note": "オイカワの体の横のピンクのしま（婚姻色のオス）"
+  },
+  "chubteal_green": {
+    "hex": "#a9c650",
+    "note": "オイカワの尾の付け根の黄緑"
+  },
+  "chubteal_belly": {
+    "hex": "#fbdcd0",
+    "note": "オイカワの腹とほほ"
+  },
+  "chubteal_fin_red": {
+    "hex": "#dd4b32",
+    "note": "オイカワの背びれ・胸びれ・尻びれの赤（婚姻色のオス）"
+  },
+  "chubteal_tail": {
+    "hex": "#6d8468",
+    "note": "オイカワの尾"
+  },
+  "chubolive_back": {
+    "hex": "#5d5f38",
+    "note": "カワムツの背と、背中側のひれ（尾の上半分）"
+  },
+  "chubolive_base": {
+    "hex": "#b4bdb9",
+    "note": "カワムツの体の銀色"
+  },
+  "chubolive_band": {
+    "hex": "#59658f",
+    "note": "カワムツの体の横の青黒い帯"
+  },
+  "chubolive_belly": {
+    "hex": "#f3e4dc",
+    "note": "カワムツの腹"
+  },
+  "chubolive_throat": {
+    "hex": "#df6a45",
+    "note": "カワムツののどと背びれの前の赤"
+  },
+  "chubolive_fin_belly": {
+    "hex": "#dcb650",
+    "note": "カワムツの腹側のひれの黄色（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "ayuolive_back": {
+    "hex": "#56603f",
+    "note": "アユの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "ayuolive_base": {
+    "hex": "#a3b09c",
+    "note": "アユの体"
+  },
+  "ayuolive_belly": {
+    "hex": "#ecefdc",
+    "note": "アユの腹と口先"
+  },
+  "ayuolive_mark": {
+    "hex": "#f4d62e",
+    "note": "アユのえらの後ろの黄色い印"
+  },
+  "ayuolive_fin_belly": {
+    "hex": "#cfa93c",
+    "note": "アユの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "ayuolive_adipose": {
+    "hex": "#df7f35",
+    "note": "アユのあぶらびれ"
+  },
+  "steedsilver_back": {
+    "hex": "#5b6878",
+    "note": "ニゴイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "steedsilver_base": {
+    "hex": "#a5b1b9",
+    "note": "ニゴイの体"
+  },
+  "steedsilver_mesh": {
+    "hex": "#7f8c99",
+    "note": "ニゴイのうろこの点"
+  },
+  "steedsilver_belly": {
+    "hex": "#f0f1ec",
+    "note": "ニゴイの腹と口先"
+  },
+  "steedsilver_fin_belly": {
+    "hex": "#cf9f86",
+    "note": "ニゴイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "gudgeontan_back": {
+    "hex": "#7f6a42",
+    "note": "タモロコの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "gudgeontan_base": {
+    "hex": "#c9b184",
+    "note": "タモロコの体"
+  },
+  "gudgeontan_band": {
+    "hex": "#37395a",
+    "note": "タモロコの体の横の太い青黒い帯"
+  },
+  "gudgeontan_belly": {
+    "hex": "#f1ecdc",
+    "note": "タモロコの腹"
+  },
+  "gudgeontan_fin_belly": {
+    "hex": "#cdb06a",
+    "note": "タモロコの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "eelbrown_back": {
+    "hex": "#4a4a2b",
+    "note": "ニホンウナギの背"
+  },
+  "eelbrown_base": {
+    "hex": "#857a3c",
+    "note": "ニホンウナギの体"
+  },
+  "eelbrown_belly": {
+    "hex": "#e0cf86",
+    "note": "ニホンウナギの腹"
+  },
+  "eelbrown_fin": {
+    "hex": "#96503c",
+    "note": "ニホンウナギの背から尾の先、腹まで続くひれと胸びれ"
+  },
+  "eelbrown_mouth": {
+    "hex": "#d9827a",
+    "note": "ニホンウナギの口の中（口を開くコマだけ）"
+  },
+  "loachsand_back": {
+    "hex": "#9a7548",
+    "note": "ホトケドジョウの背"
+  },
+  "loachsand_base": {
+    "hex": "#cfa673",
+    "note": "ホトケドジョウの体"
+  },
+  "loachsand_spot": {
+    "hex": "#64502f",
+    "note": "ホトケドジョウの体とひれの細かい黒い点"
+  },
+  "loachsand_belly": {
+    "hex": "#f2d6c0",
+    "note": "ホトケドジョウの腹"
+  },
+  "loachsand_fin": {
+    "hex": "#ecd890",
+    "note": "ホトケドジョウのひれ（背びれ・胸びれ・尻びれ・尾）"
+  },
+  "opaleyeblue_back": {
+    "hex": "#2b4f68",
+    "note": "メジナの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "opaleyeblue_base": {
+    "hex": "#5a93ab",
+    "note": "メジナの体の青"
+  },
+  "opaleyeblue_scale": {
+    "hex": "#3f7390",
+    "note": "メジナのうろこの点"
+  },
+  "opaleyeblue_belly": {
+    "hex": "#c5d6da",
+    "note": "メジナの腹とほほ"
+  },
+  "opaleyeblue_fin_belly": {
+    "hex": "#7fa9b5",
+    "note": "メジナの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "rockfishred_back": {
+    "hex": "#8c3426",
+    "note": "カサゴの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "rockfishred_base": {
+    "hex": "#cc6243",
+    "note": "カサゴの体の赤"
+  },
+  "rockfishred_spot": {
+    "hex": "#f0c99e",
+    "note": "カサゴの体の横の白っぽいまだら"
+  },
+  "rockfishred_belly": {
+    "hex": "#f5e3d3",
+    "note": "カサゴの腹とあご"
+  },
+  "rockfishred_fin_belly": {
+    "hex": "#e39a63",
+    "note": "カサゴの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "rockfishred_mouth": {
+    "hex": "#b8506a",
+    "note": "カサゴの口の中（口を開くコマだけ）"
+  },
+  "morayyellow_back": {
+    "hex": "#5f3b20",
+    "note": "ウツボの背"
+  },
+  "morayyellow_base": {
+    "hex": "#9a6428",
+    "note": "ウツボの体"
+  },
+  "morayyellow_spot": {
+    "hex": "#edc048",
+    "note": "ウツボの体の黄色いまだら"
+  },
+  "morayyellow_belly": {
+    "hex": "#d9a955",
+    "note": "ウツボの腹とあご"
+  },
+  "morayyellow_fin": {
+    "hex": "#7d4a22",
+    "note": "ウツボの背から尾の先まで続くひれ"
+  },
+  "morayyellow_mouth": {
+    "hex": "#cf7f72",
+    "note": "ウツボの口の中（口を開くコマだけ）"
+  },
+  "rockfishbrown_back": {
+    "hex": "#4a3c2c",
+    "note": "メバルの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "rockfishbrown_base": {
+    "hex": "#b9935a",
+    "note": "メバルの体"
+  },
+  "rockfishbrown_spot": {
+    "hex": "#745a36",
+    "note": "メバルの体の横の暗いまだら"
+  },
+  "rockfishbrown_belly": {
+    "hex": "#ecdcb8",
+    "note": "メバルの腹"
+  },
+  "rockfishbrown_fin_belly": {
+    "hex": "#8d7552",
+    "note": "メバルの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "beakstripe_back": {
+    "hex": "#55566a",
+    "note": "イシダイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "beakstripe_base": {
+    "hex": "#c2c8d2",
+    "note": "イシダイの体の銀色"
+  },
+  "beakstripe_band": {
+    "hex": "#3d3a50",
+    "note": "イシダイの体の横の太いしまと、口先の黒"
+  },
+  "beakstripe_belly": {
+    "hex": "#eceef0",
+    "note": "イシダイの腹"
+  },
+  "beakstripe_fin_belly": {
+    "hex": "#7d8096",
+    "note": "イシダイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "filefishpink_back": {
+    "hex": "#b0807a",
+    "note": "カワハギの背"
+  },
+  "filefishpink_base": {
+    "hex": "#e3bdb2",
+    "note": "カワハギの体の桃色"
+  },
+  "filefishpink_spot": {
+    "hex": "#7d463c",
+    "note": "カワハギの体の横のこげ茶のまだらと、頭のとげ"
+  },
+  "filefishpink_belly": {
+    "hex": "#f7e6de",
+    "note": "カワハギの腹"
+  },
+  "filefishpink_fin": {
+    "hex": "#dca53a",
+    "note": "カワハギのひれの黄色（後ろの背びれ・胸びれ・尻びれ・尾）"
+  },
+  "squidamber_back": {
+    "hex": "#a9743f",
+    "note": "アオリイカの胴の背の側と、上の腕"
+  },
+  "squidamber_base": {
+    "hex": "#dbbd85",
+    "note": "アオリイカの胴"
+  },
+  "squidamber_spot": {
+    "hex": "#7b4a2a",
+    "note": "アオリイカの胴の茶色い点"
+  },
+  "squidamber_belly": {
+    "hex": "#f3e8cc",
+    "note": "アオリイカの胴の腹の側"
+  },
+  "squidamber_fin": {
+    "hex": "#b7cdc9",
+    "note": "アオリイカの胴を囲む透けたひれ"
+  },
+  "squidamber_eye": {
+    "hex": "#2fa58c",
+    "note": "アオリイカの目のまわりの緑"
+  },
+  "grouperbrown_back": {
+    "hex": "#4b3a30",
+    "note": "クエの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "grouperbrown_base": {
+    "hex": "#8f7055",
+    "note": "クエの体"
+  },
+  "grouperbrown_band": {
+    "hex": "#695040",
+    "note": "クエの体の横のななめの暗い帯"
+  },
+  "grouperbrown_belly": {
+    "hex": "#c9ab8d",
+    "note": "クエの腹とあご"
+  },
+  "grouperbrown_fin_belly": {
+    "hex": "#a97e56",
+    "note": "クエの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "grouperbrown_mouth": {
+    "hex": "#7c3f44",
+    "note": "クエの口の中（口を開くコマだけ）"
+  },
+  "swellsharktan_back": {
+    "hex": "#75593f",
+    "note": "ナヌカザメの背と、背中側のひれ（背びれ・尾の上の葉）"
+  },
+  "swellsharktan_base": {
+    "hex": "#b8966c",
+    "note": "ナヌカザメの体"
+  },
+  "swellsharktan_spot": {
+    "hex": "#503a2a",
+    "note": "ナヌカザメの体の横の大きな暗いまだら"
+  },
+  "swellsharktan_belly": {
+    "hex": "#f0e2c8",
+    "note": "ナヌカザメの腹"
+  },
+  "swellsharktan_fin_belly": {
+    "hex": "#937350",
+    "note": "ナヌカザメの腹側のひれ（胸びれ・尻びれ・尾の下の葉）"
+  },
+  "gobysand_back": {
+    "hex": "#75603f",
+    "note": "マハゼの背と、尾の上半分"
+  },
+  "gobysand_base": {
+    "hex": "#bfa676",
+    "note": "マハゼの体（砂の色）"
+  },
+  "gobysand_spot": {
+    "hex": "#94764a",
+    "note": "マハゼの体の横の暗いまだら"
+  },
+  "gobysand_belly": {
+    "hex": "#f0e6c8",
+    "note": "マハゼの腹"
+  },
+  "gobysand_fin_belly": {
+    "hex": "#dba84a",
+    "note": "マハゼのひれ（黄色みのある透けた色）"
+  },
+  "mulletgray_back": {
+    "hex": "#56696e",
+    "note": "ボラの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "mulletgray_base": {
+    "hex": "#a9b9bc",
+    "note": "ボラの体の横（銀色）"
+  },
+  "mulletgray_spot": {
+    "hex": "#7b9095",
+    "note": "ボラの体の横を頭から尾へ走る細い線"
+  },
+  "mulletgray_belly": {
+    "hex": "#eef3f0",
+    "note": "ボラの腹"
+  },
+  "mulletgray_fin_belly": {
+    "hex": "#94907e",
+    "note": "ボラの腹側のひれと、尾の下半分"
+  },
+  "congerbrown_back": {
+    "hex": "#6b5038",
+    "note": "アナゴの背と尾の上側"
+  },
+  "congerbrown_base": {
+    "hex": "#a5835a",
+    "note": "アナゴの体の横"
+  },
+  "congerbrown_dot": {
+    "hex": "#f3e9c4",
+    "note": "アナゴの体の横に並ぶ白い点"
+  },
+  "congerbrown_belly": {
+    "hex": "#d8c49c",
+    "note": "アナゴの腹"
+  },
+  "congerbrown_fin_belly": {
+    "hex": "#c8a878",
+    "note": "アナゴの胸びれ"
+  },
+  "congerbrown_mouth": {
+    "hex": "#c0605c",
+    "note": "アナゴの開いた口の中"
+  },
+  "breamsilver_back": {
+    "hex": "#565c68",
+    "note": "クロダイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "breamsilver_base": {
+    "hex": "#a0a8b0",
+    "note": "クロダイの体の横（銀色）"
+  },
+  "breamsilver_scale": {
+    "hex": "#7f8892",
+    "note": "クロダイのうろこの並び"
+  },
+  "breamsilver_belly": {
+    "hex": "#e8eaea",
+    "note": "クロダイの腹"
+  },
+  "breamsilver_fin_belly": {
+    "hex": "#6a7690",
+    "note": "クロダイの腹側のひれ（胸びれ・腹びれ・尻びれ）と、尾の下半分"
+  },
+  "raybrown_back": {
+    "hex": "#6a4c40",
+    "note": "アカエイの背の真ん中の筋と、尾"
+  },
+  "raybrown_base": {
+    "hex": "#a27860",
+    "note": "アカエイの体"
+  },
+  "raybrown_edge": {
+    "hex": "#e2a24c",
+    "note": "アカエイの体のふちの黄色"
+  },
+  "octopusred_back": {
+    "hex": "#9c4632",
+    "note": "マダコの胴と腕の上側"
+  },
+  "octopusred_base": {
+    "hex": "#cc7450",
+    "note": "マダコの胴と腕"
+  },
+  "octopusred_belly": {
+    "hex": "#f0c29e",
+    "note": "マダコの胴の下側と、吸盤のある腕の内側"
+  },
+  "octopusred_sucker": {
+    "hex": "#fdf0dc",
+    "note": "マダコの吸盤"
+  },
+  "bassilver_back": {
+    "hex": "#56645c",
+    "note": "スズキの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bassilver_base": {
+    "hex": "#aab8b8",
+    "note": "スズキの体の横（銀色）"
+  },
+  "bassilver_spot": {
+    "hex": "#83948f",
+    "note": "スズキの体の横のうろこの並び"
+  },
+  "bassilver_belly": {
+    "hex": "#f0f3ee",
+    "note": "スズキの腹"
+  },
+  "bassilver_fin_belly": {
+    "hex": "#6f7a84",
+    "note": "スズキの腹側のひれと、尾の下半分"
+  },
+  "bassilver_mouth": {
+    "hex": "#c0605c",
+    "note": "スズキの開いた口の中"
+  },
+  "mudgray_back": {
+    "hex": "#6c6658",
+    "note": "トビハゼの背"
+  },
+  "mudgray_base": {
+    "hex": "#aca28c",
+    "note": "トビハゼの体（泥の色）"
+  },
+  "mudgray_spot": {
+    "hex": "#877a5e",
+    "note": "トビハゼの体の横の暗いまだら"
+  },
+  "mudgray_belly": {
+    "hex": "#e2dccb",
+    "note": "トビハゼの腹"
+  },
+  "mudgray_fin_belly": {
+    "hex": "#c29a62",
+    "note": "トビハゼのひれと尾"
+  },
   "pearlsand_back": {
     "hex": "#8c7a66",
     "note": "シロギスの背と、背中側のひれ（背びれ・尾の上半分）"

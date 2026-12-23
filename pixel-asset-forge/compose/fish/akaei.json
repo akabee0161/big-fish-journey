@@ -1,0 +1,19 @@
+{
+  "fish": "akaei",
+  "order": ["body", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"pectoral": "pectoral_E"},
+    "2": {"pectoral": "pectoral_F"},
+    "3": {"pectoral": "pectoral_A"},
+    "4": {"pectoral": "pectoral_B"},
+    "5": {"pectoral": "pectoral_C"},
+    "6": {"pectoral": "pectoral_D"},
+    "7": {"pectoral": "pectoral_E"},
+    "8": {"pectoral": "pectoral_F"},
+    "9": {"pectoral": "pectoral_A"},
+    "10": {"pectoral": "pectoral_B"},
+    "11": {"pectoral": "pectoral_C"},
+    "12": {"pectoral": "pectoral_D"}
+  },
+  "mouth": null
+}

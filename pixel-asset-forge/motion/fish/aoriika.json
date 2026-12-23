@@ -1,0 +1,44 @@
+{
+  "id": "aoriika",
+  "name": "アオリイカ",
+  "note": "手本はアオリイカ本種です。水槽でほとんど進まずに浮いている場面です。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Sepioteuthis_lessoniana_2010.ogv",
+      "title": "Sepioteuthis lessoniana 2010.ogv",
+      "author": "Nesnad",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:45121e07b13e43ccd23f8d2c7e52bad242aee1ed",
+      "species": "Sepioteuthis lessoniana（アオリイカ、本種）",
+      "fps": 30,
+      "start": 0,
+      "frames": 330
+    }
+  },
+  "parts": [
+    {
+      "name": "ひれ",
+      "video": "swim",
+      "summary": "胴を囲むひれの波が、胴の先から頭の側へ進む。約 0.6 秒で 1 回。",
+      "loop": [108, 124, 1],
+      "box": [0, 0, 1080, 720],
+      "stills": [
+        [100, "真ん中が広がる"],
+        [108, "先の側がふくらむ"],
+        [113, "ふくらみが頭の側へ動く"],
+        [118, "頭の側へ寄る"],
+        [125, "また先の側がふくらむ"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "腕",
+      "reason": "手本の間、腕はほとんど動かないので、絵でも止める。"
+    },
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

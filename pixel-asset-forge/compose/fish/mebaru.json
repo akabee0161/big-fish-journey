@@ -1,0 +1,19 @@
+{
+  "fish": "mebaru",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_B", "pectoral": "pectoral_open"},
+    "2": {"tail": "tail_A", "pectoral": "pectoral_open"},
+    "3": {"tail": "tail_A", "pectoral": "pectoral_mid"},
+    "4": {"tail": "tail_A", "pectoral": "pectoral_mid"},
+    "5": {"tail": "tail_A", "pectoral": "pectoral_up"},
+    "6": {"tail": "tail_A", "pectoral": "pectoral_up"},
+    "7": {"tail": "tail_B", "pectoral": "pectoral_up"},
+    "8": {"tail": "tail_C", "pectoral": "pectoral_up"},
+    "9": {"tail": "tail_C", "pectoral": "pectoral_up"},
+    "10": {"tail": "tail_C", "pectoral": "pectoral_mid"},
+    "11": {"tail": "tail_C", "pectoral": "pectoral_mid"},
+    "12": {"tail": "tail_B", "pectoral": "pectoral_open"}
+  },
+  "mouth": null
+}

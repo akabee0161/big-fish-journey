@@ -1,0 +1,53 @@
+{
+  "id": "ayu",
+  "name": "アユ",
+  "note": "手本はアユ本種です。水槽を横切る場面で、魚が進むので、再生のつなぎ目で位置が戻ります。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Ayu_Plecoglossus_altivelis_altivelis.ogv",
+      "title": "Ayu Plecoglossus altivelis altivelis.ogv",
+      "author": "Midori",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:ad97d73cff913760a5a86345502566116a6ade28",
+      "species": "Plecoglossus altivelis（アユ本種）",
+      "fps": 30,
+      "start": 0,
+      "frames": 1800,
+      "seconds": 60.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "約 0.5 秒で 1 往復。長く広がった尾が、短く細くなって戻る。",
+      "loop": [904, 919, 1],
+      "box": [130, 270, 960, 500],
+      "stills": [
+        [904, "長く広い"],
+        [908, "上へ振れる"],
+        [912, "いちばん短い"],
+        [916, "広がり始める"],
+        [920, "また広い"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "体に沿わせて進み、尾をあおぐときに下へ開く。",
+      "loop": [900, 919, 1],
+      "box": [130, 270, 960, 500],
+      "stills": [
+        [900, "体に沿う"],
+        [908, "下へ開き始める"],
+        [912, "開く"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

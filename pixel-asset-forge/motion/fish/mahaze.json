@@ -1,0 +1,90 @@
+{
+  "id": "mahaze",
+  "name": "マハゼ",
+  "note": "手本はデザートゴビー（ハゼの仲間）で、マハゼとは色も模様も違います。ここで見るのは動きだけです。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Courtship_displays_by_a_male_desert_goby_(Chlamydogobius_eremius)_-_1471-2148-11-233-S1.ogv",
+      "title": "Courtship displays by a male desert goby (Chlamydogobius eremius) - 1471-2148-11-233-S1.ogv",
+      "author": "Lehtonen T, Svensson P, Wong B",
+      "license": "CC BY 2.0",
+      "hash": "sha1:5eec1d5f81e07836ba8e6ce0aa0c1798357f60ce",
+      "species": "Chlamydogobius eremius",
+      "fps": 25,
+      "start": 0,
+      "frames": 489
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "体の前半はほとんど動かない。尾びれをゆっくり伸ばし、一気に縮める。1 往復は約 18〜20 コマ（0.75〜0.8 秒）。",
+      "loop": [
+        372,
+        484,
+        2
+      ],
+      "box": [
+        0,
+        150,
+        720,
+        520
+      ],
+      "stills": [
+        [
+          384,
+          "伸びている"
+        ],
+        [
+          394,
+          "縮む"
+        ],
+        [
+          404,
+          "また伸びる"
+        ],
+        [
+          412,
+          "また縮む"
+        ]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "尾を縮めるときに、開いていた胸びれを体に寄せてかく。",
+      "loop": [
+        384,
+        418,
+        1
+      ],
+      "box": [
+        0,
+        150,
+        720,
+        520
+      ],
+      "stills": [
+        [
+          386,
+          "開いている"
+        ],
+        [
+          394,
+          "体に寄せる"
+        ],
+        [
+          402,
+          "また開く"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "横から写っている間、口が開いたと分かるコマが無い。絵の口も閉じたままにした。"
+    }
+  ]
+}

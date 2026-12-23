@@ -1,0 +1,53 @@
+{
+  "id": "oikawa",
+  "name": "オイカワ",
+  "note": "手本はオイカワと同じコイの仲間のレッドシャイナーで、本種ではありません。小さな水槽でほとんど進まずに浮いている場面です。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Cyprinella_lutrensis_en_el_río_Santa_Catarina.webm",
+      "title": "Cyprinella lutrensis en el río Santa Catarina.webm",
+      "author": "Viaje al microcosmos de Nuevo León",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:8d43b03274f5f976c49f738f961af3b4abfd9b61",
+      "species": "Cyprinella lutrensis（オイカワと同じコイの仲間の別の種類）",
+      "fps": 24,
+      "start": 0,
+      "frames": 56,
+      "seconds": 60.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "約 0.3 秒で 1 往復。広げた尾が、短く細くなって戻る。",
+      "loop": [37, 44, 1],
+      "box": [350, 1100, 1450, 2000],
+      "stills": [
+        [37, "上の葉が横へ寝る"],
+        [41, "広がる"],
+        [43, "細くなる"],
+        [45, "また寝る"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "約 0.4 秒ごとに、たたんで開く。体が止まっていても続ける。",
+      "loop": [14, 22, 1],
+      "box": [1900, 1100, 3300, 2000],
+      "stills": [
+        [14, "細くたたむ"],
+        [17, "開き始める"],
+        [19, "下へ開く"],
+        [23, "またたたむ"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

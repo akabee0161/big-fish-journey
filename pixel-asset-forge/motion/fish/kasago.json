@@ -1,0 +1,53 @@
+{
+  "id": "kasago",
+  "name": "カサゴ",
+  "note": "手本はカサゴと同じ目のカジカの仲間で、本種ではありません。底で待ちぶせする、頭と胸びれの大きな魚という点が同じです。尾の形は違います。右を向いています。底で休み、急に泳ぎ出す場面です。",
+  "videos": {
+    "dash": {
+      "page": "https://commons.wikimedia.org/wiki/File:Zeedonderpadden_op_wrak-4885750.webm",
+      "title": "Zeedonderpadden op wrak-4885750.webm",
+      "author": "Klaudie Bartelink",
+      "license": "CC BY-SA 3.0 nl",
+      "hash": "sha1:22adc7364759403c480e734b116cc3fb42fa859d",
+      "species": "Myoxocephalus scorpius",
+      "fps": 25,
+      "start": 6.5,
+      "frames": 88,
+      "seconds": 3.5
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "dash",
+      "summary": "底で休み、急に体と尾を曲げて振り、伸ばして滑り、また曲げる。曲げてから次に曲げるまで約 0.7 秒。",
+      "loop": [25, 42, 1],
+      "box": [0, 0, 720, 576],
+      "stills": [
+        [16, "休んでいる"],
+        [25, "大きく曲げる"],
+        [31, "伸ばして滑る"],
+        [43, "また曲げる"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "dash",
+      "summary": "休む間は底に広げ、泳ぎ出すと体に付けてたたみ、滑る間にまた下ろす。",
+      "loop": [13, 36, 1],
+      "box": [0, 0, 720, 576],
+      "stills": [
+        [13, "底に広げる"],
+        [22, "たたむ"],
+        [28, "体に付ける"],
+        [37, "また下ろす"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "獲物を食べる場面が無い。絵の口の形と速さは、ぬまの肉食魚（ライギョ・ブラックバス）の描き方から推測した。"
+    }
+  ]
+}
