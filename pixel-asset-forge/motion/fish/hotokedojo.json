@@ -1,0 +1,53 @@
+{
+  "id": "hotokedojo",
+  "name": "ホトケドジョウ",
+  "note": "手本はドジョウで、本種でもホトケドジョウの科でもありません。体の細長さは違いますが、丸い尾と胸びれの付き方が同じです。",
+  "videos": {
+    "swim": {
+      "page": "https://zenodo.org/records/20709641/files/Mating behaviour of Misgurnus anguillicaudatus.mov",
+      "title": "Mating behaviour of Misgurnus sp. Type I sensu Okada et al., 2017 (Type I loach) and Misgurnus anguillicaudatus (Type II loach)（Mating behaviour of Misgurnus anguillicaudatus.mov）",
+      "author": "Yashima, Yuki / Kitagawa, Tadao",
+      "license": "cc-by-4.0",
+      "hash": "md5:57fd338557e805e723dc6a5d8a7d919d",
+      "species": "Misgurnus anguillicaudatus（ドジョウ。ホトケドジョウとは別の科のドジョウの仲間）",
+      "fps": 25,
+      "start": 0,
+      "frames": 558,
+      "seconds": 25.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "体をくねらせるときに一瞬で細くなって広がり、そのあとは丸く広げたまま進む。",
+      "loop": [199, 201, 1],
+      "box": [720, 380, 1400, 780],
+      "stills": [
+        [199, "細い"],
+        [201, "広がる"],
+        [202, "また細い"],
+        [204, "丸く広げたまま進む"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "進む間に、体に沿わせた形から下へ開く。",
+      "loop": [177, 190, 1],
+      "box": [560, 320, 1320, 680],
+      "stills": [
+        [177, "体に沿う"],
+        [180, "開き始める"],
+        [184, "下へ開く"],
+        [189, "開いたまま"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

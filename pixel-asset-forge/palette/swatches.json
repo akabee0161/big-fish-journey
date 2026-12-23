@@ -1030,5 +1030,161 @@
   "giantbrown_belly": {
     "hex": "#cc9c80",
     "note": "オオサンショウウオの腹"
+  },
+  "chubteal_back": {
+    "hex": "#3f4a5c",
+    "note": "オイカワの背と頭と背びれのふち（婚姻色のオスの暗い色）"
+  },
+  "chubteal_base": {
+    "hex": "#3fb4bd",
+    "note": "オイカワの体の青緑（婚姻色のオス）"
+  },
+  "chubteal_stripe": {
+    "hex": "#f0898c",
+    "note": "オイカワの体の横のピンクのしま（婚姻色のオス）"
+  },
+  "chubteal_green": {
+    "hex": "#a9c650",
+    "note": "オイカワの尾の付け根の黄緑"
+  },
+  "chubteal_belly": {
+    "hex": "#fbdcd0",
+    "note": "オイカワの腹とほほ"
+  },
+  "chubteal_fin_red": {
+    "hex": "#dd4b32",
+    "note": "オイカワの背びれ・胸びれ・尻びれの赤（婚姻色のオス）"
+  },
+  "chubteal_tail": {
+    "hex": "#6d8468",
+    "note": "オイカワの尾"
+  },
+  "chubolive_back": {
+    "hex": "#5d5f38",
+    "note": "カワムツの背と、背中側のひれ（尾の上半分）"
+  },
+  "chubolive_base": {
+    "hex": "#b4bdb9",
+    "note": "カワムツの体の銀色"
+  },
+  "chubolive_band": {
+    "hex": "#59658f",
+    "note": "カワムツの体の横の青黒い帯"
+  },
+  "chubolive_belly": {
+    "hex": "#f3e4dc",
+    "note": "カワムツの腹"
+  },
+  "chubolive_throat": {
+    "hex": "#df6a45",
+    "note": "カワムツののどと背びれの前の赤"
+  },
+  "chubolive_fin_belly": {
+    "hex": "#dcb650",
+    "note": "カワムツの腹側のひれの黄色（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "ayuolive_back": {
+    "hex": "#56603f",
+    "note": "アユの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "ayuolive_base": {
+    "hex": "#a3b09c",
+    "note": "アユの体"
+  },
+  "ayuolive_belly": {
+    "hex": "#ecefdc",
+    "note": "アユの腹と口先"
+  },
+  "ayuolive_mark": {
+    "hex": "#f4d62e",
+    "note": "アユのえらの後ろの黄色い印"
+  },
+  "ayuolive_fin_belly": {
+    "hex": "#cfa93c",
+    "note": "アユの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "ayuolive_adipose": {
+    "hex": "#df7f35",
+    "note": "アユのあぶらびれ"
+  },
+  "steedsilver_back": {
+    "hex": "#5b6878",
+    "note": "ニゴイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "steedsilver_base": {
+    "hex": "#a5b1b9",
+    "note": "ニゴイの体"
+  },
+  "steedsilver_mesh": {
+    "hex": "#7f8c99",
+    "note": "ニゴイのうろこの点"
+  },
+  "steedsilver_belly": {
+    "hex": "#f0f1ec",
+    "note": "ニゴイの腹と口先"
+  },
+  "steedsilver_fin_belly": {
+    "hex": "#cf9f86",
+    "note": "ニゴイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "gudgeontan_back": {
+    "hex": "#7f6a42",
+    "note": "タモロコの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "gudgeontan_base": {
+    "hex": "#c9b184",
+    "note": "タモロコの体"
+  },
+  "gudgeontan_band": {
+    "hex": "#37395a",
+    "note": "タモロコの体の横の太い青黒い帯"
+  },
+  "gudgeontan_belly": {
+    "hex": "#f1ecdc",
+    "note": "タモロコの腹"
+  },
+  "gudgeontan_fin_belly": {
+    "hex": "#cdb06a",
+    "note": "タモロコの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "eelbrown_back": {
+    "hex": "#4a4a2b",
+    "note": "ニホンウナギの背"
+  },
+  "eelbrown_base": {
+    "hex": "#857a3c",
+    "note": "ニホンウナギの体"
+  },
+  "eelbrown_belly": {
+    "hex": "#e0cf86",
+    "note": "ニホンウナギの腹"
+  },
+  "eelbrown_fin": {
+    "hex": "#96503c",
+    "note": "ニホンウナギの背から尾の先、腹まで続くひれと胸びれ"
+  },
+  "eelbrown_mouth": {
+    "hex": "#d9827a",
+    "note": "ニホンウナギの口の中（口を開くコマだけ）"
+  },
+  "loachsand_back": {
+    "hex": "#9a7548",
+    "note": "ホトケドジョウの背"
+  },
+  "loachsand_base": {
+    "hex": "#cfa673",
+    "note": "ホトケドジョウの体"
+  },
+  "loachsand_spot": {
+    "hex": "#64502f",
+    "note": "ホトケドジョウの体とひれの細かい黒い点"
+  },
+  "loachsand_belly": {
+    "hex": "#f2d6c0",
+    "note": "ホトケドジョウの腹"
+  },
+  "loachsand_fin": {
+    "hex": "#ecd890",
+    "note": "ホトケドジョウのひれ（背びれ・胸びれ・尻びれ・尾）"
   }
 }

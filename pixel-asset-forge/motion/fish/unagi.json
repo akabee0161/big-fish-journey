@@ -1,0 +1,67 @@
+{
+  "id": "unagi",
+  "name": "ニホンウナギ",
+  "note": "体の手本はニホンウナギと同じ属のアメリカウナギです。斜め上から見た、浅い池を泳ぐ場面で、水面が揺れています。体が横へくねる動きを、絵では上下の波で表します。口の手本は同じウナギ目のウツボの頭の大写しです。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:American_eel_in_Long_Pond,_Littleton_Massachusetts_2021.webm",
+      "title": "American eel in Long Pond, Littleton Massachusetts 2021.webm",
+      "author": "Victor Grigas",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:805a64e977e12ac8f52f19e3c65d9859b270e4bf",
+      "species": "Anguilla rostrata（同じ属の別の種類）",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 1017,
+      "seconds": 45.0
+    },
+    "mouth": {
+      "page": "https://pixabay.com/videos/id-13021/",
+      "title": "moray eel, eel, fish, mouth, jaw, mouth opening, mouth closing, underwater, aquarium, close-up, marine life, aquatic animal, predator, head, eye, blue, skin, movement, loop, wildlife",
+      "author": "dianakuehn30010",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2017/11/20/13021-243739874_small.mp4",
+      "hash": "sha256:bc3e85d763e59121dd50c363a2ed8abd2863a4cd573ed355ed218dda57c539f8",
+      "species": "moray eel（ウツボ。ウナギと同じウナギ目の別の科。種類は書かれていない）",
+      "fps": 25,
+      "start": 0,
+      "frames": 534
+    }
+  },
+  "parts": [
+    {
+      "name": "体と尾",
+      "video": "swim",
+      "summary": "前の 3 分の 1 はほぼまっすぐで、波が後ろへ送られ、尾の先で大きくなる。約 2 秒で 1 周。",
+      "loop": [1, 61, 2],
+      "box": [180, 90, 460, 220],
+      "stills": [
+        [1, "尾の先が下を向く"],
+        [17, "尾の先が上へ伸びる"],
+        [41, "尾が短く縮む"],
+        [53, "山が後ろへ動く"],
+        [65, "また下を向く"]
+      ]
+    },
+    {
+      "name": "口",
+      "video": "mouth",
+      "summary": "ゆっくり開けて閉じる、息をする動き。約 2.5 秒ごと。",
+      "loop": [217, 279, 3],
+      "box": [0, 0, 960, 540],
+      "stills": [
+        [217, "閉じる"],
+        [241, "開き始める"],
+        [253, "大きく開く"],
+        [265, "閉じかける"],
+        [277, "閉じる"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれ",
+      "reason": "上からの動画では体に隠れて見えない。絵では動かさない。"
+    }
+  ]
+}
