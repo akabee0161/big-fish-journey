@@ -1,0 +1,19 @@
+{
+  "fish": "aoriika",
+  "order": ["body", "fin", "eye"],
+  "frames": {
+    "1": {"fin": "fin_C"},
+    "2": {"fin": "fin_D"},
+    "3": {"fin": "fin_A"},
+    "4": {"fin": "fin_B"},
+    "5": {"fin": "fin_C"},
+    "6": {"fin": "fin_D"},
+    "7": {"fin": "fin_A"},
+    "8": {"fin": "fin_B"},
+    "9": {"fin": "fin_C"},
+    "10": {"fin": "fin_D"},
+    "11": {"fin": "fin_A"},
+    "12": {"fin": "fin_B"}
+  },
+  "mouth": null
+}

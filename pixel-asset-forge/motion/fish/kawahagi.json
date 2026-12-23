@@ -1,0 +1,66 @@
+{
+  "id": "kawahagi",
+  "name": "カワハギ",
+  "note": "手本は 2 本とも本種ではありません。背びれと尻びれは、ひし形の体が近いモンガラカワハギの仲間（斜め上から撮ったもの）、尾はカワハギと同じ科のソウシハギ（体が本種より細長い）を見ました。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:First_record_of_the_species_Aluterus_scriptus_at_the_Chesterfield-Bellona_reef_complex_in_the_Coral_Sea_Marine_Park_(Ifremer_00675-78685).webm",
+      "title": "First record of the species Aluterus scriptus at the Chesterfield-Bellona reef complex in the Coral Sea Marine Park (Ifremer 00675-78685).webm",
+      "author": "Dominique Pelletier",
+      "license": "CC BY 4.0",
+      "hash": "sha1:77ab94605b4c39f4b2677f4ac458550186f0feba",
+      "species": "Aluterus scriptus",
+      "fps": 25,
+      "start": 0,
+      "frames": 317,
+      "seconds": 30.0
+    },
+    "trigger": {
+      "page": "https://commons.wikimedia.org/wiki/File:Rhinecanthus_assasi_-_Rotmeer-Picassodrückerfisch.ogv",
+      "title": "Rhinecanthus assasi - Rotmeer-Picassodrückerfisch.ogv",
+      "author": "Amada44",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:23a1fbe66c27a3eb72e6d2ec594ea5073e4a4a03",
+      "species": "Rhinecanthus assasi",
+      "fps": 25,
+      "start": 0,
+      "frames": 53,
+      "seconds": 30.0
+    }
+  },
+  "parts": [
+    {
+      "name": "背びれと尻びれ",
+      "video": "trigger",
+      "summary": "後ろの背びれと尻びれを、続けて波打たせて進む。約 0.46 秒で 1 回。",
+      "loop": [2, 13, 1],
+      "box": [570, 0, 1920, 1080],
+      "stills": [
+        [3, "大きく開く"],
+        [8, "寝る"],
+        [14, "また大きく開く"],
+        [19, "寝る"],
+        [25, "また大きく開く"]
+      ]
+    },
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "あまり振らず、細くすぼめたり少し開いたりしながら流す。",
+      "loop": [184, 232, 2],
+      "box": [0, 0, 1440, 760],
+      "stills": [
+        [184, "少し開く"],
+        [200, "細い"],
+        [214, "開く"],
+        [232, "細い"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

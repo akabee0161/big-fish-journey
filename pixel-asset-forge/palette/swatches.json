@@ -1030,5 +1030,201 @@
   "giantbrown_belly": {
     "hex": "#cc9c80",
     "note": "オオサンショウウオの腹"
+  },
+  "opaleyeblue_back": {
+    "hex": "#2b4f68",
+    "note": "メジナの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "opaleyeblue_base": {
+    "hex": "#5a93ab",
+    "note": "メジナの体の青"
+  },
+  "opaleyeblue_scale": {
+    "hex": "#3f7390",
+    "note": "メジナのうろこの点"
+  },
+  "opaleyeblue_belly": {
+    "hex": "#c5d6da",
+    "note": "メジナの腹とほほ"
+  },
+  "opaleyeblue_fin_belly": {
+    "hex": "#7fa9b5",
+    "note": "メジナの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "rockfishred_back": {
+    "hex": "#8c3426",
+    "note": "カサゴの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "rockfishred_base": {
+    "hex": "#cc6243",
+    "note": "カサゴの体の赤"
+  },
+  "rockfishred_spot": {
+    "hex": "#f0c99e",
+    "note": "カサゴの体の横の白っぽいまだら"
+  },
+  "rockfishred_belly": {
+    "hex": "#f5e3d3",
+    "note": "カサゴの腹とあご"
+  },
+  "rockfishred_fin_belly": {
+    "hex": "#e39a63",
+    "note": "カサゴの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "rockfishred_mouth": {
+    "hex": "#b8506a",
+    "note": "カサゴの口の中（口を開くコマだけ）"
+  },
+  "morayyellow_back": {
+    "hex": "#5f3b20",
+    "note": "ウツボの背"
+  },
+  "morayyellow_base": {
+    "hex": "#9a6428",
+    "note": "ウツボの体"
+  },
+  "morayyellow_spot": {
+    "hex": "#edc048",
+    "note": "ウツボの体の黄色いまだら"
+  },
+  "morayyellow_belly": {
+    "hex": "#d9a955",
+    "note": "ウツボの腹とあご"
+  },
+  "morayyellow_fin": {
+    "hex": "#7d4a22",
+    "note": "ウツボの背から尾の先まで続くひれ"
+  },
+  "morayyellow_mouth": {
+    "hex": "#cf7f72",
+    "note": "ウツボの口の中（口を開くコマだけ）"
+  },
+  "rockfishbrown_back": {
+    "hex": "#4a3c2c",
+    "note": "メバルの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "rockfishbrown_base": {
+    "hex": "#b9935a",
+    "note": "メバルの体"
+  },
+  "rockfishbrown_spot": {
+    "hex": "#745a36",
+    "note": "メバルの体の横の暗いまだら"
+  },
+  "rockfishbrown_belly": {
+    "hex": "#ecdcb8",
+    "note": "メバルの腹"
+  },
+  "rockfishbrown_fin_belly": {
+    "hex": "#8d7552",
+    "note": "メバルの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "beakstripe_back": {
+    "hex": "#55566a",
+    "note": "イシダイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "beakstripe_base": {
+    "hex": "#c2c8d2",
+    "note": "イシダイの体の銀色"
+  },
+  "beakstripe_band": {
+    "hex": "#3d3a50",
+    "note": "イシダイの体の横の太いしまと、口先の黒"
+  },
+  "beakstripe_belly": {
+    "hex": "#eceef0",
+    "note": "イシダイの腹"
+  },
+  "beakstripe_fin_belly": {
+    "hex": "#7d8096",
+    "note": "イシダイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "filefishpink_back": {
+    "hex": "#b0807a",
+    "note": "カワハギの背"
+  },
+  "filefishpink_base": {
+    "hex": "#e3bdb2",
+    "note": "カワハギの体の桃色"
+  },
+  "filefishpink_spot": {
+    "hex": "#7d463c",
+    "note": "カワハギの体の横のこげ茶のまだらと、頭のとげ"
+  },
+  "filefishpink_belly": {
+    "hex": "#f7e6de",
+    "note": "カワハギの腹"
+  },
+  "filefishpink_fin": {
+    "hex": "#dca53a",
+    "note": "カワハギのひれの黄色（後ろの背びれ・胸びれ・尻びれ・尾）"
+  },
+  "squidamber_back": {
+    "hex": "#a9743f",
+    "note": "アオリイカの胴の背の側と、上の腕"
+  },
+  "squidamber_base": {
+    "hex": "#dbbd85",
+    "note": "アオリイカの胴"
+  },
+  "squidamber_spot": {
+    "hex": "#7b4a2a",
+    "note": "アオリイカの胴の茶色い点"
+  },
+  "squidamber_belly": {
+    "hex": "#f3e8cc",
+    "note": "アオリイカの胴の腹の側"
+  },
+  "squidamber_fin": {
+    "hex": "#b7cdc9",
+    "note": "アオリイカの胴を囲む透けたひれ"
+  },
+  "squidamber_eye": {
+    "hex": "#2fa58c",
+    "note": "アオリイカの目のまわりの緑"
+  },
+  "grouperbrown_back": {
+    "hex": "#4b3a30",
+    "note": "クエの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "grouperbrown_base": {
+    "hex": "#8f7055",
+    "note": "クエの体"
+  },
+  "grouperbrown_band": {
+    "hex": "#695040",
+    "note": "クエの体の横のななめの暗い帯"
+  },
+  "grouperbrown_belly": {
+    "hex": "#c9ab8d",
+    "note": "クエの腹とあご"
+  },
+  "grouperbrown_fin_belly": {
+    "hex": "#a97e56",
+    "note": "クエの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "grouperbrown_mouth": {
+    "hex": "#7c3f44",
+    "note": "クエの口の中（口を開くコマだけ）"
+  },
+  "swellsharktan_back": {
+    "hex": "#75593f",
+    "note": "ナヌカザメの背と、背中側のひれ（背びれ・尾の上の葉）"
+  },
+  "swellsharktan_base": {
+    "hex": "#b8966c",
+    "note": "ナヌカザメの体"
+  },
+  "swellsharktan_spot": {
+    "hex": "#503a2a",
+    "note": "ナヌカザメの体の横の大きな暗いまだら"
+  },
+  "swellsharktan_belly": {
+    "hex": "#f0e2c8",
+    "note": "ナヌカザメの腹"
+  },
+  "swellsharktan_fin_belly": {
+    "hex": "#937350",
+    "note": "ナヌカザメの腹側のひれ（胸びれ・尻びれ・尾の下の葉）"
   }
 }
