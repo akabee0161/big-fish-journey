@@ -22,3 +22,8 @@ reviews:
     - "!illust-asset-forge/characters/**"
     - "!illust-asset-forge/docs/**"
     - "!illust-asset-forge/src/**"
+    # 書き出した魚の名前の声（音声ファイル）と、その生成の記録
+    - "!public/voice/**"
+    - "!voice-sets/fish.manifest.json"
+    # voice-asset-forge/ は別リポジトリの写し。レビューしない
+    - "!voice-asset-forge/**"
