@@ -71,6 +71,7 @@
 .venv/bin/python tools/unit_picker.py PICKER.json --out build/picker/roran.html  # unit の部品の案を組み合わせて選ぶページ（CP1 で必須。設定の形は tools/unit_picker.py の docstring）
 .venv/bin/python tools/sets.py                # 16px の部品を組んで物を出す（build/sets/）
 .venv/bin/python tools/contact_sheet.py       # build/contact_sheet.png
+.venv/bin/python tools/fish_motion.py --help  # 魚の動画から動きの資料を作る（手順は types/fish/MOTION.md）
 .venv/bin/python tools/export.py MAP DEST     # 対応表どおりにゲームへ書き出す（README 2.10）
 .venv/bin/python tools/face_down.py IMG N OUT_PREFIX  # 拡大されたドット絵の顔を N 升に戻す
 .venv/bin/python tools/present.py OUT.png A.txt B.txt --ref face.png  # 案を並べて見せる画像

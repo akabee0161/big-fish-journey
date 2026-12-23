@@ -35,6 +35,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - 主人公の部品（麦わら帽子 `part/head/straw_hat/`・リュック `part/cloth/backpack/`・竿 `part/equip/rod/`）と、attack の段を「投げる」に使う並びを足した。竿は武器と同じ専用色の部品で、止まる・歩くコマには空の竿の部品を置いて順序の検査を通した。釣る絵のコマ（糸の張り 3 段）は別ユニット `player_*_reel` にした（左右対の検査のため）。右手で竿を持つので、左向きは竿と竿の手を体の奥（back）、右向きは空き手を奥に重ね（compose の back は後に積むほど奥）、背面は拳と竿をリュックの後ろに重ねた。big-fish-journey（2026-12-20）
 - `scene` 型（`types/scene/SPEC.md`・`palette/uses/scene.json`・`tools/palette.py` の `TYPES`）を足した。釣る画面の背景の部品は大きさが自由で透明を使い、`tile` 型の決まりに入らないため。big-fish-journey（2026-12-21）
 - ユニットの設定に `height`（背丈の下限・上限の上書き）と `front_only`（正面だけのユニット。拳の左右反転を見ない）を足し、`types/unit/SPEC.md` に「正面だけのユニット」の節を足した。歩かない子供と大人を描くため。big-fish-journey（2026-12-22）
+- `tools/fish_motion.py`・`types/fish/MOTION.md`・`motion/fish/` を足した。魚の動きの手本を、実物の動画から Claude Code だけで作れるようにするため（2026-12-23）
 - 頼む人の色（服・帽子・髪・靴・眼鏡・持ち物。用途の色は `palette/uses/unit.json` の `vest_orange_*`・`dress_green_*`・`jacket_blue_*`・`hoodie_yellow_*`・`apron_purple_*`・`wader_red_*`・`net_*` など）を足した。頼む人 6 人を描くため。big-fish-journey（2026-12-22）
 - `tools/sheet.py` で、`# frames:` に `idle` だけを書いた定義を正面の 1 行のシートとして受け付けるようにした。歩かない人の 2 コマのシート（`sheets/requester_*.txt`）を書き出すため。big-fish-journey（2026-12-22）
 - `tools/sheet_gif.py` の既定（`--state all`）を、正面の 1 行だけのシートでは `idle` だけにした。無い `walk` を作ろうとして失敗で終わっていたため。あわせて `tests/test_sheet.py` の正面の 1 行のテストが一時ファイルを残さないようにした（2026-12-22）
