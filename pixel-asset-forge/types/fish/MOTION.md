@@ -19,6 +19,9 @@ ffmpeg が要る。無ければ、どちらかにする。
 - 手元に ffmpeg があれば、環境変数 `FFMPEG` にその場所を入れる（`personal-video-maker` で `npm install` 済みなら `node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg` が使える。ライギョはこれで作った）
 - `uv pip install --python .venv/bin/python imageio-ffmpeg`（ffmpeg 本体が付いてくる。こちらはまだ試していない）
 
+Pixabay の検索には無料のキーが要る（依頼者が https://pixabay.com/api/docs/ で取得）。`~/.config/fish-motion/pixabay.key` に 1 行で書くか、環境変数 `PIXABAY_KEY` に入れる。
+キーはリポジトリ・記録・チャットに書かない。記録に入った動画を `fetch` し直すときは要らない。
+
 ## 1. 動画を探す
 
 1 匹につき、次の 2 つを**別々に**探す。1 本で両方写っていることは少ない。
@@ -31,11 +34,15 @@ ffmpeg が要る。無ければ、どちらかにする。
 | 場所 | 探し方 |
 |---|---|
 | Wikimedia Commons | 種の分類のページ `https://commons.wikimedia.org/wiki/Category:<学名>` を見る。無ければ属・科の分類。文字の検索は混雑でよく断られるので、分類を先に見る |
+| Pixabay | `tools/fish_motion.py search <英語の一般名か学名>`。縮小画像の一覧と URL が出る。結果は 24 時間使い回す |
 | Zenodo（研究データ） | `https://zenodo.org/api/records?q=<学名>&type=video` |
 
+- Pixabay の検索は、1 種につき数語まで。並べて一気に検索したり、選ぶ前に何本も保存したりしない（API の決まりが、大量の自動検索と機械的な大量ダウンロードを禁じている）。クラウドで並列に進めるのは 3 から後だけにする
+- Pixabay の札（tags）は投稿者が付けたもので、種が違うことがある。写っている魚の形で確かめる
+- Pexels は使えない（2026-12-23 の時点で、キーの発行が止まっている）
 - YouTube は使わない（規約が、自動の手段で見ることを原則として禁じているため）
 - 利用条件が「非営利だけ（NC）」「改変禁止（ND）」のものと、書かれていないものは使わない（`fetch` が断る）
-- 上の 2 つ以外の場所を足すときは、規約を読んでから `tools/fish_motion.py` の `resolve` に足す
+- 上の 3 つ以外の場所を足すときは、規約を読んでから `tools/fish_motion.py` の `resolve` に足す
 
 ## 2. 動画を選ぶ
 

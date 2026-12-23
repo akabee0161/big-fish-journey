@@ -41,7 +41,8 @@ class Base(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        for name, value in (("RECORDS", self.root / "motion"), ("WORK", self.root / "build")):
+        for name, value in (("RECORDS", self.root / "motion"), ("WORK", self.root / "build"),
+                            ("SEARCH", self.root / "search"), ("KEY_FILE", self.root / "pixabay.key")):
             patch = mock.patch.object(fm, name, value)
             patch.start()
             self.addCleanup(patch.stop)
@@ -140,6 +141,97 @@ class FetchTest(Base):
     def test_an_id_that_could_leave_the_folder_is_refused(self):
         self.assertEqual(self.run_main("fetch", "../x", "swim", PAGE)[0], 2)
         self.assertEqual(self.run_main("fetch", "aaa", "../x", PAGE)[0], 2)
+
+
+def pixabay(number=125, tags="bluegill, fish"):
+    return {"hits": [{"id": number, "pageURL": f"https://pixabay.com/videos/id-{number}/", "tags": tags, "duration": 12, "user": "someone",
+                      "videos": {size: {"url": f"https://cdn.pixabay.com/video/{number}_{size}.mp4",
+                                        "thumbnail": f"https://cdn.pixabay.com/video/{number}_{size}.jpg"} for size in ("small", "tiny")}}]}
+
+
+def jpeg():
+    buffer = io.BytesIO()
+    Image.new("RGB", (640, 360), "blue").save(buffer, "JPEG")
+    return buffer.getvalue()
+
+
+class PixabayTest(Base):
+    KEY = "11111-testkey"
+    PAGE = "https://pixabay.com/videos/id-125/"
+
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch.dict(fm.os.environ)
+        patch.start()
+        self.addCleanup(patch.stop)
+        fm.os.environ.pop("PIXABAY_KEY", None)
+        (self.root / "pixabay.key").write_text(self.KEY + "\n")
+
+    def fetch(self, body=BODY, *extra):
+        with mock.patch.object(fm, "get_json", return_value=pixabay()) as get, mock.patch.object(fm, "get_bytes", return_value=body):
+            return (*self.run_main("fetch", "aaa", "swim", self.PAGE, *extra), get)
+
+    def test_search_shows_the_hits_and_asks_only_once_a_day(self):
+        with mock.patch.object(fm, "get_json", return_value=pixabay()) as get, mock.patch.object(fm, "get_bytes", return_value=jpeg()):
+            code, out, err = self.run_main("search", "bluegill", "fish")
+            self.run_main("search", "bluegill", "fish")
+        self.assertEqual((code, err), (0, ""))
+        self.assertIn("q=bluegill+fish", get.call_args[0][0])
+        self.assertEqual(get.call_count, 1)
+        self.assertIn(self.PAGE, out)
+        self.assertNotIn(self.KEY, out)
+        self.assertEqual(len(list((self.root / "search").glob("*.png"))), 1)
+
+    def test_an_old_search_is_asked_again(self):
+        with mock.patch.object(fm, "get_json", return_value={"hits": []}) as get:
+            self.run_main("search", "bluegill")
+            for path in (self.root / "search").glob("*.json"):
+                fm.os.utime(path, (0, 0))
+            code, out, _ = self.run_main("search", "bluegill")
+        self.assertEqual((code, get.call_count), (0, 2))
+        self.assertIn("無い", out)
+
+    def test_without_a_key_it_says_where_to_put_it(self):
+        (self.root / "pixabay.key").unlink()
+        code, _, err = self.run_main("search", "bluegill")
+        self.assertEqual(code, 2)
+        self.assertIn("pixabay.key", err)
+
+    def test_the_key_is_hidden_when_the_request_fails(self):
+        with mock.patch.object(fm.urllib.request, "urlopen", side_effect=fm.urllib.error.URLError("down")):
+            code, _, err = self.run_main("search", "bluegill")
+        self.assertEqual(code, 2)
+        self.assertIn("key=***", err)
+        self.assertNotIn(self.KEY, err)
+
+    def test_fetch_records_the_hash_of_what_was_saved_but_not_the_key(self):
+        code, _, err, _ = self.fetch(BODY, "--name", "アア")
+        self.assertEqual((code, err), (0, ""))
+        video = self.record()["videos"]["swim"]
+        self.assertEqual(video["hash"], "sha256:" + hashlib.sha256(BODY).hexdigest())
+        self.assertEqual(video["license"], "Pixabay Content License")
+        self.assertNotIn(self.KEY, json.dumps(self.record()))
+        self.assertTrue((self.root / "build/aaa/swim/video.mp4").exists())
+
+    def test_fetching_again_needs_no_key_and_checks_the_recorded_hash(self):
+        self.fetch(BODY, "--name", "アア")
+        before = self.record()
+        code, _, err, get = self.fetch()
+        self.assertEqual((code, err), (0, ""))
+        get.assert_not_called()
+        self.assertEqual(self.record(), before)
+        code, _, err, _ = self.fetch(b"other")
+        self.assertEqual(code, 2)
+        self.assertIn("ハッシュ", err)
+
+
+class HostTest(Base):
+    def test_a_file_on_an_unknown_host_is_not_requested(self):
+        with mock.patch.object(fm.urllib.request, "urlopen") as opened:
+            for url in ("https://example.com/a.mp4", "http://cdn.pixabay.com/a.mp4", "file:///etc/hosts"):
+                with self.subTest(url), self.assertRaises(fm.MotionError):
+                    fm.get_bytes(url)
+        opened.assert_not_called()
 
 
 class FramesTest(Base):
