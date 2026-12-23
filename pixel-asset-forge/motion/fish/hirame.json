@@ -1,0 +1,67 @@
+{
+  "id": "hirame",
+  "name": "ヒラメ",
+  "note": "手本はクジャクビラメ（ヒラメに近い仲間で、科は別。目が体の左側にある点が同じ）です。岩の上を左向きに泳いでいます。泳ぎながら少しずつ近づくので、再生のつなぎ目で大きさが少し変わります。",
+  "videos": {
+    "swim2": {
+      "page": "https://pixabay.com/videos/id-184348/",
+      "title": "fish, peacock flounder, flounder, tropical, Caribbean, ocean, underwater, coral reef, coral, marine life, camouflage, swimming, seafloor, rocky reef, sea fan, sponge, clear water, blue water, wildlife, nature",
+      "author": "scitech",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2023/10/09/184348-873088133_small.mp4",
+      "hash": "sha256:2e5d3f481c9bb2a012aba227258e96ec45e95bc5960f7cc525b4efe5a9d96ed9",
+      "species": "Bothus lunatus",
+      "fps": 30,
+      "start": 0,
+      "frames": 251
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim2",
+      "summary": "扇形の尾が、短くなって長く伸びる。1 回は約 0.7 秒。",
+      "loop": [113, 133, 1],
+      "box": [340, 240, 960, 540],
+      "stills": [
+        [113, "伸びている"],
+        [122, "短い"],
+        [128, "広がる"],
+        [134, "長く伸びる"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim2",
+      "summary": "体の横のひれが、起き上がってから後ろへ倒れる。",
+      "loop": [122, 145, 1],
+      "box": [0, 0, 960, 540],
+      "stills": [
+        [124, "後ろへ倒れている"],
+        [130, "起き上がる"],
+        [136, "立っている"],
+        [142, "倒れ始める"],
+        [150, "倒れる"]
+      ]
+    },
+    {
+      "name": "ふちのひれ",
+      "video": "swim2",
+      "summary": "上下のふちのひれに、波が頭から尾へ伝わる。",
+      "loop": [126, 140, 1],
+      "box": [340, 240, 960, 540],
+      "stills": [
+        [126, "なめらか"],
+        [131, "後ろが波打つ"],
+        [136, "波が進む"],
+        [140, "また波打つ"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "食べる場面が無い。絵の口の形と速さは、ぬまの肉食魚（ライギョ・ブラックバス）の例から推測した。"
+    }
+  ]
+}

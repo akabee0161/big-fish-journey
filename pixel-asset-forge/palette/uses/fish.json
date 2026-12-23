@@ -1083,5 +1083,180 @@
     "swatch": "mudgray_fin_belly",
     "kind": "creature",
     "note": "トビハゼのひれと尾"
+  },
+  "shirogisu_back": {
+    "swatch": "pearlsand_back",
+    "kind": "creature",
+    "note": "シロギスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "shirogisu_base": {
+    "swatch": "pearlsand_base",
+    "kind": "creature",
+    "note": "シロギスの体（うすい桃色）"
+  },
+  "shirogisu_belly": {
+    "swatch": "pearlsand_belly",
+    "kind": "creature",
+    "note": "シロギスの腹"
+  },
+  "shirogisu_fin_belly": {
+    "swatch": "pearlsand_fin_belly",
+    "kind": "creature",
+    "note": "シロギスの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "ishigarei_back": {
+    "swatch": "stonebrown_back",
+    "kind": "creature",
+    "note": "イシガレイの体の下側の影"
+  },
+  "ishigarei_base": {
+    "swatch": "stonebrown_base",
+    "kind": "creature",
+    "note": "イシガレイの体（赤みのある茶）"
+  },
+  "ishigarei_spot": {
+    "swatch": "stonebrown_spot",
+    "kind": "creature",
+    "note": "イシガレイの体の石のような斑"
+  },
+  "ishigarei_fin": {
+    "swatch": "stonebrown_fin",
+    "kind": "creature",
+    "note": "イシガレイのふちのひれと尾"
+  },
+  "magochi_back": {
+    "swatch": "flatheadsand_back",
+    "kind": "creature",
+    "note": "マゴチの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "magochi_base": {
+    "swatch": "flatheadsand_base",
+    "kind": "creature",
+    "note": "マゴチの体"
+  },
+  "magochi_spot": {
+    "swatch": "flatheadsand_spot",
+    "kind": "creature",
+    "note": "マゴチの体の暗い斑"
+  },
+  "magochi_belly": {
+    "swatch": "flatheadsand_belly",
+    "kind": "creature",
+    "note": "マゴチの腹と下あご"
+  },
+  "magochi_fin_belly": {
+    "swatch": "flatheadsand_fin_belly",
+    "kind": "creature",
+    "note": "マゴチの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "magochi_mouth": {
+    "swatch": "bassgreen_mouth",
+    "kind": "creature",
+    "note": "マゴチの口の中（口を開くコマだけ。色はブラックバスと同じ）"
+  },
+  "maaji_back": {
+    "swatch": "jacksilver_back",
+    "kind": "creature",
+    "note": "マアジの背と背びれ"
+  },
+  "maaji_base": {
+    "swatch": "jacksilver_base",
+    "kind": "creature",
+    "note": "マアジの体"
+  },
+  "maaji_mark": {
+    "swatch": "jacksilver_mark",
+    "kind": "creature",
+    "note": "マアジの体の横のぜいご（とげのあるうろこ）"
+  },
+  "maaji_spot": {
+    "swatch": "jacksilver_spot",
+    "kind": "creature",
+    "note": "マアジのえらの上の黒い点"
+  },
+  "maaji_belly": {
+    "swatch": "jacksilver_belly",
+    "kind": "creature",
+    "note": "マアジの腹"
+  },
+  "maaji_fin_belly": {
+    "swatch": "jacksilver_fin_belly",
+    "kind": "creature",
+    "note": "マアジの黄色いひれ（尾・胸びれ・腹びれ・尻びれ）"
+  },
+  "iwashi_back": {
+    "swatch": "sardineblue_back",
+    "kind": "creature",
+    "note": "イワシの背（青）と背びれ・尾の上半分"
+  },
+  "iwashi_base": {
+    "swatch": "sardineblue_base",
+    "kind": "creature",
+    "note": "イワシの体"
+  },
+  "iwashi_spot": {
+    "swatch": "sardineblue_spot",
+    "kind": "creature",
+    "note": "イワシの体の横に並ぶ黒い点"
+  },
+  "iwashi_belly": {
+    "swatch": "sardineblue_belly",
+    "kind": "creature",
+    "note": "イワシの腹"
+  },
+  "iwashi_fin_belly": {
+    "swatch": "sardineblue_fin_belly",
+    "kind": "creature",
+    "note": "イワシの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "hirame_back": {
+    "swatch": "flounderolive_back",
+    "kind": "creature",
+    "note": "ヒラメの体の暗いまだら"
+  },
+  "hirame_base": {
+    "swatch": "flounderolive_base",
+    "kind": "creature",
+    "note": "ヒラメの体"
+  },
+  "hirame_spot": {
+    "swatch": "flounderolive_spot",
+    "kind": "creature",
+    "note": "ヒラメの体の白い点"
+  },
+  "hirame_fin": {
+    "swatch": "flounderolive_fin",
+    "kind": "creature",
+    "note": "ヒラメのふちのひれ・尾・胸びれ"
+  },
+  "hirame_mouth": {
+    "swatch": "bassgreen_mouth",
+    "kind": "creature",
+    "note": "ヒラメの口の中（口を開くコマだけ。色はブラックバスと同じ）"
+  },
+  "hoshigarei_back": {
+    "swatch": "starumber_back",
+    "kind": "creature",
+    "note": "ホシガレイの体の下側の影"
+  },
+  "hoshigarei_base": {
+    "swatch": "starumber_base",
+    "kind": "creature",
+    "note": "ホシガレイの体"
+  },
+  "hoshigarei_light": {
+    "swatch": "starumber_light",
+    "kind": "creature",
+    "note": "ホシガレイの体の細かい明るい点"
+  },
+  "hoshigarei_spot": {
+    "swatch": "starumber_spot",
+    "kind": "creature",
+    "note": "ホシガレイのふちのひれと尾の黒い丸い斑（星）"
+  },
+  "hoshigarei_fin": {
+    "swatch": "starumber_fin",
+    "kind": "creature",
+    "note": "ホシガレイのだいだいのふちのひれと尾"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "fish": "maaji",
+  "order": ["body", "dorsal", "anal", "pelvic", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_C", "pectoral": "pectoral_along", "pelvic": "pelvic_fold"},
+    "2": {"tail": "tail_B", "pectoral": "pectoral_along", "pelvic": "pelvic_fold"},
+    "3": {"tail": "tail_A", "pectoral": "pectoral_along", "pelvic": "pelvic_fold"},
+    "4": {"tail": "tail_C", "pectoral": "pectoral_along", "pelvic": "pelvic_fold"},
+    "5": {"tail": "tail_B", "pectoral": "pectoral_mid", "pelvic": "pelvic_open"},
+    "6": {"tail": "tail_A", "pectoral": "pectoral_down", "pelvic": "pelvic_open"},
+    "7": {"tail": "tail_C", "pectoral": "pectoral_down", "pelvic": "pelvic_open"},
+    "8": {"tail": "tail_B", "pectoral": "pectoral_mid", "pelvic": "pelvic_open"},
+    "9": {"tail": "tail_A", "pectoral": "pectoral_along", "pelvic": "pelvic_open"},
+    "10": {"tail": "tail_C", "pectoral": "pectoral_along", "pelvic": "pelvic_fold"},
+    "11": {"tail": "tail_B", "pectoral": "pectoral_along", "pelvic": "pelvic_fold"},
+    "12": {"tail": "tail_A", "pectoral": "pectoral_along", "pelvic": "pelvic_fold"}
+  },
+  "mouth": null
+}
