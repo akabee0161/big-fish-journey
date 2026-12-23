@@ -1,0 +1,91 @@
+{
+  "id": "suzuki",
+  "name": "スズキ",
+  "note": "手本はヨーロッパスズキ（同じスズキの仲間の別の種類）です。ここで見るのは動きだけです。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Zeebaarsen_waaien_stof_op-4885751.webm",
+      "title": "Zeebaarsen waaien stof op-4885751.webm",
+      "author": "Klaudie Bartelink",
+      "license": "CC BY-SA 3.0 nl",
+      "hash": "sha1:66f3e82cfbf9916260519d1556f5226fc98bff72",
+      "species": "Dicentrarchus labrax",
+      "fps": 25,
+      "start": 0.0,
+      "frames": 2500,
+      "seconds": 100.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "体の前半はほとんど動かず、尾びれが広く見えるコマと狭く見えるコマが交互に来る。1 往復は約 25 コマ（1.0 秒）。",
+      "loop": [
+        2300,
+        2340,
+        2
+      ],
+      "box": [
+        200,
+        150,
+        540,
+        320
+      ],
+      "stills": [
+        [
+          2300,
+          "狭い"
+        ],
+        [
+          2312,
+          "広い"
+        ],
+        [
+          2322,
+          "狭い"
+        ],
+        [
+          2337,
+          "広い"
+        ]
+      ]
+    },
+    {
+      "name": "腹びれ",
+      "video": "swim",
+      "summary": "ふだんは体に付け、2326 コマから下へ開く。",
+      "loop": [
+        2314,
+        2340,
+        1
+      ],
+      "box": [
+        200,
+        150,
+        540,
+        320
+      ],
+      "stills": [
+        [
+          2316,
+          "付けている"
+        ],
+        [
+          2328,
+          "下へ開く"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれ",
+      "reason": "体の色と近く、開いているかどうかを読めなかった。絵では動かしていない。"
+    },
+    {
+      "name": "口",
+      "reason": "横から写っている間、口が大きく開くコマが無い。絵の口は写真の大きな口から描き、途中の形と速さは推測した。"
+    }
+  ]
+}

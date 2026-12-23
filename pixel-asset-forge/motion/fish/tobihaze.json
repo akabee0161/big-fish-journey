@@ -1,0 +1,103 @@
+{
+  "id": "tobihaze",
+  "name": "トビハゼ",
+  "note": "手本はムツゴロウの仲間で、トビハゼとは別の種類です。ここで見るのは動きだけです。",
+  "videos": {
+    "walk": {
+      "page": "https://pixabay.com/videos/id-88078/",
+      "title": "mudskipper, fish, wildlife, wetland, mudflat, mud, water, burrow, shallow water, crawling, movement, blue, close-up, nature, aquatic, animal, soil, habitat, mudfish, fish behavior",
+      "author": "huunghidt",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2021/09/10/88078-602074712_small.mp4",
+      "hash": "sha256:9839177a00267758d5ea1bb9910eab92d449e2c566db79b36d98b73b2d3ac095",
+      "species": "mudskipper（種類は書かれていない）",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 482
+    },
+    "walk2": {
+      "page": "https://pixabay.com/videos/id-387605/",
+      "title": "mudskipper, amphibious fish, mudflat, intertidal zone, Boleophthalmus, wildlife, tropical fish, mud, wetland, crawling, pectoral fin, dorsal fin, spotted, bulging eye, aquatic animal, natural habitat, marine fauna, shallow water, reflection, close-up",
+      "author": "Elf-Moondance",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2026/11/07/387605_small.mp4",
+      "hash": "sha256:31943eff1f54f2a0ca2f236c17b3297b2f3e1c6da5df3ef12b4e7c79018842a0",
+      "species": "Boleophthalmus（ムツゴロウの仲間）",
+      "fps": 24,
+      "start": 0,
+      "frames": 190
+    }
+  },
+  "parts": [
+    {
+      "name": "胸びれ（歩く）",
+      "video": "walk2",
+      "summary": "胸びれを腕のように使って進む。地面を後ろへ押し、持ち上げて前へ出し、また着く。1 歩は約 80 コマ（3.5 秒）。絵は 1 周 1.8 秒に速めた。",
+      "loop": [
+        25,
+        105,
+        3
+      ],
+      "box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stills": [
+        [
+          31,
+          "後ろへ押す"
+        ],
+        [
+          43,
+          "持ち上げる"
+        ],
+        [
+          53,
+          "前へ出す"
+        ],
+        [
+          65,
+          "着く"
+        ],
+        [
+          89,
+          "ゆっくり後ろへ"
+        ]
+      ]
+    },
+    {
+      "name": "尾",
+      "video": "walk2",
+      "summary": "歩く間、尾は地面に付いたままで動かない。",
+      "loop": [
+        25,
+        105,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "stills": [
+        [
+          31,
+          "付いている"
+        ],
+        [
+          65,
+          "付いている"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "横から写っている間、口が開いたと分かるコマが無い。絵の口も閉じたままにした。"
+    }
+  ]
+}

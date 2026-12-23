@@ -1,0 +1,64 @@
+{
+  "id": "bora",
+  "name": "ボラ",
+  "note": "手本は本種です。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Кефаль_(Mugil_cephalus);_Großkopfmeeräsche_(Mugil_cephalus)_im_Roten_Meer_DSCF5563.webm",
+      "title": "Кефаль (Mugil cephalus); Großkopfmeeräsche (Mugil cephalus) im Roten Meer DSCF5563.webm",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:9e00a74b085a62e4a5c2672ce01e1d6f6c120cbb",
+      "species": "Mugil cephalus",
+      "fps": 59.94,
+      "start": 0,
+      "frames": 2640
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "尾を左右に振って進む。横からは、尾が長く見えるコマと短く見えるコマが交互に来る。1 往復は約 28〜30 コマ（0.5 秒）。",
+      "loop": [
+        1385,
+        1440,
+        2
+      ],
+      "box": [
+        1050,
+        280,
+        1900,
+        900
+      ],
+      "stills": [
+        [
+          1385,
+          "始め"
+        ],
+        [
+          1399,
+          "半分"
+        ],
+        [
+          1413,
+          "1 往復"
+        ],
+        [
+          1427,
+          "次の半分"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれと腹びれ",
+      "reason": "体の横に付いたままで、開く場面ははっきり写っていない。絵で 1 周に 1 回だけ小さく開くのは推測。"
+    },
+    {
+      "name": "口",
+      "reason": "横から写っている間、口が開いたと分かるコマが無い。絵の口も閉じたままにした。"
+    }
+  ]
+}
