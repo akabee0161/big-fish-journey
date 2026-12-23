@@ -1,0 +1,40 @@
+{
+  "id": "utsubo",
+  "name": "ウツボ",
+  "note": "手本はウツボと同じ属のドクウツボで、本種ではありません。夜のサンゴ礁で、岩の間を右へ泳ぐ場面です。魚が進むので、再生のつなぎ目で位置が戻ります。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Gymnothorax_javanicus_(by_night).webm",
+      "title": "Gymnothorax javanicus (by night).webm",
+      "author": "Ericsfr",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:6a0f0b4c11539e2bacb882259d212fd887917731",
+      "species": "Gymnothorax javanicus（ウツボと同じ属）",
+      "fps": 30,
+      "start": 0,
+      "frames": 1492,
+      "seconds": 50.0
+    }
+  },
+  "parts": [
+    {
+      "name": "体と尾",
+      "video": "swim",
+      "summary": "頭はほとんど揺れず、体の波が頭のほうから尾へ送られる。波は体の長さに約 1 つ。写っている間に波は約半分進むので、1 周は 2 秒より長い。",
+      "loop": [1450, 1489, 1],
+      "box": [0, 0, 1920, 1080],
+      "stills": [
+        [1441, "まっすぐ"],
+        [1456, "体の前が上がる"],
+        [1471, "波が後ろへ移る"],
+        [1489, "尾が上がる"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "口を開くコマは遠くて小さく、形を読めない。絵の口の形と速さは、ぬまの肉食魚（ライギョ・ブラックバス）の描き方から推測した。"
+    }
+  ]
+}

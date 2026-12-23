@@ -1,0 +1,54 @@
+{
+  "id": "mebaru",
+  "name": "メバル",
+  "note": "手本はハタの仲間のヤイトハタで、本種ではありません（2026-12-23 依頼者が、借りてよいと決めた）。とげのある背びれと太い体、ゆっくり漂う泳ぎ方が近い魚です。ずっと大きい魚なので、速さはメバルと違うかもしれません。クエと同じ動画の別の場面です。Wikimedia Commons のメバル属・Pixabay・Zenodo を探しましたが、メバルの仲間が横から写る動画は見つかりませんでした。",
+  "videos": {
+    "hata": {
+      "page": "https://commons.wikimedia.org/wiki/File:A_Malabar_rockcod_(Epinephelus_malabaricus)_in_UShaka_Sea_World.webm",
+      "title": "A Malabar rockcod (Epinephelus malabaricus) in UShaka Sea World.webm",
+      "author": "Amada44",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:00a479e6ee994bd0d43bfe33d0746d224938a258",
+      "species": "Epinephelus malabaricus",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 653,
+      "seconds": 30.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "hata",
+      "summary": "広げたまま漂い、ゆっくり短くなって、しばらくそのまま、また広がる。1 往復は約 5 秒。",
+      "loop": [518, 644, 3],
+      "box": [0, 70, 1280, 590],
+      "stills": [
+        [518, "短い"],
+        [545, "広がる"],
+        [575, "いちばん長い"],
+        [608, "短くなる"],
+        [644, "短い"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "hata",
+      "summary": "後ろへ大きく広げてから、上へ起こして、しばらくそのままにする。",
+      "loop": [515, 560, 3],
+      "box": [150, 290, 760, 560],
+      "stills": [
+        [515, "広げる"],
+        [530, "後ろへ大きく開く"],
+        [545, "上へ起こす"],
+        [560, "起こしたまま"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

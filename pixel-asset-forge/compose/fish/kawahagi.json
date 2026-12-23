@@ -1,0 +1,19 @@
+{
+  "fish": "kawahagi",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_B", "pectoral": "pectoral_mid", "dorsal": "dorsal_low", "anal": "anal_low"},
+    "2": {"tail": "tail_A", "pectoral": "pectoral_open", "dorsal": "dorsal_mid", "anal": "anal_mid"},
+    "3": {"tail": "tail_A", "pectoral": "pectoral_along", "dorsal": "dorsal", "anal": "anal"},
+    "4": {"tail": "tail_A", "pectoral": "pectoral_mid", "dorsal": "dorsal_low", "anal": "anal_low"},
+    "5": {"tail": "tail_A", "pectoral": "pectoral_mid", "dorsal": "dorsal_mid", "anal": "anal_mid"},
+    "6": {"tail": "tail_A", "pectoral": "pectoral_open", "dorsal": "dorsal", "anal": "anal"},
+    "7": {"tail": "tail_B", "pectoral": "pectoral_along", "dorsal": "dorsal_low", "anal": "anal_low"},
+    "8": {"tail": "tail_C", "pectoral": "pectoral_mid", "dorsal": "dorsal_mid", "anal": "anal_mid"},
+    "9": {"tail": "tail_C", "pectoral": "pectoral_mid", "dorsal": "dorsal", "anal": "anal"},
+    "10": {"tail": "tail_C", "pectoral": "pectoral_open", "dorsal": "dorsal_low", "anal": "anal_low"},
+    "11": {"tail": "tail_C", "pectoral": "pectoral_along", "dorsal": "dorsal_mid", "anal": "anal_mid"},
+    "12": {"tail": "tail_B", "pectoral": "pectoral_mid", "dorsal": "dorsal", "anal": "anal"}
+  },
+  "mouth": null
+}

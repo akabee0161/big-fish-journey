@@ -46,6 +46,8 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - `tools/fish_compose.py` の `mouth` に、口を開くコマで体のほかの部品（目など）も差し替える書き方を足し、ライギョの色（色見本 `snakeolive_*`、用途の色 `raigyo_*`）・部品・組み方を足した。口を大きく開くと頭ごと上がり、目も動くため（2026-12-23）
 - フナとザリガニの色（色見本 `cruciantan_*`・`crayred_*`、用途の色 `funa_*`・`zarigani_*`）・部品・組み方・動きの記録を足した（2026-12-23）
 - けいりゅうの 8 種（ウグイ・アブラハヤ・タカハヤ・カマツカ・ニジマス・イワナ・アマゴ・オオサンショウウオ）の色（色見本 `daceblue_*`・`minnowband_*`・`minnowtan_*`・`gudgeonsand_*`・`troutpink_*`・`charrolive_*`・`parrsilver_*`・`giantbrown_*`、用途の色 `<魚の ID>_*`）・部品・組み方・動きの記録を足した。足のある大物（オオサンショウウオ）は、前足と後ろ足を別の欄（`leg_front`・`leg_rear`）にした（2026-12-23）
+- かわの 7 種（オイカワ・カワムツ・アユ・ニゴイ・タモロコ・ニホンウナギ・ホトケドジョウ）の色（色見本 `chubteal_*`・`chubolive_*`・`ayuolive_*`・`steedsilver_*`・`gudgeontan_*`・`eelbrown_*`・`loachsand_*`、用途の色 `<魚の ID>_*`）・部品・組み方・動きの記録を足した（2026-12-23）
+- いその 9 種（メジナ・カサゴ・ウツボ・メバル・イシダイ・カワハギ・アオリイカ・クエ・ナヌカザメ）の色（色見本 `opaleyeblue_*`・`rockfishred_*`・`morayyellow_*`・`rockfishbrown_*`・`beakstripe_*`・`filefishpink_*`・`squidamber_*`・`grouperbrown_*`・`swellsharktan_*`、用途の色 `<魚の ID>_*`）・部品・組み方・動きの記録を足した。ウツボは体の波を尾の部品 12 個で、アオリイカは胴を囲むひれを部品 `fin_*` で動かす（2026-12-23）
 - ひがたの 8 種（マハゼ・ボラ・アナゴ・クロダイ・アカエイ・マダコ・スズキ・トビハゼ）の色（色見本 `gobysand_*`・`mulletgray_*`・`congerbrown_*`・`breamsilver_*`・`raybrown_*`・`octopusred_*`・`bassilver_*`・`mudgray_*`、用途の色 `<魚の ID>_*`）・部品・組み方・動きの記録を足した（2026-12-23）
 
 ## ゲームの開発が終わったら
