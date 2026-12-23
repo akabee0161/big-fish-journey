@@ -1,0 +1,226 @@
+"""Checks for tools/fish_motion.py (魚の動画から動きの資料を作る)。通信も ffmpeg も使わない。"""
+from __future__ import annotations
+
+import contextlib
+import hashlib
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from PIL import Image
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+import fish_motion as fm  # noqa: E402
+
+PAGE = "https://commons.wikimedia.org/wiki/File:Test_fish.webm"
+BODY = b"movie-bytes"
+
+
+def commons(license_name="CC BY-SA 4.0", body=BODY, width=640):
+    return {"query": {"pages": [{"title": "File:Test fish.webm", "videoinfo": [{
+        "url": "https://upload.wikimedia.org/a/Test_fish.webm", "size": len(body), "width": width,
+        "sha1": hashlib.sha1(body).hexdigest(), "mime": "video/webm",
+        "extmetadata": {"LicenseShortName": {"value": license_name}, "Artist": {"value": '<a href="x">Some &amp; One</a>'}},
+    }]}]}}
+
+
+def zenodo(license_id="cc-by-4.0"):
+    return {"metadata": {"title": "Loach", "license": {"id": license_id}, "creators": [{"name": "A, B"}, {"name": "C, D"}]},
+            "files": [{"key": "one two.mov", "size": len(BODY), "checksum": "md5:" + hashlib.md5(BODY).hexdigest(),
+                       "links": {"self": "https://zenodo.org/api/records/12/files/one%20two.mov/content"}}]}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        for name, value in (("RECORDS", self.root / "motion"), ("WORK", self.root / "build")):
+            patch = mock.patch.object(fm, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def run_main(self, *argv):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = fm.main([str(a) for a in argv])
+        return code, out.getvalue(), err.getvalue()
+
+    def record(self, fid="aaa"):
+        return json.loads((self.root / "motion" / f"{fid}.json").read_text(encoding="utf-8"))
+
+    def write_record(self, data, fid="aaa"):
+        path = self.root / "motion" / f"{fid}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+class SourceTest(Base):
+    def test_commons_page_gives_file_hash_licence_and_plain_author(self):
+        with mock.patch.object(fm, "get_json", return_value=commons()) as get:
+            source = fm.resolve(PAGE)
+        self.assertIn("File%3ATest%20fish.webm", get.call_args[0][0])
+        self.assertEqual(source["author"], "Some & One")
+        self.assertEqual(source["license"], "CC BY-SA 4.0")
+        self.assertEqual(source["hash"], "sha1:" + hashlib.sha1(BODY).hexdigest())
+
+    def test_zenodo_file_page_gives_the_named_file(self):
+        with mock.patch.object(fm, "get_json", return_value=zenodo()):
+            source = fm.resolve("https://zenodo.org/records/12/files/one%20two.mov")
+        self.assertEqual(source["author"], "A, B / C, D")
+        self.assertTrue(source["hash"].startswith("md5:"))
+        self.assertTrue(source["file"].endswith("/content"))
+
+    def test_zenodo_file_that_is_not_there_is_refused(self):
+        with mock.patch.object(fm, "get_json", return_value=zenodo()), self.assertRaisesRegex(fm.MotionError, "one two.mov"):
+            fm.resolve("https://zenodo.org/records/12/files/other.mov")
+
+    def test_other_sites_are_refused_before_any_request(self):
+        for url in ("https://www.youtube.com/watch?v=x", "http://commons.wikimedia.org/wiki/File:A.webm",
+                    "https://commons.wikimedia.org.example.com/wiki/File:A.webm", "https://zenodo.org/records/12"):
+            with self.subTest(url), mock.patch.object(fm, "get_json") as get, self.assertRaises(fm.MotionError):
+                fm.resolve(url)
+            get.assert_not_called()
+
+    def test_a_licence_that_forbids_use_or_is_missing_is_refused(self):
+        for name in ("CC BY-NC 4.0", "CC BY-ND 4.0", "cc-by-nc-sa-4.0", ""):
+            with self.subTest(name), mock.patch.object(fm, "get_json", return_value=commons(name)):
+                with self.assertRaisesRegex(fm.MotionError, "利用条件"):
+                    fm.resolve(PAGE)
+
+
+class FetchTest(Base):
+    def fetch(self, body=BODY, meta=None, *extra):
+        with mock.patch.object(fm, "get_json", return_value=meta or commons()), \
+                mock.patch.object(fm, "get_bytes", return_value=body):
+            return self.run_main("fetch", "aaa", "swim", PAGE, *extra)
+
+    def test_saves_the_video_and_writes_where_it_came_from(self):
+        code, _, err = self.fetch(BODY, None, "--name", "アア", "--species", "Aus bus")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual((self.root / "build/aaa/swim/video.webm").read_bytes(), BODY)
+        data = self.record()
+        self.assertEqual((data["id"], data["name"]), ("aaa", "アア"))
+        self.assertEqual(data["videos"]["swim"]["page"], PAGE)
+        self.assertEqual(data["videos"]["swim"]["species"], "Aus bus")
+
+    def test_a_body_that_does_not_match_the_hash_is_not_saved(self):
+        code, _, err = self.fetch(b"broken-byte", None, "--name", "アア")
+        self.assertEqual(code, 2)
+        self.assertIn("ハッシュ", err)
+        self.assertFalse((self.root / "build/aaa/swim/video.webm").exists())
+        self.assertFalse((self.root / "motion/aaa.json").exists())
+
+    def test_fetching_again_keeps_what_was_read(self):
+        self.fetch(BODY, None, "--name", "アア", "--species", "Aus bus")
+        data = self.record()
+        data["parts"] = [{"name": "尾びれ"}]
+        data["videos"]["swim"]["fps"] = 25
+        self.write_record(data)
+        self.assertEqual(self.fetch()[0], 0)
+        self.assertEqual(self.record(), data)
+
+    def test_a_source_that_changed_since_the_record_is_refused(self):
+        self.fetch(BODY, None, "--name", "アア")
+        code, _, err = self.fetch(b"other", commons(body=b"other"))
+        self.assertEqual(code, 2)
+        self.assertIn("記録", err)
+
+    def test_the_first_fetch_needs_the_fish_name(self):
+        code, _, err = self.fetch()
+        self.assertEqual(code, 2)
+        self.assertIn("--name", err)
+
+    def test_an_id_that_could_leave_the_folder_is_refused(self):
+        self.assertEqual(self.run_main("fetch", "../x", "swim", PAGE)[0], 2)
+        self.assertEqual(self.run_main("fetch", "aaa", "../x", PAGE)[0], 2)
+
+
+class FramesTest(Base):
+    def test_fps_is_read_from_the_ffmpeg_report(self):
+        self.assertEqual(fm.fps_of("Stream #0:1: Video: theora, yuv420p, 1024x576, 25 fps, 25 tbr"), 25)
+        self.assertEqual(fm.fps_of("Stream #0:0: Video: vp9, 1920x1080, 29.97 fps, 1k tbn"), 29.97)
+        with self.assertRaises(fm.MotionError):
+            fm.fps_of("Stream #0:0: Audio: vorbis")
+
+    def test_a_bundled_ffmpeg_gets_its_own_libraries(self):
+        exe = self.root / "ffmpeg"
+        exe.write_text("")
+        self.assertNotIn(str(self.root), fm.ffmpeg_env(exe).get("LD_LIBRARY_PATH", ""))
+        (self.root / "libavcodec.so").write_text("")
+        self.assertEqual(fm.ffmpeg_env(exe)["LD_LIBRARY_PATH"], str(self.root))
+
+
+class SheetAndPageTest(Base):
+    def setUp(self):
+        super().setUp()
+        self.frames = self.root / "build/aaa/swim/frames"
+        self.frames.mkdir(parents=True)
+        for n in range(1, 21):
+            Image.new("RGB", (40, 20), (n * 10, 0, 0)).save(self.frames / f"{n:05d}.jpg")
+        self.data = {
+            "id": "aaa", "name": "アア<b>", "note": "メモ",
+            "videos": {"swim": {"page": PAGE, "title": "T</script>", "author": "Some & One", "license": "CC BY 4.0",
+                                "species": "Aus bus", "fps": 10, "start": 0, "frames": 20}},
+            "parts": [{"name": "尾びれ", "video": "swim", "summary": "振れる", "loop": [1, 15, 2], "box": [0, 0, 40, 20],
+                       "stills": [[1, "細い"], [7, "広い"]], "still_box": [0, 0, 20, 20]}],
+            "unread": [{"name": "口", "reason": "開かない"}],
+        }
+
+    def test_sheet_lays_out_the_asked_frames(self):
+        self.write_record(self.data)
+        code, out, err = self.run_main("sheet", "aaa", "swim", "--from", 1, "--to", 20, "--step", 5, "--cols", 2, "--width", 40)
+        self.assertEqual((code, err), (0, ""))
+        with Image.open(self.root / "build/aaa/swim/sheet.png") as im:
+            self.assertEqual(im.size, (88, 48))
+        self.assertIn("4 コマ", out)
+
+    def test_sheet_without_a_frame_in_range_stops(self):
+        self.write_record(self.data)
+        self.assertEqual(self.run_main("sheet", "aaa", "swim", "--from", 90, "--to", 99)[0], 2)
+
+    def test_a_crop_outside_the_frame_stops(self):
+        self.write_record(self.data)
+        self.assertEqual(self.run_main("sheet", "aaa", "swim", "--box", "0,0,400,20")[0], 2)
+
+    def test_page_works_out_the_period_and_shows_what_was_not_read(self):
+        self.write_record(self.data)
+        code, _, err = self.run_main("page", "aaa")
+        self.assertEqual((code, err), (0, ""))
+        text = (self.root / "build/aaa/index.html").read_text(encoding="utf-8")
+        self.assertIn("約1.6秒で1往復", text)  # (15 - 1 + 2) / 10
+        self.assertIn("開かない", text)
+        self.assertIn("CC BY 4.0", text)
+        self.assertIn("Some &amp; One", text)
+        self.assertNotIn("アア<b>", text)
+        self.assertEqual(text.count("</script>"), 1)
+
+    def test_page_names_the_missing_frame(self):
+        (self.frames / "00007.jpg").unlink()
+        self.write_record(self.data)
+        code, _, err = self.run_main("page", "aaa")
+        self.assertEqual(code, 2)
+        self.assertIn("00007.jpg", err)
+
+    def test_page_names_the_missing_key(self):
+        del self.data["parts"][0]["loop"]
+        self.write_record(self.data)
+        code, _, err = self.run_main("page", "aaa")
+        self.assertEqual(code, 2)
+        self.assertIn("loop", err)
+
+    def test_page_with_nothing_read_stops(self):
+        self.data["parts"] = []
+        self.data["unread"] = []
+        self.write_record(self.data)
+        self.assertEqual(self.run_main("page", "aaa")[0], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

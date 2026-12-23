@@ -50,6 +50,7 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 
 魚の本番の絵は `pixel-asset-forge/` の `fish` 型で作る（手順と決まりは `pixel-asset-forge/types/fish/SPEC.md`）。
 
+- 動きの手本は、実物の動画から資料にしてから描く。手順は `pixel-asset-forge/types/fish/MOTION.md`、道具は `tools/fish_motion.py`、読み取った記録は `pixel-asset-forge/motion/fish/<魚の ID>.json`
 - 1 匹の絵は部品（体・尾・背びれ・胸びれ・尻びれ・目・口）を重ねて組む。部品は `pixel-asset-forge/assets/part/fish/<魚の ID>/`、組み方は `pixel-asset-forge/compose/fish/<魚の ID>.json`
 - `tools/fish_compose.py` がコマ（尾・ひれの 4 コマか 12 コマ × 口を閉じる／伸ばすか開く）を `pixel-asset-forge/assets/fish/<魚の ID>/` に組む
 - `pixel-asset-forge/` で `.venv/bin/python tools/export.py ../fish-sprites.json ../assets/fish` を走らせると、1 匹 1 枚のシート（2 段。4 コマの魚は 4 列で、普通・珍しい魚 128×32・大物 192×48。12 コマの魚は 12 列で、384×32・576×48）を `assets/fish/<魚の ID>.png` に書き出す。新しい魚は `fish-sprites.json` に `"fish/<魚の ID>.png": "<魚の ID>.png"` を足す
