@@ -60,6 +60,9 @@ export function createTitleScene(ctx: GameContext): Scene {
 
       label(ui, MAIN_BUTTON, '#ffd54a', '#4a3200', progress ? 'つづきから' : 'はじめる', 24, p);
       if (progress) label(ui, RESTART_BUTTON, '#e8f1f8', '#2f6fa3', 'はじめから', 16, p);
+      ui.fillStyle = '#ffffff';
+      ui.font = '11px sans-serif';
+      ui.fillText('VOICEVOX:ずんだもん', LOGICAL_W / 2, LOGICAL_H - 16);
 
       if (confirming) {
         p.fillStyle = 'rgba(0, 0, 0, 0.55)';

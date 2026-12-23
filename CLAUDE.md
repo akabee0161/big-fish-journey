@@ -39,6 +39,13 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 - `develop` ができるまでの最初の PR だけは `main` に向ける
 - PR は依頼者の指示があったときだけ作る
 
+## 声と音
+
+- 声は依頼者の耳で決める。試聴ページ（`voicegen review`）を Artifact で見せ、承認を受けた声だけをコミットする。直した声も同じ
+- 魚の名前を変えたり魚を足したりしたら、声も作り直す（食い違いは `src/audio/voice-files.test.ts` が見る）。作り方は README.md「魚の名前の声」
+- 音は `src/audio/context.ts` の出口を使う。`new Audio()` は使わない（触れていない瞬間の再生が iPhone で止められることがあるため）
+- `voice-asset-forge/` は forge の写し。直したら `UPSTREAM.md` の「forge に戻す候補」に 1 行足す
+
 ## 絵
 
 - `pixel-asset-forge/` は forge の写し（`UPSTREAM.md` に写した commit がある）。直したら `UPSTREAM.md` の「forge に戻す候補」に 1 行足す

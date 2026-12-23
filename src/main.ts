@@ -2,7 +2,7 @@ import { LOGICAL_H, LOGICAL_W, computeViewport, fitCanvas, screenToLogical } fro
 import { currentScene, setScene } from './scenes/scene';
 import worldJson from './data/world.json';
 import type { GameContext } from './scenes/context';
-import { unlockAudio } from './audio/sfx';
+import { unlockAudio } from './audio/context';
 import { loadFishSprites } from './render/fish-sprites';
 import { loadIllustSprites } from './render/illust-sprites';
 import { loadPeopleSprites } from './render/people-sprites';
@@ -61,7 +61,9 @@ function forward(kind: 'down' | 'move' | 'up' | 'cancel') {
     currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId });
   };
 }
+// iPhone は指で触れた瞬間の処理では音を許さず、離したときの処理で許すことがあるため、両方で呼ぶ
 canvas.addEventListener('pointerdown', () => unlockAudio());
+canvas.addEventListener('pointerup', () => unlockAudio());
 canvas.addEventListener('pointerdown', forward('down'));
 canvas.addEventListener('pointermove', (e) => { if (e.buttons & 1 || e.pointerType === 'touch') forward('move')(e); });
 canvas.addEventListener('pointerup', forward('up'));

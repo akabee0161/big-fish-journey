@@ -7,3 +7,6 @@ out/
 .superpowers/
 pixel-asset-forge/build/
 pixel-asset-forge/.venv/
+voice-asset-forge/.venv/
+voice-asset-forge/local/
+*.egg-info/
