@@ -128,5 +128,35 @@
     "swatch": "medakagray_fin_belly",
     "kind": "creature",
     "note": "ミナミメダカの腹側のひれ（尻びれ・尾の下半分）"
+  },
+  "raigyo_back": {
+    "swatch": "snakeolive_back",
+    "kind": "creature",
+    "note": "ライギョの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "raigyo_base": {
+    "swatch": "snakeolive_base",
+    "kind": "creature",
+    "note": "ライギョの体"
+  },
+  "raigyo_spot": {
+    "swatch": "snakeolive_spot",
+    "kind": "creature",
+    "note": "ライギョの体の横の暗いまだら"
+  },
+  "raigyo_belly": {
+    "swatch": "snakeolive_belly",
+    "kind": "creature",
+    "note": "ライギョの腹"
+  },
+  "raigyo_fin_belly": {
+    "swatch": "snakeolive_fin_belly",
+    "kind": "creature",
+    "note": "ライギョの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "raigyo_mouth": {
+    "swatch": "bassgreen_mouth",
+    "kind": "creature",
+    "note": "ライギョの口の中（口を開くコマだけ。色はブラックバスと同じ）"
   }
 }

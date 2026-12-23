@@ -355,6 +355,26 @@
     "hex": "#86826a",
     "note": "ミナミメダカの腹側のひれ（尻びれ・尾の下半分）"
   },
+  "snakeolive_back": {
+    "hex": "#3c4636",
+    "note": "ライギョの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "snakeolive_base": {
+    "hex": "#7c8a6c",
+    "note": "ライギョの体"
+  },
+  "snakeolive_spot": {
+    "hex": "#2a3226",
+    "note": "ライギョの体の横の暗いまだら"
+  },
+  "snakeolive_belly": {
+    "hex": "#bcc0a8",
+    "note": "ライギョの腹"
+  },
+  "snakeolive_fin_belly": {
+    "hex": "#5e6a52",
+    "note": "ライギョの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
   "fw_shore_hi": {
     "hex": "#c4f0f4",
     "note": "淡水の浅瀬の水（明）"
