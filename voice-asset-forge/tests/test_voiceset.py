@@ -79,3 +79,15 @@ def test_rejects(tmp_path, data, needle):
 def test_missing_file(tmp_path):
     with pytest.raises(VoiceError, match="読めない"):
         load_voice_set(tmp_path / "none.json")
+
+
+@pytest.mark.parametrize(
+    "data, needle",
+    [
+        (base(speed=10**400), "speed"),
+        (base(out="a\x00b"), "out"),
+    ],
+)
+def test_rejects_values_that_would_crash_later(tmp_path, data, needle):
+    with pytest.raises(VoiceError, match=needle):
+        load_voice_set(write(tmp_path, data))

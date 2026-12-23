@@ -77,7 +77,9 @@ class Engine:
     def speakers(self) -> list[dict]:
         def ok(value):
             return isinstance(value, list) and all(
-                isinstance(s["name"], str) and all("id" in t and "name" in t for t in s["styles"]) for s in value
+                isinstance(s["name"], str)
+                and all(isinstance(t, dict) and "id" in t and "name" in t for t in s["styles"])
+                for s in value
             )
 
         return self._checked("/speakers", self._json("GET", "/speakers"), ok)

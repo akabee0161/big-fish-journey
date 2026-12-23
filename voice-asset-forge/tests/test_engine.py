@@ -54,6 +54,7 @@ def test_from_env(monkeypatch):
         (lambda e: e.audio_query("コイ", 1), {"accent_phrases": [{"moras": [{"text": "コ"}]}]}),
         (lambda e: e.mora_data([], 1), {"detail": "x"}),
         (lambda e: e.speakers(), [{"name": "x"}]),
+        (lambda e: e.speakers(), [{"name": "x", "styles": ["id name"]}]),
     ],
 )
 def test_unexpected_answer_shape(fake, monkeypatch, call, answer):

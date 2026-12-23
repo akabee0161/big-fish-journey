@@ -41,7 +41,12 @@ class VoiceSet:
 
 
 def _is_number(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # float にできないほど大きい整数
+        return False
 
 
 def _is_int(value: object) -> bool:
@@ -98,6 +103,8 @@ def _parse(data: object, path: Path) -> VoiceSet:
         raise VoiceError("speaker が 0 以上の整数でない")
     if not _is_text(data.get("out")):
         raise VoiceError("out が空でない文字列でない")
+    if "\x00" in data["out"]:
+        raise VoiceError("out に NUL 文字がある")
     raw_entries = data.get("entries")
     if not isinstance(raw_entries, list) or not raw_entries:
         raise VoiceError("entries が空でない配列でない")

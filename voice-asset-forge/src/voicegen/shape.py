@@ -81,7 +81,7 @@ def normalize_wav(wav: bytes, target_db: float) -> bytes:
             params = w.getparams()
             samples = array.array("h")
             samples.frombytes(w.readframes(w.getnframes()))
-    except (wave.Error, EOFError) as e:
+    except (wave.Error, EOFError, ValueError) as e:
         raise VoiceError(f"WAV として読めない（音量をそろえられない）: {e}") from e
     peak = max((abs(x) for x in samples), default=0)
     active = [x for x in samples if abs(x) > peak * 0.05]

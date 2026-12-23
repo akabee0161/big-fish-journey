@@ -18,6 +18,12 @@ describe('魚の名前の声', () => {
     expect(set.entries.map((e) => [e.id, e.text]).sort()).toEqual(FISH.map((f) => [f.id, f.name]).sort());
   });
 
+  it('題の画面の話者の表示が、声を作った話者と同じ', () => {
+    const { speaker_name } = readJson<{ speaker_name: string }>('fish.manifest.json');
+    const title = readFileSync(join(ROOT, 'src', 'scenes', 'title.ts'), 'utf-8');
+    expect(title).toContain(`'VOICEVOX:${speaker_name}'`);
+  });
+
   it('全部の魚に WAV があり、余分な WAV が無い', () => {
     const wavs = readdirSync(DIR).filter((f) => f.endsWith('.wav'));
     expect(wavs.sort()).toEqual(FISH.map((f) => `${f.id}.wav`).sort());

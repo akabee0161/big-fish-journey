@@ -50,7 +50,11 @@ def sha256(data: bytes) -> str:
 def _seconds(wav: bytes) -> float:
     try:
         with wave.open(io.BytesIO(wav)) as w:
-            return round(w.getnframes() / w.getframerate(), 2)
+            frames = w.getnframes()
+            # getnframes() はヘッダーの宣言なので、実体が足りるかを読んで確かめる
+            if len(w.readframes(frames)) != frames * w.getnchannels() * w.getsampwidth():
+                raise VoiceError("Engine の返した WAV が途中で切れている")
+            return round(frames / w.getframerate(), 2)
     except (wave.Error, EOFError) as e:
         raise VoiceError(f"Engine の返した WAV が読めない: {e}") from e
 
@@ -65,10 +69,20 @@ def _naming(voice_set: VoiceSet, entry: Entry | None = None):
         raise VoiceError(f"{voice_set.path}: {name}{e}") from e
 
 
+def has_moras(record: dict) -> bool:
+    """記録の moras が [字, 高さ] の並びであること。試聴ページはこれを読む。"""
+    moras = record.get("moras")
+    return isinstance(moras, list) and all(
+        isinstance(m, list) and len(m) == 2 and isinstance(m[0], str) and isinstance(m[1], (int, float))
+        for m in moras
+    )
+
+
 def _unchanged(record: object, entry: Entry, wav_path: Path) -> bool:
     return (
         isinstance(record, dict)
         and record.get("spec") == spec_of(entry)
+        and has_moras(record)
         and wav_path.is_file()
         and sha256(wav_path.read_bytes()) == record.get("sha256")
     )
@@ -107,12 +121,13 @@ def _voice(entry: Entry, query: dict, engine: Engine, speaker: int) -> tuple[byt
         query = apply_arrows(query, entry.pitch, entry.step)
     query = apply_style(query, entry)
     wav = engine.synthesis(query, speaker)
+    seconds = _seconds(wav)  # 音量をそろえると WAV を作り直すので、Engine の返したままを先に確かめる
     if entry.loudness is not None:
         wav = normalize_wav(wav, entry.loudness)
     record = {
         "spec": spec_of(entry),
         "sha256": sha256(wav),
-        "seconds": _seconds(wav),
+        "seconds": seconds,
         "split": split,
         "moras": [[mora["text"], round(mora["pitch"], 4)] for mora in moras_of(query)],
     }

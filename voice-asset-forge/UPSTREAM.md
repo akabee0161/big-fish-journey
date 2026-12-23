@@ -3,8 +3,8 @@
 このフォルダは voice-asset-forge のコピーで、このゲーム専用に自由に直してよい。
 
 - コピー元: https://github.com/akabee0161/voice-asset-forge.git
-- commit: 8273703
-- コピーした日: 2026-12-22
+- commit: bf03769
+- コピーした日: 2026-12-23
 
 forge 本体も並行して開発が続く。forge の改善をこちらへ取り込む仕組みは無く、要るものはその都度手で持ってくる。`docs/` と `HANDOVER.md` は写していない。声のセットはこのフォルダの外（`../voice-sets/`）に置く。
 

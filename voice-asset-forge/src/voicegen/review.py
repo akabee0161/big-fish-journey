@@ -6,7 +6,7 @@ import base64
 from collections.abc import Sequence
 from html import escape
 
-from .build import load_manifest, sha256, spec_of
+from .build import has_moras, load_manifest, sha256, spec_of
 from .errors import VoiceError
 from .reading import parse_arrows
 from .voiceset import Entry, VoiceSet
@@ -40,6 +40,8 @@ def _load(voice_set: VoiceSet, entries: list[Entry]) -> tuple[str, list[tuple[En
         path = voice_set.out / f"{entry.id}.wav"
         if not isinstance(record, dict) or record.get("spec") != spec_of(entry):
             raise stale(f"{entry.id}: セットと記録が違う")
+        if not has_moras(record):
+            raise stale(f"{entry.id}: 記録の moras が壊れている")
         if not path.is_file():
             raise stale(f"{entry.id}: WAV が無い")
         wav = path.read_bytes()
@@ -200,7 +202,7 @@ SCRIPT = """
     var lines = [];
     rows.forEach(function (row) {
       var value = row.querySelector("input").value.trim();
-      if (value && value !== row.dataset.current) lines.push(row.dataset.text + ": " + value);
+      if (value && value !== row.dataset.current) lines.push(row.dataset.text + "（" + row.dataset.id + "）: " + value);
     });
     summary.value = lines.join("\\n");
   }

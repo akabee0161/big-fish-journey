@@ -128,3 +128,8 @@ def test_voiceless_error_says_which_one():
 def test_count_error_shows_how_the_arrows_were_split():
     with pytest.raises(VoiceError, match="コ↑｜イ↓↓｜ル→"):
         apply_arrows(query(phrase(mora("コ"), mora("イ"))), "コ↑イ↓↓ル", 4)
+
+
+def test_normalize_wav_rejects_pcm_cut_in_the_middle_of_a_sample():
+    with pytest.raises(VoiceError, match="WAV"):
+        normalize_wav(make_wav([1000, -1000])[:-1], -20)

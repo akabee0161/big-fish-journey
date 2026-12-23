@@ -15,6 +15,7 @@ from voicegen.__main__ import main
 from voicegen.build import build, load_manifest
 from voicegen.engine import Engine
 from voicegen.errors import VoiceError
+from voicegen.review import review_html
 from voicegen.voiceset import load_voice_set
 
 SEMITONE = math.log(2) / 12
@@ -276,3 +277,40 @@ def test_middle_dot_is_not_one_word(fake, tmp_path):
     vs = make_set(tmp_path, [{"id": "a", "text": "コイ・フナ"}])
     run(fake, vs)
     assert load_manifest(vs.manifest_path)["files"]["a"]["split"] is False
+
+
+@pytest.mark.parametrize("loudness", [None, -20])
+@pytest.mark.parametrize("cut", [44, 144])
+def test_truncated_wav_is_rejected_before_anything_is_written(fake, tmp_path, monkeypatch, loudness, cut):
+    path = tmp_path / "words.json"
+    entry = {"id": "koi", "text": "コイ"}
+    if loudness is not None:
+        entry["loudness"] = loudness
+    path.write_text(json.dumps({"speaker": 1, "out": "voice", "entries": [entry]}, ensure_ascii=False), encoding="utf-8")
+    vs = load_voice_set(path)
+    engine = Engine(fake.url)
+    real = engine.synthesis
+    monkeypatch.setattr(engine, "synthesis", lambda query, speaker: real(query, speaker)[:cut])
+    with pytest.raises(VoiceError, match="koi"):
+        build(vs, engine)
+    assert not (vs.out / "koi.wav").exists()
+    assert not vs.manifest_path.exists()
+
+
+@pytest.mark.parametrize("moras", [None, "コイ", [["コ"]], [["コ", "高い"]], [[1, 6.0]]])
+def test_record_with_broken_moras_is_made_again(fake, tmp_path, moras):
+    path = tmp_path / "words.json"
+    data = {"speaker": 1, "out": "voice", "entries": [{"id": "koi", "text": "コイ"}]}
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    vs = load_voice_set(path)
+    build(vs, Engine(fake.url))
+    manifest = json.loads(vs.manifest_path.read_text(encoding="utf-8"))
+    if moras is None:
+        del manifest["files"]["koi"]["moras"]
+    else:
+        manifest["files"]["koi"]["moras"] = moras
+    vs.manifest_path.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(VoiceError, match="koi"):
+        review_html(vs)
+    assert len(build(vs, Engine(fake.url)).written) == 1
+    assert review_html(vs)

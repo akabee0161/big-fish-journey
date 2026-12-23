@@ -103,3 +103,7 @@ def test_only_accepts_spaces(built, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     assert main(["review", str(built.path), "--only", "koi, hana,"]) == 0
     assert len(rows((tmp_path / "local" / "words-review.html").read_text(encoding="utf-8"))) == 2
+
+
+def test_summary_of_fixes_names_the_id(built):
+    assert 'lines.push(row.dataset.text + "（" + row.dataset.id + "）: " + value)' in review_html(built)
