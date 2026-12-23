@@ -1,0 +1,44 @@
+{
+  "id": "nanukazame",
+  "name": "ナヌカザメ",
+  "note": "手本はカリフォルニアドチザメで、本種ではありません（同じメジロザメ目の別の科）。底の近くをゆっくり泳ぐ、体つきの近いサメです。白黒の動画で、見るのは上の 1 匹です。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Leopard_shark_(Triakis_semifasciata).webm",
+      "title": "Leopard shark (Triakis semifasciata).webm",
+      "author": "Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)",
+      "license": "CC BY-SA 3.0 nl",
+      "hash": "sha1:5fab30fb01aa6de27ae091926ac90f92027b825e",
+      "species": "Triakis semifasciata",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 235,
+      "seconds": 30.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "長く伸びた尾が、短く細くなって戻る。約 0.9 秒で 1 往復。",
+      "loop": [139, 159, 1],
+      "box": [380, 110, 1440, 600],
+      "stills": [
+        [139, "上へ伸びる"],
+        [148, "短く細い"],
+        [160, "また上へ伸びる"],
+        [178, "大きく見える"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれ",
+      "reason": "手本の間、横へ張ったまま動かないので、絵でも止める。"
+    },
+    {
+      "name": "口",
+      "reason": "口は頭の下側にあり、横からは見えない。"
+    }
+  ]
+}

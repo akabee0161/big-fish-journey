@@ -1,0 +1,91 @@
+{
+  "id": "kue",
+  "name": "クエ",
+  "note": "尾と胸びれの手本はクエと同じ属のヤイトハタ、口は同じ属のハタで、本種ではありません。本種の動画（courtship）は魚が小さく、ゆっくり泳ぐことだけを確かめました。",
+  "videos": {
+    "courtship": {
+      "page": "https://zenodo.org/records/15702263/files/Epinephelus bruneusCourtship.mp4",
+      "title": "Courtship behavior in the longtooth grouper Epinephelus bruneus (Epinephelidae).（Epinephelus bruneusCourtship.mp4）",
+      "author": "Sunobe, Tomoki",
+      "license": "cc-by-4.0",
+      "hash": "md5:c4df81a6f50adbab44aed97b5eb77f2d",
+      "species": "Epinephelus bruneus（クエ、本種）",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 900,
+      "seconds": 30.0
+    },
+    "swim2": {
+      "page": "https://commons.wikimedia.org/wiki/File:A_Malabar_rockcod_(Epinephelus_malabaricus)_in_UShaka_Sea_World.webm",
+      "title": "A Malabar rockcod (Epinephelus malabaricus) in UShaka Sea World.webm",
+      "author": "Amada44",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:00a479e6ee994bd0d43bfe33d0746d224938a258",
+      "species": "Epinephelus malabaricus",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 653,
+      "seconds": 30.0
+    },
+    "mouth": {
+      "page": "https://pixabay.com/videos/id-207996/",
+      "title": "Malabar grouper, fish, grouper, marine fish, aquarium, Cairns Aquarium, Cairns, Australia, close-up, fish mouth, open mouth, gaping mouth, spotted, underwater, aquatic, marine life, sea life, tropical fish, mouth movement, blue",
+      "author": "DavidClode",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2024/04/15/207996_small.mp4",
+      "hash": "sha256:b5f56fdc22d0cec9a86e214cb6ed13988b51eae17117bba90215a5278a6110a3",
+      "species": "Epinephelus sp.",
+      "fps": 25,
+      "start": 0,
+      "frames": 201
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim2",
+      "summary": "広げたまま滑り、一度短くなって、また広がる。約 1.5 秒。",
+      "loop": [60, 96, 3],
+      "box": [0, 70, 450, 540],
+      "stills": [
+        [60, "短い"],
+        [72, "広がる"],
+        [84, "短くなり始める"],
+        [96, "いちばん短い"],
+        [120, "いちばん長い"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim2",
+      "summary": "体の横で、細くたたんでは大きく広げる。",
+      "loop": [60, 114, 3],
+      "box": [450, 290, 900, 580],
+      "stills": [
+        [60, "広い"],
+        [75, "細くたたむ"],
+        [96, "広がり始める"],
+        [111, "大きく広げる"]
+      ]
+    },
+    {
+      "name": "口",
+      "video": "mouth",
+      "summary": "下あごを前に出したまま、縦に大きく開く。開いたまましばらく止まり、ゆっくり閉じる。",
+      "loop": [51, 196, 5],
+      "box": [0, 0, 960, 540],
+      "stills": [
+        [1, "開いている"],
+        [76, "大きく開く"],
+        [151, "閉じ始める"],
+        [201, "ほぼ閉じる"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口の速さ",
+      "reason": "手本は開いたまま休んでいる場面で、食べる速さは読めない。絵の速さは推測した。"
+    }
+  ]
+}

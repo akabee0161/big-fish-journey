@@ -1,0 +1,19 @@
+{
+  "fish": "utsubo",
+  "order": ["body", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_K"},
+    "2": {"tail": "tail_L"},
+    "3": {"tail": "tail_A"},
+    "4": {"tail": "tail_B"},
+    "5": {"tail": "tail_C"},
+    "6": {"tail": "tail_D"},
+    "7": {"tail": "tail_E"},
+    "8": {"tail": "tail_F"},
+    "9": {"tail": "tail_G"},
+    "10": {"tail": "tail_H"},
+    "11": {"tail": "tail_I"},
+    "12": {"tail": "tail_J"}
+  },
+  "mouth": {"5": "body_small", "6": "body_open", "7": "body_open", "8": "body_open", "9": "body_small"}
+}
