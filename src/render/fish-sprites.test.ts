@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  FRAME_MS, STILL_FRAME, fishFrame, fishScale, fishSprite, frameSize, headColumn, sheetRect, spriteNameFromUrl,
+  FRAME_MS, STILL_FRAME, fishFrame, fishScale, fishSprite, sheetLayout, headColumn, sheetRect, spriteNameFromUrl,
   type FishView,
 } from './fish-sprites';
 
@@ -44,17 +44,25 @@ describe('fishSprite', () => {
 
 describe('fishFrame', () => {
   it('1 コマ 120ms で 4 コマを順に返す（見せるページの「ふつう」と同じ）', () => {
-    expect(FRAME_MS).toBe(120);
-    expect([0, 120, 240, 360].map((t) => fishFrame(t).frame)).toEqual([0, 1, 2, 3]);
-    expect(fishFrame(119).frame).toBe(0);
+    expect(FRAME_MS[4]).toBe(120);
+    expect([0, 120, 240, 360].map((t) => fishFrame(t, 4).frame)).toEqual([0, 1, 2, 3]);
+    expect(fishFrame(119, 4).frame).toBe(0);
   });
 
   it('口は 4 コマを閉じて 1 周、伸ばして 1 周（1 周おきに切り替える）', () => {
-    expect(fishFrame(0).mouth).toBe(false);
-    expect(fishFrame(479).mouth).toBe(false);
-    expect(fishFrame(480)).toEqual({ frame: 0, mouth: true });
-    expect(fishFrame(959).mouth).toBe(true);
-    expect(fishFrame(960)).toEqual({ frame: 0, mouth: false });
+    expect(fishFrame(0, 4).mouth).toBe(false);
+    expect(fishFrame(479, 4).mouth).toBe(false);
+    expect(fishFrame(480, 4)).toEqual({ frame: 0, mouth: true });
+    expect(fishFrame(959, 4).mouth).toBe(true);
+    expect(fishFrame(960, 4)).toEqual({ frame: 0, mouth: false });
+  });
+
+  it('12 コマの魚は 1 コマ 150ms。12 コマを泳いで 1 周、口を開いて 1 周', () => {
+    expect(FRAME_MS[12]).toBe(150);
+    expect(fishFrame(149, 12)).toEqual({ frame: 0, mouth: false });
+    expect(fishFrame(1799, 12)).toEqual({ frame: 11, mouth: false });
+    expect(fishFrame(1800, 12)).toEqual({ frame: 0, mouth: true });
+    expect(fishFrame(3600, 12)).toEqual({ frame: 0, mouth: false });
   });
 
   it('止まった 1 コマは c3（3 コマめ・口を閉じる）', () => {
@@ -63,15 +71,22 @@ describe('fishFrame', () => {
 });
 
 describe('sheetRect', () => {
-  it('シートは 4 列 × 2 段。上の段が口を閉じる、下の段が伸ばす', () => {
+  it('シートは 2 段。上の段が口を閉じる、下の段が伸ばす', () => {
     expect(sheetRect(32, 16, { frame: 2, mouth: false })).toEqual({ sx: 64, sy: 0, w: 32, h: 16 });
     expect(sheetRect(32, 16, { frame: 1, mouth: true })).toEqual({ sx: 32, sy: 16, w: 32, h: 16 });
     expect(sheetRect(48, 24, { frame: 3, mouth: true })).toEqual({ sx: 144, sy: 24, w: 48, h: 24 });
   });
 
-  it('シートの大きさから 1 コマの大きさを出す', () => {
-    expect(frameSize(128, 32)).toEqual({ w: 32, h: 16 });
-    expect(frameSize(192, 48)).toEqual({ w: 48, h: 24 });
+  it('シートの大きさから 1 コマの大きさと列の数を出す（1 コマは横が縦の 2 倍）', () => {
+    expect(sheetLayout(128, 32)).toEqual({ w: 32, h: 16, columns: 4 });
+    expect(sheetLayout(192, 48)).toEqual({ w: 48, h: 24, columns: 4 });
+    expect(sheetLayout(384, 32)).toEqual({ w: 32, h: 16, columns: 12 });
+  });
+
+  it('列の数が 4 でも 12 でもないシートは受け付けない', () => {
+    expect(() => sheetLayout(160, 32)).toThrow('160×32');
+    expect(() => sheetLayout(130, 32)).toThrow();
+    expect(() => sheetLayout(0, 0)).toThrow();
   });
 });
 

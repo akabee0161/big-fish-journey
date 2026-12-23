@@ -35,36 +35,39 @@ export function spriteNameFromUrl(url: string): string {
 }
 
 /**
- * 魚の絵は 1 匹 1 枚のシート（4 列 × 2 段）。上の段がコマ c1〜c4（口を閉じる）、下の段が o1〜o4（口を伸ばす）。
+ * 魚の絵は 1 匹 1 枚のシート（4 列か 12 列 × 2 段）。上の段がコマ c1〜（口を閉じる）、下の段が o1〜（口を伸ばすか開く）。
  * 動くのは尾・ひれ・口だけ（pixel-asset-forge の types/fish/SPEC.md「コマの表」）
  */
 export interface FishFrame {
-  /** 0〜3（コマ 1〜4） */
-  frame: 0 | 1 | 2 | 3;
-  /** 口を伸ばすか（シートの下の段） */
+  /** シートの列。0 から（コマ 1 が 0） */
+  frame: number;
+  /** 口を伸ばすか開く周か（シートの下の段） */
   mouth: boolean;
 }
 
-/** 1 コマの長さ（ミリ秒）。forge の見せるページの「ふつう」と同じ */
-export const FRAME_MS = 120;
-const SHEET_COLUMNS = 4;
+/** シートの列の数（1 周のコマの数） */
+export type SheetColumns = 4 | 12;
+
+/** 列の数ごとの、1 コマの長さ（ミリ秒）。forge の tools/fish_sheet.py の FRAME_MS と同じ */
+export const FRAME_MS: Record<SheetColumns, number> = { 4: 120, 12: 150 };
 const SHEET_ROWS = 2;
 
 /** 止まった 1 コマ（c3）。動かさない画面（図鑑の一覧・吹き出し・クリア画面）はこれで描く */
 export const STILL_FRAME: FishFrame = { frame: 2, mouth: false };
 
-/** 経った時間のコマ。4 コマを口を閉じて 1 周、伸ばして 1 周、と 1 周おきに切り替える */
-export function fishFrame(timeMs: number): FishFrame {
-  const step = Math.max(0, Math.floor(timeMs / FRAME_MS));
-  return {
-    frame: (step % SHEET_COLUMNS) as FishFrame['frame'],
-    mouth: Math.floor(step / SHEET_COLUMNS) % 2 === 1,
-  };
+/** 経った時間のコマ。全部のコマを口を閉じて 1 周、伸ばすか開いて 1 周、と 1 周おきに切り替える */
+export function fishFrame(timeMs: number, columns: SheetColumns): FishFrame {
+  const step = Math.max(0, Math.floor(timeMs / FRAME_MS[columns]));
+  return { frame: step % columns, mouth: Math.floor(step / columns) % 2 === 1 };
 }
 
-/** シートの大きさから 1 コマの大きさ */
-export function frameSize(sheetW: number, sheetH: number): { w: number; h: number } {
-  return { w: sheetW / SHEET_COLUMNS, h: sheetH / SHEET_ROWS };
+/** シートの大きさから、1 コマの大きさと列の数。1 コマは横が縦の 2 倍（32×16・48×24） */
+export function sheetLayout(sheetW: number, sheetH: number): { w: number; h: number; columns: SheetColumns } {
+  const h = sheetH / SHEET_ROWS;
+  const w = h * 2;
+  const columns = sheetW / w;
+  if (columns !== 4 && columns !== 12) throw new Error(`魚のシートの大きさ ${sheetW}×${sheetH} が、4 列でも 12 列でもない`);
+  return { w, h, columns };
 }
 
 /** シートの中の、そのコマの位置 */
@@ -77,7 +80,7 @@ export function sheetRect(w: number, h: number, f: FishFrame): { sx: number; sy:
  * rgba はシート全体の RGBA（ImageData.data）。c3 が透明なら 0
  */
 export function headColumn(rgba: Uint8ClampedArray, sheetW: number, sheetH: number): number {
-  const { w, h } = frameSize(sheetW, sheetH);
+  const { w, h } = sheetLayout(sheetW, sheetH);
   const { sx, sy } = sheetRect(w, h, STILL_FRAME);
   for (let x = 0; x < w; x++) {
     for (let y = 0; y < h; y++) {
@@ -88,13 +91,15 @@ export function headColumn(rgba: Uint8ClampedArray, sheetW: number, sheetH: numb
 }
 
 export interface FishSprite {
-  /** シート（4 列 × 2 段） */
+  /** シート（4 列か 12 列 × 2 段） */
   image: CanvasImageSource;
   /** 不透明な画素だけを影の色にしたシート */
   shadow: CanvasImageSource;
   /** 1 コマの幅・高さ */
   w: number;
   h: number;
+  /** 1 周のコマの数 */
+  columns: SheetColumns;
   /** 頭の先の列（headColumn） */
   head: number;
 }
@@ -129,9 +134,9 @@ function loadOne(name: string, url: string): Promise<void> {
     const image = new Image();
     image.onload = () => {
       try {
-        sprites.set(name, { image, ...makeShadow(image), ...frameSize(image.naturalWidth, image.naturalHeight) });
+        sprites.set(name, { image, ...makeShadow(image), ...sheetLayout(image.naturalWidth, image.naturalHeight) });
       } catch {
-        // 影が作れなければ、この魚は仮の絵で描く
+        // 影が作れない・シートの大きさが決まりに合わないなら、この魚は仮の絵で描く
       }
       resolve();
     };
