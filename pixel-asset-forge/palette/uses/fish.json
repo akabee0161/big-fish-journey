@@ -158,5 +158,45 @@
     "swatch": "bassgreen_mouth",
     "kind": "creature",
     "note": "ライギョの口の中（口を開くコマだけ。色はブラックバスと同じ）"
+  },
+  "funa_back": {
+    "swatch": "cruciantan_back",
+    "kind": "creature",
+    "note": "フナの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "funa_base": {
+    "swatch": "cruciantan_base",
+    "kind": "creature",
+    "note": "フナの体"
+  },
+  "funa_belly": {
+    "swatch": "cruciantan_belly",
+    "kind": "creature",
+    "note": "フナの腹"
+  },
+  "funa_fin_belly": {
+    "swatch": "cruciantan_fin_belly",
+    "kind": "creature",
+    "note": "フナの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "zarigani_back": {
+    "swatch": "crayred_back",
+    "kind": "creature",
+    "note": "ザリガニの背と、はさみの付け根の暗い所"
+  },
+  "zarigani_base": {
+    "swatch": "crayred_base",
+    "kind": "creature",
+    "note": "ザリガニの体とはさみ"
+  },
+  "zarigani_belly": {
+    "swatch": "crayred_belly",
+    "kind": "creature",
+    "note": "ザリガニの腹とはさみの下側"
+  },
+  "zarigani_limb": {
+    "swatch": "crayred_limb",
+    "kind": "creature",
+    "note": "ザリガニの足・触角・尾・はさみの先"
   }
 }

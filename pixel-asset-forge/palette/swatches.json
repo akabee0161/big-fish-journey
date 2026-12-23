@@ -375,6 +375,38 @@
     "hex": "#5e6a52",
     "note": "ライギョの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
   },
+  "cruciantan_back": {
+    "hex": "#4a4630",
+    "note": "フナの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "cruciantan_base": {
+    "hex": "#9c9264",
+    "note": "フナの体"
+  },
+  "cruciantan_belly": {
+    "hex": "#d6cfae",
+    "note": "フナの腹"
+  },
+  "cruciantan_fin_belly": {
+    "hex": "#6e6850",
+    "note": "フナの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "crayred_back": {
+    "hex": "#6a2420",
+    "note": "ザリガニの背と、はさみの付け根の暗い所"
+  },
+  "crayred_base": {
+    "hex": "#a83c2c",
+    "note": "ザリガニの体とはさみ"
+  },
+  "crayred_belly": {
+    "hex": "#d88a64",
+    "note": "ザリガニの腹とはさみの下側"
+  },
+  "crayred_limb": {
+    "hex": "#843428",
+    "note": "ザリガニの足・触角・尾・はさみの先"
+  },
   "fw_shore_hi": {
     "hex": "#c4f0f4",
     "note": "淡水の浅瀬の水（明）"
