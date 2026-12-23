@@ -24,11 +24,14 @@
 
 重ねる計算は tools/compose.py の compose_frame（体の上に、すべて手前へ重ねる）。
 設定の誤り・無い部品は、1 枚も書かずに終了 2 で止まる。
+書き出し先に残った、設定に無い番号のコマ（12 コマから 4 コマに減らしたときの 5 コマ目からなど）は、書くときに消す。
+--check では「余り」として終了 1。残すと、シート（tools/fish_sheet.py）が古いコマも並べるため。
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -142,6 +145,13 @@ def compose(config: FishConfig) -> dict[str, str]:
     return frames
 
 
+def leftovers(out: Path, fish: str, frames: dict[str, str]) -> list[Path]:
+    """書き出し先にある、この設定が作らないコマ（<魚の ID>_c5.txt など）。"""
+    pattern = re.compile(rf"{re.escape(fish)}_([{''.join(MOUTHS)}]\d+)\.txt")
+    found = [(pattern.fullmatch(path.name), path) for path in sorted(out.glob("*.txt"))]
+    return [path for match, path in found if match and match[1] not in frames]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("config", type=Path, help="compose/fish/<魚の ID>.json")
@@ -170,6 +180,13 @@ def main(argv: list[str] | None = None) -> int:
             out.mkdir(parents=True, exist_ok=True)
             target.write_text(text, encoding="utf-8")
             print(f"書いた {target}")
+    for path in leftovers(out, config.fish, frames):
+        if args.check:
+            print(f"余り {path.stem}（{path}）")
+            differ += 1
+        else:
+            path.unlink()
+            print(f"消した {path}")
     return 1 if differ else 0
 
 
