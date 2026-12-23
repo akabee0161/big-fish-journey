@@ -88,5 +88,45 @@
     "swatch": "bassgreen_mouth",
     "kind": "creature",
     "note": "ブラックバスの口の中（口を開くコマだけ。口の形は仮で、あとで依頼者と決め直す。2026-12-19）"
+  },
+  "bluegill_back": {
+    "swatch": "gillolive_back",
+    "kind": "creature",
+    "note": "ブルーギルの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bluegill_base": {
+    "swatch": "gillolive_base",
+    "kind": "creature",
+    "note": "ブルーギルの体"
+  },
+  "bluegill_belly": {
+    "swatch": "gillolive_belly",
+    "kind": "creature",
+    "note": "ブルーギルの腹"
+  },
+  "bluegill_fin_belly": {
+    "swatch": "gillolive_fin_belly",
+    "kind": "creature",
+    "note": "ブルーギルの腹側のひれ（腹びれ・尻びれ・尾の下半分）"
+  },
+  "medaka_back": {
+    "swatch": "medakagray_back",
+    "kind": "creature",
+    "note": "ミナミメダカの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "medaka_base": {
+    "swatch": "medakagray_base",
+    "kind": "creature",
+    "note": "ミナミメダカの体"
+  },
+  "medaka_belly": {
+    "swatch": "medakagray_belly",
+    "kind": "creature",
+    "note": "ミナミメダカの腹"
+  },
+  "medaka_fin_belly": {
+    "swatch": "medakagray_fin_belly",
+    "kind": "creature",
+    "note": "ミナミメダカの腹側のひれ（尻びれ・尾の下半分）"
   }
 }

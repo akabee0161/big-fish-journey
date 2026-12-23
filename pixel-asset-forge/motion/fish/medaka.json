@@ -1,0 +1,70 @@
+{
+  "id": "medaka",
+  "name": "ミナミメダカ",
+  "note": "本種です。1 本の中に別の魚（赤い尾のアカヒレ）も写っています。水面の近くをゆっくり進む場面です。上に見えるのは、水面に映った同じ魚です。魚が画面を横切るので、再生のつなぎ目で魚の位置が戻ります。見るのは尾の長さの変わり方だけです。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:White_Cloud_Mountain_minnow_and_Japanese_rice_fish.webm",
+      "title": "White Cloud Mountain minnow and Japanese rice fish.webm",
+      "author": "The Nature Box",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:337d58aca29bc90a0ea2cdbf77ab6d1ba0dc8e16",
+      "species": "Oryzias latipes",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 946
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "約 6 コマ（0.25 秒）の間隔で数回、短くなって広がる。そのあとは尾を広げたまま滑る。",
+      "loop": [
+        147,
+        152,
+        1
+      ],
+      "box": [
+        420,
+        300,
+        1300,
+        680
+      ],
+      "stills": [
+        [
+          147,
+          "短い"
+        ],
+        [
+          150,
+          "広がる"
+        ],
+        [
+          153,
+          "また短い"
+        ],
+        [
+          166,
+          "広げたまま滑る"
+        ]
+      ],
+      "still_box": [
+        420,
+        300,
+        1920,
+        975
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "尾びれの細かい形",
+      "reason": "ひれが透けていて、広がったときの縁がはっきり見えない。読めたのは、短くなる間隔だけ。"
+    },
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

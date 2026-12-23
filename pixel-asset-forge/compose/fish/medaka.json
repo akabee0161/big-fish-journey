@@ -1,0 +1,19 @@
+{
+  "fish": "medaka",
+  "order": ["body", "anal", "dorsal", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_B"},
+    "2": {"tail": "tail_B"},
+    "3": {"tail": "tail_A"},
+    "4": {"tail": "tail_B"},
+    "5": {"tail": "tail_B"},
+    "6": {"tail": "tail_A"},
+    "7": {"tail": "tail_A"},
+    "8": {"tail": "tail_A"},
+    "9": {"tail": "tail_A"},
+    "10": {"tail": "tail_A"},
+    "11": {"tail": "tail_A"},
+    "12": {"tail": "tail_A"}
+  },
+  "mouth": null
+}

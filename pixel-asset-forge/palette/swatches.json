@@ -323,6 +323,38 @@
     "hex": "#7a3434",
     "note": "ブラックバスの口の中（口を開くコマだけ。口の形は仮で、あとで依頼者と決め直す。2026-12-19）"
   },
+  "gillolive_back": {
+    "hex": "#4a4e36",
+    "note": "ブルーギルの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "gillolive_base": {
+    "hex": "#8a7c56",
+    "note": "ブルーギルの体"
+  },
+  "gillolive_belly": {
+    "hex": "#c8964e",
+    "note": "ブルーギルの腹"
+  },
+  "gillolive_fin_belly": {
+    "hex": "#5e5a42",
+    "note": "ブルーギルの腹側のひれ（腹びれ・尻びれ・尾の下半分）"
+  },
+  "medakagray_back": {
+    "hex": "#66664c",
+    "note": "ミナミメダカの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "medakagray_base": {
+    "hex": "#aaa482",
+    "note": "ミナミメダカの体"
+  },
+  "medakagray_belly": {
+    "hex": "#d6d2bc",
+    "note": "ミナミメダカの腹"
+  },
+  "medakagray_fin_belly": {
+    "hex": "#86826a",
+    "note": "ミナミメダカの腹側のひれ（尻びれ・尾の下半分）"
+  },
   "fw_shore_hi": {
     "hex": "#c4f0f4",
     "note": "淡水の浅瀬の水（明）"

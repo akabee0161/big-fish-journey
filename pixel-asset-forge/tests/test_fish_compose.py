@@ -72,6 +72,23 @@ class FishComposeTest(unittest.TestCase):
         self.assertEqual(self.rows(frames["c1"]), ["obobbe", "hhehhh"])
         self.assertEqual(self.rows(frames["c2"]), ["obobbb", "hhhehe"])
 
+    def test_a_fish_without_a_mouth_part_has_the_same_picture_in_both_rows(self):
+        data = json.loads(json.dumps(CONFIG))
+        data["order"].remove("mouth")
+        data["mouth"] = None
+        frames = fish_compose.compose(fish_compose.load_config(self.write_config(data), self.root))
+        self.assertEqual(sorted(frames), sorted(f"{m}{n}" for m in "co" for n in "1234"))
+        rows = {name: [r for r in text.splitlines() if not r.startswith("#")] for name, text in frames.items()}
+        for n in "1234":
+            self.assertEqual(rows[f"c{n}"], rows[f"o{n}"])
+        self.assertNotEqual(rows["c1"], rows["c2"])
+
+    def test_a_fish_without_a_mouth_part_must_not_list_the_mouth(self):
+        data = json.loads(json.dumps(CONFIG))
+        data["mouth"] = None
+        with self.assertRaisesRegex(fish_compose.ComposeError, "口を動かさない"):
+            fish_compose.load_config(self.write_config(data), self.root)
+
     def test_the_mouth_is_only_on_the_open_frames(self):
         frames = self.frames()
         self.assertEqual(self.rows(frames["c1"])[1][0], "h")

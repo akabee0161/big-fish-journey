@@ -52,9 +52,9 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 
 - 動きの手本は、実物の動画から資料にしてから描く。手順は `pixel-asset-forge/types/fish/MOTION.md`、道具は `tools/fish_motion.py`、読み取った記録は `pixel-asset-forge/motion/fish/<魚の ID>.json`
 - 1 匹の絵は部品（体・尾・背びれ・胸びれ・尻びれ・目・口）を重ねて組む。部品は `pixel-asset-forge/assets/part/fish/<魚の ID>/`、組み方は `pixel-asset-forge/compose/fish/<魚の ID>.json`
-- `tools/fish_compose.py` がコマ（尾・ひれの 4 コマか 12 コマ × 口を閉じる／伸ばすか開く）を `pixel-asset-forge/assets/fish/<魚の ID>/` に組む
+- `tools/fish_compose.py` がコマ（尾・ひれの 4 コマか 12 コマ × 口を閉じる／伸ばすか開く）を `pixel-asset-forge/assets/fish/<魚の ID>/` に組む。口を動かさない魚は組み方の `mouth` を `null` にする（2 段とも口を閉じた同じ絵になる）
 - `pixel-asset-forge/` で `.venv/bin/python tools/export.py ../fish-sprites.json ../assets/fish` を走らせると、1 匹 1 枚のシート（2 段。4 コマの魚は 4 列で、普通・珍しい魚 128×32・大物 192×48。12 コマの魚は 12 列で、384×32・576×48）を `assets/fish/<魚の ID>.png` に書き出す。新しい魚は `fish-sprites.json` に `"fish/<魚の ID>.png": "<魚の ID>.png"` を足す
-- ゲームは `src/render/fish-sprites.ts` でシートを読み、釣る画面・釣れた画面・図鑑の詳しい画面ではコマを進めて動かす（全部のコマを口を閉じて 1 周、伸ばすか開いて 1 周）。コマの数はシートの大きさから読み、1 コマの長さは 4 コマの魚（コイ）が 120ms、12 コマの魚（ブラックバス）が 150ms。図鑑の一覧・歩く画面の吹き出し・クリア画面は止まった 1 コマ（`c3`）
+- ゲームは `src/render/fish-sprites.ts` でシートを読み、釣る画面・釣れた画面・図鑑の詳しい画面ではコマを進めて動かす（全部のコマを口を閉じて 1 周、伸ばすか開いて 1 周）。コマの数はシートの大きさから読み、1 コマの長さは 4 コマの魚（コイ）が 120ms、12 コマの魚（コイのほか全部）が 150ms。図鑑の一覧・歩く画面の吹き出し・クリア画面は止まった 1 コマ（`c3`）
 - PNG が無い魚は、`src/render/placeholder.ts` の仮の絵で描く
 
 ## タイルの絵
