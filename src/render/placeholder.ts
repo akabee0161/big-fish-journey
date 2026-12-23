@@ -241,7 +241,7 @@ export function drawFish(
   if (sprite) {
     const w = sprite.w * scale;
     const h = sprite.h * scale;
-    const src = sheetRect(sprite.w, sprite.h, timeMs === undefined ? STILL_FRAME : fishFrame(timeMs));
+    const src = sheetRect(sprite.w, sprite.h, timeMs === undefined ? STILL_FRAME : fishFrame(timeMs, sprite.columns));
     const smoothing = ctx.imageSmoothingEnabled;
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(silhouette ? sprite.shadow : sprite.image, src.sx, src.sy, src.w, src.h,

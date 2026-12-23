@@ -9,7 +9,8 @@
   1. 名前（カタカナ）と ID
   2. 釣れた画面の見え方（普通 4 倍・大物 3 倍）
   3. 動き（部品から組んだ魚だけ。釣れた画面と同じ拡大で、tools/fish_sheet.py のシートを再生する。
-     4 コマを口を閉じて 1 周、伸ばして 1 周。止める・1 コマ送る・速さ 200／120／70ms。2026-12-19）
+     全部のコマを口を閉じて 1 周、伸ばして 1 周。止める・1 コマ送る・速さ 3 段。
+     「ふつう」はゲームと同じ、4 コマの魚 120ms・12 コマの魚 150ms。2026-12-19）
   4. 図鑑の一覧の見え方（1 倍。ゲームの画面が 2 倍表示なので、CSS で 2 倍にして並べる）
   5. 影（釣る画面の見え方、2 倍。黒一色 #10202c、不透明な画素だけ）
 ページの下に、影の違いの小さい順 10 組（tools/silhouette_check.py）を載せる。
@@ -67,13 +68,14 @@ def img(cls: str, image: Image.Image, shown: int, alt: str) -> str:
 
 
 def swim(grid: Grid, fid: str, scale: int, palette) -> str:
-    """部品から組んだ魚なら、8 コマのシートを再生する canvas。1 枚だけの魚は再生しない。"""
+    """部品から組んだ魚なら、コマのシートを再生する canvas。1 枚だけの魚は再生しない。"""
     if fid == grid.path.stem:
         return "<small>止まった 1 枚</small>"
     sheet = fish_sheet.build(fish_sheet.load_frames(grid.path.parent, palette))
-    w, h = sheet.width // len(fish_sheet.COLUMNS), sheet.height // len(fish_sheet.ROWS)
+    w, h = grid.width, grid.height
+    columns = sheet.width // w
     return (f'<canvas class="swim" data-fish="{html.escape(fid)}" data-sheet="{data_uri(sheet)}" '
-            f'data-w="{w}" data-h="{h}" data-scale="{scale}" width="{w * scale}" height="{h * scale}"></canvas>'
+            f'data-columns="{columns}" data-ms="{fish_sheet.FRAME_MS[columns]}" data-w="{w}" data-h="{h}" data-scale="{scale}" width="{w * scale}" height="{h * scale}"></canvas>'
             '<div class="cap"></div>')
 
 
@@ -128,14 +130,14 @@ canvas.swim {{ image-rendering: pixelated; display: block; }}
 .bar button:focus-visible, .bar input:focus-visible + label {{ outline: 2px solid #e2b54a; outline-offset: 2px; }}
 </style></head><body>
 <h1>魚の絵</h1>
-<p>左から: 名前／釣れた画面（普通 4 倍・大物 3 倍。止まった 1 コマ）／動き（釣れた画面と同じ拡大。4 コマを口を閉じて 1 周、伸ばして 1 周）／図鑑の一覧（1 倍をゲームの 2 倍表示で）／釣る画面の影（2 倍）</p>
+<p>左から: 名前／釣れた画面（普通 4 倍・大物 3 倍。止まった 1 コマ）／動き（釣れた画面と同じ拡大。全部のコマを口を閉じて 1 周、伸ばして 1 周）／図鑑の一覧（1 倍をゲームの 2 倍表示で）／釣る画面の影（2 倍）</p>
 <div class="bar" role="toolbar" aria-label="動きの操作">
   <button id="play" type="button">止める</button>
   <button id="step" type="button">1 コマ送る</button>
-  <span>速さ（1 コマ）</span>
-  <input type="radio" name="speed" id="s200" value="200"><label for="s200">ゆっくり 200ms</label>
-  <input type="radio" name="speed" id="s120" value="120" checked><label for="s120">ふつう 120ms</label>
-  <input type="radio" name="speed" id="s70" value="70"><label for="s70">はやい 70ms</label>
+  <span>速さ</span>
+  <input type="radio" name="speed" id="s200" value="200"><label for="s200">ゆっくり</label>
+  <input type="radio" name="speed" id="s120" value="120" checked><label for="s120">ふつう（ゲームと同じ）</label>
+  <input type="radio" name="speed" id="s70" value="70"><label for="s70">はやい</label>
 </div>
 <table><tr><th>名前</th><th>釣れた画面</th><th>動き</th><th>図鑑の一覧</th><th>影</th></tr>
 {''.join(rows)}
@@ -147,34 +149,43 @@ canvas.swim {{ image-rendering: pixelated; display: block; }}
 """
 
 
-# 4 コマ（シートの列）を順に、口はくり返しごとに 閉じる（上の段）→ 伸ばす（下の段）。
+# シートの列を順に、口はくり返しごとに 閉じる（上の段）→ 伸ばす（下の段）。
+# 速さのボタンの値は 4 コマの魚（120ms）での長さ。ほかの魚は data-ms の比で変える。
 SWIM_SCRIPT = """{
-const st = { playing: !matchMedia('(prefers-reduced-motion: reduce)').matches, ms: 120, index: 0, loop: 0, acc: 0 };
+const st = { playing: !matchMedia('(prefers-reduced-motion: reduce)').matches, ms: 120 };
 const swims = [...document.querySelectorAll('canvas.swim')].map(c => {
   const image = new Image();
   image.src = c.dataset.sheet;
-  return { c, image, w: +c.dataset.w, h: +c.dataset.h, s: +c.dataset.scale, cap: c.nextElementSibling };
+  return { c, image, w: +c.dataset.w, h: +c.dataset.h, s: +c.dataset.scale, cap: c.nextElementSibling,
+    columns: +c.dataset.columns, ms: +c.dataset.ms, index: 0, loop: 0, acc: 0 };
 });
 function draw() {
-  const row = st.loop % 2;
   for (const f of swims) {
+    const row = f.loop % 2;
     const ctx = f.c.getContext('2d');
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, f.c.width, f.c.height);
-    if (f.image.complete) ctx.drawImage(f.image, st.index * f.w, row * f.h, f.w, f.h, 0, 0, f.w * f.s, f.h * f.s);
-    f.cap.textContent = 'コマ ' + (row ? 'o' : 'c') + (st.index + 1) + '・口 ' + (row ? '伸ばす' : '閉じる');
+    if (f.image.complete) ctx.drawImage(f.image, f.index * f.w, row * f.h, f.w, f.h, 0, 0, f.w * f.s, f.h * f.s);
+    f.cap.textContent = 'コマ ' + (row ? 'o' : 'c') + (f.index + 1) + '・口 ' + (row ? '開く周' : '閉じる周');
   }
 }
-function advance() { st.index = (st.index + 1) % 4; if (st.index === 0) st.loop += 1; draw(); }
+function advance(f) { f.index = (f.index + 1) % f.columns; if (f.index === 0) f.loop += 1; }
 const play = document.getElementById('play');
 function label() { play.textContent = st.playing ? '止める' : '再生する'; }
 play.addEventListener('click', () => { st.playing = !st.playing; label(); });
-document.getElementById('step').addEventListener('click', () => { st.playing = false; label(); advance(); });
+document.getElementById('step').addEventListener('click', () => { st.playing = false; label(); swims.forEach(advance); draw(); });
 for (const r of document.querySelectorAll('input[name=speed]')) r.addEventListener('change', () => { st.ms = +r.value; });
 for (const f of swims) f.image.addEventListener('load', draw);
 let last = null;
 function tick(now) {
-  if (last !== null && st.playing) { st.acc += now - last; while (st.acc >= st.ms) { st.acc -= st.ms; advance(); } }
+  if (last !== null && st.playing) {
+    for (const f of swims) {
+      const ms = f.ms * st.ms / 120;
+      f.acc += now - last;
+      while (f.acc >= ms) { f.acc -= ms; advance(f); }
+    }
+    draw();
+  }
   last = now;
   requestAnimationFrame(tick);
 }

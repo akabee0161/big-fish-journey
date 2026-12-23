@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FISH } from '../data/fish';
+import { sheetLayout } from './fish-sprites';
 
 const ROOT = join(__dirname, '..', '..');
 const DIR = join(ROOT, 'assets', 'fish');
@@ -25,11 +26,16 @@ describe('魚の絵のシート', () => {
     for (const file of sheets) expect(ids.has(file.replace(/\.png$/, '')), file).toBe(true);
   });
 
-  it('シートの大きさが 4 列 × 2 段（普通・珍しい魚は 128×32、大物は 192×48）', () => {
+  it('1 コマの大きさが、普通・珍しい魚は 32×16、大物は 48×24', () => {
     for (const file of sheets) {
       const fish = FISH.find((f) => `${f.id}.png` === file);
-      expect(pngSize(file), file).toEqual(fish?.big ? [192, 48] : [128, 32]);
+      expect(sheetLayout(...pngSize(file)), file).toMatchObject(fish?.big ? { w: 48, h: 24 } : { w: 32, h: 16 });
     }
+  });
+
+  it('コイは 4 コマ、ブラックバスは 12 コマ', () => {
+    expect(sheetLayout(...pngSize('koi.png')).columns).toBe(4);
+    expect(sheetLayout(...pngSize('blackbass.png')).columns).toBe(12);
   });
 
   it('fish-sprites.json の対応が assets/fish の PNG と一致', () => {

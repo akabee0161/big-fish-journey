@@ -133,13 +133,13 @@ class FishPageTest(unittest.TestCase):
         self.assertIn("アア", page)
         self.assertNotIn("aaa_c3", page)
 
-    def write_frames(self, fish: str, size: str = "32x16") -> list[Path]:
+    def write_frames(self, fish: str, size: str = "32x16", count: int = 4) -> list[Path]:
         folder = self.dir / fish
         folder.mkdir(exist_ok=True)
         paths = []
-        for i, name in enumerate(("c1", "c2", "c3", "c4", "o1", "o2", "o3", "o4")):
+        for i, name in enumerate(f"{m}{n}" for m in "co" for n in range(1, count + 1)):
             path = folder / f"{fish}_{name}.txt"
-            path.write_text(fish_text(size, (6 + i, 8)), encoding="utf-8")
+            path.write_text(fish_text(size, (6 + i % 20, 8)), encoding="utf-8")
             paths.append(path)
         return paths
 
@@ -152,11 +152,18 @@ class FishPageTest(unittest.TestCase):
         self.assertEqual(len(swims), 1)
         self.assertIn('data-fish="aaa"', swims[0])
         self.assertIn('data-scale="4"', swims[0])  # 釣れた画面と同じ拡大
+        self.assertIn('data-columns="4" data-ms="120"', swims[0])
         uri = re.search(r'data-sheet="data:image/png;base64,([^"]+)"', swims[0]).group(1)
         sheet = Image.open(io.BytesIO(base64.b64decode(uri)))
         self.assertEqual(sheet.size, (128, 32))
         self.assertEqual(sheet.getpixel((32 + 7, 8))[3], 255)       # c2 の印（下の段でない）
         self.assertEqual(sheet.getpixel((32 + 11, 16 + 8))[3], 255)  # o2 の印は下の段
+
+    def test_a_fish_of_twelve_frames_plays_twelve_columns_at_150ms(self):
+        page = build([parse(self.write_frames("aaa", count=12)[2])], FISH[:1])
+        swim = re.search(r'<canvas class="swim"[^>]*>', page).group(0)
+        self.assertIn('data-columns="12" data-ms="150"', swim)
+        self.assertIn('data-w="32" data-h="16"', swim)
 
     def test_a_fish_with_missing_frames_is_reported(self):
         paths = self.write_frames("aaa")
@@ -228,9 +235,9 @@ class FishPageTest(unittest.TestCase):
         self.assertRegex(page, r'<input[^>]*value="120"[^>]*checked')  # ふつう 120ms（再生ページと同じ）
 
     def test_the_mouth_closes_for_one_loop_then_opens_for_one(self):
-        """口は 4 コマを閉じて 1 周、伸ばして 1 周（12-19 依頼者）。シートの上の段が閉じる、下の段が伸ばす。"""
+        """口は、全部のコマを閉じて 1 周、伸ばして 1 周（12-19 依頼者）。シートの上の段が閉じる、下の段が伸ばす。"""
         page = build([parse(self.write_frames("aaa")[2])], FISH[:1])
-        self.assertIn("const row = st.loop % 2;", page)
+        self.assertIn("const row = f.loop % 2;", page)
 
     def test_page_lists_closest_pairs(self):
         page = build(self.grids() + [parse(self.write("ccc", fish_text("32x16", (12, 8))))],

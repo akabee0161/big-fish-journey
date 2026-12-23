@@ -1,6 +1,6 @@
 """部品から組んだ魚のコマの名前の決まり（2026-12-19）。
 
-組んだコマは assets/fish/<魚の ID>/<魚の ID>_<コマ>.txt（コマは c1〜c4・o1〜o4。tools/fish_compose.py が書く）。
+組んだコマは assets/fish/<魚の ID>/<魚の ID>_<コマ>.txt（コマは c1〜c4・o1〜o4 か、c1〜c12・o1〜o12。tools/fish_compose.py が書く）。
 1 匹 1 枚の止まった絵として扱う道具（影の検査・見せるページ）は、止まった 1 コマ c3 をその魚として読む。
 1 枚だけの魚（assets/fish/<魚の ID>.txt）は、今までどおりファイルの名前がその魚の ID。
 """
@@ -11,8 +11,8 @@ from pathlib import Path
 
 from gridfile import GridError, find_grids
 
-STILL = "c3"  # 止まった 1 コマ（尾 C・胸びれ中・口を閉じる）
-_FRAME = re.compile(r"^(?P<id>.+)_[co][1-9]$")
+STILL = "c3"  # 止まった 1 コマ（口を閉じる 3 コマめ。4 コマの魚も 12 コマの魚も同じ）
+_FRAME = re.compile(r"^(?P<id>.+)_[co](?:[1-9]|1[0-2])$")
 
 
 def _frame_of(path: Path) -> re.Match | None:
