@@ -1,0 +1,30 @@
+{
+  "id": "funa",
+  "name": "フナ",
+  "note": "手本はフナの仲間の金魚です。動画は約 2 秒しかありません。動きはまだ読んでいません。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-2951/",
+      "title": "goldfish, fish, aquarium, swimming, ornamental, freshwater, aquatic, pet, orange, golden, fin, tail, dark-background, close-up, underwater, solitary, water, animal, black-background, graceful",
+      "author": "Luiz-Jorge-Artista",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2016/05/02/2951-164969511_small.mp4",
+      "hash": "sha256:d35c46039bb26e213c59d542ad178a605a8e363f4b071075e188a799e7cd02bf",
+      "species": "Carassius auratus",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 54
+    }
+  },
+  "parts": [],
+  "unread": [
+    {
+      "name": "尾びれ・胸びれ",
+      "reason": "使えそうな動画を選んだところまで。絵を描く前に読む。"
+    },
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

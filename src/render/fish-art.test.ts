@@ -33,9 +33,9 @@ describe('魚の絵のシート', () => {
     }
   });
 
-  it('コイは 4 コマ、ブラックバスは 12 コマ', () => {
+  it('コイは 4 コマ、ほかは 12 コマ', () => {
     expect(sheetLayout(...pngSize('koi.png')).columns).toBe(4);
-    expect(sheetLayout(...pngSize('blackbass.png')).columns).toBe(12);
+    for (const id of ['blackbass', 'bluegill', 'medaka', 'raigyo']) expect(sheetLayout(...pngSize(`${id}.png`)).columns, id).toBe(12);
   });
 
   it('fish-sprites.json の対応が assets/fish の PNG と一致', () => {

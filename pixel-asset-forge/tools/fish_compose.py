@@ -21,6 +21,9 @@
 - 口を開くと頭の輪郭まで変わる魚は、mouth を「コマの番号: 口を開いた体の部品の名前」にする（重ねる方法では、体の画素を
   透明に戻せないため）。書いたコマの o<番号> は body をその部品に差し替え、書いていないコマは口を閉じたまま。
   このとき order に mouth は書かない:  "mouth": {"6": "body_small", "7": "body_max"}
+  口を開くと目など、ほかの部品も動く魚は、部品の名前の代わりに「欄: 部品の名前」を書く（body は必ず書く）:
+  "mouth": {"7": {"body": "body_max", "eye": "eye_up"}}
+- 口を動かさない魚は "mouth": null（order に mouth は書かない）。o<番号> は c<番号> と同じ絵になる
 
 重ねる計算は tools/compose.py の compose_frame（体の上に、すべて手前へ重ねる）。
 設定の誤り・無い部品は、1 枚も書かずに終了 2 で止まる。
@@ -54,8 +57,8 @@ class FishConfig:
     fish: str
     order: tuple[str, ...]
     frames: dict[str, dict[str, str]]
-    mouth: str | None  # 重ねる口の部品（体を差し替える魚は None）
-    open_bodies: dict[str, str]  # コマの番号 → 口を開いた体（口を重ねる魚は空）
+    mouth: str | None  # 重ねる口の部品（体を差し替える魚・口を動かさない魚は None）
+    open_parts: dict[str, dict[str, str]]  # コマの番号 → 口を開くときに差し替える「欄: 部品」（口を重ねる魚は空）
     parts_dir: Path
     name: str  # 設定ファイルの名前（コマの注記に書く）
 
@@ -78,13 +81,21 @@ def load_config(path: Path, root: Path = REPO_ROOT) -> FishConfig:
         raise ComposeError(f"{path.name}: order は重ならない欄の名前の並び")
     if not order or order[0] != BODY:
         raise ComposeError(f"{path.name}: order の先頭は {BODY}")
-    if isinstance(mouth, dict):
-        if not mouth or not all(isinstance(v, str) and v for v in mouth.values()):
-            raise ComposeError(f"{path.name}: mouth は「コマの番号: 口を開いた体の部品の名前」で 1 つ以上")
+    if mouth is None:
+        if MOUTH_SLOT in order:
+            raise ComposeError(f"{path.name}: 口を動かさない魚（mouth が null）は、order に {MOUTH_SLOT} を書かない")
+    elif isinstance(mouth, dict):
+        mouth = {number: {BODY: value} if isinstance(value, str) else value for number, value in mouth.items()}
+        if not mouth or not all(isinstance(slots, dict) and BODY in slots and all(isinstance(v, str) and v for v in slots.values())
+                                for slots in mouth.values()):
+            raise ComposeError(f"{path.name}: mouth は「コマの番号: 口を開いた体の部品の名前」か「コマの番号: 欄と部品の名前（{BODY} は必ず）」で 1 つ以上")
         if MOUTH_SLOT in order:
             raise ComposeError(f"{path.name}: 体を差し替える魚は、order に {MOUTH_SLOT} を書かない")
+        unknown = {slot for slots in mouth.values() for slot in slots} - set(order)
+        if unknown:
+            raise ComposeError(f"{path.name}: mouth の欄 {sorted(unknown)} が order に無い")
     elif not isinstance(mouth, str) or not mouth:
-        raise ComposeError(f"{path.name}: mouth は口の部品の名前か、コマごとの体の部品の名前")
+        raise ComposeError(f"{path.name}: mouth は口の部品の名前か、コマごとの体の部品の名前か、null（口を動かさない）")
     elif MOUTH_SLOT not in order:
         raise ComposeError(f"{path.name}: order に {MOUTH_SLOT} が無い（口を重ねる位置が決まらない）")
     if not isinstance(frames, dict) or not frames:
@@ -108,18 +119,19 @@ def load_config(path: Path, root: Path = REPO_ROOT) -> FishConfig:
             raise ComposeError(f"{path.name}: コマ {number} の欄 {sorted(slots)} がほかのコマ {sorted(varying)} と違う")
 
     return FishConfig(fish, tuple(order), {str(k): dict(v) for k, v in frames.items()},
-                      None if isinstance(mouth, dict) else mouth, dict(mouth) if isinstance(mouth, dict) else {},
+                      None if isinstance(mouth, dict) else mouth, {k: dict(v) for k, v in mouth.items()} if isinstance(mouth, dict) else {},
                       root / "assets" / "part" / "fish" / fish, path.name)
 
 
 def _part_names(config: FishConfig, number: str, with_mouth: bool) -> list[str]:
     names = []
+    opened = config.open_parts.get(number, {}) if with_mouth else {}
     for slot in config.order:
         if slot == MOUTH_SLOT:
             if with_mouth:
                 names.append(config.mouth)
-        elif slot == BODY and with_mouth:
-            names.append(config.open_bodies.get(number, BODY))
+        elif slot in opened:
+            names.append(opened[slot])
         else:
             names.append(config.frames[number].get(slot, slot))
     return names
