@@ -1382,5 +1382,161 @@
   "swellsharktan_fin_belly": {
     "hex": "#937350",
     "note": "ナヌカザメの腹側のひれ（胸びれ・尻びれ・尾の下の葉）"
+  },
+  "gobysand_back": {
+    "hex": "#75603f",
+    "note": "マハゼの背と、尾の上半分"
+  },
+  "gobysand_base": {
+    "hex": "#bfa676",
+    "note": "マハゼの体（砂の色）"
+  },
+  "gobysand_spot": {
+    "hex": "#94764a",
+    "note": "マハゼの体の横の暗いまだら"
+  },
+  "gobysand_belly": {
+    "hex": "#f0e6c8",
+    "note": "マハゼの腹"
+  },
+  "gobysand_fin_belly": {
+    "hex": "#dba84a",
+    "note": "マハゼのひれ（黄色みのある透けた色）"
+  },
+  "mulletgray_back": {
+    "hex": "#56696e",
+    "note": "ボラの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "mulletgray_base": {
+    "hex": "#a9b9bc",
+    "note": "ボラの体の横（銀色）"
+  },
+  "mulletgray_spot": {
+    "hex": "#7b9095",
+    "note": "ボラの体の横を頭から尾へ走る細い線"
+  },
+  "mulletgray_belly": {
+    "hex": "#eef3f0",
+    "note": "ボラの腹"
+  },
+  "mulletgray_fin_belly": {
+    "hex": "#94907e",
+    "note": "ボラの腹側のひれと、尾の下半分"
+  },
+  "congerbrown_back": {
+    "hex": "#6b5038",
+    "note": "アナゴの背と尾の上側"
+  },
+  "congerbrown_base": {
+    "hex": "#a5835a",
+    "note": "アナゴの体の横"
+  },
+  "congerbrown_dot": {
+    "hex": "#f3e9c4",
+    "note": "アナゴの体の横に並ぶ白い点"
+  },
+  "congerbrown_belly": {
+    "hex": "#d8c49c",
+    "note": "アナゴの腹"
+  },
+  "congerbrown_fin_belly": {
+    "hex": "#c8a878",
+    "note": "アナゴの胸びれ"
+  },
+  "congerbrown_mouth": {
+    "hex": "#c0605c",
+    "note": "アナゴの開いた口の中"
+  },
+  "breamsilver_back": {
+    "hex": "#565c68",
+    "note": "クロダイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "breamsilver_base": {
+    "hex": "#a0a8b0",
+    "note": "クロダイの体の横（銀色）"
+  },
+  "breamsilver_scale": {
+    "hex": "#7f8892",
+    "note": "クロダイのうろこの並び"
+  },
+  "breamsilver_belly": {
+    "hex": "#e8eaea",
+    "note": "クロダイの腹"
+  },
+  "breamsilver_fin_belly": {
+    "hex": "#6a7690",
+    "note": "クロダイの腹側のひれ（胸びれ・腹びれ・尻びれ）と、尾の下半分"
+  },
+  "raybrown_back": {
+    "hex": "#6a4c40",
+    "note": "アカエイの背の真ん中の筋と、尾"
+  },
+  "raybrown_base": {
+    "hex": "#a27860",
+    "note": "アカエイの体"
+  },
+  "raybrown_edge": {
+    "hex": "#e2a24c",
+    "note": "アカエイの体のふちの黄色"
+  },
+  "octopusred_back": {
+    "hex": "#9c4632",
+    "note": "マダコの胴と腕の上側"
+  },
+  "octopusred_base": {
+    "hex": "#cc7450",
+    "note": "マダコの胴と腕"
+  },
+  "octopusred_belly": {
+    "hex": "#f0c29e",
+    "note": "マダコの胴の下側と、吸盤のある腕の内側"
+  },
+  "octopusred_sucker": {
+    "hex": "#fdf0dc",
+    "note": "マダコの吸盤"
+  },
+  "bassilver_back": {
+    "hex": "#56645c",
+    "note": "スズキの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bassilver_base": {
+    "hex": "#aab8b8",
+    "note": "スズキの体の横（銀色）"
+  },
+  "bassilver_spot": {
+    "hex": "#83948f",
+    "note": "スズキの体の横のうろこの並び"
+  },
+  "bassilver_belly": {
+    "hex": "#f0f3ee",
+    "note": "スズキの腹"
+  },
+  "bassilver_fin_belly": {
+    "hex": "#6f7a84",
+    "note": "スズキの腹側のひれと、尾の下半分"
+  },
+  "bassilver_mouth": {
+    "hex": "#c0605c",
+    "note": "スズキの開いた口の中"
+  },
+  "mudgray_back": {
+    "hex": "#6c6658",
+    "note": "トビハゼの背"
+  },
+  "mudgray_base": {
+    "hex": "#aca28c",
+    "note": "トビハゼの体（泥の色）"
+  },
+  "mudgray_spot": {
+    "hex": "#877a5e",
+    "note": "トビハゼの体の横の暗いまだら"
+  },
+  "mudgray_belly": {
+    "hex": "#e2dccb",
+    "note": "トビハゼの腹"
+  },
+  "mudgray_fin_belly": {
+    "hex": "#c29a62",
+    "note": "トビハゼのひれと尾"
   }
 }

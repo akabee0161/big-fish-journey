@@ -1,0 +1,19 @@
+{
+  "fish": "tobihaze",
+  "order": ["body", "dorsal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"pectoral": "pectoral_reach"},
+    "2": {"pectoral": "pectoral_front"},
+    "3": {"pectoral": "pectoral_front"},
+    "4": {"pectoral": "pectoral_front"},
+    "5": {"pectoral": "pectoral_down"},
+    "6": {"pectoral": "pectoral_down"},
+    "7": {"pectoral": "pectoral_back"},
+    "8": {"pectoral": "pectoral_back"},
+    "9": {"pectoral": "pectoral_lift"},
+    "10": {"pectoral": "pectoral_swing"},
+    "11": {"pectoral": "pectoral_swing"},
+    "12": {"pectoral": "pectoral_reach"}
+  },
+  "mouth": null
+}

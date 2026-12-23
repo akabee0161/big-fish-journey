@@ -888,5 +888,200 @@
     "swatch": "swellsharktan_fin_belly",
     "kind": "creature",
     "note": "ナヌカザメの腹側のひれ（胸びれ・尻びれ・尾の下の葉）"
+  },
+  "mahaze_back": {
+    "swatch": "gobysand_back",
+    "kind": "creature",
+    "note": "マハゼの背と、尾の上半分"
+  },
+  "mahaze_base": {
+    "swatch": "gobysand_base",
+    "kind": "creature",
+    "note": "マハゼの体（砂の色）"
+  },
+  "mahaze_spot": {
+    "swatch": "gobysand_spot",
+    "kind": "creature",
+    "note": "マハゼの体の横の暗いまだら"
+  },
+  "mahaze_belly": {
+    "swatch": "gobysand_belly",
+    "kind": "creature",
+    "note": "マハゼの腹"
+  },
+  "mahaze_fin_belly": {
+    "swatch": "gobysand_fin_belly",
+    "kind": "creature",
+    "note": "マハゼのひれ（黄色みのある透けた色）"
+  },
+  "bora_back": {
+    "swatch": "mulletgray_back",
+    "kind": "creature",
+    "note": "ボラの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bora_base": {
+    "swatch": "mulletgray_base",
+    "kind": "creature",
+    "note": "ボラの体の横（銀色）"
+  },
+  "bora_spot": {
+    "swatch": "mulletgray_spot",
+    "kind": "creature",
+    "note": "ボラの体の横を頭から尾へ走る細い線"
+  },
+  "bora_belly": {
+    "swatch": "mulletgray_belly",
+    "kind": "creature",
+    "note": "ボラの腹"
+  },
+  "bora_fin_belly": {
+    "swatch": "mulletgray_fin_belly",
+    "kind": "creature",
+    "note": "ボラの腹側のひれと、尾の下半分"
+  },
+  "anago_back": {
+    "swatch": "congerbrown_back",
+    "kind": "creature",
+    "note": "アナゴの背と尾の上側"
+  },
+  "anago_base": {
+    "swatch": "congerbrown_base",
+    "kind": "creature",
+    "note": "アナゴの体の横"
+  },
+  "anago_dot": {
+    "swatch": "congerbrown_dot",
+    "kind": "creature",
+    "note": "アナゴの体の横に並ぶ白い点"
+  },
+  "anago_belly": {
+    "swatch": "congerbrown_belly",
+    "kind": "creature",
+    "note": "アナゴの腹"
+  },
+  "anago_fin_belly": {
+    "swatch": "congerbrown_fin_belly",
+    "kind": "creature",
+    "note": "アナゴの胸びれ"
+  },
+  "anago_mouth": {
+    "swatch": "congerbrown_mouth",
+    "kind": "creature",
+    "note": "アナゴの開いた口の中"
+  },
+  "kurodai_back": {
+    "swatch": "breamsilver_back",
+    "kind": "creature",
+    "note": "クロダイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "kurodai_base": {
+    "swatch": "breamsilver_base",
+    "kind": "creature",
+    "note": "クロダイの体の横（銀色）"
+  },
+  "kurodai_scale": {
+    "swatch": "breamsilver_scale",
+    "kind": "creature",
+    "note": "クロダイのうろこの並び"
+  },
+  "kurodai_belly": {
+    "swatch": "breamsilver_belly",
+    "kind": "creature",
+    "note": "クロダイの腹"
+  },
+  "kurodai_fin_belly": {
+    "swatch": "breamsilver_fin_belly",
+    "kind": "creature",
+    "note": "クロダイの腹側のひれ（胸びれ・腹びれ・尻びれ）と、尾の下半分"
+  },
+  "akaei_back": {
+    "swatch": "raybrown_back",
+    "kind": "creature",
+    "note": "アカエイの背の真ん中の筋と、尾"
+  },
+  "akaei_base": {
+    "swatch": "raybrown_base",
+    "kind": "creature",
+    "note": "アカエイの体"
+  },
+  "akaei_edge": {
+    "swatch": "raybrown_edge",
+    "kind": "creature",
+    "note": "アカエイの体のふちの黄色"
+  },
+  "madako_back": {
+    "swatch": "octopusred_back",
+    "kind": "creature",
+    "note": "マダコの胴と腕の上側"
+  },
+  "madako_base": {
+    "swatch": "octopusred_base",
+    "kind": "creature",
+    "note": "マダコの胴と腕"
+  },
+  "madako_belly": {
+    "swatch": "octopusred_belly",
+    "kind": "creature",
+    "note": "マダコの胴の下側と、吸盤のある腕の内側"
+  },
+  "madako_sucker": {
+    "swatch": "octopusred_sucker",
+    "kind": "creature",
+    "note": "マダコの吸盤"
+  },
+  "suzuki_back": {
+    "swatch": "bassilver_back",
+    "kind": "creature",
+    "note": "スズキの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "suzuki_base": {
+    "swatch": "bassilver_base",
+    "kind": "creature",
+    "note": "スズキの体の横（銀色）"
+  },
+  "suzuki_spot": {
+    "swatch": "bassilver_spot",
+    "kind": "creature",
+    "note": "スズキの体の横のうろこの並び"
+  },
+  "suzuki_belly": {
+    "swatch": "bassilver_belly",
+    "kind": "creature",
+    "note": "スズキの腹"
+  },
+  "suzuki_fin_belly": {
+    "swatch": "bassilver_fin_belly",
+    "kind": "creature",
+    "note": "スズキの腹側のひれと、尾の下半分"
+  },
+  "suzuki_mouth": {
+    "swatch": "bassilver_mouth",
+    "kind": "creature",
+    "note": "スズキの開いた口の中"
+  },
+  "tobihaze_back": {
+    "swatch": "mudgray_back",
+    "kind": "creature",
+    "note": "トビハゼの背"
+  },
+  "tobihaze_base": {
+    "swatch": "mudgray_base",
+    "kind": "creature",
+    "note": "トビハゼの体（泥の色）"
+  },
+  "tobihaze_spot": {
+    "swatch": "mudgray_spot",
+    "kind": "creature",
+    "note": "トビハゼの体の横の暗いまだら"
+  },
+  "tobihaze_belly": {
+    "swatch": "mudgray_belly",
+    "kind": "creature",
+    "note": "トビハゼの腹"
+  },
+  "tobihaze_fin_belly": {
+    "swatch": "mudgray_fin_belly",
+    "kind": "creature",
+    "note": "トビハゼのひれと尾"
   }
 }
