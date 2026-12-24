@@ -1,0 +1,19 @@
+{
+  "fish": "harisenbon",
+  "order": ["body", "tail", "dorsal", "anal", "pectoral", "eye"],
+  "frames": {
+    "1": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_along"},
+    "2": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_mid"},
+    "3": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_open"},
+    "4": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_along"},
+    "5": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_mid"},
+    "6": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_open"},
+    "7": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_along"},
+    "8": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_mid"},
+    "9": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_open"},
+    "10": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_along"},
+    "11": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_mid"},
+    "12": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_open"}
+  },
+  "mouth": null
+}
