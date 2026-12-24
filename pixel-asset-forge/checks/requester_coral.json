@@ -1,0 +1,57 @@
+{
+  "unit": "requester_coral",
+  "compose": "compose/requester_coral.json",
+  "body": "male",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_requester_coral": {
+      "head": true
+    },
+    "mask_requester_coral": {
+      "head": true
+    },
+    "fin_requester_coral": {
+      "moves": true
+    },
+    "free_hand_requester_coral": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hold_hand_requester_coral": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true,
+      "grips": "fin_requester_coral"
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_requester_coral",
+      "mask_requester_coral",
+      "fin_requester_coral",
+      "free_hand_requester_coral",
+      "hold_hand_requester_coral"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        11,
+        12
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true
+}
