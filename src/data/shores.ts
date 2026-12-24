@@ -17,6 +17,8 @@ export type Shore = {
   floor: [x: number, depth: number][];
   /** ひがたの水の通り道（急さを比べるときは除く） */
   channel?: [from: number, to: number];
+  /** 底の無い海。底も陸も描かない。floor は、魚の深さを決める線として使う */
+  bottomless?: boolean;
   /** 水の色。上から下へ */
   water: string[];
   /**
@@ -83,5 +85,11 @@ export const SHORES: Record<AreaId, Shore> = {
     surfaceY: 170, waterlineX: 82, distance: 540, width: 980, rise: 1,
     floor: [[0, -20], [80, -20], [82, 0], [84, 120], [150, 128], [300, 140], [440, 150], [580, 178], [710, 192], [980, 196]],
     water: ['#4a93ad', '#397f9b', '#2b6b87', '#205873'],
+  },
+  // おき: 船の甲板から、底の見えない海へ投げる。floor は底ではなく、魚の深さを決める線（どこでも画面の中に収まる）
+  offshore: {
+    surfaceY: 170, waterlineX: 82, distance: 540, width: 980, rise: 1, bottomless: true,
+    floor: [[0, -44], [80, -44], [82, 0], [84, 150], [300, 200], [560, 235], [710, 248], [980, 254]],
+    water: ['#3a94c8', '#2b80b6', '#216ea3', '#1b5e92'],
   },
 };

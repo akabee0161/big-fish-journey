@@ -68,10 +68,10 @@ export function loadWorld(raw: unknown): WorldMap {
       const ac = a[x]!;
       const def = TERRAIN[tc];
       if (!def) throw new Error(`world: terrain の ${y + 1} 行 ${x + 1} 列に知らない文字 '${tc}'`);
-      if (!/^[0-7]$/.test(ac)) throw new Error(`world: areas の ${y + 1} 行 ${x + 1} 列に知らない文字 '${ac}'`);
+      if (!/^[0-8]$/.test(ac)) throw new Error(`world: areas の ${y + 1} 行 ${x + 1} 列に知らない文字 '${ac}'`);
       const area = ac === '0' ? null : AREA_ORDER[Number(ac) - 1]!;
       if (def.kind === 'gate' && area === null) {
-        throw new Error(`world: 門の ${y + 1} 行 ${x + 1} 列に、開く場所の数字（1〜7）が無い`);
+        throw new Error(`world: 門の ${y + 1} 行 ${x + 1} 列に、開く場所の数字（1〜8）が無い`);
       }
       tiles.push(def.spot ? { kind: def.kind, spot: def.spot, area } : { kind: def.kind, area });
     }

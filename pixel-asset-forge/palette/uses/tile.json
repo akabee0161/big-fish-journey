@@ -454,6 +454,21 @@
     "kind": "terrain",
     "note": "海水の深い水（暗）"
   },
+  "water_salt_current_hi": {
+    "swatch": "sw_current_hi",
+    "kind": "terrain",
+    "note": "海の潮の流れ（明）"
+  },
+  "water_salt_current_base": {
+    "swatch": "sw_current_base",
+    "kind": "terrain",
+    "note": "海の潮の流れ（中）"
+  },
+  "water_salt_current_shadow": {
+    "swatch": "sw_current_shadow",
+    "kind": "terrain",
+    "note": "海の潮の流れ（暗）"
+  },
   "water_salt_weed_base": {
     "swatch": "sw_weed_base",
     "kind": "terrain",

@@ -79,10 +79,29 @@ function drawFlow(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, c
   }
 }
 
+/** 船の横腹: 右の端が水ぎわ、上の端が甲板。船底の下は水のまま */
+function drawHull(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, camX: number): void {
+  const { hull, color, landColor } = MATERIALS[area];
+  if (!hull) return;
+  const right = SHORES[area].waterlineX - camX;
+  if (right <= 0) return;
+  const top = even(floorAt(0));
+  const img = reelSprite(hull);
+  if (img) {
+    p.drawImage(img, right - img.width * 2, top, img.width * 2, img.height * 2);
+    return;
+  }
+  p.fillStyle = color;
+  p.fillRect(right - SHORES[area].waterlineX, top, SHORES[area].waterlineX, 84);
+  p.fillStyle = landColor;
+  p.fillRect(right - SHORES[area].waterlineX, top, SHORES[area].waterlineX, 8);
+}
+
 /** 底と岸: 2px の列ごとに、中身を積み、地面の線に表面を貼る。崖の面も表面の絵で覆う */
 function drawFloor(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, camX: number): void {
   const { surfaceY, waterlineX } = SHORES[area];
   const material = MATERIALS[area];
+  if (material.hull !== undefined) return;
   const body = reelSprite(material.body);
   const top = reelSprite(material.top);
   const land = reelSprite(material.land);
@@ -189,7 +208,8 @@ export function drawReelBg(
   drawWater(p, area);
   drawChannel(p, area, floorAt, camX);
   if (usedSpot(area, spot) === 'current') drawFlow(p, area, floorAt, camX, t);
-  drawFloor(p, area, floorAt, camX);
+  if (SHORES[area].bottomless) drawHull(p, area, floorAt, camX);
+  else drawFloor(p, area, floorAt, camX);
   for (const placed of decorFor(area, spot)) drawPart(p, area, spot, floorAt, placed, camX, t);
 
   // 水面のきらめき（水のある所だけ）

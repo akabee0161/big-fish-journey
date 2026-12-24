@@ -10,7 +10,7 @@ import {
 
 type Combo = [AreaId, SpotKind];
 
-/** 魚の表の位置の種類（21 通り） */
+/** 魚の表の位置の種類（23 通り） */
 const AREA_SPOTS: Combo[] = AREA_ORDER.flatMap((area) =>
   [...new Set(FISH.filter((f) => f.area === area).flatMap((f) => Object.keys(f.weights) as SpotKind[]))]
     .map((spot): Combo => [area, spot]));
@@ -32,25 +32,28 @@ function maxRise(area: AreaId, spot: SpotKind, v: number, from: number, to: numb
   return max;
 }
 
-test('魚の表の位置の種類は 21 通り', () => {
-  expect(AREA_SPOTS).toHaveLength(21);
+test('魚の表の位置の種類は 23 通り', () => {
+  expect(AREA_SPOTS).toHaveLength(23);
 });
 
-test('急な順は いそ > けいりゅう > みなと > ぬま > かわ > すなはま > ひがた', () => {
-  const s = (['rocky', 'stream', 'port', 'pond', 'brook', 'beach', 'tideflat'] as const).map((a) => steepness(a));
+test('急な順は いそ > おき > けいりゅう > みなと > ぬま > かわ > すなはま > ひがた', () => {
+  const s = (['rocky', 'offshore', 'stream', 'port', 'pond', 'brook', 'beach', 'tideflat'] as const).map((a) => steepness(a));
   for (let i = 1; i < s.length; i++) expect(s[i - 1]!).toBeGreaterThan(s[i]!);
 });
 
+/** 足もとからまっすぐ深い場所 */
+const CLIFFS: AreaId[] = ['rocky', 'offshore', 'stream', 'port'];
+
 test('ぬま・かわ・すなはま・ひがた に崖が無い', () => {
   for (const [area, spot, v] of ALL) {
-    if (area === 'rocky' || area === 'stream' || area === 'port') continue;
+    if (CLIFFS.includes(area)) continue;
     expect(maxRise(area, spot, v, SHORES[area].waterlineX, startX(area)), `${area} ${spot}`).toBeLessThan(1);
   }
 });
 
-test('いそ・けいりゅう・みなと の足もとは崖', () => {
+test('いそ・おき・けいりゅう・みなと の足もとは崖', () => {
   for (const [area, spot, v] of ALL) {
-    if (area !== 'rocky' && area !== 'stream' && area !== 'port') continue;
+    if (!CLIFFS.includes(area)) continue;
     const w = SHORES[area].waterlineX;
     expect(maxRise(area, spot, v, w, w + 40), `${area} ${spot}`).toBeGreaterThanOrEqual(2);
   }

@@ -63,5 +63,13 @@
   "scene_block_shadow": { "swatch": "concrete_shadow", "kind": "object", "note": "沈んだ消波ブロック・杭・タイヤ（暗）" },
   "scene_tire": { "swatch": "stone_dark", "kind": "object", "note": "タイヤの溝と杭の影。水の中で広く塗らない" },
   "scene_lighthouse_hi": { "swatch": "roofred_lit", "kind": "object", "note": "遠くの赤い灯台・船（明）" },
-  "scene_lighthouse_base": { "swatch": "roofred_hi", "kind": "object", "note": "遠くの赤い灯台（暗）" }
+  "scene_lighthouse_base": { "swatch": "roofred_hi", "kind": "object", "note": "遠くの赤い灯台（暗）" },
+  "scene_hull_white": { "swatch": "appliance_white", "kind": "object", "note": "釣り船の横腹（白）。歩く画面の船と同じ色" },
+  "scene_hull_grey": { "swatch": "hatwhite_shadow", "kind": "object", "note": "釣り船の横腹の白の影" },
+  "scene_hull_blue_hi": { "swatch": "roofblue_hi", "kind": "object", "note": "釣り船の横腹の青（明）" },
+  "scene_hull_blue_base": { "swatch": "roofblue_base", "kind": "object", "note": "釣り船の横腹の青（中）" },
+  "scene_hull_blue_shadow": { "swatch": "roofblue_shadow", "kind": "object", "note": "釣り船の横腹の青（暗）" },
+  "scene_hull_red_hi": { "swatch": "roofred_hi", "kind": "object", "note": "釣り船の船底の赤（明）" },
+  "scene_hull_red_shadow": { "swatch": "roofred_shadow", "kind": "object", "note": "釣り船の船底の赤（暗）" },
+  "scene_cloud_hi": { "swatch": "hatwhite_base", "kind": "terrain", "note": "遠くの入道雲（明）" }
 }

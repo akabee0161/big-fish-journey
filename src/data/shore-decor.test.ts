@@ -116,3 +116,13 @@ test('みなと: 岩の位置は消波ブロックが増え、草は生えない
   expect(MATERIALS.port).toMatchObject({ top: 'port_top', body: 'port_body', land: 'quay_land', wall: 'quay_wall' });
   expect(FAR.port).toBe('far_port');
 });
+
+test('おき: 底の物は 1 つも置かず、水面の物だけ', () => {
+  for (const spot of SPOTS) expect(decorFor('offshore', spot).every((d) => d.at === 'surface')).toBe(true);
+  expect(decorFor('offshore', 'current').map((d) => d.part)).toContain('drift_weed');
+  expect(decorFor('offshore', 'deep').map((d) => d.part)).not.toContain('drift_weed');
+  expect(MATERIALS.offshore.hull).toBe('ship_side');
+  expect(FAR.offshore).toBe('far_offshore');
+  // 底の無い海にだけ船の横腹があり、そこには底の絵が無い
+  for (const area of AREA_ORDER) expect(MATERIALS[area].hull !== undefined, area).toBe(SHORES[area].bottomless === true);
+});

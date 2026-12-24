@@ -21,6 +21,11 @@ export function talkSteps(result: TalkResult): TalkStep[] {
   ];
 }
 
+/** みなと の船に、まだ乗れないとき（船長の言葉） */
+export function notYetSteps(): TalkStep[] {
+  return [say('requester', ['まだ のれないよ', 'ここの おおものを', 'つったら のせるね'])];
+}
+
 /** 次の番号。もう無ければ null（閉じる） */
 export function nextStep(steps: readonly TalkStep[], index: number): number | null {
   return index + 1 < steps.length ? index + 1 : null;

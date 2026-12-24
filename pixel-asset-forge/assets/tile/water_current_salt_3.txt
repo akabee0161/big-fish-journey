@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 海の潮の流れ
+# map: a=water_salt_current_base b=water_salt_current_shadow c=water_salt_current_hi
+aaaaaaaaaabaaacb
+baaaaaaaaabaaacb
+baaaaacaaaaaaaab
+baaaaacaaaaaaaab
+baaaaacaaaaaaaab
+baaaaacbaaaaaaab
+baaaaacbaaaaaaaa
+baaaaaabaaaaaaaa
+aaaaaaabaaaaaaaa
+aaaaaaabaaaacaaa
+aaaaaaabaaaacaaa
+aaaaaaaaaaaacaaa
+aaaaaaaaaaaacbaa
+aaaaaaaaaaaacbaa
+aaaaaaaaaaaacbaa
+aaaaaaaaaaaacbaa

@@ -683,5 +683,40 @@
     "swatch": "gold_hi",
     "kind": "headgear",
     "note": "船長帽の金の飾り"
+  },
+  "scarf_red_base": {
+    "swatch": "roofred_hi",
+    "kind": "cloth",
+    "note": "首に巻いた赤いスカーフ（中。おき の船のコック）"
+  },
+  "scarf_red_shadow": {
+    "swatch": "roofred_base",
+    "kind": "cloth",
+    "note": "赤いスカーフ（暗）"
+  },
+  "pants_black_base": {
+    "swatch": "stone_dark",
+    "kind": "cloth",
+    "note": "黒いズボンと袖口（中。おき の船のコック）"
+  },
+  "pants_black_shadow": {
+    "swatch": "floor_dark",
+    "kind": "cloth",
+    "note": "黒いズボンと袖口（暗）"
+  },
+  "boot_white_hi": {
+    "swatch": "hatwhite_hi",
+    "kind": "cloth",
+    "note": "白い長ぐつ（明。おき の船のコック）"
+  },
+  "boot_white_base": {
+    "swatch": "hatwhite_base",
+    "kind": "cloth",
+    "note": "白い長ぐつ（中）"
+  },
+  "boot_white_shadow": {
+    "swatch": "hatwhite_shadow",
+    "kind": "cloth",
+    "note": "白い長ぐつ（暗）"
   }
 }

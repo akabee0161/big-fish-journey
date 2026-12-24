@@ -10,10 +10,12 @@ import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
 import { placeholderFishSize } from './placeholder-fish';
 import { FOOT_X, FOOT_Y, FRAME, playerFrame, reelHandLevel, type Pose } from './player-frame';
 import { playerReel, playerSheet } from './player-sprites';
+import { isShipDeck } from './field';
 import { standAt, standPosition, type Stand } from './stand-art';
 import { cellLayers, type Layer, type Quarter } from './tile-art';
 import { standSprite, tileSprite } from './tile-sprites';
 import { LOGICAL_H, LOGICAL_W, TILE } from './viewport';
+import { regionAt, regionMap } from '../world/regions';
 
 export type Dir = 'down' | 'up' | 'left' | 'right';
 
@@ -127,8 +129,11 @@ function cellArt(map: WorldMap, x: number, y: number, gateOpen: boolean): CellAr
   const key = (y * map.width + x) * 2 + (gateOpen ? 1 : 0);
   let art = arts.get(key);
   if (!art) {
-    const stand = map.glyph(x, y) === 'C' ? null : standAt(map, x, y)?.art ?? null;
-    arts.set(key, (art = { layers: cellLayers(map, x, y, gateOpen), stand }));
+    // 離れた区画のマスで、端の絵が変わらないようにする
+    const part = regionMap(map, regionAt(x, y));
+    // 甲板の板は船の絵に入っている
+    const stand = isShipDeck(part, x, y) ? 'ship' : part.glyph(x, y) === 'C' ? null : standAt(part, x, y)?.art ?? null;
+    arts.set(key, (art = { layers: cellLayers(part, x, y, gateOpen), stand }));
   }
   return art;
 }
@@ -286,7 +291,7 @@ function drawPlaceholderPlayer(
 
 export const AREA_COLORS: Record<AreaId, string> = {
   pond: '#e08a3a', brook: '#7fb36a', stream: '#6aa0d8', beach: '#e0c05a', tideflat: '#a07ac0', rocky: '#d86a6a',
-  port: '#4a7fa8',
+  port: '#4a7fa8', offshore: '#2f6fa8',
 };
 
 /** 頼む人。x, y は足もとの中心。timeMs は止まる絵の時計。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */

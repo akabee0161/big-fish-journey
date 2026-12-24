@@ -2,27 +2,26 @@ import { describe, expect, test } from 'vitest';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
 import {
-  areaCounts, bigFishOf, bigThreshold, isAreaOpen, isBigAvailable, isCleared, opensNewArea, regularFishOf,
+  areaCounts, bigFishOf, bigThreshold, isAreaOpen, isBigAvailable, isCleared, openedArea, regularFishOf,
 } from './progress';
 
-describe('opensNewArea（直った橋を出す条件）', () => {
+describe('openedArea（釣った魚で新しく開く場所）', () => {
   const big = (i: number) => bigFishOf(AREA_ORDER[i]!);
-  test('最初の大物をはじめて釣ったときは、つぎの場所が開く', () => {
-    expect(opensNewArea(big(0), true)).toBe(true);
-  });
-  test('同じ大物を 2 回目に釣っても開かない', () => {
-    expect(opensNewArea(big(0), false)).toBe(false);
-  });
-  test('最後の場所の大物は、つぎが無いので開かない', () => {
-    expect(opensNewArea(big(AREA_ORDER.length - 1), true)).toBe(false);
-  });
-  test('いそ の大物で みなと が開く。みなと の大物では、つぎが無い', () => {
-    expect(opensNewArea(bigFishOf('rocky'), true)).toBe(true);
+  test('大物をはじめて釣ると、つぎの場所が開く', () => {
+    expect(openedArea(big(0), true)).toBe('brook');
+    expect(bigFishOf('rocky').id).toBe('kue');
+    expect(openedArea(bigFishOf('rocky'), true)).toBe('port');
     expect(bigFishOf('port').id).toBe('tachiuo');
-    expect(opensNewArea(bigFishOf('port'), true)).toBe(false);
+    expect(openedArea(bigFishOf('port'), true)).toBe('offshore');
   });
-  test('大物でない魚は開かない', () => {
-    expect(opensNewArea(regularFishOf(AREA_ORDER[0]!)[0]!, true)).toBe(false);
+  test('最後の場所の大物は、つぎが無いので null', () => {
+    expect(bigFishOf('offshore').id).toBe('kuromaguro');
+    expect(openedArea(bigFishOf('offshore'), true)).toBeNull();
+    expect(openedArea(big(AREA_ORDER.length - 1), true)).toBeNull();
+  });
+  test('同じ大物の 2 回目と、大物でない魚は null', () => {
+    expect(openedArea(big(0), false)).toBeNull();
+    expect(openedArea(regularFishOf(AREA_ORDER[0]!)[0]!, true)).toBeNull();
   });
 });
 

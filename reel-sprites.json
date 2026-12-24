@@ -13,9 +13,11 @@
   "scene/crag_c.png": "crag_c.png",
   "scene/crag_land.png": "crag_land.png",
   "scene/crag_top.png": "crag_top.png",
+  "scene/drift_weed.png": "drift_weed.png",
   "scene/eelgrass.png": "eelgrass.png",
   "scene/far_beach.png": "far_beach.png",
   "scene/far_brook.png": "far_brook.png",
+  "scene/far_offshore.png": "far_offshore.png",
   "scene/far_pond.png": "far_pond.png",
   "scene/far_port.png": "far_port.png",
   "scene/far_rocky.png": "far_rocky.png",
@@ -60,8 +62,10 @@
   "scene/sand_land.png": "sand_land.png",
   "scene/sand_top.png": "sand_top.png",
   "scene/sargassum.png": "sargassum.png",
+  "scene/sea_wave.png": "sea_wave.png",
   "scene/shell_a.png": "shell_a.png",
   "scene/shell_b.png": "shell_b.png",
+  "scene/ship_side.png": "ship_side.png",
   "scene/sunk_branch.png": "sunk_branch.png",
   "scene/waterfall.png": "waterfall.png"
 }

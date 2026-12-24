@@ -3,7 +3,7 @@
 import type { AreaId } from '../core/types';
 import type { WorldMap } from '../world/map';
 import {
-  WATER_RANK, cliffPart, groundAt, hash, isCliff, isSalt, isWater, waterKind, type Ground, type WaterKind,
+  WATER_RANK, cliffPart, groundAt, hash, isCliff, isSalt, isShipDeck, isWater, waterKind, type Ground, type WaterKind,
 } from './field';
 
 /** 8×8 の 4 つの位置 */
@@ -48,7 +48,7 @@ function eachEdge(
 // ---- 水 ----
 
 function waterBase(x: number, y: number, kind: WaterKind, salt: boolean): string {
-  if (kind === 'current') return `water_current_${(x & 1) + (y & 1) * 2}`; // 2×2 マスで 1 回りする流れの筋
+  if (kind === 'current') return `water_current_${salt ? 'salt_' : ''}${(x & 1) + (y & 1) * 2}`; // 2×2 マスで 1 回りする流れの筋
   return `water_${kind}_${salt ? 'salt' : 'fresh'}_${hash(x, y, 8) % (kind === 'weed' ? 4 : 5)}`;
 }
 
@@ -127,7 +127,7 @@ const COAST_DECO: Record<Exclude<Ground, 'grass'>, [number, number]> = { sand: [
 /** 水草の絵と種類の数（この数 + 1 マスに 1 マスは何も置かない） */
 const WEED_ART: Record<AreaId, [string, number]> = {
   pond: ['lily', 4], brook: ['riverweed', 3], stream: ['riverweed', 3], beach: ['eelgrass', 3], tideflat: ['eelgrass', 3], rocky: ['kelp', 3],
-  port: ['kelp', 3],
+  port: ['kelp', 3], offshore: ['kelp', 3],
 };
 
 function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
@@ -157,7 +157,7 @@ export function cellLayers(map: WorldMap, x: number, y: number, gateOpen: boolea
   const tile = map.tile(x, y);
   if (!tile) return [];
   const glyph = map.glyph(x, y);
-  if (glyph === 'B') return waterLayers(map, x, y); // 船は stand-art.ts が描く
+  if (glyph === 'B' || isShipDeck(map, x, y)) return waterLayers(map, x, y); // 船は stand-art.ts が描く
   if (glyph === 'd') {
     // 桟橋は幅 2 マス。板の影も絵に入っているので、橋の影は重ねない
     const side = map.glyph(x - 1, y) === 'd' ? 'e' : 'w';

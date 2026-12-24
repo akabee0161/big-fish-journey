@@ -1,7 +1,9 @@
 // マスからはみ出す物（木・葦・家・岩など）を、まわりのマスとマスの番号から選ぶ規則と、描く位置（純粋な関数）。
 // 絵の名前は pixel-asset-forge/assets/stand/<名前>.txt と同じ。
 import type { WorldMap } from '../world/map';
-import { hash, isCliffTop, isSalt } from './field';
+import { SHIP_COLS, SHIP_ROWS, boatRect, hash, isCliffTop, isSalt, isShipRect } from './field';
+
+export { SHIP_COLS, SHIP_ROWS };
 import { TILE } from './viewport';
 
 /**
@@ -16,7 +18,7 @@ export const BELOW_FOOT = 4;
 /** 家の大きさ（マス）。地図の H は、この大きさの四角で置く */
 export const HOUSE_COLS = 4;
 export const HOUSE_ROWS = 2;
-/** 船の大きさ（マス）。地図の B は、この大きさの四角で置く */
+/** 桟橋の小さな船の大きさ（マス）。地図の B は、この大きさの四角か、大きな船（field.ts の SHIP_COLS×SHIP_ROWS）の船べりの形で置く */
 export const BOAT_COLS = 3;
 export const BOAT_ROWS = 4;
 
@@ -34,7 +36,7 @@ export function bigTreeOrigin(map: WorldMap, x: number, y: number): { x: number;
   return (g === 'T' || g === 'P') && same ? { x: ox, y: oy } : null;
 }
 
-/** 同じ文字の四角（家・船）の左上のマス */
+/** 同じ文字の四角（家）の左上のマス */
 function blockOrigin(map: WorldMap, x: number, y: number): { x: number; y: number } {
   const g = map.glyph(x, y);
   let ox = x;
@@ -70,8 +72,10 @@ export function standAt(map: WorldMap, x: number, y: number): Stand | null {
       return stand(`house_${kind}`, o.x, o.y, { cols: HOUSE_COLS, rows: HOUSE_ROWS });
     }
     case 'B': {
-      const o = blockOrigin(map, x, y);
-      return stand('boat', o.x, o.y, { cols: BOAT_COLS, rows: BOAT_ROWS });
+      const r = boatRect(map, x, y);
+      // 甲板に立つ人がいつも船より手前に来るよう、大きな船の足もとは船首の行
+      if (isShipRect(r)) return stand('ship', r.x, r.y, { cols: SHIP_COLS, rows: SHIP_ROWS, foot: r.y });
+      return stand('boat', r.x, r.y, { cols: BOAT_COLS, rows: BOAT_ROWS });
     }
     case 'C': return cliffTopStand(map, x, y, s);
     default: return null;
@@ -95,13 +99,20 @@ export function mossAt(map: WorldMap, x: number, y: number): Stand | null {
   return stand(`moss_${hash(x, y, 34) % 3}`, x, y);
 }
 
-/** マスの範囲 [x0, x1) × [y0, y1) に根元の左上がある物。1 つの物は 1 回だけ出る */
+/** その物を数えるマス。大きな船の左上の角は水なので、となりの船べりで数える */
+function countedAt(s: Stand): { x: number; y: number } {
+  return { x: s.art === 'ship' ? s.x + 1 : s.x, y: s.y };
+}
+
+/** マスの範囲 [x0, x1) × [y0, y1) に、根元の左上（countedAt）がある物。1 つの物は 1 回だけ出る */
 export function standsIn(map: WorldMap, x0: number, y0: number, x1: number, y1: number): Stand[] {
   const out: Stand[] = [];
   for (let y = y0; y < y1; y++) {
     for (let x = x0; x < x1; x++) {
       const s = standAt(map, x, y);
-      if (s && s.x === x && s.y === y) out.push(s);
+      if (!s) continue;
+      const at = countedAt(s);
+      if (at.x === x && at.y === y) out.push(s);
     }
   }
   return out;
@@ -113,4 +124,4 @@ export function standPosition(s: Stand, w: number, h: number): { x: number; y: n
 }
 
 /** 画面の外に根元があっても葉や屋根が画面に入る物のために、描く範囲を広げるマスの数（上・左右・下） */
-export const STAND_MARGIN = { top: 4, side: 5, bottom: 7 };
+export const STAND_MARGIN = { top: 10, side: 5, bottom: 7 };

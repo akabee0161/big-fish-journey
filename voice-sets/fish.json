@@ -68,6 +68,14 @@
     { "id": "gonzui", "text": "ゴンズイ" },
     { "id": "kouika", "text": "コウイカ" },
     { "id": "tatsunootoshigo", "text": "タツノオトシゴ" },
-    { "id": "tachiuo", "text": "タチウオ" }
+    { "id": "tachiuo", "text": "タチウオ" },
+    { "id": "madai", "text": "マダイ" },
+    { "id": "katsuo", "text": "カツオ" },
+    { "id": "shiira", "text": "シイラ" },
+    { "id": "tobiuo", "text": "トビウオ" },
+    { "id": "bashoukajiki", "text": "バショウカジキ" },
+    { "id": "akashumokuzame", "text": "アカシュモクザメ" },
+    { "id": "manbou", "text": "マンボウ" },
+    { "id": "kuromaguro", "text": "クロマグロ" }
   ]
 }

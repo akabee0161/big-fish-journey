@@ -1,0 +1,56 @@
+{
+  "unit": "requester_offshore",
+  "compose": "compose/requester_offshore.json",
+  "body": "male",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_requester_offshore": {
+      "head": true
+    },
+    "mustache_requester_offshore": {
+      "head": true
+    },
+    "cap_requester_offshore": {
+      "head": true
+    },
+    "free_hand_requester_offshore": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hold_hand_requester_offshore": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_requester_offshore",
+      "mustache_requester_offshore",
+      "cap_requester_offshore",
+      "free_hand_requester_offshore",
+      "hold_hand_requester_offshore"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        11,
+        12
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true
+}

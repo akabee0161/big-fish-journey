@@ -3,7 +3,7 @@ import { AREAS } from '../data/areas';
 import worldJson from '../data/world.json';
 import { bigFishOf } from '../game/progress';
 import { START_POS, isWalkable, loadWorld } from '../world/map';
-import { reachable } from '../world/path';
+import { reachableBySea } from '../world/sail';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
 
 describe('isSameCast（待っている間に同じ水を押しても、待ちをやり直さない）', () => {
@@ -34,6 +34,12 @@ describe('startCellFor（保存された位置から始めてよいか）', () =
   test('その場所が開いていれば、中の保存位置を使う', () => {
     expect(startCellFor(world, brookSpot, { [bigFishOf('pond').id]: 1 })).toEqual(brookSpot);
   });
+  test('船の上の保存は、タチウオ を釣っていればそのまま、いなければ START_POS', () => {
+    const upToPort = (['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'] as const).map((a) => [bigFishOf(a).id, 1]);
+    const deck = { x: 12, y: 155 };
+    expect(startCellFor(world, deck, Object.fromEntries(upToPort))).toEqual(START_POS);
+    expect(startCellFor(world, deck, Object.fromEntries([...upToPort, [bigFishOf('port').id, 1]]))).toEqual(deck);
+  });
   test('歩けないマス・範囲の外は START_POS', () => {
     expect(startCellFor(world, { x: 0, y: 0 }, {})).toEqual(START_POS);
     expect(startCellFor(world, { x: 999, y: 999 }, {})).toEqual(START_POS);
@@ -45,7 +51,7 @@ describe('startCellFor（保存された位置から始めてよいか）', () =
       for (const caught of [{}, opened]) {
         const cell = startCellFor(world, saved, caught);
         expect(isWalkable(world, cell.x, cell.y, caught), `${saved.x},${saved.y}`).toBe(true);
-        expect(reachable(world, START_POS, caught).has(cell.y * world.width + cell.x)).toBe(true);
+        expect(reachableBySea(world, caught).has(cell.y * world.width + cell.x)).toBe(true);
       }
     }
     // 前の いそ の岩場は、新しい地図では松林

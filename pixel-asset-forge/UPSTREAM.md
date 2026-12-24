@@ -40,7 +40,9 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - `tools/sheet.py` で、`# frames:` に `idle` だけを書いた定義を正面の 1 行のシートとして受け付けるようにした。歩かない人の 2 コマのシート（`sheets/requester_*.txt`）を書き出すため。big-fish-journey（2026-12-22）
 - 港のタイル 30 点（岸壁 `quay*`・`shore_quay_salt_*`・`deco_quay_*`、桟橋 `pier_*`）と `stand` 7 点（`house_port_*`・`boat`・`tetrapod_*`）を足した（色見本 `quay_*`・`quaylt_base`・`rubber_base`・`roofteal_*`）。みなと を足すため。big-fish-journey（2026-12-24）
 - `scene` に、みなと の釣る画面の部品 10 点（`port_*`・`quay_land`・`quay_wall`・`block_*`・`bollard`・`old_tire`・`quay_wave`・`far_port`）と、砂泥の色見本 `silt_*` を足した。big-fish-journey（2026-12-24）
+- `scene` に、おき の釣る画面の部品 4 点（`ship_side`・`drift_weed`・`sea_wave`・`far_offshore`）と、用途の色 `scene_hull_*`・`scene_cloud_hi` を足した。big-fish-journey（2026-12-24）
 - みなと の頼む人（船長 `requester_port`）の部品・組み方・検査の設定と、色（色見本 `suntan_*`、用途の色 `skin_tan_*`・`jacket_navy_*`・`pants_navy_*`・`boot_cream_*`・`cap_gold`）を足した。big-fish-journey（2026-12-24）
+- おき の頼む人（船のコック `requester_offshore`）の部品・組み方・検査の設定と、用途の色 `scarf_red_*`・`pants_black_*`・`boot_white_*` を足した。big-fish-journey（2026-12-24）
 - `tools/sheet_gif.py` の既定（`--state all`）を、正面の 1 行だけのシートでは `idle` だけにした。無い `walk` を作ろうとして失敗で終わっていたため。あわせて `tests/test_sheet.py` の正面の 1 行のテストが一時ファイルを残さないようにした（2026-12-22）
 - 魚のコマを 12 コマでも組めるようにし（`fish_compose`・`fish_frames`・`fish_sheet`・`fish_page`）、口を開いた体に差し替える組み方（`mouth` にコマごとの体の部品）を足した。ブラックバスの部品を実物の動画に合わせて描き直し、`types/fish/SPEC.md` のコマの表を魚ごとに分けた。コイの 4 コマの表では、ブラックバスの尾・胸びれ・口が実物と合わなかったため（2026-12-23）
 - `tools/fish_compose.py` が、設定に無い番号の残ったコマを書くときに消し、`--check` で「余り」として落とすようにした。12 コマから 4 コマに減らすと、古いコマがシートに混ざるため。PR #11 のレビューの指摘（2026-12-23）
@@ -59,6 +61,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - 足す 42 種の色・部品・組み方・動きの記録を足す（色は魚ごとのファイル、動きの表は `types/fish/moves/<列>.md`）。影は実物の形を優先し、似た組は理由を `checks/fish_similar.json` に書いて通す決まりにした。big-fish-journey の魚を 91 種に増やすため（2026-12-24）
 - `tools/export.py` が `assets/fish_zukan/` の魚のシートも `build/fish_zukan/` に作るようにした。図鑑だけ別の絵を出すため（モクズガニの正面の絵）。このとき 10 種（列 now）の絵をゲームに入れた（2026-12-24）
 - `tools/fish_page.py` が、魚の表の `caughtScale`（釣れた画面の拡大）を見るようにした。リュウグウノツカイを 48x24 で描き直した（大物でない魚で 48x24 は初めて）
+- 大きな釣り船（`assets/stand/ship.txt`、根元 6×10 マス）と、海の潮の流れ（`water_current_salt_<0-3>`、色見本 `sw_current_*`、用途の色 `water_salt_current_*`）を足した。船で行く場所 おき のため（2026-12-24）
 
 ## ゲームの開発が終わったら
 

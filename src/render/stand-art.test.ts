@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import worldJson from '../data/world.json';
 import { loadWorld } from '../world/map';
-import { BELOW_FOOT, BOAT_COLS, BOAT_ROWS, HOUSE_COLS, HOUSE_ROWS, STAND_MARGIN, bigTreeOrigin, mossAt, standAt, standPosition, standsIn } from './stand-art';
+import { BELOW_FOOT, BOAT_COLS, BOAT_ROWS, HOUSE_COLS, HOUSE_ROWS, SHIP_COLS, SHIP_ROWS, STAND_MARGIN, bigTreeOrigin, mossAt, standAt, standPosition, standsIn } from './stand-art';
 import { TILE } from './viewport';
 
 const world = (terrain: string[], area = '1') => loadWorld({ terrain, areas: terrain.map((r) => area.repeat(r.length)) });
@@ -66,6 +66,24 @@ test('船は B の四角 1 つに 1 そう。どのマスからも同じ船', ()
   expect(standsIn(m, 0, 0, 3, 4)).toEqual([s]);
 });
 
+describe('大きな船', () => {
+  const SHIP = ['wwwwwwww', 'wwBBBBww', ...Array.from({ length: 8 }, () => 'wBddddBw'), 'wBBBBBBw', 'wwwwwwww'];
+  const m = world(SHIP, '7');
+  test('囲まれた船は 1 そう。どの B からも同じ船で、甲板の人より奥に描く', () => {
+    const ship = standAt(m, 2, 1)!;
+    expect(ship).toMatchObject({ art: 'ship', x: 1, y: 1, cols: SHIP_COLS, rows: SHIP_ROWS, foot: 1 });
+    for (let y = 0; y < 12; y++) for (let x = 0; x < 8; x++) if (m.glyph(x, y) === 'B') expect(standAt(m, x, y)).toEqual(ship);
+    expect(standsIn(m, 0, 0, 8, 12)).toEqual([ship]);
+    expect(standAt(m, 3, 5)).toBeNull();
+    expect(standAt(m, 1, 1)).toBeNull(); // 船首の角の水
+  });
+  test('桟橋に着いた小さな船は、今までどおり boat', () => {
+    const pier = world(['wddBBBw', 'wddBBBw', 'wddBBBw', 'wddBBBw'], '7');
+    expect(standsIn(pier, 0, 0, 7, 4)).toHaveLength(1);
+    expect(standAt(pier, 5, 3)).toMatchObject({ art: 'boat', x: 3, y: 0, cols: 3, rows: 4, foot: 3 });
+  });
+});
+
 describe('崖の上', () => {
   const m = world(Array.from({ length: 30 }, () => 'C'.repeat(30)).concat(['.'.repeat(30)]));
   test('茂みと岩は、手前の壁には置かない', () => {
@@ -115,15 +133,17 @@ describe('本物の world.json', () => {
       for (let dy = 0; dy < HOUSE_ROWS; dy++) for (let dx = 0; dx < HOUSE_COLS; dx++) expect(real.glyph(s.x + dx, s.y + dy)).toBe('H');
     }
   });
-  test('船は 3×4 マスで 1 そう', () => {
-    const boats = all.filter((s) => s.art === 'boat');
-    expect(boats).toHaveLength(1);
-    for (const s of boats) {
-      for (let dy = 0; dy < BOAT_ROWS; dy++) for (let dx = 0; dx < BOAT_COLS; dx++) expect(real.glyph(s.x + dx, s.y + dy)).toBe('B');
-    }
+  test('船は、みなと に小さな船（3×4 マス）、おき に大きな船（6×10 マスの船べり）が 1 そうずつ', () => {
+    const ships = all.filter((s) => s.art === 'boat' || s.art === 'ship');
+    expect(ships.map((s) => [s.art, real.tile(s.x + 1, s.y)?.area])).toEqual([['boat', 'port'], ['ship', 'offshore']]);
     let cells = 0;
-    for (let y = 0; y < real.height; y++) for (let x = 0; x < real.width; x++) if (real.glyph(x, y) === 'B') cells++;
-    expect(cells).toBe(BOAT_COLS * BOAT_ROWS);
+    for (let y = 0; y < real.height; y++) for (let x = 0; x < real.width; x++) {
+      if (real.glyph(x, y) !== 'B') continue;
+      cells++;
+      expect(ships, `${x},${y}`).toContainEqual(standAt(real, x, y));
+    }
+    // 大きな船の船べりは、6×10 のまわり 1 周から船首の両端を除いた数
+    expect(cells).toBe(BOAT_COLS * BOAT_ROWS + 2 * (SHIP_COLS + SHIP_ROWS) - 4 - 2);
   });
   test('みなと の水の中の岩は、どれも消波ブロック', () => {
     const rocks = all.filter((s) => real.glyph(s.x, s.y) === 'r' && real.tile(s.x, s.y)?.area === 'port');

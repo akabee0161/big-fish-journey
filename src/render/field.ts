@@ -1,4 +1,5 @@
 // 歩く画面の絵を選ぶための、地図の読み方（純粋な関数）。tile-art.ts（地面と水）と stand-art.ts（木・家など）が使う。
+import type { AreaId } from '../core/types';
 import { AREAS } from '../data/areas';
 import type { WorldMap } from '../world/map';
 
@@ -47,14 +48,57 @@ export function waterKind(map: WorldMap, x: number, y: number): WaterKind {
   return 'deep';
 }
 
-/** 海水か。流れ（川の水）は、海の場所の中でも淡水。橋・門の場所は開く先を指すので、まわりの水の場所で決める */
+/** 大きな船の大きさ（マス）。まわり 1 マスが船べり（B）、中が甲板（d） */
+export const SHIP_COLS = 6;
+export const SHIP_ROWS = 10;
+
+export type CellRect = { x: number; y: number; w: number; h: number };
+
+/** マス (x, y) の B から、8 方向につながる B の全体を囲む四角 */
+export function boatRect(map: WorldMap, x: number, y: number): CellRect {
+  const seen = new Set<string>([`${x},${y}`]);
+  const queue: [number, number][] = [[x, y]];
+  for (const [cx, cy] of queue) {
+    for (const [dx, dy] of NEAR8) {
+      const next: [number, number] = [cx + dx, cy + dy];
+      if (map.glyph(...next) !== 'B' || seen.has(next.join())) continue;
+      seen.add(next.join());
+      queue.push(next);
+    }
+  }
+  const xs = queue.map(([cx]) => cx);
+  const ys = queue.map(([, cy]) => cy);
+  const left = Math.min(...xs);
+  const top = Math.min(...ys);
+  return { x: left, y: top, w: Math.max(...xs) - left + 1, h: Math.max(...ys) - top + 1 };
+}
+
+export function isShipRect(r: CellRect): boolean {
+  return r.w === SHIP_COLS && r.h === SHIP_ROWS;
+}
+
+/** 大きな船の甲板か（桟橋と同じ d のうち、船べりに囲まれたマス） */
+export function isShipDeck(map: WorldMap, x: number, y: number): boolean {
+  if (map.glyph(x, y) !== 'd') return false;
+  let west = x;
+  while (map.glyph(west, y) === 'd') west--;
+  if (map.glyph(west, y) !== 'B') return false;
+  const r = boatRect(map, west, y);
+  return isShipRect(r) && x > r.x && x < r.x + r.w - 1 && y > r.y && y < r.y + r.h - 1;
+}
+
+/** 流れが川の水（淡水）の、海の場所。ほかの海の場所の流れは、潮の流れ（海水） */
+const RIVER_MOUTHS: AreaId[] = ['beach', 'tideflat'];
+
+/** 海水か。すなはま・ひがた の流れは、海へ注ぐ川の水なので淡水。橋・門の場所は開く先を指すので、まわりの水の場所で決める */
 export function isSalt(map: WorldMap, x: number, y: number): boolean {
   const own = map.tile(x, y);
   const near = own?.kind === 'bridge' || own?.kind === 'gate'
     ? NEAR8.map(([dx, dy]) => map.tile(x + dx, y + dy)).find((t) => t?.kind === 'water')
     : undefined;
   const area = (near ?? own)?.area;
-  return !!area && AREAS[area].water === 'salt' && waterKind(map, x, y) !== 'current';
+  if (!area || AREAS[area].water !== 'salt') return false;
+  return waterKind(map, x, y) !== 'current' || !RIVER_MOUTHS.includes(area);
 }
 
 /** 歩ける地面・物の下の地面の種類。水・崖・地図の外は null。家の下は、西どなりの地面と同じ */
