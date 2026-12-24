@@ -1,0 +1,22 @@
+{
+  "tsunodashi_sw_white": {
+    "hex": "#f6f6ea",
+    "note": "ツノダシの白い帯と長い背びれ"
+  },
+  "tsunodashi_sw_yellow": {
+    "hex": "#ffd640",
+    "note": "ツノダシの体の黄色"
+  },
+  "tsunodashi_sw_band": {
+    "hex": "#2c2a44",
+    "note": "ツノダシの黒い帯"
+  },
+  "tsunodashi_sw_shade": {
+    "hex": "#d8d4b8",
+    "note": "ツノダシの腹の側の白"
+  },
+  "tsunodashi_sw_snout": {
+    "hex": "#f08a30",
+    "note": "ツノダシの口先の橙"
+  }
+}
