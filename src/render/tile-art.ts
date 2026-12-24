@@ -3,7 +3,7 @@
 import type { AreaId } from '../core/types';
 import type { WorldMap } from '../world/map';
 import {
-  WATER_RANK, cliffPart, groundAt, hash, isCliff, isSalt, isShipDeck, isWater, waterKind, type Ground, type WaterKind,
+  WATER_RANK, cliffPart, groundAt, hash, isCliff, isCoral, isSalt, isShipDeck, isWater, waterKind, type Ground, type WaterKind,
 } from './field';
 
 /** 8×8 の 4 つの位置 */
@@ -128,7 +128,7 @@ const COAST_DECO: Record<Exclude<Ground, 'grass'>, [number, number]> = { sand: [
 /** 水草の絵と種類の数（この数 + 1 マスに 1 マスは何も置かない） */
 const WEED_ART: Record<AreaId, [string, number]> = {
   pond: ['lily', 4], brook: ['riverweed', 3], stream: ['riverweed', 3], beach: ['eelgrass', 3], tideflat: ['eelgrass', 3], rocky: ['kelp', 3],
-  port: ['kelp', 3], offshore: ['kelp', 3],
+  port: ['kelp', 3], offshore: ['kelp', 3], coral: ['kelp', 3],
 };
 
 function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
@@ -139,6 +139,7 @@ function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
     const k = (name === 'lily' ? hash(x, y, 55) : hash(x * 5 + 1, y * 11 + 2, 55) >>> 5) % (count + 1);
     return k < count ? [{ art: `${name}_${k}` }] : [];
   }
+  if (isCoral(map, x, y)) return [{ art: `coral_${(hash(x * 3 + 2, y * 7 + 1, 57) >>> 5) % 5}` }];
   const ground = groundAt(map, x, y);
   // 綱をつなぐ杭は、岸壁の水ぎわに 4 マスおき（桟橋の入口は空ける）
   if (glyph === 'q' && map.tile(x, y + 1)?.kind === 'water') return x % 4 === 2 ? [{ art: 'deco_quay_0' }] : [];

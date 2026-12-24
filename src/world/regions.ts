@@ -8,6 +8,7 @@ export type Region = { x: number; y: number; w: number; h: number };
 export const REGIONS: Region[] = [
   { x: 0, y: 0, w: 84, h: 133 }, // 陸
   { x: 0, y: 133, w: 24, h: 44 }, // おき
+  { x: 24, y: 133, w: 36, h: 44 }, // さんごのうみ
 ];
 
 /** マス (x, y) の入っている区画。どれにも入らなければ 1 つ目 */

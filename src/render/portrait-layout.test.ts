@@ -6,7 +6,7 @@ import { BUBBLE_TOP, playerPortrait, portraitHeight, portraitRect, type Portrait
 import { LOGICAL_W } from './viewport';
 
 const HEIGHTS = {
-  pond: 280, brook: 225, stream: 280, beach: 270, tideflat: 240, rocky: 285, port: 275, offshore: 285, player_boy: 230, player_girl: 230,
+  pond: 280, brook: 225, stream: 280, beach: 270, tideflat: 240, rocky: 285, port: 275, offshore: 285, coral: 285, player_boy: 230, player_girl: 230,
 } as const;
 /** 書き出した立ち絵の実際の大きさ（IHDR の幅と高さ）。書き出し直して広くなっても、重なりを見逃さない */
 function imageSize(name: PortraitName): [number, number] {

@@ -20,8 +20,8 @@ function spotsOfAreas(): Record<AreaId, Set<SpotKind>> {
 }
 
 describe('FISH（実在の魚、出どころは docs/fish-table.md）', () => {
-  test('75 種類で、ID も名前も重ならない', () => {
-    expect(FISH).toHaveLength(75);
+  test('83 種類で、ID も名前も重ならない', () => {
+    expect(FISH).toHaveLength(83);
     expect(new Set(FISH.map((f) => f.id)).size).toBe(FISH.length);
     expect(new Set(FISH.map((f) => f.name)).size).toBe(FISH.length);
   });
@@ -36,11 +36,11 @@ describe('FISH（実在の魚、出どころは docs/fish-table.md）', () => {
     }
   });
 
-  test('珍しい魚は各場所にちょうど 1 種類（全体で 8 種類）', () => {
+  test('珍しい魚は各場所にちょうど 1 種類（全体で 9 種類）', () => {
     for (const area of AREA_ORDER) {
       expect(FISH.filter((f) => f.area === area && f.rare), area).toHaveLength(1);
     }
-    expect(FISH.filter((f) => f.rare)).toHaveLength(8);
+    expect(FISH.filter((f) => f.rare)).toHaveLength(9);
   });
 
   test('大物でない魚の重みの位置の種類は、その場所の地図にあるものだけ', () => {

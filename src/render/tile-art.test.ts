@@ -84,6 +84,34 @@ describe('水', () => {
   });
 });
 
+describe('さんごのうみ のサンゴ', () => {
+  const reef = (area: string) => world(['wwwww', 'wrrrw', 'wrrrw', 'wrrrw', 'wwwww'], area);
+  test('サンゴのマスは、広がりの内側でも浅い水で、いちばん上にサンゴを 1 枚置く', () => {
+    const m = reef('9');
+    for (let y = 1; y <= 3; y++) for (let x = 1; x <= 3; x++) {
+      expect(waterKind(m, x, y), `${x},${y}`).toBe('shore');
+      const l = arts(cellLayers(m, x, y, false));
+      expect(l[0], `${x},${y}`).toBe('water_shore_salt_#');
+      expect(l.at(-1), `${x},${y}`).toBe('coral_#');
+      expect(l.filter((a) => a.startsWith('coral_'))).toHaveLength(1);
+    }
+  });
+  test('サンゴは 5 種類をどれも使う', () => {
+    const m = world(Array.from({ length: 12 }, () => 'r'.repeat(12)), '9');
+    const used = new Set<string>();
+    for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) used.add(cellLayers(m, x, y, false).at(-1)!.art);
+    expect([...used].sort()).toEqual(['coral_0', 'coral_1', 'coral_2', 'coral_3', 'coral_4']);
+  });
+  test('ほかの場所の岩には、サンゴを置かない', () => {
+    for (const area of ['1', '2', '3', '4', '5', '6', '7', '8']) {
+      const m = reef(area);
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+        expect(cellLayers(m, x, y, false).some((l) => l.art.startsWith('coral_')), `${area} ${x},${y}`).toBe(false);
+      }
+    }
+  });
+});
+
 describe('岸', () => {
   test('北が草の岸は、nw・ne に h', () => {
     expect(arts(cellLayers(world(['...', '~~~', '~~~'], '1'), 1, 1, false))).toEqual(['water_shore_fresh_#', 'shore_grass_h:nw', 'shore_grass_h:ne']);

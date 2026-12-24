@@ -52,6 +52,9 @@ describe('家・岩・葦', () => {
   test('みなと の水の中の岩は、消波ブロック', () => {
     expect(standAt(world(['www', 'wrw', 'www'], '7'), 1, 1)!.art).toMatch(/^tetrapod_[012]$/);
   });
+  test('さんごのうみ の水の中の岩には、立つ物を置かない（サンゴは水の絵の上に敷く）', () => {
+    expect(standAt(world(['www', 'wrw', 'www'], '9'), 1, 1)).toBeNull();
+  });
   test('水の中の岩は、まわりが海なら salt、川なら fresh', () => {
     expect(standAt(world(['www', 'wrw', 'www'], '6'), 1, 1)!.art).toMatch(/^water_rock_salt_/);
     expect(standAt(world(['ccc', 'crc', 'ccc'], '3'), 1, 1)!.art).toMatch(/^water_rock_fresh_/);
@@ -140,9 +143,9 @@ describe('本物の world.json', () => {
       for (let dy = 0; dy < HOUSE_ROWS; dy++) for (let dx = 0; dx < HOUSE_COLS; dx++) expect(real.glyph(s.x + dx, s.y + dy)).toBe('H');
     }
   });
-  test('船は、みなと に小さな船（3×4 マス）、おき に大きな船（6×10 マスの船べり）が 1 そうずつ', () => {
+  test('船は、みなと と さんごのうみ に小さな船（3×4 マス）、おき に大きな船（6×10 マスの船べり）が 1 そうずつ', () => {
     const ships = all.filter((s) => s.art === 'boat' || s.art === 'ship');
-    expect(ships.map((s) => [s.art, real.tile(s.x + 1, s.y)?.area])).toEqual([['boat', 'port'], ['ship', 'offshore']]);
+    expect(ships.map((s) => [s.art, real.tile(s.x + 1, s.y)?.area])).toEqual([['boat', 'port'], ['ship', 'offshore'], ['boat', 'coral']]);
     let cells = 0;
     for (let y = 0; y < real.height; y++) for (let x = 0; x < real.width; x++) {
       if (real.glyph(x, y) !== 'B') continue;
@@ -150,7 +153,7 @@ describe('本物の world.json', () => {
       expect(ships, `${x},${y}`).toContainEqual(standAt(real, x, y));
     }
     // 大きな船の船べりは、6×10 のまわり 1 周から船首の両端を除いた数
-    expect(cells).toBe(BOAT_COLS * BOAT_ROWS + 2 * (SHIP_COLS + SHIP_ROWS) - 4 - 2);
+    expect(cells).toBe(2 * BOAT_COLS * BOAT_ROWS + 2 * (SHIP_COLS + SHIP_ROWS) - 4 - 2);
   });
   test('みなと の水の中の岩は、どれも消波ブロック', () => {
     const rocks = all.filter((s) => real.glyph(s.x, s.y) === 'r' && real.tile(s.x, s.y)?.area === 'port');

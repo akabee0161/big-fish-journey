@@ -40,6 +40,12 @@ describe('startCellFor（保存された位置から始めてよいか）', () =
     expect(startCellFor(world, deck, Object.fromEntries(upToPort))).toEqual(START_POS);
     expect(startCellFor(world, deck, Object.fromEntries([...upToPort, [bigFishOf('port').id, 1]]))).toEqual(deck);
   });
+  test('さんごのうみ の島の保存は、クロマグロ を釣っていればそのまま、いなければ START_POS', () => {
+    const upToPort = (['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky', 'port'] as const).map((a) => [bigFishOf(a).id, 1]);
+    const island = { x: 40, y: 158 };
+    expect(startCellFor(world, island, Object.fromEntries(upToPort))).toEqual(START_POS);
+    expect(startCellFor(world, island, Object.fromEntries([...upToPort, [bigFishOf('offshore').id, 1]]))).toEqual(island);
+  });
   test('歩けないマス・範囲の外は START_POS', () => {
     expect(startCellFor(world, { x: 0, y: 0 }, {})).toEqual(START_POS);
     expect(startCellFor(world, { x: 999, y: 999 }, {})).toEqual(START_POS);

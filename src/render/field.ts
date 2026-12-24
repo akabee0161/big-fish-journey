@@ -35,10 +35,16 @@ export function isCliff(map: WorldMap, x: number, y: number): boolean {
   return g === 'C' || g === '';
 }
 
-/** 水のマスの見え方の種類。岩・橋・門・船は、まわりの水のうち多い種類（同じ数なら深い方） */
+/** サンゴのマス（さんごのうみ の水の中の岩）。立つ物ではなく、浅い水の上に敷く絵で描く */
+export function isCoral(map: WorldMap, x: number, y: number): boolean {
+  return map.glyph(x, y) === 'r' && map.tile(x, y)?.area === 'coral';
+}
+
+/** 水のマスの見え方の種類。サンゴは浅い水。ほかの岩・橋・門・船は、まわりの水のうち多い種類（同じ数なら深い方） */
 export function waterKind(map: WorldMap, x: number, y: number): WaterKind {
   const own = WATER_KIND[map.glyph(x, y)];
   if (own) return own;
+  if (isCoral(map, x, y)) return 'shore';
   for (const near of [NEAR4, NEAR8]) {
     const kinds = near.map(([dx, dy]) => WATER_KIND[map.glyph(x + dx, y + dy)]);
     const count = (k: WaterKind) => kinds.filter((n) => n === k).length;

@@ -1,7 +1,7 @@
 import type { AreaId, Vec2 } from '../core/types';
 
 /** 開く順 */
-export const AREA_ORDER: AreaId[] = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky', 'port', 'offshore'];
+export const AREA_ORDER: AreaId[] = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky', 'port', 'offshore', 'coral'];
 
 /** 大物を全部釣るとクリアになる場所。場所を足しても変えない */
 export const CLEAR_AREAS: AreaId[] = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'];
@@ -26,4 +26,5 @@ export const AREAS: Record<AreaId, Area> = {
   rocky: { id: 'rocky', name: 'いそ', water: 'salt', bigSpot: { x: 55, y: 123 }, requester: { x: 54, y: 112, wantFishId: 'mahaze' } },
   port: { id: 'port', name: 'みなと', water: 'salt', bigSpot: { x: 74, y: 123 }, requester: { x: 66, y: 116, wantFishId: 'kasago' } },
   offshore: { id: 'offshore', name: 'おき', water: 'salt', bigSpot: { x: 16, y: 154 }, requester: { x: 11, y: 155, wantFishId: 'masaba' } },
+  coral: { id: 'coral', name: 'さんごのうみ', water: 'salt', bigSpot: { x: 42, y: 166 }, requester: { x: 43, y: 156, wantFishId: 'katsuo' } },
 };
