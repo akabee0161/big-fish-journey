@@ -1,0 +1,54 @@
+{
+  "id": "kusafugu",
+  "name": "クサフグ",
+  "note": "手本は同じフグ科の別の種です。形・色・斑点は本種の写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-270579/",
+      "title": "pufferfish, fish, reef fish, swimming, coral reef, coral, underwater, marine life, tropical, Fiji, Pacific Ocean, black-spotted, white, black spot, wildlife, ocean, sea, aquatic, natural habitat, close-up",
+      "author": "Jackdrafahl",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2025/04/07/270579_small.mp4",
+      "hash": "sha256:a2c36dd5cf6eee14c167c183a5672dec10323a0e729db72bb109d4d1bca5f563",
+      "species": "Arothron nigropunctatus",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 651
+    }
+  },
+  "parts": [
+    {
+      "name": "背びれと尻びれ",
+      "summary": "体の後ろで向かい合う 2 枚を同時に振る。約 0.6 秒で 1 往復。広く見える → 細く見える → 広く見える。",
+      "loop": [31, 49, 1],
+      "box": [651, 343, 1543, 857],
+      "stills": [
+        [31, "広く見える"],
+        [38, "細く見える"],
+        [49, "また広く見える"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "尾と体",
+      "summary": "後ろへ伸ばしたまま、ほとんど動かさない。",
+      "loop": [31, 49, 1],
+      "box": [651, 343, 1543, 857],
+      "stills": [
+        [31, "まっすぐ"],
+        [49, "まっすぐ"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれの回数",
+      "reason": "たたんで広げるのは見えたが、1 回が約 0.6 秒と見積もっただけで、背びれとのずれは読めない。絵では背びれと同時に動かす。"
+    },
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}
