@@ -8,7 +8,7 @@ import { AREA_COLORS, drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
-import { CELL_H, CELL_W, SECTION_HEAD_H, VIEW, clampScroll, isTap, layoutZukan } from './zukan-layout';
+import { CELL_H, CELL_W, PROGRESS_W, SECTION_HEAD_H, VIEW, clampScroll, isTap, layoutZukan, progressMark } from './zukan-layout';
 
 const BACK_BUTTON = { x: 75, y: 446, w: 120, h: 28 };
 const DETAIL = { x: 20, y: 110, w: 230, h: 250 };
@@ -42,15 +42,15 @@ export function createZukanScene(ctx: GameContext): Scene {
       p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
       // 上: 場所ごとの進み具合（色の印・数・魚の印）
-      const colW = LOGICAL_W / 6;
       sections.forEach((s, i) => {
-        const x = i * colW;
+        const x = i * PROGRESS_W;
         const c = areaCounts(s.area, caught);
         p.fillStyle = AREA_COLORS[s.area];
         p.fillRect(x + 4, 4, 14, 14);
         for (let k = 0; k < c.total; k++) {
           p.fillStyle = k < c.caught ? AREA_COLORS[s.area] : '#c9c2ad';
-          p.fillRect(x + 4 + k * 8, 24, 6, 6);
+          const m = progressMark(i, k);
+          p.fillRect(m.x, m.y, m.w, m.h);
         }
         ui.fillStyle = '#4a3200';
         ui.textAlign = 'left';

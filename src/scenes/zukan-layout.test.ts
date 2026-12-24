@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { AREA_ORDER } from '../data/areas';
 import { FISH } from '../data/fish';
 import { LOGICAL_W } from '../render/viewport';
-import { CELL_H, CELL_W, VIEW, clampScroll, isTap, layoutZukan } from './zukan-layout';
+import { CELL_H, CELL_W, PROGRESS_W, VIEW, clampScroll, isTap, layoutZukan, progressMark } from './zukan-layout';
 
 describe('layoutZukan', () => {
   const layout = layoutZukan();
@@ -49,6 +49,19 @@ describe('layoutZukan', () => {
   test('押せる枠は指で押せる大きさ（論理 24px 以上）', () => {
     expect(CELL_W).toBeGreaterThanOrEqual(24);
     expect(CELL_H).toBeGreaterThanOrEqual(24);
+  });
+});
+
+describe('progressMark', () => {
+  test('どの場所の魚の印も、その場所の幅に収まり、隣の印と離れている', () => {
+    AREA_ORDER.forEach((area, i) => {
+      const marks = FISH.filter((f) => f.area === area).map((_, k) => progressMark(i, k));
+      for (const m of marks) {
+        expect(m.x, area).toBeGreaterThanOrEqual(i * PROGRESS_W);
+        expect(m.x + m.w, area).toBeLessThan((i + 1) * PROGRESS_W);
+      }
+      marks.slice(1).forEach((m, k) => expect(m.x, area).toBeGreaterThan(marks[k]!.x + marks[k]!.w));
+    });
   });
 });
 
