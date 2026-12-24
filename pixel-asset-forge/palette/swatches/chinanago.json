@@ -1,0 +1,22 @@
+{
+  "chinanago_sw_base": {
+    "hex": "#efe6bc",
+    "note": "チンアナゴの白い体"
+  },
+  "chinanago_sw_shade": {
+    "hex": "#c4b688",
+    "note": "チンアナゴの体の陰"
+  },
+  "chinanago_sw_spot": {
+    "hex": "#2e2a3a",
+    "note": "チンアナゴの黒い斑"
+  },
+  "chinanago_sw_dot": {
+    "hex": "#8a7a58",
+    "note": "チンアナゴの細かい点"
+  },
+  "chinanago_sw_fin": {
+    "hex": "#fff6b0",
+    "note": "チンアナゴの透ける背びれ"
+  }
+}

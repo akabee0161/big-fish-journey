@@ -1,0 +1,27 @@
+{
+  "chinanago_base": {
+    "swatch": "chinanago_sw_base",
+    "kind": "creature",
+    "note": "チンアナゴの白い体"
+  },
+  "chinanago_shade": {
+    "swatch": "chinanago_sw_shade",
+    "kind": "creature",
+    "note": "チンアナゴの体の陰"
+  },
+  "chinanago_spot": {
+    "swatch": "chinanago_sw_spot",
+    "kind": "creature",
+    "note": "チンアナゴの黒い斑"
+  },
+  "chinanago_dot": {
+    "swatch": "chinanago_sw_dot",
+    "kind": "creature",
+    "note": "チンアナゴの細かい点"
+  },
+  "chinanago_fin": {
+    "swatch": "chinanago_sw_fin",
+    "kind": "creature",
+    "note": "チンアナゴの透ける背びれ"
+  }
+}
