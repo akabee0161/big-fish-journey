@@ -112,6 +112,28 @@ describe('橋と門', () => {
     expect(l).toContain('shore_grass_v:sw');
     expect(l.some((a) => /_(h|outer):s[we]$/.test(a))).toBe(false);
   });
+  test('門の場所が海でも、まわりの水が淡水なら淡水の色（ぬまからすなはまへ下る川の橋）', () => {
+    const m = loadWorld({ terrain: ['.~.', '.g.', '.~.'], areas: ['010', '040', '010'] });
+    for (const open of [false, true]) {
+      const l = arts(cellLayers(m, 1, 1, open));
+      expect(l[0]).toBe('water_shore_fresh_#');
+      expect(l).toContain('bridge_shade_shore_fresh');
+    }
+  });
+  test('本物の地図の橋と門は、すぐ隣の水と淡水・海水がそろう', () => {
+    const real = loadWorld(worldJson);
+    let n = 0;
+    for (let y = 0; y < real.height; y++) for (let x = 0; x < real.width; x++) {
+      const kind = real.tile(x, y)?.kind;
+      if (kind !== 'bridge' && kind !== 'gate') continue;
+      for (const dy of [-1, 1]) {
+        if (real.tile(x, y + dy)?.kind !== 'water') continue;
+        expect(isSalt(real, x, y), `${x},${y}`).toBe(isSalt(real, x, y + dy));
+        n++;
+      }
+    }
+    expect(n).toBeGreaterThan(0);
+  });
   test('海の橋の影は海水の色', () => {
     const m = loadWorld({ terrain: ['.~.', '.g.', '.~.'], areas: ['050', '050', '050'] });
     expect(arts(cellLayers(m, 1, 1, false))).toContain('bridge_shade_shore_salt');

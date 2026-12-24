@@ -46,9 +46,13 @@ export function waterKind(map: WorldMap, x: number, y: number): WaterKind {
   return 'deep';
 }
 
-/** 海水か。流れ（川の水）は、海の場所の中でも淡水 */
+/** 海水か。流れ（川の水）は、海の場所の中でも淡水。橋・門の場所は開く先を指すので、まわりの水の場所で決める */
 export function isSalt(map: WorldMap, x: number, y: number): boolean {
-  const area = map.tile(x, y)?.area;
+  const own = map.tile(x, y);
+  const near = own?.kind === 'bridge' || own?.kind === 'gate'
+    ? NEAR8.map(([dx, dy]) => map.tile(x + dx, y + dy)).find((t) => t?.kind === 'water')
+    : undefined;
+  const area = (near ?? own)?.area;
   return !!area && AREAS[area].water === 'salt' && waterKind(map, x, y) !== 'current';
 }
 
