@@ -8,7 +8,7 @@
     "note": "ハリセンボンの体の横"
   },
   "harisenbon_sw_belly": {
-    "hex": "#faf4e4",
+    "hex": "#f0e2c4",
     "note": "ハリセンボンの白い腹"
   },
   "harisenbon_sw_blotch": {
@@ -16,8 +16,8 @@
     "note": "ハリセンボンの目の下と背の茶色い斑"
   },
   "harisenbon_sw_spine": {
-    "hex": "#f4e6b8",
-    "note": "ハリセンボンの体の針"
+    "hex": "#ffffff",
+    "note": "ハリセンボンの白い針"
   },
   "harisenbon_sw_fin": {
     "hex": "#e8c860",
