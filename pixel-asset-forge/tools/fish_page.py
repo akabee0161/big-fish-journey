@@ -2,6 +2,7 @@
 """魚の絵を、ゲームでの見え方 4 つで並べた HTML を作る（2026-12-11）。
 
     tools/fish_page.py --fish ../src/data/fish.json --area pond -o build/fish_pond.html
+    tools/fish_page.py --fish ../src/data/fish.json ../docs/fish-roster.json --ids suppon -o build/x.html
     tools/fish_page.py --fish ../src/data/fish.json --ids funa namazu -o build/x.html
     tools/fish_page.py assets/fish/koi/koi_c3.txt --fish ../src/data/fish.json -o build/koi.html
 
@@ -15,7 +16,8 @@
   5. 影（釣る画面の見え方、2 倍。黒一色 #10202c、不透明な画素だけ）
 ページの下に、影の違いの小さい順 10 組（tools/silhouette_check.py）を載せる。
 部品から組んだ魚（<ID>/<ID>_<コマ>.txt）は、止まった 1 コマ c3 をその魚として載せる（tools/fish_frames.py）。
-終了コード: 0 作った、2 読めない・魚の表に無い ID・大きさが大物かどうかと合わない・コマが足りない。
+--fish には魚の表を並べて渡せる（ゲームの表と名簿。同じ ID は先の表を使う）。
+終了コード: 0 作った、2 読めない・どの表にも無い ID・大きさが大物かどうか（表に frame があれば frame）と合わない・コマが足りない。
 """
 from __future__ import annotations
 
@@ -23,7 +25,6 @@ import argparse
 import base64
 import html
 import io
-import json
 import sys
 from pathlib import Path
 
@@ -35,7 +36,7 @@ import fish_sheet  # noqa: E402
 from fish_frames import fish_id, still_of, still_paths  # noqa: E402
 from gridfile import REPO_ROOT, Grid, GridError, check, load_palette, parse  # noqa: E402
 from render import to_image  # noqa: E402
-from silhouette_check import pairs  # noqa: E402
+from silhouette_check import load_table, pairs  # noqa: E402
 
 SHADOW_RGB = (0x10, 0x20, 0x2C)  # ゲームの drawFish の影と同じ色
 CAUGHT_SCALE = {False: 4, True: 3}  # 釣れた画面: 普通 4 倍・大物 3 倍（src/render/fish-sprites.ts の fishScale と同じ）
@@ -196,7 +197,8 @@ label(); draw(); requestAnimationFrame(tick);
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("paths", nargs="*", type=Path, help="fish のファイルかディレクトリ（省くと assets/fish）")
-    parser.add_argument("--fish", type=Path, required=True, help="魚の表（src/data/fish.json）")
+    parser.add_argument("--fish", type=Path, nargs="+", required=True,
+                        help="魚の表（src/data/fish.json と docs/fish-roster.json を並べて渡せる）")
     parser.add_argument("--area", help="この場所の魚だけ")
     parser.add_argument("--ids", nargs="+", help="この ID の魚だけ")
     parser.add_argument("-o", "--output", type=Path, default=REPO_ROOT / "build" / "fish.html")
@@ -205,11 +207,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        fish = json.loads(args.fish.read_text(encoding="utf-8"))
-        table = {f["id"]: f for f in fish}
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        print(f"error: {args.fish}: 魚の表として読めない: {exc}", file=sys.stderr)
+        table = load_table(args.fish)
+    except GridError as exc:
+        print(f"error: {exc}", file=sys.stderr)
         return 2
+    fish = list(table.values())
 
     paths: list[Path] = []
     try:
@@ -240,7 +242,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if args.area and table[fid].get("area") != args.area:
             continue
-        expected = SIZES_BY_BIG[bool(table[fid].get("big"))]
+        frame = table[fid].get("frame")
+        expected = (tuple(frame),) if frame else SIZES_BY_BIG[bool(table[fid].get("big"))]
         if (grid.width, grid.height) not in expected:
             print(f"error: {fid}: 大きさ {grid.width}x{grid.height} が、"
                   f"{'大物' if table[fid].get('big') else '普通・珍しい魚'}の"

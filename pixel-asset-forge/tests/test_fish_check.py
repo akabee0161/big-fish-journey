@@ -129,6 +129,32 @@ class FishCheckTest(unittest.TestCase):
         self.assertIn("fish_eye_white", allowed)
         self.assertNotIn("blade_base", allowed)  # unit の色は fish に使えない
 
+    def test_main_fails_a_size_differing_from_the_frame_of_the_roster(self):
+        folder = self.dir / "tall"
+        folder.mkdir()
+        (folder / "tall_c3.txt").write_text(fish_text(32, 16), encoding="utf-8")
+        other = self.dir / "old.txt"  # 名簿に無い（今の表の）魚は、今までどおり
+        other.write_text(fish_text(), encoding="utf-8")
+        roster = self.dir / "roster.json"
+        roster.write_text('[{"id": "tall", "frame": [24, 24]}]', encoding="utf-8")
+
+        def run(*args):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                return main([str(a) for a in args]), out.getvalue()
+
+        self.assertEqual(run(folder, other)[0], 0)
+        code, out = run(folder, other, "--roster", roster)
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL tall_c3.txt", out)
+        self.assertIn("tall", out)
+        self.assertIn("24x24", out)
+        self.assertIn("ok   old.txt", out)
+        (folder / "tall_c3.txt").write_text(fish_text(24, 24), encoding="utf-8")
+        self.assertEqual(run(folder, "--roster", roster)[0], 0)
+        roster.write_text('[{"id": "tall"}]', encoding="utf-8")
+        self.assertEqual(run(folder, "--roster", roster)[0], 2)
+
     def test_main_exit_codes(self):
         good = self.dir / "good.txt"
         good.write_text(fish_text(), encoding="utf-8")

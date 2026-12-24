@@ -125,6 +125,37 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("c", out)
 
+    def write_tables(self, first: list[dict], second: list[dict]) -> list[str]:
+        paths = []
+        for name, table in (("game.json", first), ("roster.json", second)):
+            (self.dir / name).write_text(json.dumps(table), encoding="utf-8")
+            paths.append(str(self.dir / name))
+        return paths
+
+    def run_tables(self, tables: list[str]) -> tuple[int, str]:
+        self.allow.write_text("{}", encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = main([str(self.dir / "fish"), "--allow", str(self.allow), "--areas", *tables])
+        return code, out.getvalue()
+
+    def test_main_compares_fish_that_are_in_different_tables(self):
+        code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], [{"id": "b", "area": "port"}]))
+        self.assertEqual(code, 1)
+        self.assertIn("a+b", out)
+
+    def test_main_counts_an_id_in_both_tables_once_with_the_first_table(self):
+        both = [{"id": "a", "area": "pond"}, {"id": "b", "area": "pond"}]
+        code, out = self.run_tables(self.write_tables(both, [{"id": "a", "area": "port"}]))
+        self.assertEqual(code, 1)
+        self.assertEqual(out.count("FAIL a+b"), 1)
+        self.assertIn("(pond)", out)
+
+    def test_main_fails_on_a_fish_that_is_in_no_table(self):
+        code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], []))
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL b", out)
+
     def test_main_accepts_listed_pair_in_either_order(self):
         self.allow.write_text(json.dumps({"b+a": "実物も似ている"}), encoding="utf-8")
         self.assertEqual(self.run_main()[0], 0)

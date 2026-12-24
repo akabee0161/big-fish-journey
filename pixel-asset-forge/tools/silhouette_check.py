@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """同じ大きさの魚どうしの影（不透明な画素の集合）の違いを、場所をまたいで全魚で測る（2026-12-11）。
 
-    tools/silhouette_check.py --areas ../src/data/fish.json            # assets/fish のすべて
+    tools/silhouette_check.py --areas ../src/data/fish.json ../docs/fish-roster.json   # assets/fish のすべて
     tools/silhouette_check.py assets/fish --areas ... --min 0.10
 
-比べる組: 同じ大きさ（32x16 どうし・48x24 どうし）の全魚。--within-area で同じ場所だけに戻せる。
+--areas には魚の表を並べて渡せる（ゲームの表と名簿）。同じ ID が両方にあれば先の表を使う。
+どの表にも無い ID の絵があれば終了コード 1（ID の打ち間違いを、比べずに黙って通さない）。
+比べる組: 同じ大きさ（32x16 どうし・24x24 どうし・48x24 どうし）の全魚。--within-area で同じ場所だけに戻せる。
 違い = 片方だけが不透明な画素 ÷ どちらかが不透明な画素（0〜1）。マスの位置のまま比べる
 （向きと基準は型でそろえているので、位置合わせはしない）。
 しきい値（--min、既定 0.10）未満の組が checks/fish_similar.json（{"<id1>+<id2>": "<理由>"}）に無ければ
 終了コード 1。実物も似ている組だけを、依頼者に見せて決めてから、理由付きでそこへ足す。
 部品から組んだ魚（assets/fish/<ID>/<ID>_<コマ>.txt）は、止まった 1 コマ c3 をその魚の影にする（tools/fish_frames.py）。
-終了コード: 0 すべて合格、1 似すぎた組がある、2 読めない・fish でないファイルがある。
+終了コード: 0 すべて合格、1 似すぎた組か、どの表にも無い魚がある、2 読めない・fish でないファイルがある。
 """
 from __future__ import annotations
 
@@ -52,12 +54,17 @@ def pairs(grids: list[Grid], areas: dict[str, str], *, across_areas: bool = True
     return sorted(result, key=lambda t: (t[2], t[0], t[1]))
 
 
-def load_areas(path: Path) -> dict[str, str]:
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return {f["id"]: f["area"] for f in data}
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        raise GridError(f"{path}: 魚の表として読めない: {exc}") from None
+def load_table(paths: list[Path]) -> dict[str, dict]:
+    """魚の表（ゲームの表と名簿）を並べて読み、ID → 1 匹ぶん。同じ ID は先の表のものを使う。"""
+    table: dict[str, dict] = {}
+    for path in paths:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for f in data:
+                table.setdefault(f["id"], f)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise GridError(f"{path}: 魚の表として読めない: {exc}") from None
+    return table
 
 
 def load_allowed(path: Path) -> set[frozenset[str]]:
@@ -83,7 +90,8 @@ def load_allowed(path: Path) -> set[frozenset[str]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("paths", nargs="*", type=Path, help="fish のファイルかディレクトリ（省くと assets/fish）")
-    parser.add_argument("--areas", type=Path, required=True, help="魚の表（src/data/fish.json）")
+    parser.add_argument("--areas", type=Path, nargs="+", required=True,
+                        help="魚の表（src/data/fish.json と docs/fish-roster.json を並べて渡せる）")
     parser.add_argument("--min", type=float, default=0.10, dest="minimum", help="これ未満の違いの組を不合格にする")
     parser.add_argument("--allow", type=Path, default=DEFAULT_ALLOW, help="似ていてよい組（既定 checks/fish_similar.json）")
     parser.add_argument("--top", type=int, default=10, help="違いの小さい順に出す組の数")
@@ -91,9 +99,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        areas = load_areas(args.areas)
+        areas = {fid: f["area"] for fid, f in load_table(args.areas).items()}
         allowed = load_allowed(args.allow)
-    except GridError as exc:
+    except (GridError, KeyError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
@@ -124,7 +132,10 @@ def main(argv: list[str] | None = None) -> int:
     bad = [(a, b, d) for a, b, d in result if d < args.minimum and frozenset((a, b)) not in allowed]
     for a, b, d in bad:
         print(f"FAIL {a}+{b}: 影の違い {d:.3f} が {args.minimum} 未満")
-    return 2 if broken else 1 if bad else 0
+    unknown = sorted({fish_id(g.path) for g in grids} - set(areas))
+    for fid in unknown:
+        print(f"FAIL {fid}: 魚の表・名簿のどれにも無い ID")
+    return 2 if broken else 1 if bad or unknown else 0
 
 
 if __name__ == "__main__":
