@@ -15,5 +15,5 @@
     "11": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_mid"},
     "12": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_open"}
   },
-  "mouth": null
+  "mouth": {"4": "body_gulp", "5": "body_gulp", "6": "body_half", "7": "body_puff", "8": "body_puff", "9": "body_puff", "10": "body_half"}
 }
