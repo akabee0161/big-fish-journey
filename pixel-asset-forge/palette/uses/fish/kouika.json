@@ -1,0 +1,27 @@
+{
+  "kouika_back": {
+    "swatch": "kouika_sw_back",
+    "kind": "creature",
+    "note": "コウイカの背の濃い褐色"
+  },
+  "kouika_base": {
+    "swatch": "kouika_sw_base",
+    "kind": "creature",
+    "note": "コウイカの胴と腕の褐色"
+  },
+  "kouika_spot": {
+    "swatch": "kouika_sw_spot",
+    "kind": "creature",
+    "note": "コウイカの白い斑点"
+  },
+  "kouika_belly": {
+    "swatch": "kouika_sw_belly",
+    "kind": "creature",
+    "note": "コウイカの胴の下側"
+  },
+  "kouika_fin": {
+    "swatch": "kouika_sw_fin",
+    "kind": "creature",
+    "note": "コウイカの胴のふちの薄いひれ"
+  }
+}
