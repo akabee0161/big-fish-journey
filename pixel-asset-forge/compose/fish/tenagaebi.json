@@ -1,0 +1,19 @@
+{
+  "fish": "tenagaebi",
+  "order": ["body", "antenna", "claw", "leg", "tail", "eye"],
+  "frames": {
+    "1": {"antenna": "antenna_down", "claw": "claw_low", "leg": "leg_stand"},
+    "2": {"antenna": "antenna_up", "claw": "claw_low", "leg": "leg_stand"},
+    "3": {"antenna": "antenna_up", "claw": "claw_low", "leg": "leg_stand"},
+    "4": {"antenna": "antenna_up", "claw": "claw_low", "leg": "leg_pick"},
+    "5": {"antenna": "antenna_up", "claw": "claw_high", "leg": "leg_stand"},
+    "6": {"antenna": "antenna_down", "claw": "claw_high", "leg": "leg_pick"},
+    "7": {"antenna": "antenna_down", "claw": "claw_high", "leg": "leg_stand"},
+    "8": {"antenna": "antenna_down", "claw": "claw_high", "leg": "leg_back"},
+    "9": {"antenna": "antenna_down", "claw": "claw_low", "leg": "leg_front_up"},
+    "10": {"antenna": "antenna_up", "claw": "claw_low", "leg": "leg_mid_up"},
+    "11": {"antenna": "antenna_up", "claw": "claw_low", "leg": "leg_rear_up"},
+    "12": {"antenna": "antenna_down", "claw": "claw_low", "leg": "leg_stand"}
+  },
+  "mouth": null
+}

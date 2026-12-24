@@ -1,0 +1,117 @@
+{
+  "id": "namazu",
+  "name": "ナマズ",
+  "note": "手本は本種ではありません。泳ぎは、尻びれが長い大型のナマズの仲間（投稿者の札に種の名前は無く、形からの見立てでパンガシウスの仲間）で、本種とは科が違います。尾の先が二股で背びれが高いところは手本にせず、尾を横へ振る速さと胸びれの動きだけを見ました。口は、また別の種類のナマズです。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-155561/",
+      "title": "fish, aquarium, freshwater, catfish, barbel, swimming, underwater, aquatic-life, large-fish, shoal, tank, rocky-bottom, submerged-wood, habitat, nature, wildlife, close-up, green, calm, movement",
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2023/03/21/155561-810336984_small.mp4",
+      "hash": "sha256:075d4efbdff4ed45570f70d2a3d594a6854b47cbf12eeda324e07780e3dd2d05",
+      "species": "種の名前は不明（尻びれの長い大型のナマズ。形からの見立てでパンガシウスの仲間）",
+      "fps": 29.97,
+      "start": 33.5,
+      "frames": 120,
+      "seconds": 4.0
+    },
+    "mouth": {
+      "page": "https://pixabay.com/videos/id-338042/",
+      "title": "catfish, freshwater, aquarium, fish, barbel, whisker, close-up, underwater, aquatic, wildlife, spotted, purple, gray, head, eye, mouth, swimming, tank, aquatic-life, nature",
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2026/03/04/338042_small.mp4",
+      "hash": "sha256:441e6d0fca911937ab0f9c5feefb686df3f3536804ce3154e922929eda9eea87",
+      "species": "種の名前は不明（口の幅が広いナマズの仲間）",
+      "fps": 25,
+      "start": 0.0,
+      "frames": 75,
+      "seconds": 3.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "体の前半はほとんど動かず、尾を左右にゆっくり振る。横からは、右へ振ったときと左へ振ったときに 1 度ずつ短く見え、長い形から次の長い形までが約 1 秒。",
+      "loop": [
+        14,
+        77,
+        3
+      ],
+      "box": [
+        500,
+        100,
+        1920,
+        700
+      ],
+      "stills": [
+        [
+          14,
+          "長い"
+        ],
+        [
+          34,
+          "短い"
+        ],
+        [
+          46,
+          "また長い"
+        ],
+        [
+          62,
+          "また短い"
+        ],
+        [
+          82,
+          "長い形に戻る"
+        ]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "後ろへ伸ばしたまま滑り、約 2 秒に 1 回、体に引きつけてから、また後ろへ伸ばす。",
+      "loop": [
+        22,
+        46,
+        2
+      ],
+      "box": [
+        560,
+        300,
+        960,
+        500
+      ],
+      "stills": [
+        [
+          22,
+          "後ろへ伸ばす"
+        ],
+        [
+          34,
+          "引きつける"
+        ],
+        [
+          40,
+          "引きつけたまま"
+        ],
+        [
+          46,
+          "また伸ばす"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口の開け閉め",
+      "reason": "動画 mouth は、口を開けたまま息をしている場面で、閉じるところが写っていない。開いた口の形だけを見て、開け閉めの速さと順番は推測で描いた（探した場所: Commons の Silurus・Siluridae の分類、Zenodo、Pixabay）。"
+    },
+    {
+      "name": "ひげ",
+      "reason": "動画 mouth では、ひげがほとんど動かない。絵でも動かさない。"
+    }
+  ]
+}

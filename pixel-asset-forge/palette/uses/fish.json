@@ -1258,5 +1258,80 @@
     "swatch": "starumber_fin",
     "kind": "creature",
     "note": "ホシガレイのだいだいのふちのひれと尾"
+  },
+  "namazu_back": {
+    "swatch": "catfishmud_back",
+    "kind": "creature",
+    "note": "ナマズの背と、背中側のひれ（尾の上半分）"
+  },
+  "namazu_base": {
+    "swatch": "catfishmud_base",
+    "kind": "creature",
+    "note": "ナマズの体"
+  },
+  "namazu_spot": {
+    "swatch": "catfishmud_spot",
+    "kind": "creature",
+    "note": "ナマズの体の横の暗いまだら"
+  },
+  "namazu_belly": {
+    "swatch": "catfishmud_belly",
+    "kind": "creature",
+    "note": "ナマズの腹"
+  },
+  "namazu_fin_belly": {
+    "swatch": "catfishmud_fin_belly",
+    "kind": "creature",
+    "note": "ナマズの腹側のひれ（胸びれ・長い尻びれ・尾の下半分）"
+  },
+  "namazu_mouth": {
+    "swatch": "catfishmud_mouth",
+    "kind": "creature",
+    "note": "ナマズの口の中（口を開くコマだけ）"
+  },
+  "dojo_back": {
+    "swatch": "loachbrown_back",
+    "kind": "creature",
+    "note": "ドジョウの背"
+  },
+  "dojo_base": {
+    "swatch": "loachbrown_base",
+    "kind": "creature",
+    "note": "ドジョウの体"
+  },
+  "dojo_spot": {
+    "swatch": "loachbrown_spot",
+    "kind": "creature",
+    "note": "ドジョウの体の横の斑点と、尾の付け根の上の暗い点"
+  },
+  "dojo_belly": {
+    "swatch": "loachbrown_belly",
+    "kind": "creature",
+    "note": "ドジョウの腹"
+  },
+  "dojo_fin": {
+    "swatch": "loachbrown_fin",
+    "kind": "creature",
+    "note": "ドジョウのひれ（背びれ・胸びれ・尻びれ・尾）とひげ"
+  },
+  "tenagaebi_back": {
+    "swatch": "prawnbrown_back",
+    "kind": "creature",
+    "note": "テナガエビの背と、はさみの先"
+  },
+  "tenagaebi_base": {
+    "swatch": "prawnbrown_base",
+    "kind": "creature",
+    "note": "テナガエビの体"
+  },
+  "tenagaebi_belly": {
+    "swatch": "prawnbrown_belly",
+    "kind": "creature",
+    "note": "テナガエビの腹側の明るい所"
+  },
+  "tenagaebi_limb": {
+    "swatch": "prawnbrown_limb",
+    "kind": "creature",
+    "note": "テナガエビの足・触角・はさみの腕・尾"
   }
 }
