@@ -1,0 +1,37 @@
+{
+  "daiouika_back": {
+    "swatch": "daiouika_sw_back",
+    "kind": "creature",
+    "note": "ダイオウイカの背"
+  },
+  "daiouika_collar": {
+    "swatch": "daiouika_sw_collar",
+    "kind": "creature",
+    "note": "ダイオウイカの胴と頭の境"
+  },
+  "daiouika_base": {
+    "swatch": "daiouika_sw_base",
+    "kind": "creature",
+    "note": "ダイオウイカの体"
+  },
+  "daiouika_belly": {
+    "swatch": "daiouika_sw_belly",
+    "kind": "creature",
+    "note": "ダイオウイカの腹"
+  },
+  "daiouika_fin": {
+    "swatch": "daiouika_sw_fin",
+    "kind": "creature",
+    "note": "ダイオウイカのひれ"
+  },
+  "daiouika_tentacle": {
+    "swatch": "daiouika_sw_tentacle",
+    "kind": "creature",
+    "note": "ダイオウイカの長いうで"
+  },
+  "daiouika_sucker": {
+    "swatch": "daiouika_sw_sucker",
+    "kind": "creature",
+    "note": "ダイオウイカの吸盤"
+  }
+}

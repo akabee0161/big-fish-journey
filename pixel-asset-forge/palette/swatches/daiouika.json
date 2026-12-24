@@ -1,0 +1,30 @@
+{
+  "daiouika_sw_back": {
+    "hex": "#8f3530",
+    "note": "ダイオウイカの背"
+  },
+  "daiouika_sw_collar": {
+    "hex": "#6e2529",
+    "note": "ダイオウイカの胴と頭の境"
+  },
+  "daiouika_sw_base": {
+    "hex": "#c25a46",
+    "note": "ダイオウイカの体"
+  },
+  "daiouika_sw_belly": {
+    "hex": "#e8a08a",
+    "note": "ダイオウイカの腹"
+  },
+  "daiouika_sw_fin": {
+    "hex": "#d98570",
+    "note": "ダイオウイカのひれ"
+  },
+  "daiouika_sw_tentacle": {
+    "hex": "#f0c3ae",
+    "note": "ダイオウイカの長いうで"
+  },
+  "daiouika_sw_sucker": {
+    "hex": "#fff4e6",
+    "note": "ダイオウイカの吸盤"
+  }
+}

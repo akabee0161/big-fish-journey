@@ -1,0 +1,27 @@
+{
+  "mendako_shade": {
+    "swatch": "mendako_sw_shade",
+    "kind": "creature",
+    "note": "メンダコの体の影と、膜の下のうで"
+  },
+  "mendako_base": {
+    "swatch": "mendako_sw_base",
+    "kind": "creature",
+    "note": "メンダコの体"
+  },
+  "mendako_light": {
+    "swatch": "mendako_sw_light",
+    "kind": "creature",
+    "note": "メンダコの体の光の当たる所"
+  },
+  "mendako_rim": {
+    "swatch": "mendako_sw_rim",
+    "kind": "creature",
+    "note": "メンダコの膜のふち"
+  },
+  "mendako_ear": {
+    "swatch": "mendako_sw_ear",
+    "kind": "creature",
+    "note": "メンダコの耳のようなひれ"
+  }
+}

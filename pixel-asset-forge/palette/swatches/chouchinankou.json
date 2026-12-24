@@ -1,0 +1,42 @@
+{
+  "chouchinankou_sw_back": {
+    "hex": "#45344a",
+    "note": "チョウチンアンコウの背"
+  },
+  "chouchinankou_sw_base": {
+    "hex": "#634c66",
+    "note": "チョウチンアンコウの体の横"
+  },
+  "chouchinankou_sw_belly": {
+    "hex": "#846a82",
+    "note": "チョウチンアンコウの腹とあご"
+  },
+  "chouchinankou_sw_spot": {
+    "hex": "#a58ba0",
+    "note": "チョウチンアンコウのいぼと、さおのひれ"
+  },
+  "chouchinankou_sw_fin": {
+    "hex": "#93777f",
+    "note": "チョウチンアンコウのひれ"
+  },
+  "chouchinankou_sw_fin_ray": {
+    "hex": "#c2a7a4",
+    "note": "チョウチンアンコウのひれのすじ"
+  },
+  "chouchinankou_sw_tooth": {
+    "hex": "#f3efe2",
+    "note": "チョウチンアンコウの歯"
+  },
+  "chouchinankou_sw_mouth": {
+    "hex": "#8e2f3e",
+    "note": "チョウチンアンコウの口の中"
+  },
+  "chouchinankou_sw_light": {
+    "hex": "#6fe3e0",
+    "note": "チョウチンアンコウの光る先"
+  },
+  "chouchinankou_sw_light_core": {
+    "hex": "#e9fff4",
+    "note": "チョウチンアンコウの光の真ん中"
+  }
+}

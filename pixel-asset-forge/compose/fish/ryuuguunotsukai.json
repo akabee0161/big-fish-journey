@@ -1,0 +1,19 @@
+{
+  "fish": "ryuuguunotsukai",
+  "order": ["body", "dorsal", "crest", "pelvic", "eye"],
+  "frames": {
+    "1": {"dorsal": "dorsal_C", "crest": "crest_A", "pelvic": "pelvic_B"},
+    "2": {"dorsal": "dorsal_D", "crest": "crest_A", "pelvic": "pelvic_A"},
+    "3": {"dorsal": "dorsal_A", "crest": "crest_A", "pelvic": "pelvic_A"},
+    "4": {"dorsal": "dorsal_B", "crest": "crest_A", "pelvic": "pelvic_A"},
+    "5": {"dorsal": "dorsal_C", "crest": "crest_A", "pelvic": "pelvic_A"},
+    "6": {"dorsal": "dorsal_D", "crest": "crest_A", "pelvic": "pelvic_A"},
+    "7": {"dorsal": "dorsal_A", "crest": "crest_B", "pelvic": "pelvic_A"},
+    "8": {"dorsal": "dorsal_B", "crest": "crest_B", "pelvic": "pelvic_B"},
+    "9": {"dorsal": "dorsal_C", "crest": "crest_B", "pelvic": "pelvic_B"},
+    "10": {"dorsal": "dorsal_D", "crest": "crest_B", "pelvic": "pelvic_B"},
+    "11": {"dorsal": "dorsal_A", "crest": "crest_B", "pelvic": "pelvic_B"},
+    "12": {"dorsal": "dorsal_B", "crest": "crest_B", "pelvic": "pelvic_B"}
+  },
+  "mouth": null
+}

@@ -1,0 +1,32 @@
+{
+  "kinmedai_back": {
+    "swatch": "kinmedai_sw_back",
+    "kind": "creature",
+    "note": "キンメダイの背"
+  },
+  "kinmedai_base": {
+    "swatch": "kinmedai_sw_base",
+    "kind": "creature",
+    "note": "キンメダイの体の横"
+  },
+  "kinmedai_belly": {
+    "swatch": "kinmedai_sw_belly",
+    "kind": "creature",
+    "note": "キンメダイの腹"
+  },
+  "kinmedai_fin_back": {
+    "swatch": "kinmedai_sw_fin_back",
+    "kind": "creature",
+    "note": "キンメダイの背中側のひれ"
+  },
+  "kinmedai_fin_belly": {
+    "swatch": "kinmedai_sw_fin_belly",
+    "kind": "creature",
+    "note": "キンメダイの腹側のひれ"
+  },
+  "kinmedai_eye": {
+    "swatch": "kinmedai_sw_eye",
+    "kind": "creature",
+    "note": "キンメダイの金色の目"
+  }
+}

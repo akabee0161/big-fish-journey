@@ -1,0 +1,22 @@
+{
+  "ryuuguunotsukai_sw_body": {
+    "hex": "#c3d1e4",
+    "note": "リュウグウノツカイの銀色の体"
+  },
+  "ryuuguunotsukai_sw_belly": {
+    "hex": "#eef3f8",
+    "note": "リュウグウノツカイの腹"
+  },
+  "ryuuguunotsukai_sw_mark": {
+    "hex": "#64759a",
+    "note": "リュウグウノツカイの暗いすじ"
+  },
+  "ryuuguunotsukai_sw_fin": {
+    "hex": "#d8343c",
+    "note": "リュウグウノツカイの赤いひれ"
+  },
+  "ryuuguunotsukai_sw_fin_tip": {
+    "hex": "#ff7a6b",
+    "note": "リュウグウノツカイのひれの先"
+  }
+}

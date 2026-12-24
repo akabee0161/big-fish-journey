@@ -1,0 +1,19 @@
+{
+  "fish": "chouchinankou",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "lure", "eye"],
+  "frames": {
+    "1": {"tail": "tail_B", "pectoral": "pectoral_open", "lure": "lure_A"},
+    "2": {"tail": "tail_A", "pectoral": "pectoral_along", "lure": "lure_A"},
+    "3": {"tail": "tail_A", "pectoral": "pectoral_along", "lure": "lure_A"},
+    "4": {"tail": "tail_A", "pectoral": "pectoral_along", "lure": "lure_A"},
+    "5": {"tail": "tail_A", "pectoral": "pectoral_open", "lure": "lure_A"},
+    "6": {"tail": "tail_B", "pectoral": "pectoral_open", "lure": "lure_A"},
+    "7": {"tail": "tail_B", "pectoral": "pectoral_open", "lure": "lure_B"},
+    "8": {"tail": "tail_C", "pectoral": "pectoral_along", "lure": "lure_B"},
+    "9": {"tail": "tail_C", "pectoral": "pectoral_along", "lure": "lure_B"},
+    "10": {"tail": "tail_C", "pectoral": "pectoral_along", "lure": "lure_B"},
+    "11": {"tail": "tail_B", "pectoral": "pectoral_open", "lure": "lure_B"},
+    "12": {"tail": "tail_B", "pectoral": "pectoral_open", "lure": "lure_B"}
+  },
+  "mouth": {"5": "body_small", "6": "body_max", "7": "body_max", "8": "body_max", "9": "body_small"}
+}

@@ -1,0 +1,47 @@
+{
+  "demenigisu_back": {
+    "swatch": "demenigisu_sw_back",
+    "kind": "creature",
+    "note": "デメニギスの背"
+  },
+  "demenigisu_base": {
+    "swatch": "demenigisu_sw_base",
+    "kind": "creature",
+    "note": "デメニギスの体の横"
+  },
+  "demenigisu_scale": {
+    "swatch": "demenigisu_sw_scale",
+    "kind": "creature",
+    "note": "デメニギスの大きなうろこの境"
+  },
+  "demenigisu_belly": {
+    "swatch": "demenigisu_sw_belly",
+    "kind": "creature",
+    "note": "デメニギスの腹と口先"
+  },
+  "demenigisu_dome": {
+    "swatch": "demenigisu_sw_dome",
+    "kind": "creature",
+    "note": "デメニギスの透明な頭"
+  },
+  "demenigisu_nostril": {
+    "swatch": "demenigisu_sw_nostril",
+    "kind": "creature",
+    "note": "デメニギスの鼻のあな（目に見えるところ）"
+  },
+  "demenigisu_fin": {
+    "swatch": "demenigisu_sw_fin",
+    "kind": "creature",
+    "note": "デメニギスのすけたひれ"
+  },
+  "demenigisu_eye": {
+    "swatch": "demenigisu_sw_eye",
+    "kind": "creature",
+    "note": "デメニギスの緑の目"
+  },
+  "demenigisu_eye_dark": {
+    "swatch": "demenigisu_sw_eye_dark",
+    "kind": "creature",
+    "note": "デメニギスの緑の目の影"
+  }
+}

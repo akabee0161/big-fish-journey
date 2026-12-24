@@ -1,0 +1,73 @@
+{
+  "id": "mendako",
+  "name": "メンダコ",
+  "note": "手本は同じ属のタコで、本種ではありません。海底に広がり、少しずつ動く場面です。絵は、頭を左へ向けて泳ぐ姿にしています。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Flapjack_octopus_seafloor.webm",
+      "title": "Flapjack octopus seafloor.webm",
+      "author": "NOAA",
+      "license": "Public domain",
+      "hash": "sha1:0e69616b033c4458acfdb7358aede642faaba899",
+      "species": "Opisthoteuthis californiana（同じ属。本種ではない）",
+      "fps": 29.97,
+      "start": 0.0,
+      "frames": 1799,
+      "seconds": 60.0
+    }
+  },
+  "parts": [
+    {
+      "name": "耳のようなひれ",
+      "video": "swim",
+      "summary": "立てたひれを倒して細く見せ、また広げて戻す。約 1.2 秒で 1 回。",
+      "loop": [
+        1097,
+        1129,
+        4
+      ],
+      "box": [
+        0,
+        100,
+        900,
+        680
+      ],
+      "stills": [
+        [
+          1097,
+          "広い"
+        ],
+        [
+          1109,
+          "倒れて細い"
+        ],
+        [
+          1117,
+          "後ろへ倒れる"
+        ],
+        [
+          1125,
+          "戻り始める"
+        ],
+        [
+          1133,
+          "また広い"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "膜のふち",
+      "reason": "ふちが波打ち、端がめくれるのは見えた（38〜40 秒）。底に着いた姿なので、1 周の速さは読めない。1.8 秒で 1 回は推測。"
+    },
+    {
+      "name": "泳ぐ姿",
+      "reason": "底を離れて泳ぐ場面は写っていない。絵は飼育されている同じ属の写真から描いた。"
+    },
+    {
+      "name": "口",
+      "reason": "膜の裏にあって見えない。"
+    }
+  ]
+}

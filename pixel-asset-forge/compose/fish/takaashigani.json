@@ -1,0 +1,19 @@
+{
+  "fish": "takaashigani",
+  "order": ["body", "leg", "claw", "eye"],
+  "frames": {
+    "1": {"leg": "leg_stand", "claw": "claw_rest"},
+    "2": {"leg": "leg_stand", "claw": "claw_rest"},
+    "3": {"leg": "leg_stand", "claw": "claw_rest"},
+    "4": {"leg": "leg_4", "claw": "claw_rest"},
+    "5": {"leg": "leg_4", "claw": "claw_far_up"},
+    "6": {"leg": "leg_3", "claw": "claw_far_up"},
+    "7": {"leg": "leg_3", "claw": "claw_far_up"},
+    "8": {"leg": "leg_2", "claw": "claw_rest"},
+    "9": {"leg": "leg_2", "claw": "claw_rest"},
+    "10": {"leg": "leg_1", "claw": "claw_near_up"},
+    "11": {"leg": "leg_1", "claw": "claw_near_up"},
+    "12": {"leg": "leg_stand", "claw": "claw_near_up"}
+  },
+  "mouth": null
+}

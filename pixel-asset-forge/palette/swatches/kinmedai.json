@@ -1,0 +1,26 @@
+{
+  "kinmedai_sw_back": {
+    "hex": "#c22f2b",
+    "note": "キンメダイの背"
+  },
+  "kinmedai_sw_base": {
+    "hex": "#ea6452",
+    "note": "キンメダイの体の横"
+  },
+  "kinmedai_sw_belly": {
+    "hex": "#f8bfae",
+    "note": "キンメダイの腹"
+  },
+  "kinmedai_sw_fin_back": {
+    "hex": "#a3222a",
+    "note": "キンメダイの背中側のひれ"
+  },
+  "kinmedai_sw_fin_belly": {
+    "hex": "#dc4638",
+    "note": "キンメダイの腹側のひれ"
+  },
+  "kinmedai_sw_eye": {
+    "hex": "#ffcf48",
+    "note": "キンメダイの金色の目"
+  }
+}
