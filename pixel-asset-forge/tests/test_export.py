@@ -146,6 +146,7 @@ class BuildTest(unittest.TestCase):
         sheet_dir.mkdir()
         (sheet_dir / "hero.txt").write_text("", encoding="utf-8")
         self.calls: list[str] = []
+        self.fish_sheet_argvs: list[list[str]] = []
         self.render_code = 0
         patches = (
             mock.patch.object(export, "BUILD_DIR", self.build_dir),
@@ -167,7 +168,7 @@ class BuildTest(unittest.TestCase):
         return 0
 
     def fake_fish_sheet(self, argv) -> int:
-        self.fish_sheet_argv = argv
+        self.fish_sheet_argvs.append(argv)
         return self.record("fish_sheet")
 
     def fake_render(self, argv) -> int:
@@ -195,12 +196,20 @@ class BuildTest(unittest.TestCase):
 
     def test_runs_render_then_sets_then_every_sheet(self):
         self.assertEqual(export.build(), 0)
-        self.assertEqual(self.calls, ["render", "sets", "sheet", "fish_sheet"])
+        self.assertEqual(self.calls, ["render", "sets", "sheet", "fish_sheet", "fish_sheet"])
 
     def test_fish_sheets_go_to_build_fish(self):
         """部品から組んだ魚のシートは build/fish/<ID>.png（対応表には "fish/<ID>.png"。2026-12-19）。"""
         self.assertEqual(export.build(), 0)
-        self.assertEqual(self.fish_sheet_argv, ["--out", str(self.build_dir / "fish")])
+        self.assertEqual(self.fish_sheet_argvs[0], ["--out", str(self.build_dir / "fish")])
+
+    def test_zukan_only_fish_sheets_go_to_build_fish_zukan(self):
+        """図鑑だけの絵は assets/fish_zukan/ から build/fish_zukan/<ID>.png（2026-12-24）。"""
+        self.assertEqual(export.build(), 0)
+        self.assertEqual(
+            self.fish_sheet_argvs[1],
+            ["--out", str(self.build_dir / "fish_zukan"), str(export.REPO_ROOT / "assets" / "fish_zukan")],
+        )
 
     def test_a_failing_step_stops_the_build_with_its_code(self):
         self.render_code = 2

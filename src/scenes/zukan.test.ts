@@ -3,9 +3,11 @@ import { cancelPendingVoice, playVoice, preloadVoice } from '../audio/voice';
 import { emptySave } from '../save/save';
 import type { GameContext } from './context';
 import { createZukanScene } from './zukan';
+import { drawFish } from '../render/placeholder';
 import { CELL_H, CELL_W, PROGRESS_H, PROGRESS_W, VIEW, layoutZukan } from './zukan-layout';
 
 vi.mock('../audio/voice', () => ({ playVoice: vi.fn(), preloadVoice: vi.fn(), cancelPendingVoice: vi.fn() }));
+vi.mock('../render/placeholder', () => ({ AREA_COLORS: {}, drawFish: vi.fn() }));
 
 /** 一覧の最初の魚の詳しい画面を開いた図鑑 */
 function openDetail() {
@@ -80,5 +82,19 @@ describe('図鑑の声', () => {
     scene.onPointer({ kind: 'down', x: 135, y: 282, id: 1 });
     scene.onPointer({ kind: 'down', x: 5, y: 5, id: 1 });
     expect(cancelPendingVoice).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('図鑑の魚の絵', () => {
+  beforeEach(() => vi.clearAllMocks());
+  const noop = new Proxy({}, { get: () => () => {}, set: () => true }) as unknown as CanvasRenderingContext2D;
+
+  it('一覧も詳しい画面も、図鑑の絵で描くように頼む', () => {
+    const { scene, fish } = openDetail();
+    scene.draw(noop, noop, undefined as never);
+    const calls = vi.mocked(drawFish).mock.calls;
+    expect(calls.length).toBeGreaterThan(1);
+    expect(calls.filter((c) => c[1].id === fish.id)).toHaveLength(2); // 一覧と詳しい画面
+    for (const c of calls) expect(c[7]).toBe(true);
   });
 });
