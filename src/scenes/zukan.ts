@@ -8,7 +8,18 @@ import { AREA_COLORS, drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
-import { CELL_H, CELL_W, PROGRESS_W, SECTION_HEAD_H, VIEW, clampScroll, isTap, layoutZukan, progressMark } from './zukan-layout';
+import {
+  CELL_H,
+  CELL_W,
+  SECTION_HEAD_H,
+  VIEW,
+  clampScroll,
+  isTap,
+  layoutZukan,
+  progressAt,
+  progressCell,
+  progressMark,
+} from './zukan-layout';
 
 const BACK_BUTTON = { x: 75, y: 446, w: 120, h: 28 };
 const DETAIL = { x: 20, y: 110, w: 230, h: 250 };
@@ -43,10 +54,10 @@ export function createZukanScene(ctx: GameContext): Scene {
 
       // 上: 場所ごとの進み具合（色の印・数・魚の印）
       sections.forEach((s, i) => {
-        const x = i * PROGRESS_W;
+        const { x, y } = progressCell(i);
         const c = areaCounts(s.area, caught);
         p.fillStyle = AREA_COLORS[s.area];
-        p.fillRect(x + 4, 4, 14, 14);
+        p.fillRect(x + 4, y + 4, 14, 14);
         for (let k = 0; k < c.total; k++) {
           p.fillStyle = k < c.caught ? AREA_COLORS[s.area] : '#c9c2ad';
           const m = progressMark(i, k);
@@ -56,7 +67,7 @@ export function createZukanScene(ctx: GameContext): Scene {
         ui.textAlign = 'left';
         ui.textBaseline = 'middle';
         ui.font = 'bold 11px sans-serif';
-        ui.fillText(`${c.caught}/${c.total}`, x + 21, 12);
+        ui.fillText(`${c.caught}/${c.total}`, x + 21, y + 12);
       });
 
       // 魚の一覧（縦にスクロール）
@@ -150,6 +161,12 @@ export function createZukanScene(ctx: GameContext): Scene {
       if (e.kind === 'down') {
         if (inRect(BACK_BUTTON, e.x, e.y)) {
           ctx.go('walk');
+          return;
+        }
+        const place = progressAt(e.x, e.y, sections.length);
+        if (place !== null) {
+          drag = null; // 一覧に置いたままの指を離しても、飛んだ先の魚を開かない
+          scroll = clampScroll(sections[place]!.headerY, contentH, VIEW.h);
           return;
         }
         if (e.y >= VIEW.y && e.y < VIEW.y + VIEW.h) drag = { id: e.id, startX: e.x, startY: e.y, lastY: e.y };

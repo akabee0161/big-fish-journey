@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cancelPendingVoice, playVoice } from '../audio/voice';
+import { cancelPendingVoice, playVoice, preloadVoice } from '../audio/voice';
 import { emptySave } from '../save/save';
 import type { GameContext } from './context';
 import { createZukanScene } from './zukan';
-import { CELL_H, CELL_W, VIEW, layoutZukan } from './zukan-layout';
+import { CELL_H, CELL_W, PROGRESS_H, PROGRESS_W, VIEW, layoutZukan } from './zukan-layout';
 
 vi.mock('../audio/voice', () => ({ playVoice: vi.fn(), preloadVoice: vi.fn(), cancelPendingVoice: vi.fn() }));
 
@@ -17,6 +17,53 @@ function openDetail() {
   scene.onPointer({ kind: 'up', ...at });
   return { scene, fish: cell.fish };
 }
+
+describe('図鑑の進み具合を押す', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  const { sections } = layoutZukan();
+  const target = sections[2]!;
+  const fish = target.cells[0]!.fish;
+  /** 進み具合の 3 番目の枠 */
+  const PLACE = { x: 2 * PROGRESS_W + PROGRESS_W / 2, y: PROGRESS_H / 2 };
+  /** 飛んだ後に、その場所の最初の魚が出る位置 */
+  const AFTER = { x: target.cells[0]!.x + CELL_W / 2, y: VIEW.y + target.cells[0]!.y - target.headerY + CELL_H / 2 };
+
+  function open() {
+    const caught = Object.fromEntries(sections.flatMap((s) => s.cells.map((c) => [c.fish.id, 1])));
+    const ctx = { save: { ...emptySave(), caught }, go: vi.fn() } as unknown as GameContext;
+    return createZukanScene(ctx);
+  }
+
+  const tap = (scene: ReturnType<typeof open>, at: { x: number; y: number }, id = 1) => {
+    scene.onPointer({ kind: 'down', ...at, id });
+    scene.onPointer({ kind: 'up', ...at, id });
+  };
+
+  it('その場所の魚の所へ飛ぶ', () => {
+    const scene = open();
+    tap(scene, PLACE);
+    tap(scene, AFTER);
+    expect(preloadVoice).toHaveBeenCalledWith(fish.id);
+  });
+
+  it('詳しい画面を開いている間は飛ばない', () => {
+    const scene = open();
+    tap(scene, AFTER); // 一番上の一覧の魚を開く
+    scene.onPointer({ kind: 'down', ...PLACE, id: 1 }); // 閉じるだけ
+    vi.clearAllMocks();
+    tap(scene, AFTER);
+    expect(preloadVoice).not.toHaveBeenCalledWith(fish.id);
+  });
+
+  it('一覧に指を置いたまま別の指で押しても、置いた指を離したときに詳しい画面を開かない', () => {
+    const scene = open();
+    scene.onPointer({ kind: 'down', ...AFTER, id: 1 });
+    tap(scene, PLACE, 2);
+    scene.onPointer({ kind: 'up', ...AFTER, id: 1 });
+    expect(preloadVoice).not.toHaveBeenCalled();
+  });
+});
 
 describe('図鑑の声', () => {
   beforeEach(() => vi.clearAllMocks());

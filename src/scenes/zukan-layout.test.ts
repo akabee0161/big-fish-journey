@@ -2,7 +2,19 @@ import { describe, expect, test } from 'vitest';
 import { AREA_ORDER } from '../data/areas';
 import { FISH } from '../data/fish';
 import { LOGICAL_W } from '../render/viewport';
-import { CELL_H, CELL_W, PROGRESS_W, VIEW, clampScroll, isTap, layoutZukan, progressMark } from './zukan-layout';
+import {
+  CELL_H,
+  CELL_W,
+  PROGRESS_H,
+  PROGRESS_W,
+  VIEW,
+  clampScroll,
+  isTap,
+  layoutZukan,
+  progressAt,
+  progressCell,
+  progressMark,
+} from './zukan-layout';
 
 describe('layoutZukan', () => {
   const layout = layoutZukan();
@@ -52,16 +64,67 @@ describe('layoutZukan', () => {
   });
 });
 
-describe('progressMark', () => {
-  test('どの場所の魚の印も、その場所の幅に収まり、隣の印と離れている', () => {
-    AREA_ORDER.forEach((area, i) => {
-      const marks = FISH.filter((f) => f.area === area).map((_, k) => progressMark(i, k));
-      for (const m of marks) {
-        expect(m.x, area).toBeGreaterThanOrEqual(i * PROGRESS_W);
-        expect(m.x + m.w, area).toBeLessThan((i + 1) * PROGRESS_W);
+/** 場所は 5 か所 × 2 段まで置く */
+const PLACES = Array.from({ length: 10 }, (_, i) => i);
+
+describe('progressCell', () => {
+  test('10 か所の枠が画面の幅と一覧の上に収まり、重ならない', () => {
+    const cells = PLACES.map((i) => progressCell(i));
+    for (const c of cells) {
+      expect(c.x).toBeGreaterThanOrEqual(0);
+      expect(c.x + c.w).toBeLessThanOrEqual(LOGICAL_W);
+      expect(c.y).toBeGreaterThanOrEqual(0);
+      expect(c.y + c.h).toBeLessThanOrEqual(VIEW.y);
+    }
+    cells.forEach((a, i) => {
+      for (const b of cells.slice(i + 1)) {
+        expect(a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h).toBe(false);
       }
-      marks.slice(1).forEach((m, k) => expect(m.x, area).toBeGreaterThan(marks[k]!.x + marks[k]!.w));
     });
+  });
+});
+
+describe('progressMark', () => {
+  test('12 匹いる場所でも、印がその場所の枠に収まり、隣の印と離れている', () => {
+    for (const i of PLACES) {
+      const c = progressCell(i);
+      const marks = Array.from({ length: 12 }, (_, k) => progressMark(i, k));
+      for (const m of marks) {
+        expect(m.x).toBeGreaterThanOrEqual(c.x);
+        expect(m.x + m.w).toBeLessThan(c.x + c.w);
+        expect(m.y).toBeGreaterThanOrEqual(c.y);
+        expect(m.y + m.h).toBeLessThanOrEqual(c.y + c.h);
+      }
+      marks.slice(1).forEach((m, k) => expect(m.x).toBeGreaterThan(marks[k]!.x + marks[k]!.w));
+    }
+  });
+});
+
+describe('progressAt', () => {
+  test('枠の左上の角は、その場所', () => {
+    for (const i of PLACES) {
+      const c = progressCell(i);
+      expect(progressAt(c.x, c.y, 10)).toBe(i);
+    }
+  });
+
+  test('右端の外は、隣の場所', () => {
+    const c = progressCell(1);
+    expect(progressAt(c.x + c.w - 0.5, c.y, 10)).toBe(1);
+    expect(progressAt(c.x + c.w, c.y, 10)).toBe(2);
+  });
+
+  test('上の段と下の段の境目は、下の段の 1 か所だけ', () => {
+    expect(progressAt(10, PROGRESS_H - 0.5, 10)).toBe(0);
+    expect(progressAt(10, PROGRESS_H, 10)).toBe(5);
+  });
+
+  test('場所の数を超えた枠と、枠の外は null', () => {
+    const empty = progressCell(6);
+    expect(progressAt(empty.x, empty.y, 6)).toBeNull();
+    expect(progressAt(-1, 0, 10)).toBeNull();
+    expect(progressAt(PROGRESS_W * 5, 0, 10)).toBeNull();
+    expect(progressAt(10, PROGRESS_H * 2, 10)).toBeNull();
   });
 });
 
