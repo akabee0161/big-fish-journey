@@ -101,10 +101,21 @@ describe('岸', () => {
     expect(l).toContain('shore_sand_fresh_v:nw');
     expect(l).toContain('shore_mud_fresh_v:ne');
   });
-  test('地図の外は崖として扱い、例外にならない', () => {
-    expect(arts(cellLayers(world(['~~', '~~'], '1'), 0, 0, false))).toEqual([
-      'water_shore_fresh_#', 'shore_cliff_fresh_outer:nw', 'shore_cliff_fresh_h:ne', 'shore_cliff_fresh_v:sw',
-    ]);
+  test('水のマスは、地図の外（区画の外）に向けて岸を描かない', () => {
+    expect(arts(cellLayers(world(['~~', '~~'], '1'), 0, 0, false))).toEqual(['water_shore_fresh_#']);
+  });
+  test('本物の地図のどの区画でも、端の水に崖の岸が付かない', () => {
+    const real = loadWorld(worldJson);
+    const bad: string[] = [];
+    for (const r of REGIONS) {
+      const view = regionMap(real, r);
+      for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) {
+        const edge = x === r.x || y === r.y || x === r.x + r.w - 1 || y === r.y + r.h - 1;
+        if (!edge || view.tile(x, y)?.kind !== 'water') continue;
+        if (cellLayers(view, x, y, false).some((l) => l.art.startsWith('shore_cliff_'))) bad.push(`${x},${y}`);
+      }
+    }
+    expect(bad).toEqual([]);
   });
 });
 

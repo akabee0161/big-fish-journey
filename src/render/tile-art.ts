@@ -64,8 +64,9 @@ function waterLayers(map: WorldMap, x: number, y: number): Layer[] {
     const edge = kind === 'current' ? 'edge_current' : `edge_${kind}_${salt ? 'salt' : 'fresh'}`;
     out.push({ art: `${edge}_${shape}`, quarter });
   });
-  // 岸: 隣の陸の種類に合わせる
-  eachEdge(x, y, (cx, cy) => !isWater(map, cx, cy), (quarter, shape, cells) => {
+  // 岸: 隣の陸の種類に合わせる。地図の外（区画の外）には岸を描かず、海が続いて見えるようにする
+  const isLand: CellTest = (cx, cy) => map.glyph(cx, cy) !== '' && !isWater(map, cx, cy);
+  eachEdge(x, y, isLand, (quarter, shape, cells) => {
     const [cx, cy] = cells[0]!;
     const land = isCliff(map, cx, cy) ? 'cliff' : groundAt(map, cx, cy) ?? 'grass';
     const name = land === 'grass' ? 'shore_grass' : `shore_${land === 'reef' ? 'rock' : land}_${salt ? 'salt' : 'fresh'}`;
