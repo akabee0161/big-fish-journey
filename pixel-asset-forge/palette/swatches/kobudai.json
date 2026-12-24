@@ -1,0 +1,34 @@
+{
+  "kobudai_sw_back": {
+    "hex": "#8a4448",
+    "note": "コブダイの背とこぶの影と背びれ"
+  },
+  "kobudai_sw_base": {
+    "hex": "#c67c74",
+    "note": "コブダイの体"
+  },
+  "kobudai_sw_scale": {
+    "hex": "#a45d5a",
+    "note": "コブダイのうろこの網目"
+  },
+  "kobudai_sw_hump": {
+    "hex": "#e0a497",
+    "note": "コブダイのこぶの光の当たる所"
+  },
+  "kobudai_sw_belly": {
+    "hex": "#f3d8c6",
+    "note": "コブダイのあごと腹"
+  },
+  "kobudai_sw_fin_belly": {
+    "hex": "#dd9a80",
+    "note": "コブダイの腹側のひれ"
+  },
+  "kobudai_sw_mouth": {
+    "hex": "#8f3048",
+    "note": "コブダイの口の中"
+  },
+  "kobudai_sw_tooth": {
+    "hex": "#fbf6e6",
+    "note": "コブダイの歯"
+  }
+}

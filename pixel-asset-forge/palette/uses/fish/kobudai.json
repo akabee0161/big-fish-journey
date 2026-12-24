@@ -1,0 +1,42 @@
+{
+  "kobudai_back": {
+    "swatch": "kobudai_sw_back",
+    "kind": "creature",
+    "note": "コブダイの背とこぶの影と背びれ"
+  },
+  "kobudai_base": {
+    "swatch": "kobudai_sw_base",
+    "kind": "creature",
+    "note": "コブダイの体"
+  },
+  "kobudai_scale": {
+    "swatch": "kobudai_sw_scale",
+    "kind": "creature",
+    "note": "コブダイのうろこの網目"
+  },
+  "kobudai_hump": {
+    "swatch": "kobudai_sw_hump",
+    "kind": "creature",
+    "note": "コブダイのこぶの光の当たる所"
+  },
+  "kobudai_belly": {
+    "swatch": "kobudai_sw_belly",
+    "kind": "creature",
+    "note": "コブダイのあごと腹"
+  },
+  "kobudai_fin_belly": {
+    "swatch": "kobudai_sw_fin_belly",
+    "kind": "creature",
+    "note": "コブダイの腹側のひれ"
+  },
+  "kobudai_mouth": {
+    "swatch": "kobudai_sw_mouth",
+    "kind": "creature",
+    "note": "コブダイの口の中"
+  },
+  "kobudai_tooth": {
+    "swatch": "kobudai_sw_tooth",
+    "kind": "creature",
+    "note": "コブダイの歯"
+  }
+}
