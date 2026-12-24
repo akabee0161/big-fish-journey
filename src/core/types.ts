@@ -1,6 +1,6 @@
 export type Vec2 = { x: number; y: number };
 
-export type AreaId = 'pond' | 'brook' | 'stream' | 'beach' | 'tideflat' | 'rocky';
+export type AreaId = 'pond' | 'brook' | 'stream' | 'beach' | 'tideflat' | 'rocky' | 'port';
 
 /** 投げる位置の種類: 岸の近く・深いところ・草のそば・岩のかげ・流れ */
 export type SpotKind = 'shore' | 'deep' | 'weed' | 'rock' | 'current';

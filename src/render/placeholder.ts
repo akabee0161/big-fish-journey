@@ -68,10 +68,6 @@ export function drawTile(ctx: CanvasRenderingContext2D, tile: Tile, x: number, y
       } else if (glyph === 'C') {
         ctx.fillStyle = '#6a625a';
         ctx.fillRect(x, y, TILE, TILE);
-      } else if (glyph === 'X') {
-        ctx.fillStyle = '#7d5530';
-        ctx.fillRect(x + 2, y + 6, TILE - 4, 4);
-        ctx.fillRect(x + 6, y + 2, 4, TILE - 4);
       } else if (glyph === 'Y') {
         ctx.fillStyle = '#b5a24a';
         ctx.fillRect(x + 3, y + 2, 2, TILE - 3);
@@ -290,6 +286,7 @@ function drawPlaceholderPlayer(
 
 export const AREA_COLORS: Record<AreaId, string> = {
   pond: '#e08a3a', brook: '#7fb36a', stream: '#6aa0d8', beach: '#e0c05a', tideflat: '#a07ac0', rocky: '#d86a6a',
+  port: '#4a7fa8',
 };
 
 /** 頼む人。x, y は足もとの中心。timeMs は止まる絵の時計。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */

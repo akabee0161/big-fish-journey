@@ -200,7 +200,7 @@ describe('崖', () => {
 
 describe('地面', () => {
   test('木・葦・岩の下は草、家の下は西どなりと同じ地面', () => {
-    const m = world(['TPYR.', 'sHHHH', 'mHHkX'], '1');
+    const m = world(['TPYR.', 'sHHHH', 'mHHkk'], '1');
     expect([0, 1, 2, 3, 4].map((x) => groundAt(m, x, 0))).toEqual(['grass', 'grass', 'grass', 'grass', 'grass']);
     expect(groundAt(m, 4, 1)).toBe('sand');
     expect(groundAt(m, 2, 2)).toBe('mud');

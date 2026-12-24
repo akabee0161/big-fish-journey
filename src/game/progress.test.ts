@@ -16,6 +16,11 @@ describe('opensNewArea（直った橋を出す条件）', () => {
   test('最後の場所の大物は、つぎが無いので開かない', () => {
     expect(opensNewArea(big(AREA_ORDER.length - 1), true)).toBe(false);
   });
+  test('いそ の大物で みなと が開く。みなと の大物では、つぎが無い', () => {
+    expect(opensNewArea(bigFishOf('rocky'), true)).toBe(true);
+    expect(bigFishOf('port').id).toBe('tachiuo');
+    expect(opensNewArea(bigFishOf('port'), true)).toBe(false);
+  });
   test('大物でない魚は開かない', () => {
     expect(opensNewArea(regularFishOf(AREA_ORDER[0]!)[0]!, true)).toBe(false);
   });
@@ -82,6 +87,7 @@ describe('クリア', () => {
     const bigs = CLEAR_AREAS.map((a) => bigFishOf(a).id);
     for (const missing of bigs) expect(isCleared(caughtOf(bigs.filter((id) => id !== missing)))).toBe(false);
     expect(isCleared(caughtOf(bigs))).toBe(true);
+    expect(isAreaOpen('port', caughtOf(bigs))).toBe(true);
   });
 });
 

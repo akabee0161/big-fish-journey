@@ -27,7 +27,6 @@ const TERRAIN: Record<string, Pick<Tile, 'kind' | 'spot'>> = {
   P: { kind: 'block' }, // 針葉樹（けいりゅう）
   Y: { kind: 'block' }, // 陸の葦（ぬまの岸）
   C: { kind: 'block' }, // 崖（谷の両側・海岸）
-  X: { kind: 'block' }, // 今は通れない出口（船着き場）
   m: { kind: 'ground' }, // 干潟の泥
   k: { kind: 'ground' }, // 磯の岩場
   H: { kind: 'block' },
@@ -69,10 +68,10 @@ export function loadWorld(raw: unknown): WorldMap {
       const ac = a[x]!;
       const def = TERRAIN[tc];
       if (!def) throw new Error(`world: terrain の ${y + 1} 行 ${x + 1} 列に知らない文字 '${tc}'`);
-      if (!/^[0-6]$/.test(ac)) throw new Error(`world: areas の ${y + 1} 行 ${x + 1} 列に知らない文字 '${ac}'`);
+      if (!/^[0-7]$/.test(ac)) throw new Error(`world: areas の ${y + 1} 行 ${x + 1} 列に知らない文字 '${ac}'`);
       const area = ac === '0' ? null : AREA_ORDER[Number(ac) - 1]!;
       if (def.kind === 'gate' && area === null) {
-        throw new Error(`world: 門の ${y + 1} 行 ${x + 1} 列に、開く場所の数字（1〜6）が無い`);
+        throw new Error(`world: 門の ${y + 1} 行 ${x + 1} 列に、開く場所の数字（1〜7）が無い`);
       }
       tiles.push(def.spot ? { kind: def.kind, spot: def.spot, area } : { kind: def.kind, area });
     }

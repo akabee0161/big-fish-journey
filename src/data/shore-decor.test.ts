@@ -101,7 +101,7 @@ test('使わない位置の種類は岸と同じ', () => {
 });
 
 describe('材質と遠くの景色', () => {
-  test('6 か所ぶんある', () => {
+  test('全部の場所ぶんある', () => {
     for (const area of AREA_ORDER) {
       expect(MATERIALS[area].color).toMatch(/^#[0-9a-f]{6}$/);
       expect(MATERIALS[area].landColor).toMatch(/^#[0-9a-f]{6}$/);

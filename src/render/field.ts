@@ -69,7 +69,7 @@ export function groundAt(map: WorldMap, x: number, y: number): Ground | null {
   if (g === 's') return 'sand';
   if (g === 'm') return 'mud';
   if (g === 'q') return 'quay';
-  if (g === 'k' || g === 'X') return 'reef';
+  if (g === 'k') return 'reef';
   return '.TPYR'.includes(g) ? 'grass' : null;
 }
 

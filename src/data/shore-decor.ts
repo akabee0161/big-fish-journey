@@ -110,6 +110,7 @@ const OUTSIDE: Record<AreaId, Placed[]> = {
     ...floor('reef_b', 528),
     ...floor('reef_c', 200),
   ],
+  port: [],
 };
 
 /** 始まりのまわり（始まりの x ± 135）の、位置の種類ごとの並び */
@@ -146,6 +147,7 @@ const AROUND_START: Record<AreaId, { shore: Placed[] } & Partial<Record<SpotKind
     deep: [...floor('reef_a', 772)],
     rock: [...floor('reef_a', 590, 776), ...floor('reef_b', 650, 830), ...floor('reef_c', 712)],
   },
+  port: { shore: [] },
 };
 
 export function decorFor(area: AreaId, spot: SpotKind): Placed[] {
@@ -161,9 +163,10 @@ export const MATERIALS: Record<AreaId, { top: string; body: string; land: string
   beach: { top: 'sand_top', body: 'sand_body', land: 'sand_land', color: '#c4ac6a', landColor: '#e8d9a0' },
   tideflat: { top: 'flat_top', body: 'flat_body', land: 'flat_land', color: '#a48e58', landColor: '#8a7a5a' },
   rocky: { top: 'reef_top', body: 'reef_body', land: 'reef_land', color: '#58565c', landColor: '#7a7a78' },
+  port: { top: 'reef_top', body: 'reef_body', land: 'reef_land', color: '#58565c', landColor: '#7a7a78' },
 };
 
 /** 遠くの景色の PNG */
 export const FAR: Record<AreaId, string> = {
-  pond: 'far_pond', brook: 'far_brook', stream: 'far_stream', beach: 'far_beach', tideflat: 'far_tideflat', rocky: 'far_rocky',
+  pond: 'far_pond', brook: 'far_brook', stream: 'far_stream', beach: 'far_beach', tideflat: 'far_tideflat', rocky: 'far_rocky', port: 'far_rocky',
 };

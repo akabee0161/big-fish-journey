@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import worldJson from '../data/world.json';
 import { loadWorld } from '../world/map';
-import { BELOW_FOOT, HOUSE_COLS, HOUSE_ROWS, STAND_MARGIN, bigTreeOrigin, mossAt, standAt, standPosition, standsIn } from './stand-art';
+import { BELOW_FOOT, BOAT_COLS, BOAT_ROWS, HOUSE_COLS, HOUSE_ROWS, STAND_MARGIN, bigTreeOrigin, mossAt, standAt, standPosition, standsIn } from './stand-art';
 import { TILE } from './viewport';
 
 const world = (terrain: string[], area = '1') => loadWorld({ terrain, areas: terrain.map((r) => area.repeat(r.length)) });
@@ -32,11 +32,18 @@ describe('木', () => {
   test('針葉樹の大きな木は pine_big', () => expect(standAt(world(['PP', 'PP']), 1, 1)!.art).toMatch(/^pine_big_/));
 });
 
-describe('家・岩・葦・出口', () => {
+describe('家・岩・葦', () => {
   test('家は H の四角 1 つに 1 軒。根元のどのマスからも同じ家で、場所ごとの絵', () => {
     const m = world(['......', '.HHHH.', '.HHHH.'], '4');
     expect(standsIn(m, 0, 0, 6, 3)).toHaveLength(1);
     for (let y = 1; y <= 2; y++) for (let x = 1; x <= 4; x++) expect(standAt(m, x, y)).toMatchObject({ art: 'house_beach', x: 1, y: 1, foot: 2 });
+  });
+  test('みなと の家は、左上の列で 3 種類を描き分ける', () => {
+    const m = world(['.'.repeat(20), '.HHHH.HHHH..HHHH....', '.HHHH.HHHH..HHHH....'], '7');
+    expect(standsIn(m, 0, 0, 20, 3).map((s) => s.art)).toEqual(['house_port_0', 'house_port_1', 'house_port_2']);
+  });
+  test('みなと の水の中の岩は、消波ブロック', () => {
+    expect(standAt(world(['www', 'wrw', 'www'], '7'), 1, 1)!.art).toMatch(/^tetrapod_[012]$/);
   });
   test('水の中の岩は、まわりが海なら salt、川なら fresh', () => {
     expect(standAt(world(['www', 'wrw', 'www'], '6'), 1, 1)!.art).toMatch(/^water_rock_salt_/);
@@ -48,11 +55,6 @@ describe('家・岩・葦・出口', () => {
     expect(standAt(m, 1, 0)!.art).toMatch(/^reeds_/);
     expect(standAt(m, 2, 0)).toBeNull();
     expect(standAt(m, 3, 0)).toBeNull();
-  });
-  test('出口は、すぐ東の大きな木より手前に描く', () => {
-    const m = world(['..TT', '.XTT', '..TT', '..TT']);
-    const tree = standAt(m, 2, 2)!;
-    expect(standAt(m, 1, 1)!.foot).toBeGreaterThanOrEqual(tree.foot);
   });
 });
 
@@ -101,15 +103,28 @@ describe('本物の world.json', () => {
     const files = new Set(readdirSync('assets/stand'));
     for (const s of [...all, ...mosses]) expect(files.has(`${s.art}.png`), s.art).toBe(true);
   });
-  test('家は 4×2 マスの四角で、いそのほかの 5 か所に 1 軒ずつ', () => {
+  test('家は 4×2 マスの四角で、ぬま〜ひがた に 1 軒ずつ、みなと に 3 種類が 1 軒ずつ', () => {
     const houses = all.filter((s) => s.art.startsWith('house_'));
-    expect(houses.map((s) => s.art).sort()).toEqual(['house_beach', 'house_brook', 'house_pond', 'house_stream', 'house_tideflat']);
+    expect(houses.map((s) => s.art).sort()).toEqual([
+      'house_beach', 'house_brook', 'house_pond', 'house_port_0', 'house_port_1', 'house_port_2', 'house_stream', 'house_tideflat',
+    ]);
     let cells = 0;
     for (let y = 0; y < real.height; y++) for (let x = 0; x < real.width; x++) if (real.glyph(x, y) === 'H') cells++;
     expect(cells).toBe(houses.length * HOUSE_COLS * HOUSE_ROWS);
     for (const s of houses) {
       for (let dy = 0; dy < HOUSE_ROWS; dy++) for (let dx = 0; dx < HOUSE_COLS; dx++) expect(real.glyph(s.x + dx, s.y + dy)).toBe('H');
     }
+  });
+  test('船は 3×4 マスで 1 そう', () => {
+    expect(all.filter((s) => s.art === 'boat')).toHaveLength(1);
+    let cells = 0;
+    for (let y = 0; y < real.height; y++) for (let x = 0; x < real.width; x++) if (real.glyph(x, y) === 'B') cells++;
+    expect(cells).toBe(BOAT_COLS * BOAT_ROWS);
+  });
+  test('みなと の水の中の岩は、どれも消波ブロック', () => {
+    const rocks = all.filter((s) => real.glyph(s.x, s.y) === 'r' && real.tile(s.x, s.y)?.area === 'port');
+    expect(rocks.length).toBeGreaterThan(0);
+    for (const s of rocks) expect(s.art, `${s.x},${s.y}`).toMatch(/^tetrapod_[012]$/);
   });
   test('描く範囲を広げるマスの数は、どの絵のはみ出しにも足りる', () => {
     for (const s of [...all, ...mosses]) {

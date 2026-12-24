@@ -59,13 +59,15 @@ export function standAt(map: WorldMap, x: number, y: number): Stand | null {
     }
     case 'R': return stand(`rock_grass_${s % 2}`, x, y);
     case 'Y': return stand(`reeds_${s % 3}`, x, y);
-    // 出口は、すぐ東の大きな木の葉に隠れないように、その手前に描く
-    case 'X': return stand('exit', x, y, { foot: y + 2 });
-    case 'r': return stand(`water_rock_${isSalt(map, x, y) ? 'salt' : 'fresh'}_${s % 3}`, x, y);
+    case 'r':
+      if (map.tile(x, y)?.area === 'port') return stand(`tetrapod_${s % 3}`, x, y);
+      return stand(`water_rock_${isSalt(map, x, y) ? 'salt' : 'fresh'}_${s % 3}`, x, y);
     case 'H': {
       const o = blockOrigin(map, x, y);
       const area = map.tile(x, y)?.area ?? 'pond';
-      return stand(`house_${area}`, o.x, o.y, { cols: HOUSE_COLS, rows: HOUSE_ROWS });
+      // みなと の 3 軒は左上の列（63・69・75）で描き分ける
+      const kind = area === 'port' ? `port_${Math.floor(o.x / 6) % 3}` : area;
+      return stand(`house_${kind}`, o.x, o.y, { cols: HOUSE_COLS, rows: HOUSE_ROWS });
     }
     case 'B': {
       const o = blockOrigin(map, x, y);
