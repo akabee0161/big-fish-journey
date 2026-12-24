@@ -57,11 +57,11 @@ describe('足す魚の名簿', () => {
     expect(new Set([...FISH, ...ROSTER].map((f) => f.id)).size).toBe(91);
   });
 
-  it('新しい場所は、大物が 1 匹・珍しい魚が 1 種以下で、重みはその場所の水にある位置だけ', () => {
+  it('新しい場所は、大物と珍しい魚が 1 種ずつで、重みはその場所の水にある位置だけ', () => {
     for (const [area, spots] of Object.entries(NEW_AREA_SPOTS)) {
       const inArea = ROSTER.filter((f) => (f.area as string) === area);
       expect(inArea.filter((f) => f.big), area).toHaveLength(1);
-      expect(inArea.filter((f) => f.rare).length, area).toBeLessThanOrEqual(1);
+      expect(inArea.filter((f) => f.rare), area).toHaveLength(1);
       for (const f of inArea) for (const k of Object.keys(f.weights)) expect(spots, `${f.id} の ${k}`).toContain(k);
       for (const k of spots) {
         const regular = inArea.filter((f) => !f.big && !f.rare && (f.weights[k] ?? 0) > 0);
