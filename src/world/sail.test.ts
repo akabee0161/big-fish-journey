@@ -70,6 +70,15 @@ describe('本物の地図の停まる所', () => {
     }
   });
 
+  test('おき の船は、地図の船べりより上に描く船首を押しても船。船のとなりの水は水', () => {
+    const area = (x: number, y: number) => sailStopAt(world, x, y)?.area ?? null;
+    // 船べりは x=9〜14・y=150〜159。船首の絵はその上へ 3 マスはみ出す
+    for (const [x, y] of [[11, 147], [12, 148], [10, 149], [13, 149], [9, 150], [14, 150]] as const) expect(area(x, y), `${x},${y}`).toBe('offshore');
+    for (const [x, y] of [[11, 146], [10, 148], [13, 147], [9, 149], [14, 149], [8, 150], [15, 150], [8, 155], [15, 155], [11, 160]] as const) {
+      expect(area(x, y), `${x},${y}`).toBeNull();
+    }
+  });
+
   test('タチウオ を釣る前の おき は open: false、釣れば true。おき からは みなと へ戻れる', () => {
     const before = bigs(AREA_ORDER.indexOf('port'));
     const after = bigs(AREA_ORDER.indexOf('offshore'));

@@ -22,7 +22,7 @@ import { cameraFor } from '../world/camera';
 import { findCastSpot } from '../world/cast';
 import { isWalkable } from '../world/map';
 import { findPath, nearestWalkable } from '../world/path';
-import { regionAt } from '../world/regions';
+import { REGIONS, regionAt, regionMap } from '../world/regions';
 import { SAIL_STOPS, destinations, sailStopAt, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
@@ -80,12 +80,15 @@ export function createWalkScene(ctx: GameContext): Scene {
   };
 
   // 立っている物と苔は動かないので、最初に地図全体から集めておく
-  const stands = standsIn(map, 0, 0, map.width, map.height);
+  const stands = REGIONS.flatMap((r) => standsIn(regionMap(map, r), r.x, r.y, r.x + r.w, r.y + r.h));
   const mosses: Stand[] = [];
-  for (let y = 0; y < map.height; y++) {
-    for (let x = 0; x < map.width; x++) {
-      const moss = mossAt(map, x, y);
-      if (moss) mosses.push(moss);
+  for (const r of REGIONS) {
+    const part = regionMap(map, r);
+    for (let y = r.y; y < r.y + r.h; y++) {
+      for (let x = r.x; x < r.x + r.w; x++) {
+        const moss = mossAt(part, x, y);
+        if (moss) mosses.push(moss);
+      }
     }
   }
 
@@ -186,6 +189,9 @@ export function createWalkScene(ctx: GameContext): Scene {
     if (!tile) return;
     const from = path[0] ?? cellOf(pos);
 
+    const stop = sailStopAt(map, cx, cy);
+    if (stop && walkTo(stop.dock, { kind: 'board', stop, ship: { x: cx, y: cy } })) return;
+
     if (tile.kind !== 'water') {
       // 頼む人（その場所が開いていて、近くを押したとき）
       for (const id of AREA_ORDER) {
@@ -194,8 +200,6 @@ export function createWalkScene(ctx: GameContext): Scene {
           if (walkTo({ x: req.x, y: req.y }, { kind: 'talk', area: id }, true)) return;
         }
       }
-      const stop = sailStopAt(map, cx, cy);
-      if (stop && walkTo(stop.dock, { kind: 'board', stop, ship: { x: cx, y: cy } })) return;
       if (walkTo({ x: cx, y: cy }, { kind: 'none' })) return;
       const near = nearestWalkable(map, from, { x: cx, y: cy }, caught());
       if (near) walkTo(near, { kind: 'none' });

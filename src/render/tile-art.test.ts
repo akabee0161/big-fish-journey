@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import worldJson from '../data/world.json';
 import { loadWorld } from '../world/map';
+import { REGIONS, regionMap } from '../world/regions';
 import { cliffPart, groundAt, hash, isSalt, isShipDeck, waterKind } from './field';
 import { cellLayers, edgeShape, type Layer } from './tile-art';
 
@@ -260,4 +261,13 @@ describe('本物の world.json の絵', () => {
   test('地図が使う絵は全部 assets/tile に書き出してある（無いと、そのマスは仮の絵になる）', () => {
     for (const art of used) expect(exported.has(art), art).toBe(true);
   });
+});
+
+test('陸の絵は、下に置いた おき の海に影響されない', () => {
+  const land = REGIONS[0]!;
+  const alone = loadWorld({ terrain: worldJson.terrain.slice(0, land.h), areas: worldJson.areas.slice(0, land.h) });
+  const view = regionMap(loadWorld(worldJson), land);
+  for (let y = 0; y < land.h; y++) for (let x = 0; x < land.w; x++) {
+    expect(cellLayers(view, x, y, false), `${x},${y}`).toEqual(cellLayers(alone, x, y, false));
+  }
 });
