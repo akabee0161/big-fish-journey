@@ -316,9 +316,9 @@ export function drawPerson(
  */
 export function drawFish(
   ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, scale: number, silhouette: boolean,
-  timeMs?: number,
+  timeMs?: number, zukan = false,
 ): void {
-  const sprite = fishSprite(fish.id);
+  const sprite = fishSprite(fish.id, zukan);
   if (sprite) {
     const w = sprite.w * scale;
     const h = sprite.h * scale;

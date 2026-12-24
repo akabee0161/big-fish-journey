@@ -54,6 +54,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - `stand` 型（`types/stand/SPEC.md`・`palette/uses/stand.json`・`tools/palette.py` の `TYPES`・`assets/stand/` 37 点）を足し、`tile` 型の水と海岸のセットを 216 点の「フィールドのセット」に描き直した（色見本と `uses/tile.json` の `field_*`、`layouts/big_fish.txt`）。前のセットだけで使っていた絵は消した。歩く画面の質が魚と釣る画面の背景に比べて低いという依頼者の指摘のため。木・家は 16×16 に収まらないので型を分けた（2026-12-24）
 - 色の一覧を魚ごとのファイル（`palette/swatches/*.json`・`palette/uses/<型>/*.json`）にも分けて置けるようにし、fish 型に 24x24 のコマを足し、`silhouette_check.py`・`fish_page.py` が魚の表と名簿を並べて読み、`fish_check.py --roster` が名簿の大きさと照らすようにした。表に無い ID は `silhouette_check.py` が落とす。何人かで並行して魚を描くため（2026-12-24）
 - 足す 42 種の色・部品・組み方・動きの記録を足す（色は魚ごとのファイル、動きの表は `types/fish/moves/<列>.md`）。影は実物の形を優先し、似た組は理由を `checks/fish_similar.json` に書いて通す決まりにした。big-fish-journey の魚を 91 種に増やすため（2026-12-24）
+- `tools/export.py` が `assets/fish_zukan/` の魚のシートも `build/fish_zukan/` に作るようにした。図鑑だけ別の絵を出すため（モクズガニの正面の絵）。このとき 10 種（列 now）の絵をゲームに入れた（2026-12-24）
 
 ## ゲームの開発が終わったら
 

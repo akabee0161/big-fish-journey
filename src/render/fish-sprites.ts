@@ -117,14 +117,20 @@ export interface FishSprite {
 }
 
 const sprites = new Map<string, FishSprite>();
+/** 図鑑だけに使う絵。ある魚は、図鑑でこちらを出す（モクズガニの正面の絵） */
+const zukanSprites = new Map<string, FishSprite>();
 
-export function fishSprite(id: string): FishSprite | null {
-  return sprites.get(id) ?? null;
+export function fishSprite(id: string, zukan = false): FishSprite | null {
+  return (zukan ? zukanSprites.get(id) : undefined) ?? sprites.get(id) ?? null;
 }
 
 /** 絵の URL（ビルド時に取り込む。パス付きの base でも壊れない） */
 function spriteUrls(): Record<string, string> {
   return import.meta.glob('/assets/fish/*.png', { eager: true, query: '?url', import: 'default' });
+}
+
+function zukanSpriteUrls(): Record<string, string> {
+  return import.meta.glob('/assets/fish-zukan/*.png', { eager: true, query: '?url', import: 'default' });
 }
 
 /** 影のシートと、頭の先の画素 */
@@ -141,12 +147,12 @@ function makeShadow(image: HTMLImageElement): { shadow: HTMLCanvasElement; head:
   return { shadow: canvas, head };
 }
 
-function loadOne(name: string, url: string): Promise<void> {
+function loadOne(into: Map<string, FishSprite>, name: string, url: string): Promise<void> {
   return new Promise((resolve) => {
     const image = new Image();
     image.onload = () => {
       try {
-        sprites.set(name, { image, ...makeShadow(image), ...sheetLayout(image.naturalWidth, image.naturalHeight) });
+        into.set(name, { image, ...makeShadow(image), ...sheetLayout(image.naturalWidth, image.naturalHeight) });
       } catch {
         // 影が作れない・シートの大きさが決まりに合わないなら、この魚は仮の絵で描く
       }
@@ -157,10 +163,12 @@ function loadOne(name: string, url: string): Promise<void> {
   });
 }
 
-/** assets/fish の PNG を読み込む。読めなかった魚は無かった扱い。例外は出さない。遅いときは待ちすぎない */
+/** assets/fish と assets/fish-zukan の PNG を読み込む。読めなかった魚は無かった扱い。例外は出さない。遅いときは待ちすぎない */
 export async function loadFishSprites(): Promise<void> {
   const all = Promise.all(
-    Object.entries(spriteUrls()).map(([path, url]) => loadOne(spriteNameFromUrl(path), url)),
+    ([[sprites, spriteUrls()], [zukanSprites, zukanSpriteUrls()]] as const).flatMap(([into, urls]) =>
+      Object.entries(urls).map(([path, url]) => loadOne(into, spriteNameFromUrl(path), url)),
+    ),
   ).then(() => undefined);
   const timeout = new Promise<void>((resolve) => setTimeout(resolve, LOAD_TIMEOUT_MS));
   try {

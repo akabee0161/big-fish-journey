@@ -50,6 +50,16 @@
     { "id": "kawahagi", "text": "カワハギ" },
     { "id": "aoriika", "text": "アオリイカ" },
     { "id": "kue", "text": "クエ", "pitch": "ク↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑エ→", "step": 0.1 },
-    { "id": "nanukazame", "text": "ナヌカザメ", "accent": 3 }
+    { "id": "nanukazame", "text": "ナヌカザメ", "accent": 3 },
+    { "id": "suppon", "text": "スッポン" },
+    { "id": "mokuzugani", "text": "モクズガニ" },
+    { "id": "gigi", "text": "ギギ" },
+    { "id": "sawagani", "text": "サワガニ" },
+    { "id": "houbou", "text": "ホウボウ", "pitch": "ホ→オ→ボ→オ↓" },
+    { "id": "kurumaebi", "text": "クルマエビ" },
+    { "id": "gazami", "text": "ガザミ" },
+    { "id": "iseebi", "text": "イセエビ", "accent": 3, "pitch": "イ↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑セ↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑エ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ビ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓", "step": 0.1 },
+    { "id": "oniokoze", "text": "オニオコゼ" },
+    { "id": "kobudai", "text": "コブダイ" }
   ]
 }

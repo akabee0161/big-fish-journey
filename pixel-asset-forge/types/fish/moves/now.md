@@ -11,12 +11,12 @@
 | 足 | 1 周で 1 歩（1.8 秒。手本のスナガニの仲間は約 1.4 秒）。`leg_stand`（c1〜c3）→ `leg_back`（足先が後ろに残る）3 コマ → `leg_odd_up`（前から 1・3 本目を上げる）2 コマ → `leg_even_up`（2・4 本目を上げる）2 コマ → `leg_stand` |
 | はさみ | 奥（`claw_far_up`、c4〜c7）と手前（`claw_near_up`、c9〜c11）を交互に 1 マス上げる（1.8 秒。手本は約 2.3 秒）。間は `claw_rest` |
 
-### 正面の絵（使い道は未定）
+### 正面の絵（図鑑だけで使う）
 
-最初に描いた正面のモクズガニは、依頼者が気に入ったので残す（2026-12-24。図鑑に使う案がある）。ゲームは図鑑と釣る画面で同じ絵を使うので、今は出さない。
+最初に描いた正面のモクズガニは、依頼者が気に入ったので、図鑑（一覧と詳しい画面）だけで出す（2026-12-24）。釣る画面・釣れた画面・吹き出し・クリア画面は、斜め前からの絵のまま。
 
 - 部品は `assets/part/fish/mokuzugani_front/`、組み方は `compose/fish/mokuzugani_front.json`、色は `mokuzugani` と同じ
-- `assets/fish/` には置かない（名簿に無い ID の絵は影の検査が落とすため）。見るときは `tools/fish_compose.py compose/fish/mokuzugani_front.json --out <置き場>` で組む
+- コマは `assets/fish_zukan/mokuzugani_front/` に置く（`assets/fish/` に置くと、名簿に無い ID の絵として影の検査が落とす）。直したら `tools/fish_compose.py compose/fish/mokuzugani_front.json --out assets/fish_zukan/mokuzugani_front` で組み直し、`tools/export.py ../zukan-fish-sprites.json ../assets/fish-zukan` で書き出す
 
 ## カニ（サワガニ・ガザミ）
 

@@ -22,6 +22,11 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 
 描画コード（Canvas2D）にはユニットテストを書かない。テストは規則（抽選・糸の張り・大物の条件・道探し・セーブ）の純粋な関数に書き、見た目はヘッドレスブラウザで目で確かめる。
 
+## セーブ
+
+- 版の違うゲームの間での、セーブデータの互換性には対応しない（依頼者が決めた）。たとえば、魚や場所を足した新しい版のセーブを、開いたままの古い版や、前の版に戻したゲームが読んで保存すると、古い版が知らない魚の記録は消える。これは直さない。レビューで指摘されても見送る
+- 今ある引き継ぎ（`version` 1 → 2。README.md「セーブ」）と、壊れたデータでも起動することは、そのまま保つ
+
 ## 画面の文字
 
 - 画面の文字は、ひらがなとカタカナだけ（漢字を使わない）。魚の名前はカタカナ。題「オオモノ釣りの旅」だけ漢字を使ってよい
@@ -55,4 +60,4 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 - 釣る画面の背景は `src/render/reel-bg.ts` が描く。地形は `src/data/shores.ts` の数字で、直したら `src/world/shore.test.ts` を通す。置く部品は `src/data/shore-decor.ts`。作り方は README.md「釣る画面の背景」
 - 頼む人は本番の絵（6 人、正面の 2 コマ）。描くのは `placeholder.ts` の `drawPerson`（PNG が無ければ仮の絵）。主人公・木・家との描く順は `src/render/person-frame.ts`。作り方は README.md「頼む人の絵」
 - 会話の立ち絵は `assets/illust/`（`illust-asset-forge` の書き出しのコピー）。文字の層に描くのはドット絵の層だと荒れるためで、文字の層は手前に貼られるので吹き出しの上端で切る（`src/scenes/walk.ts` の `drawPortraits`）。作り方は README.md「会話の立ち絵」
-- 魚も 49 種とも本番の絵。描くのは `placeholder.ts` の `drawFish`（PNG が無ければ仮の絵。魚を足したときも、絵ができるまで仮の絵で出る）。作り方は README.md「魚の絵」
+- 魚も 59 種とも本番の絵。描くのは `placeholder.ts` の `drawFish`（PNG が無ければ仮の絵。魚を足したときも、絵ができるまで仮の絵で出る）。モクズガニは図鑑だけ正面の絵（`assets/fish-zukan/`）。作り方は README.md「魚の絵」

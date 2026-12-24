@@ -48,6 +48,7 @@ describe('魚の絵のシート', () => {
       'magochi', 'mahaze', 'mebaru', 'medaka', 'mejina', 'namazu', 'nanukazame', 'nigoi', 'nijimasu',
       'oikawa', 'osansho', 'raigyo', 'shirogisu', 'suzuki', 'takahaya', 'tamoroko', 'tenagaebi', 'tobihaze',
       'ugui', 'unagi', 'utsubo', 'zarigani',
+      'suppon', 'mokuzugani', 'gigi', 'sawagani', 'houbou', 'kurumaebi', 'gazami', 'iseebi', 'oniokoze', 'kobudai',
     ];
     for (const id of twelve) expect(sheetLayout(...pngSize(`${id}.png`)).columns, id).toBe(12);
   });
@@ -56,5 +57,26 @@ describe('魚の絵のシート', () => {
     const map = JSON.parse(readFileSync(join(ROOT, 'fish-sprites.json'), 'utf-8')) as Record<string, string>;
     expect(Object.values(map).sort()).toEqual([...sheets].sort());
     for (const [from, to] of Object.entries(map)) expect(from).toBe(`fish/${to}`);
+  });
+});
+
+describe('図鑑だけの魚の絵（assets/fish-zukan）', () => {
+  const zukanDir = join(ROOT, 'assets', 'fish-zukan');
+  const zukan = readdirSync(zukanDir).filter((f) => f.endsWith('.png'));
+
+  it('モクズガニは図鑑だけ正面の絵がある', () => {
+    expect(zukan).toEqual(['mokuzugani.png']);
+  });
+
+  it('同じ魚のふだんの絵と、コマの大きさも数も同じ', () => {
+    for (const file of zukan) {
+      const b = readFileSync(join(zukanDir, file));
+      expect(sheetLayout(b.readUInt32BE(16), b.readUInt32BE(20)), file).toEqual(sheetLayout(...pngSize(file)));
+    }
+  });
+
+  it('zukan-fish-sprites.json の対応が assets/fish-zukan の PNG と一致', () => {
+    const map = JSON.parse(readFileSync(join(ROOT, 'zukan-fish-sprites.json'), 'utf-8')) as Record<string, string>;
+    expect(Object.values(map).sort()).toEqual([...zukan].sort());
   });
 });

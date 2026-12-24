@@ -98,7 +98,7 @@ export function createZukanScene(ctx: GameContext): Scene {
           p.fillStyle = n > 0 ? '#ffffff' : '#e6dfca';
           p.fillRect(cell.x, cy, CELL_W, CELL_H);
           // 名前は、マスの幅いっぱいの上の段に置く（長い名前も読める大きさで収まるように）。絵と数は下の段
-          drawFish(p, cell.fish, cell.x + 34, cy + 40, fishScale('zukan', cell.fish), n === 0);
+          drawFish(p, cell.fish, cell.x + 34, cy + 40, fishScale('zukan', cell.fish), n === 0, undefined, true);
           if (n > 0) {
             ui.fillStyle = '#4a3200';
             ui.textAlign = 'center';
@@ -135,7 +135,7 @@ export function createZukanScene(ctx: GameContext): Scene {
         p.fillRect(d.x, d.y, d.w, d.h);
         p.fillStyle = AREA_COLORS[detail.area];
         p.fillRect(d.x, d.y, d.w, 6);
-        drawFish(p, detail, LOGICAL_W / 2 - 10, d.y + 80, fishScale('caught', detail), false, detailTime * 1000);
+        drawFish(p, detail, LOGICAL_W / 2 - 10, d.y + 80, fishScale('caught', detail), false, detailTime * 1000, true);
         uiReal.fillStyle = '#4a3200';
         uiReal.textAlign = 'center';
         uiReal.textBaseline = 'middle';
