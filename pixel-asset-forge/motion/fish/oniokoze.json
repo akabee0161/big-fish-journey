@@ -1,0 +1,91 @@
+{
+  "id": "oniokoze",
+  "name": "オニオコゼ",
+  "note": "手本は北の海のカジカの仲間で、別の科です（カサゴ・マゴチと同じ動画）。底で胸びれを広げて休み、急に飛び出すところが似ています。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Zeedonderpadden_op_wrak-4885750.webm",
+      "title": "Zeedonderpadden op wrak-4885750.webm",
+      "author": "Klaudie Bartelink",
+      "license": "CC BY-SA 3.0 nl",
+      "hash": "sha1:22adc7364759403c480e734b116cc3fb42fa859d",
+      "species": "Myoxocephalus scorpius",
+      "fps": 25,
+      "start": 0,
+      "frames": 625,
+      "seconds": 25.0
+    }
+  },
+  "parts": [
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "底では大きな胸びれを下へ広げたまま動かない。飛び出すときに体へ付ける。",
+      "loop": [
+        141,
+        197,
+        4
+      ],
+      "box": [
+        0,
+        120,
+        720,
+        456
+      ],
+      "stills": [
+        [
+          141,
+          "広げて休む"
+        ],
+        [
+          169,
+          "広げたまま"
+        ],
+        [
+          183,
+          "飛び出す"
+        ],
+        [
+          197,
+          "体に付けて進む"
+        ]
+      ]
+    },
+    {
+      "name": "尾",
+      "video": "swim",
+      "summary": "休む間は止まり、飛び出すときだけ速く振る。砂が舞って形は見えにくい。",
+      "loop": [
+        169,
+        205,
+        3
+      ],
+      "box": [
+        0,
+        0,
+        720,
+        456
+      ],
+      "stills": [
+        [
+          169,
+          "止まっている"
+        ],
+        [
+          183,
+          "振り始める"
+        ],
+        [
+          197,
+          "速く振る"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "本種が食べる動画は無い。上向きの口を、下あごを残して 4 コマだけ開く推測にした。"
+    }
+  ]
+}

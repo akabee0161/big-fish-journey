@@ -1,0 +1,42 @@
+{
+  "gazami_back": {
+    "swatch": "gazami_sw_back",
+    "kind": "creature",
+    "note": "ガザミの甲羅の上のふちと影"
+  },
+  "gazami_base": {
+    "swatch": "gazami_sw_base",
+    "kind": "creature",
+    "note": "ガザミの甲羅"
+  },
+  "gazami_light": {
+    "swatch": "gazami_sw_light",
+    "kind": "creature",
+    "note": "ガザミの甲羅の光の当たる所"
+  },
+  "gazami_spot": {
+    "swatch": "gazami_sw_spot",
+    "kind": "creature",
+    "note": "ガザミの甲羅の白い点と腹"
+  },
+  "gazami_limb": {
+    "swatch": "gazami_sw_limb",
+    "kind": "creature",
+    "note": "ガザミの足とはさみの腕"
+  },
+  "gazami_limb_dark": {
+    "swatch": "gazami_sw_limb_dark",
+    "kind": "creature",
+    "note": "ガザミの足の先"
+  },
+  "gazami_claw": {
+    "swatch": "gazami_sw_claw",
+    "kind": "creature",
+    "note": "ガザミのはさみの先の赤紫"
+  },
+  "gazami_paddle": {
+    "swatch": "gazami_sw_paddle",
+    "kind": "creature",
+    "note": "ガザミのいちばん後ろの平たい足"
+  }
+}

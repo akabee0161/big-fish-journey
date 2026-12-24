@@ -1,0 +1,34 @@
+{
+  "gazami_sw_back": {
+    "hex": "#3c5247",
+    "note": "ガザミの甲羅の上のふちと影"
+  },
+  "gazami_sw_base": {
+    "hex": "#5f7d63",
+    "note": "ガザミの甲羅"
+  },
+  "gazami_sw_light": {
+    "hex": "#93ab7e",
+    "note": "ガザミの甲羅の光の当たる所"
+  },
+  "gazami_sw_spot": {
+    "hex": "#dfe3bd",
+    "note": "ガザミの甲羅の白い点と腹"
+  },
+  "gazami_sw_limb": {
+    "hex": "#7f9a8c",
+    "note": "ガザミの足とはさみの腕"
+  },
+  "gazami_sw_limb_dark": {
+    "hex": "#54708a",
+    "note": "ガザミの足の先"
+  },
+  "gazami_sw_claw": {
+    "hex": "#8b4a68",
+    "note": "ガザミのはさみの先の赤紫"
+  },
+  "gazami_sw_paddle": {
+    "hex": "#b0ad62",
+    "note": "ガザミのいちばん後ろの平たい足"
+  }
+}

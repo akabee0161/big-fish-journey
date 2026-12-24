@@ -1,0 +1,26 @@
+{
+  "gigi_sw_back": {
+    "hex": "#4b4630",
+    "note": "ギギの背と背びれ"
+  },
+  "gigi_sw_base": {
+    "hex": "#857a48",
+    "note": "ギギの体"
+  },
+  "gigi_sw_spot": {
+    "hex": "#625a38",
+    "note": "ギギの体のまだら"
+  },
+  "gigi_sw_belly": {
+    "hex": "#e6dfc0",
+    "note": "ギギの腹"
+  },
+  "gigi_sw_fin_belly": {
+    "hex": "#b0a26a",
+    "note": "ギギの腹側のひれ"
+  },
+  "gigi_sw_mouth": {
+    "hex": "#b3545a",
+    "note": "ギギの口の中"
+  }
+}

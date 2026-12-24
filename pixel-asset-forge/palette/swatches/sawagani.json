@@ -1,0 +1,26 @@
+{
+  "sawagani_sw_back": {
+    "hex": "#54302f",
+    "note": "サワガニの甲羅の上のふちと影"
+  },
+  "sawagani_sw_base": {
+    "hex": "#80453a",
+    "note": "サワガニの甲羅"
+  },
+  "sawagani_sw_light": {
+    "hex": "#b87058",
+    "note": "サワガニの甲羅の光の当たる所"
+  },
+  "sawagani_sw_limb": {
+    "hex": "#e0692f",
+    "note": "サワガニの足とはさみ"
+  },
+  "sawagani_sw_limb_dark": {
+    "hex": "#ab452a",
+    "note": "サワガニの足の先とはさみの影"
+  },
+  "sawagani_sw_tip": {
+    "hex": "#f6cf96",
+    "note": "サワガニのはさみの先"
+  }
+}

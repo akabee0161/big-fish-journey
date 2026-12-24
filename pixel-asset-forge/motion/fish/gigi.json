@@ -1,0 +1,92 @@
+{
+  "id": "gigi",
+  "name": "ギギ",
+  "note": "手本は南米のナマズの仲間（レッドテールキャットフィッシュ）で、本種と違う科です。二股の尾と、立った背びれ、長いひげが似ています。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-206783/",
+      "title": "catfish, redtail catfish, freshwater fish, aquarium, swimming, underwater, barbel, whisker, fin, tail, spotted, aquatic animal, tropical fish, close-up, fish tank, white belly, red tail, gill, water, wildlife, fish movement, front view",
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2024/04/03/206783_small.mp4",
+      "hash": "sha256:873e33e64342f5dde838ac17469da4b4ac4e1b8cdfdcad5f2166f98fa5e4646f",
+      "species": "レッドテールキャットフィッシュ（Phractocephalus hemioliopterus）",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 750,
+      "seconds": 25.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "video": "swim",
+      "summary": "体の後ろを大きく横へ振る。右から左へ約 0.7 秒、往復で約 1.6〜2 秒。",
+      "loop": [
+        1,
+        57,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        1408,
+        1075
+      ],
+      "stills": [
+        [
+          1,
+          "片側へ振り切る"
+        ],
+        [
+          25,
+          "反対へ寄る"
+        ],
+        [
+          61,
+          "まっすぐ伸びる"
+        ]
+      ]
+    },
+    {
+      "name": "ひげ",
+      "video": "swim",
+      "summary": "長いひげは、進む間は前へ伸ばし、体をひねると後ろへなびく。",
+      "loop": [
+        1,
+        61,
+        4
+      ],
+      "box": [
+        256,
+        576,
+        1856,
+        1056
+      ],
+      "stills": [
+        [
+          1,
+          "後ろへなびく"
+        ],
+        [
+          37,
+          "前へ伸ばす"
+        ],
+        [
+          61,
+          "前へ伸ばしたまま"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "本種が食べる動画は無い。ナマズと同じ形（下あごが下がる）で、4 コマだけ開く推測にした。"
+    },
+    {
+      "name": "胸びれ",
+      "reason": "手本では体の陰になり、1 往復を読めない。尾をたたむときに開く推測にした。"
+    }
+  ]
+}

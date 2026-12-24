@@ -1,0 +1,30 @@
+{
+  "kurumaebi_sw_band": {
+    "hex": "#6f4432",
+    "note": "クルマエビの茶色の横じま"
+  },
+  "kurumaebi_sw_base": {
+    "hex": "#dcae7c",
+    "note": "クルマエビの体"
+  },
+  "kurumaebi_sw_light": {
+    "hex": "#f2d8ae",
+    "note": "クルマエビの体の光の当たる所と腹"
+  },
+  "kurumaebi_sw_limb": {
+    "hex": "#e3b85a",
+    "note": "クルマエビの足"
+  },
+  "kurumaebi_sw_blue": {
+    "hex": "#3f6fae",
+    "note": "クルマエビの尾の先の青"
+  },
+  "kurumaebi_sw_yellow": {
+    "hex": "#f0cc48",
+    "note": "クルマエビの尾の黄色"
+  },
+  "kurumaebi_sw_horn": {
+    "hex": "#b06a4a",
+    "note": "クルマエビの触角"
+  }
+}

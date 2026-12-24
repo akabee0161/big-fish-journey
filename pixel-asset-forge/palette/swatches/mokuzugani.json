@@ -1,0 +1,34 @@
+{
+  "mokuzugani_sw_back": {
+    "hex": "#5b5134",
+    "note": "モクズガニの甲羅の上のふちと影"
+  },
+  "mokuzugani_sw_base": {
+    "hex": "#7d7246",
+    "note": "モクズガニの甲羅"
+  },
+  "mokuzugani_sw_light": {
+    "hex": "#a69a63",
+    "note": "モクズガニの甲羅の光の当たる所"
+  },
+  "mokuzugani_sw_limb": {
+    "hex": "#94704c",
+    "note": "モクズガニの足とはさみの腕"
+  },
+  "mokuzugani_sw_limb_dark": {
+    "hex": "#75553c",
+    "note": "モクズガニの足の先のほう"
+  },
+  "mokuzugani_sw_fur": {
+    "hex": "#6f4a3a",
+    "note": "モクズガニのはさみの毛の影"
+  },
+  "mokuzugani_sw_fur_hi": {
+    "hex": "#a87e66",
+    "note": "モクズガニのはさみの毛"
+  },
+  "mokuzugani_sw_tip": {
+    "hex": "#e9dfc9",
+    "note": "モクズガニのはさみの先"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "houbou_sw_back": {
+    "hex": "#8e2f2a",
+    "note": "ホウボウの背と背びれ"
+  },
+  "houbou_sw_base": {
+    "hex": "#cc6a55",
+    "note": "ホウボウの体"
+  },
+  "houbou_sw_spot": {
+    "hex": "#a8402f",
+    "note": "ホウボウの体のまだら"
+  },
+  "houbou_sw_belly": {
+    "hex": "#f4ded0",
+    "note": "ホウボウの腹"
+  },
+  "houbou_sw_fin_belly": {
+    "hex": "#e8937a",
+    "note": "ホウボウの尾の下半分"
+  },
+  "houbou_sw_wing": {
+    "hex": "#3f8a72",
+    "note": "ホウボウの胸びれの内側"
+  },
+  "houbou_sw_wing_hi": {
+    "hex": "#7cc49a",
+    "note": "ホウボウの胸びれの点"
+  },
+  "houbou_sw_rim": {
+    "hex": "#3c78c8",
+    "note": "ホウボウの胸びれの青いふち"
+  },
+  "houbou_sw_finger": {
+    "hex": "#e67a6c",
+    "note": "ホウボウの胸の下の指のような足"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "iseebi",
+  "name": "イセエビ",
+  "note": "手本はヨーロッパのイセエビの仲間で、本種と同じ科です。右向きに写っています。",
+  "videos": {
+    "walk": {
+      "page": "https://commons.wikimedia.org/wiki/File:European_spiny_lobster_(Palinurus_elephas).webm",
+      "title": "European spiny lobster (Palinurus elephas).webm",
+      "author": "The Nature Box",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:0f5517a69801335830733c8177c63f64b48d56c8",
+      "species": "Palinurus elephas",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 600,
+      "seconds": 25.0
+    }
+  },
+  "parts": [
+    {
+      "name": "足",
+      "video": "walk",
+      "summary": "後ろに残った足を、約 2.3 秒（61〜116 コマ）かけて前へ寄せて着け直し、体の下に来るまでが約 3.5 秒。ほかの足は着いたままで、足ごとにずれて動く。",
+      "loop": [
+        61,
+        141,
+        5
+      ],
+      "box": [
+        544,
+        448,
+        1504,
+        1024
+      ],
+      "stills": [
+        [
+          61,
+          "後ろの足が後ろに残る"
+        ],
+        [
+          86,
+          "前へ寄せる"
+        ],
+        [
+          116,
+          "前に着く"
+        ],
+        [
+          141,
+          "体の下に来る"
+        ]
+      ]
+    },
+    {
+      "name": "触角",
+      "video": "walk",
+      "summary": "長い触角を、頭から後ろ上へ弧にして保ち、ゆっくり下げる。約 12 秒かけて少し下がるだけで、速い動きは無い。",
+      "loop": [
+        1,
+        277,
+        12
+      ],
+      "box": [
+        320,
+        0,
+        1536,
+        704
+      ],
+      "stills": [
+        [
+          1,
+          "高い"
+        ],
+        [
+          133,
+          "少し下がる"
+        ],
+        [
+          277,
+          "低い"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "足の 1 往復",
+      "reason": "寄せた足がまた後ろに残るところまでは写っていない。並べた範囲は、寄せて着くまで。"
+    },
+    {
+      "name": "触角の 1 往復",
+      "reason": "上がるところは写っていないので、ゆっくり 1 マス上げ下げする推測にした。"
+    },
+    {
+      "name": "尾",
+      "reason": "歩く間は動かない。"
+    }
+  ]
+}
