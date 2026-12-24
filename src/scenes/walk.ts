@@ -119,7 +119,7 @@ export function createWalkScene(ctx: GameContext): Scene {
 
   function persistPosition(): void {
     const c = cellOf(pos);
-    ctx.persist({ ...ctx.save, player: { x: c.x, y: c.y } });
+    ctx.persist({ ...ctx.latestSave(), player: { x: c.x, y: c.y } }); // 別のタブの進み具合を消さないよう、保存済みの最新に位置だけ足す
   }
 
   function faceToward(dx: number, dy: number): void {

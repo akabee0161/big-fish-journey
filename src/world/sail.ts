@@ -17,7 +17,7 @@ export const SAIL_STOPS: SailStop[] = [
 ];
 
 /** 大きな船の絵が、船べりのいちばん上の行（0）とその上の行に占める列（左端の船べりからの番号）。船首は地図の B より上へはみ出す */
-const BOW: Record<number, [from: number, to: number]> = { 0: [0, 5], [-1]: [1, 4], [-2]: [2, 3], [-3]: [2, 3] };
+const BOW: Record<number, [from: number, to: number]> = { 0: [0, 5], [-1]: [0, 5], [-2]: [1, 4], [-3]: [2, 3] };
 
 /** 水のマスのうち、大きな船の船首の絵が重なるマスなら、その船の B のマス */
 function shipUnderBow(map: WorldMap, x: number, y: number): Vec2 | null {
