@@ -1,0 +1,19 @@
+{
+  "fish": "shiirakansu",
+  "order": ["body", "dorsal", "dorsal2", "anal", "pelvic", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_A", "dorsal2": "dorsal2_mid", "anal": "anal_mid", "pectoral": "pectoral_mid", "pelvic": "pelvic_mid"},
+    "2": {"tail": "tail_A", "dorsal2": "dorsal2_mid", "anal": "anal_mid", "pectoral": "pectoral_along", "pelvic": "pelvic_fwd"},
+    "3": {"tail": "tail_A", "dorsal2": "dorsal2_mid", "anal": "anal_mid", "pectoral": "pectoral_along", "pelvic": "pelvic_fwd"},
+    "4": {"tail": "tail_A", "dorsal2": "dorsal2_back", "anal": "anal_back", "pectoral": "pectoral_along", "pelvic": "pelvic_fwd"},
+    "5": {"tail": "tail_A", "dorsal2": "dorsal2_back", "anal": "anal_back", "pectoral": "pectoral_along", "pelvic": "pelvic_fwd"},
+    "6": {"tail": "tail_A", "dorsal2": "dorsal2_back", "anal": "anal_back", "pectoral": "pectoral_mid", "pelvic": "pelvic_mid"},
+    "7": {"tail": "tail_B", "dorsal2": "dorsal2_mid", "anal": "anal_mid", "pectoral": "pectoral_mid", "pelvic": "pelvic_mid"},
+    "8": {"tail": "tail_B", "dorsal2": "dorsal2_mid", "anal": "anal_mid", "pectoral": "pectoral_fwd", "pelvic": "pelvic_along"},
+    "9": {"tail": "tail_B", "dorsal2": "dorsal2_mid", "anal": "anal_mid", "pectoral": "pectoral_fwd", "pelvic": "pelvic_along"},
+    "10": {"tail": "tail_B", "dorsal2": "dorsal2_fwd", "anal": "anal_fwd", "pectoral": "pectoral_fwd", "pelvic": "pelvic_along"},
+    "11": {"tail": "tail_B", "dorsal2": "dorsal2_fwd", "anal": "anal_fwd", "pectoral": "pectoral_fwd", "pelvic": "pelvic_along"},
+    "12": {"tail": "tail_B", "dorsal2": "dorsal2_fwd", "anal": "anal_fwd", "pectoral": "pectoral_mid", "pelvic": "pelvic_mid"}
+  },
+  "mouth": null
+}
