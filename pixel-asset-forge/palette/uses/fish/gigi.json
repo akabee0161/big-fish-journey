@@ -1,0 +1,32 @@
+{
+  "gigi_back": {
+    "swatch": "gigi_sw_back",
+    "kind": "creature",
+    "note": "ギギの背と背びれ"
+  },
+  "gigi_base": {
+    "swatch": "gigi_sw_base",
+    "kind": "creature",
+    "note": "ギギの体"
+  },
+  "gigi_spot": {
+    "swatch": "gigi_sw_spot",
+    "kind": "creature",
+    "note": "ギギの体のまだら"
+  },
+  "gigi_belly": {
+    "swatch": "gigi_sw_belly",
+    "kind": "creature",
+    "note": "ギギの腹"
+  },
+  "gigi_fin_belly": {
+    "swatch": "gigi_sw_fin_belly",
+    "kind": "creature",
+    "note": "ギギの腹側のひれ"
+  },
+  "gigi_mouth": {
+    "swatch": "gigi_sw_mouth",
+    "kind": "creature",
+    "note": "ギギの口の中"
+  }
+}

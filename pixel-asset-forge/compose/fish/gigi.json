@@ -1,0 +1,19 @@
+{
+  "fish": "gigi",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "barbel", "eye"],
+  "frames": {
+    "1": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_fwd", "pectoral": "pectoral_along", "tail": "tail_B"},
+    "2": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_fwd", "pectoral": "pectoral_along", "tail": "tail_A"},
+    "3": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_fwd", "pectoral": "pectoral_along", "tail": "tail_A"},
+    "4": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_fwd", "pectoral": "pectoral_along", "tail": "tail_A"},
+    "5": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_fwd", "pectoral": "pectoral_along", "tail": "tail_B"},
+    "6": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_fwd", "pectoral": "pectoral_along", "tail": "tail_C"},
+    "7": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_back", "pectoral": "pectoral_mid", "tail": "tail_C"},
+    "8": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_back", "pectoral": "pectoral_open", "tail": "tail_C"},
+    "9": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_back", "pectoral": "pectoral_open", "tail": "tail_C"},
+    "10": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_back", "pectoral": "pectoral_mid", "tail": "tail_B"},
+    "11": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_back", "pectoral": "pectoral_along", "tail": "tail_B"},
+    "12": {"dorsal": "dorsal", "anal": "anal", "barbel": "barbel_back", "pectoral": "pectoral_along", "tail": "tail_B"}
+  },
+  "mouth": {"5": "body_small", "6": "body_max", "7": "body_max", "8": "body_small"}
+}
