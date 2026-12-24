@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import worldJson from '../data/world.json';
 import { loadWorld } from '../world/map';
-import { cliffPart, groundAt, hash, isSalt, waterKind } from './field';
+import { cliffPart, groundAt, hash, isSalt, isShipDeck, waterKind } from './field';
 import { cellLayers, edgeShape, type Layer } from './tile-art';
 
 const land = (...cells: [number, number][]) => (dx: number, dy: number) => cells.some(([x, y]) => x === dx && y === dy);
@@ -30,6 +30,9 @@ describe('edgeShape', () => {
   });
 });
 
+/** 6×10 マスの大きな船。船首の両端は水 */
+const SHIP = ['wwwwwwww', 'wwBBBBww', ...Array.from({ length: 8 }, () => 'wBddddBw'), 'wBBBBBBw', 'wwwwwwww'];
+
 /** 描き違いの番号を # にした名前 */
 const arts = (layers: Layer[]) => layers.map((l) => l.art.replace(/_\d$/, '_#') + (l.quarter ? `:${l.quarter}` : ''));
 const world = (terrain: string[], area: string) => loadWorld({ terrain, areas: terrain.map((r) => area.repeat(r.length)) });
@@ -49,9 +52,18 @@ describe('水', () => {
     expect(['~', 'w', 'v', 'c'].map((g) => base(g, '1'))).toEqual(['water_shore_fresh_#', 'water_deep_fresh_#', 'water_weed_fresh_#', 'water_current_#']);
     expect(['~', 'w', 'v'].map((g) => base(g, '5'))).toEqual(['water_shore_salt_#', 'water_deep_salt_#', 'water_weed_salt_#']);
   });
-  test('流れ（川の水）は、海の場所でも淡水', () => {
+  test('川から続く流れは、海の場所でも淡水', () => {
     const m = world(['ccc', 'ccc', 'ccc'], '4');
     expect(isSalt(m, 1, 1)).toBe(false);
+  });
+  test('海の場所の流れは、陸の川とつながらなければ海水の色', () => {
+    const m = world(['wcw', 'wcw', 'wcw'], '6');
+    expect(isSalt(m, 1, 1)).toBe(true);
+    expect(arts(cellLayers(m, 1, 1, false))).toEqual(['water_current_salt_#']);
+    // すなはま・ひがた の流れは、海へ注ぐ川の水
+    for (const area of ['4', '5']) expect(arts(cellLayers(world(['wcw', 'wcw', 'wcw'], area), 1, 1, false))[0]).toBe('water_current_#');
+    // 深い所の側に、流れとのふちが出る
+    expect(arts(cellLayers(m, 0, 1, false))).toContain('water_current_salt_#:ne');
   });
   test('北が浅いと、深い方のマスの北側に、浅い水と深い水のふちを重ねる', () => {
     const m = world(['~~~', 'www', 'www'], '1');
@@ -172,6 +184,20 @@ describe('みなと', () => {
     expect(names(m, 2, 1).at(-1)).toMatch(/^pier_e_[01]$/);
     expect(names(m, 1, 1)[0]).toMatch(/^water_deep_salt_/);
     expect(names(m, 1, 1).some((a) => a.startsWith('bridge'))).toBe(false);
+  });
+  test('大きな船の甲板は水だけを敷き、桟橋の板を置かない', () => {
+    const m = world(SHIP, '7');
+    for (const [x, y] of [[2, 2], [5, 9], [3, 5]] as const) {
+      expect(isShipDeck(m, x, y), `${x},${y}`).toBe(true);
+      expect(names(m, x, y).every((a) => a.startsWith('water_')), `${x},${y}`).toBe(true);
+      expect(names(m, x, y)).toHaveLength(1);
+    }
+    // 船べり・外の水は甲板ではない
+    for (const [x, y] of [[1, 5], [2, 1], [0, 5]] as const) expect(isShipDeck(m, x, y), `${x},${y}`).toBe(false);
+    // 小さな船のとなりの桟橋は、今までどおり板
+    const pier = world(['wddBBBw', 'wddBBBw', 'wddBBBw', 'wddBBBw'], '7');
+    expect(isShipDeck(pier, 2, 1)).toBe(false);
+    expect(names(pier, 2, 1).at(-1)).toMatch(/^pier_e_/);
   });
   test('船の下は水で、となりの水に岸を描かない', () => {
     const m = world(['wwwwwww', 'wwBBBww', 'wwBBBww', 'wwBBBww', 'wwBBBww', 'wwwwwww'], '6');

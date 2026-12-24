@@ -487,6 +487,18 @@
     "hex": "#0d2958",
     "note": "海水の深い水（暗）"
   },
+  "sw_current_hi": {
+    "hex": "#a4dcf0",
+    "note": "海の潮の流れ（明）"
+  },
+  "sw_current_base": {
+    "hex": "#2c7cc6",
+    "note": "海の潮の流れ（中）"
+  },
+  "sw_current_shadow": {
+    "hex": "#1f5c9c",
+    "note": "海の潮の流れ（暗）"
+  },
   "sw_weed_base": {
     "hex": "#34907a",
     "note": "海水の海藻の水（中）"

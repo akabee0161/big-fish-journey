@@ -20,4 +20,4 @@ deco_grass_0 deco_grass_1 deco_grass_2 deco_grass_3 deco_grass_4 deco_grass_5 de
 deco_mud_1 deco_mud_2 deco_mud_3 deco_reef_0 deco_reef_1 deco_reef_2 deco_reef_3 bridge_shade_shore_fresh bridge_shade_shore_salt bridge_shade_current bridge bridge_broken
 quay_0 quay_lt_0 quay_1 quay_lt_1 quay_2 quay_lt_2 quay_3 quay_lt_3 quay_4 quay_lt_4 quay_5 quay_lt_5
 quay_lt_h quay_lt_v quay_lt_outer quay_lt_inner shade_quay_n shade_quay_w shore_quay_salt_h shore_quay_salt_v shore_quay_salt_outer shore_quay_salt_inner deco_quay_0 deco_quay_1
-deco_quay_2 deco_quay_3 pier_w_0 pier_w_1 pier_e_0 pier_e_1 . . . . . .
+deco_quay_2 deco_quay_3 pier_w_0 pier_w_1 pier_e_0 pier_e_1 water_current_salt_0 water_current_salt_1 water_current_salt_2 water_current_salt_3 . .

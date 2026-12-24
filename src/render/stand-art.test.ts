@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import worldJson from '../data/world.json';
 import { loadWorld } from '../world/map';
-import { BELOW_FOOT, BOAT_COLS, BOAT_ROWS, HOUSE_COLS, HOUSE_ROWS, STAND_MARGIN, bigTreeOrigin, mossAt, standAt, standPosition, standsIn } from './stand-art';
+import { BELOW_FOOT, BOAT_COLS, BOAT_ROWS, HOUSE_COLS, HOUSE_ROWS, SHIP_COLS, SHIP_ROWS, STAND_MARGIN, bigTreeOrigin, mossAt, standAt, standPosition, standsIn } from './stand-art';
 import { TILE } from './viewport';
 
 const world = (terrain: string[], area = '1') => loadWorld({ terrain, areas: terrain.map((r) => area.repeat(r.length)) });
@@ -64,6 +64,24 @@ test('船は B の四角 1 つに 1 そう。どのマスからも同じ船', ()
   expect(s).toMatchObject({ art: 'boat', x: 0, y: 0, cols: 3, rows: 4 });
   for (let y = 0; y < 4; y++) for (let x = 0; x < 3; x++) expect(standAt(m, x, y)).toEqual(s);
   expect(standsIn(m, 0, 0, 3, 4)).toEqual([s]);
+});
+
+describe('大きな船', () => {
+  const SHIP = ['wwwwwwww', 'wwBBBBww', ...Array.from({ length: 8 }, () => 'wBddddBw'), 'wBBBBBBw', 'wwwwwwww'];
+  const m = world(SHIP, '7');
+  test('囲まれた船は 1 そう。どの B からも同じ船で、甲板の人より奥に描く', () => {
+    const ship = standAt(m, 2, 1)!;
+    expect(ship).toMatchObject({ art: 'ship', x: 1, y: 1, cols: SHIP_COLS, rows: SHIP_ROWS, foot: 1 });
+    for (let y = 0; y < 12; y++) for (let x = 0; x < 8; x++) if (m.glyph(x, y) === 'B') expect(standAt(m, x, y)).toEqual(ship);
+    expect(standsIn(m, 0, 0, 8, 12)).toEqual([ship]);
+    expect(standAt(m, 3, 5)).toBeNull();
+    expect(standAt(m, 1, 1)).toBeNull(); // 船首の角の水
+  });
+  test('桟橋に着いた小さな船は、今までどおり boat', () => {
+    const pier = world(['wddBBBw', 'wddBBBw', 'wddBBBw', 'wddBBBw'], '7');
+    expect(standsIn(pier, 0, 0, 7, 4)).toHaveLength(1);
+    expect(standAt(pier, 5, 3)).toMatchObject({ art: 'boat', x: 3, y: 0, cols: 3, rows: 4, foot: 3 });
+  });
 });
 
 describe('崖の上', () => {

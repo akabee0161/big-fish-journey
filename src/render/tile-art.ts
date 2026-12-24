@@ -3,7 +3,7 @@
 import type { AreaId } from '../core/types';
 import type { WorldMap } from '../world/map';
 import {
-  WATER_RANK, cliffPart, groundAt, hash, isCliff, isSalt, isWater, waterKind, type Ground, type WaterKind,
+  WATER_RANK, cliffPart, groundAt, hash, isCliff, isSalt, isShipDeck, isWater, waterKind, type Ground, type WaterKind,
 } from './field';
 
 /** 8×8 の 4 つの位置 */
@@ -48,7 +48,7 @@ function eachEdge(
 // ---- 水 ----
 
 function waterBase(x: number, y: number, kind: WaterKind, salt: boolean): string {
-  if (kind === 'current') return `water_current_${(x & 1) + (y & 1) * 2}`; // 2×2 マスで 1 回りする流れの筋
+  if (kind === 'current') return `water_current_${salt ? 'salt_' : ''}${(x & 1) + (y & 1) * 2}`; // 2×2 マスで 1 回りする流れの筋
   return `water_${kind}_${salt ? 'salt' : 'fresh'}_${hash(x, y, 8) % (kind === 'weed' ? 4 : 5)}`;
 }
 
@@ -157,7 +157,7 @@ export function cellLayers(map: WorldMap, x: number, y: number, gateOpen: boolea
   const tile = map.tile(x, y);
   if (!tile) return [];
   const glyph = map.glyph(x, y);
-  if (glyph === 'B') return waterLayers(map, x, y); // 船は stand-art.ts が描く
+  if (glyph === 'B' || isShipDeck(map, x, y)) return waterLayers(map, x, y); // 船は stand-art.ts が描く
   if (glyph === 'd') {
     // 桟橋は幅 2 マス。板の影も絵に入っているので、橋の影は重ねない
     const side = map.glyph(x - 1, y) === 'd' ? 'e' : 'w';
