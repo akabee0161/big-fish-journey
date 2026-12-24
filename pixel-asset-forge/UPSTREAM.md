@@ -42,6 +42,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - `scene` に、みなと の釣る画面の部品 10 点（`port_*`・`quay_land`・`quay_wall`・`block_*`・`bollard`・`old_tire`・`quay_wave`・`far_port`）と、砂泥の色見本 `silt_*` を足した。big-fish-journey（2026-12-24）
 - `scene` に、おき の釣る画面の部品 4 点（`ship_side`・`drift_weed`・`sea_wave`・`far_offshore`）と、用途の色 `scene_hull_*`・`scene_cloud_hi` を足した。big-fish-journey（2026-12-24）
 - みなと の頼む人（船長 `requester_port`）の部品・組み方・検査の設定と、色（色見本 `suntan_*`、用途の色 `skin_tan_*`・`jacket_navy_*`・`pants_navy_*`・`boot_cream_*`・`cap_gold`）を足した。big-fish-journey（2026-12-24）
+- おき の頼む人（船のコック `requester_offshore`）の部品・組み方・検査の設定と、用途の色 `scarf_red_*`・`pants_black_*`・`boot_white_*` を足した。big-fish-journey（2026-12-24）
 - `tools/sheet_gif.py` の既定（`--state all`）を、正面の 1 行だけのシートでは `idle` だけにした。無い `walk` を作ろうとして失敗で終わっていたため。あわせて `tests/test_sheet.py` の正面の 1 行のテストが一時ファイルを残さないようにした（2026-12-22）
 - 魚のコマを 12 コマでも組めるようにし（`fish_compose`・`fish_frames`・`fish_sheet`・`fish_page`）、口を開いた体に差し替える組み方（`mouth` にコマごとの体の部品）を足した。ブラックバスの部品を実物の動画に合わせて描き直し、`types/fish/SPEC.md` のコマの表を魚ごとに分けた。コイの 4 コマの表では、ブラックバスの尾・胸びれ・口が実物と合わなかったため（2026-12-23）
 - `tools/fish_compose.py` が、設定に無い番号の残ったコマを書くときに消し、`--check` で「余り」として落とすようにした。12 コマから 4 コマに減らすと、古いコマがシートに混ざるため。PR #11 のレビューの指摘（2026-12-23）
