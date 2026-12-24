@@ -15,5 +15,5 @@
     "11": {"tail": "tail_C"},
     "12": {"tail": "tail_C"}
   },
-  "mouth": {"6": "body_small", "7": "body_max", "8": "body_max", "9": "body_small"}
+  "mouth": null
 }

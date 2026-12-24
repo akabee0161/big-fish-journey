@@ -28,10 +28,5 @@
     "swatch": "akashumokuzame_sw_fin",
     "kind": "creature",
     "note": "アカシュモクザメの胸びれなど"
-  },
-  "akashumokuzame_mouth": {
-    "swatch": "akashumokuzame_sw_mouth",
-    "kind": "creature",
-    "note": "アカシュモクザメの口の中（口を開くコマだけ）"
   }
 }
