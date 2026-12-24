@@ -1,0 +1,37 @@
+{
+  "manbou_back": {
+    "swatch": "manbou_sw_back",
+    "kind": "creature",
+    "note": "マンボウの背の灰色"
+  },
+  "manbou_base": {
+    "swatch": "manbou_sw_base",
+    "kind": "creature",
+    "note": "マンボウの体の横の灰色"
+  },
+  "manbou_spot": {
+    "swatch": "manbou_sw_spot",
+    "kind": "creature",
+    "note": "マンボウの体の白っぽいまだら"
+  },
+  "manbou_belly": {
+    "swatch": "manbou_sw_belly",
+    "kind": "creature",
+    "note": "マンボウの腹"
+  },
+  "manbou_fin": {
+    "swatch": "manbou_sw_fin",
+    "kind": "creature",
+    "note": "マンボウの長い背びれ・尻びれと胸びれ"
+  },
+  "manbou_tail": {
+    "swatch": "manbou_sw_tail",
+    "kind": "creature",
+    "note": "マンボウの後ろのふち（舵びれ）"
+  },
+  "manbou_edge": {
+    "swatch": "manbou_sw_edge",
+    "kind": "creature",
+    "note": "マンボウの舵びれのふちの明るい所"
+  }
+}
