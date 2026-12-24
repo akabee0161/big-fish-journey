@@ -1,0 +1,19 @@
+{
+  "fish": "madai",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_C", "pectoral": "pectoral_along"},
+    "2": {"tail": "tail_B", "pectoral": "pectoral_along"},
+    "3": {"tail": "tail_A", "pectoral": "pectoral_along"},
+    "4": {"tail": "tail_B", "pectoral": "pectoral_along"},
+    "5": {"tail": "tail_C", "pectoral": "pectoral_mid"},
+    "6": {"tail": "tail_B", "pectoral": "pectoral_open"},
+    "7": {"tail": "tail_A", "pectoral": "pectoral_open"},
+    "8": {"tail": "tail_B", "pectoral": "pectoral_open"},
+    "9": {"tail": "tail_C", "pectoral": "pectoral_mid"},
+    "10": {"tail": "tail_B", "pectoral": "pectoral_along"},
+    "11": {"tail": "tail_A", "pectoral": "pectoral_along"},
+    "12": {"tail": "tail_B", "pectoral": "pectoral_along"}
+  },
+  "mouth": null
+}

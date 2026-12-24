@@ -1,0 +1,26 @@
+{
+  "madai_sw_back": {
+    "hex": "#c4504a",
+    "note": "マダイの背の赤"
+  },
+  "madai_sw_base": {
+    "hex": "#ee9c90",
+    "note": "マダイの体の桜色"
+  },
+  "madai_sw_spot": {
+    "hex": "#4fc3f0",
+    "note": "マダイの背の青い点"
+  },
+  "madai_sw_belly": {
+    "hex": "#fbe6de",
+    "note": "マダイの腹"
+  },
+  "madai_sw_fin_back": {
+    "hex": "#96303a",
+    "note": "マダイの背びれと尾の上"
+  },
+  "madai_sw_fin_belly": {
+    "hex": "#d9695e",
+    "note": "マダイの胸びれ・腹びれ・尻びれと尾の下"
+  }
+}

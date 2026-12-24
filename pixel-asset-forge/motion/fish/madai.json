@@ -1,0 +1,50 @@
+{
+  "id": "madai",
+  "name": "マダイ",
+  "note": "手本はヨーロッパヘダイ（同じタイ科の別の種類）で、色は違います。ここで見るのは動きだけです。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Sparus_aurata.ogv",
+      "title": "Sparus aurata.ogv",
+      "author": "EsMynt (Cambrils Club Natació)",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:a2c90c6ed9555c4c9e3dba9c074c80fe76b0201c",
+      "species": "Sparus aurata",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 559
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "summary": "体はほとんど曲がらず、尾びれだけを振る。1 往復は約 0.55 秒。",
+      "loop": [145, 176, 1],
+      "box": [2200, 1100, 3700, 2060],
+      "stills": [
+        [145, "始め"],
+        [153, "半分"],
+        [161, "1 往復"],
+        [169, "次の半分"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "腹側のひれ",
+      "summary": "ふだんは体に付け、175 コマのあたりで下へ開く。絵では、胸びれを下へ開く形で表した。",
+      "loop": [160, 176, 1],
+      "box": [2200, 1100, 3700, 2060],
+      "stills": [
+        [165, "付けている"],
+        [175, "下へ開く"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}
