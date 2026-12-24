@@ -165,6 +165,7 @@ export function createZukanScene(ctx: GameContext): Scene {
         }
         const place = progressAt(e.x, e.y, sections.length);
         if (place !== null) {
+          drag = null; // 一覧に置いたままの指を離しても、飛んだ先の魚を開かない
           scroll = clampScroll(sections[place]!.headerY, contentH, VIEW.h);
           return;
         }
