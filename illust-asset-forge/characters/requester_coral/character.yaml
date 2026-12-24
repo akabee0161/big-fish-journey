@@ -1,0 +1,15 @@
+name: 頼む人（さんごのうみのダイバー）
+subject: [1boy, solo, adult male]
+appearance: [short hair, black hair, tan]
+outfit: [orange diving mask on head, blue wetsuit, long sleeves, long pants, holding yellow swim fins]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    erase: [[[140, 1120], [224, 1120], [226, 1128], [236, 1140], [262, 1149], [290, 1150], [312, 1147], [338, 1143], [346, 1133], [396, 1133], [404, 1122], [408, 1112], [472, 1108], [476, 1117], [492, 1128], [498, 1142], [506, 1148], [510, 1160], [530, 1165], [570, 1164], [600, 1160], [602, 1144], [601, 1133], [700, 1125], [700, 1200], [140, 1200]]]
+    outputs:
+      - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [172, 44, 628, 1168], width: 365}
