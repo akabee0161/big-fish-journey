@@ -4,7 +4,7 @@ import { FISH } from '../data/fish';
 import { LOGICAL_W } from '../render/viewport';
 
 /** 魚が並ぶ見える範囲（論理座標）。上は進み具合、下は「もどる」 */
-export const VIEW = { y: 56, h: 384 };
+export const VIEW = { y: 68, h: 372 };
 export const CELL_W = 120;
 export const CELL_H = 56;
 const COL_X = [10, 140];
@@ -38,12 +38,32 @@ export function layoutZukan(): { sections: ZukanSection[]; contentH: number } {
 
 export const SECTION_HEAD_H = SECTION_HEAD;
 
-/** 上の進み具合の、1 場所分の幅 */
-export const PROGRESS_W = LOGICAL_W / AREA_ORDER.length;
+/** 上の進み具合の、1 段に並べる場所の数。2 段で 10 か所まで置ける */
+const PROGRESS_COLS = 5;
+/** 上の進み具合の、1 場所分の枠の大きさ */
+export const PROGRESS_W = LOGICAL_W / PROGRESS_COLS;
+export const PROGRESS_H = 32;
 
-/** 上の進み具合の、魚の印の位置（場所の番号と、その場所の中の魚の番号）。10 匹いる場所でも、隣の場所の印と重ならない幅にする */
+/** 上の進み具合の、場所の枠（番号 0〜4 が上の段、5〜9 が下の段） */
+export function progressCell(areaIndex: number): { x: number; y: number; w: number; h: number } {
+  const x = (areaIndex % PROGRESS_COLS) * PROGRESS_W;
+  const y = Math.floor(areaIndex / PROGRESS_COLS) * PROGRESS_H;
+  return { x, y, w: PROGRESS_W, h: PROGRESS_H };
+}
+
+/** 上の進み具合の、魚の印の位置（場所の番号と、その場所の中の魚の番号）。12 匹いる場所でも、隣の場所の印と重ならない幅にする */
 export function progressMark(areaIndex: number, fishIndex: number): { x: number; y: number; w: number; h: number } {
-  return { x: areaIndex * PROGRESS_W + 4 + fishIndex * 4, y: 24, w: 3, h: 6 };
+  const c = progressCell(areaIndex);
+  return { x: c.x + 4 + fishIndex * 4, y: c.y + 24, w: 3, h: 6 };
+}
+
+/** 上の進み具合の、押した位置の場所の番号。場所の無い所は null */
+export function progressAt(x: number, y: number, areaCount: number): number | null {
+  for (let i = 0; i < areaCount; i++) {
+    const c = progressCell(i);
+    if (x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h) return i;
+  }
+  return null;
 }
 
 export function clampScroll(scroll: number, contentH: number, viewH: number): number {
