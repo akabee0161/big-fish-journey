@@ -1,0 +1,61 @@
+{
+  "id": "tatsunootoshigo",
+  "name": "タツノオトシゴ",
+  "note": "手本は同じタツノオトシゴ属の別の種です。本種を横から撮った動画は見つかりませんでした。頭の向きは絵と逆（右向き）で、泳ぎながら画面の右下へ流れています。形・色・冠は本種の写真に合わせます。",
+  "videos": {
+    "tail": {
+      "page": "https://pixabay.com/videos/id-245968/",
+      "title": "seahorse, fish, aquarium, underwater, swimming, marine life, Hippocampus, aquarium tank, coral branch, reef, orange, pink, purple, aquatic animal, floating, curled tail, seahorse habitat, Australia, Cairns, sea creature",
+      "author": "DavidClode",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2024/12/10/245968_small.mp4",
+      "hash": "sha256:5c5b3c87654e19d73a7968624c76fafba56f242f25b4c48b83c4bf21906c2325",
+      "species": "Hippocampus（タツノオトシゴの同属。種は不明）",
+      "fps": 50,
+      "start": 0,
+      "frames": 1474
+    },
+    "whole": {
+      "page": "https://pixabay.com/videos/id-32136/",
+      "title": "seahorse, aquarium, seagrass, underwater, marine, fish, aquatic, wildlife, animal, ocean, sea, habitat, swimming, clinging, curled-tail, camouflage, sand, green, close-up, aquarium-tank",
+      "author": "caelan",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2020/02/09/32136-390688065_small.mp4",
+      "hash": "sha256:4a6f9e6feb9b17c13e47b4c1a9f2b35929a898b30b321fd581c6aaf9c66241cc",
+      "species": "Hippocampus（タツノオトシゴの同属。種は不明）",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 565
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "video": "tail",
+      "summary": "ほとんど動かず、先の巻きだけがゆるみ、締まり、またゆるむ。約 2.8 秒で 1 回。胴と、尾の付け根は曲げない。",
+      "loop": [321, 456, 5],
+      "box": [60, 60, 360, 540],
+      "stills": [
+        [321, "巻きがゆるみ、鉤の形"],
+        [351, "先を内側へ巻く"],
+        [381, "きつく巻いている"],
+        [421, "少しほどける"],
+        [461, "また鉤の形へ戻る"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "背びれ",
+      "reason": "動画 whole で、胴の下の端に扇の形に立ち、縁が細かく波打つことは見えた。1 秒 30 コマの動画では速すぎて、波の向きと回数は読めない。絵の、上から下へ送る波と速さは推測。"
+    },
+    {
+      "name": "胸びれ",
+      "reason": "えらの後ろの小さく透けるひれで、動画では見えない。24×24 では 1 マスに満たないので描かない。"
+    },
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}
