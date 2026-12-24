@@ -1,0 +1,32 @@
+{
+  "iseebi_back": {
+    "swatch": "iseebi_sw_back",
+    "kind": "creature",
+    "note": "イセエビの背"
+  },
+  "iseebi_base": {
+    "swatch": "iseebi_sw_base",
+    "kind": "creature",
+    "note": "イセエビの体"
+  },
+  "iseebi_light": {
+    "swatch": "iseebi_sw_light",
+    "kind": "creature",
+    "note": "イセエビの体の光の当たる所と足"
+  },
+  "iseebi_joint": {
+    "swatch": "iseebi_sw_joint",
+    "kind": "creature",
+    "note": "イセエビの腹の節の境目"
+  },
+  "iseebi_belly": {
+    "swatch": "iseebi_sw_belly",
+    "kind": "creature",
+    "note": "イセエビの腹の下とふし"
+  },
+  "iseebi_horn": {
+    "swatch": "iseebi_sw_horn",
+    "kind": "creature",
+    "note": "イセエビの触角の節の明るい所"
+  }
+}
