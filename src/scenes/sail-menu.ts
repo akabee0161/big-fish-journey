@@ -19,7 +19,7 @@ const CARD_X = (LOGICAL_W - CARD_W) / 2;
 /** カードの下の、名前を書く帯の高さ */
 const NAME_H = 32;
 /** カードの絵の、水面の高さ（カードの上から） */
-const WATERLINE = 48;
+const WATERLINE = 50;
 
 export const CANCEL_BUTTON: Rect = { x: 75, y: 408, w: 120, h: 48 };
 
@@ -62,9 +62,10 @@ function drawView(p: CanvasRenderingContext2D, c: Card): void {
   p.fillStyle = c.open ? '#bfe6f5' : '#5b6b78';
   p.fillRect(c.x, c.y, c.w, viewH);
   if (far) {
-    const w = far.width * 2;
-    const h = far.height * 2;
-    p.drawImage(c.open ? far : silhouette(far, '#2b3640'), c.x + (c.w - w) / 2, c.y + WATERLINE - h, w, h);
+    // 景色の全体が入るように 1 倍で、横につなげて並べる
+    const img = c.open ? far : silhouette(far, '#2b3640');
+    const first = Math.round((c.w - far.width) / 2) - far.width;
+    for (let x = first; x < c.w; x += far.width) p.drawImage(img, c.x + x, c.y + WATERLINE - far.height);
   }
   p.fillStyle = c.open ? SHORES[c.area].water[0]! : '#2b3640';
   p.fillRect(c.x, c.y + WATERLINE, c.w, viewH - WATERLINE);
