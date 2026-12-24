@@ -10,7 +10,8 @@
 違い = 片方だけが不透明な画素 ÷ どちらかが不透明な画素（0〜1）。マスの位置のまま比べる
 （向きと基準は型でそろえているので、位置合わせはしない）。
 しきい値（--min、既定 0.10）未満の組が checks/fish_similar.json（{"<id1>+<id2>": "<理由>"}）に無ければ
-終了コード 1。実物も似ている組だけを、依頼者に見せて決めてから、理由付きでそこへ足す。
+終了コード 1。似た組が出たら写真と見比べ、描き方が実物と違えば直す。実物も似ている組は、理由付きでそこへ足す
+（形は実物に合わせる。影が似ることを避けるためにゆがめない。types/fish/SPEC.md「影」）。
 部品から組んだ魚（assets/fish/<ID>/<ID>_<コマ>.txt）は、止まった 1 コマ c3 をその魚の影にする（tools/fish_frames.py）。
 終了コード: 0 すべて合格、1 似すぎた組か、どの表にも無い魚がある、2 読めない・fish でないファイルがある。
 """
@@ -43,7 +44,7 @@ def difference(a: Pixels, b: Pixels) -> float:
 
 def pairs(grids: list[Grid], areas: dict[str, str], *, across_areas: bool = True) -> list[tuple[str, str, float]]:
     """同じ大きさの組 (id1, id2, 違い)。違いの小さい順。魚の表に無い魚は除く。
-    across_areas が True（既定。依頼者が決めた「全魚のシルエットを別々に」、2026-12-11）なら場所をまたいで比べ、
+    across_areas が True（既定。似た組を全魚から知るため）なら場所をまたいで比べ、
     False なら同じ場所の魚どうしだけ比べる。大物（48x24）と普通の魚（32x16）は大きさで見分けられるので比べない。"""
     known = sorted((g for g in grids if fish_id(g.path) in areas), key=lambda g: fish_id(g.path))
     result = []
