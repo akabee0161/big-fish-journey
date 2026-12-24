@@ -1,0 +1,76 @@
+{
+  "id": "mokuzugani",
+  "name": "モクズガニ",
+  "note": "足の手本は別の科の、スナガニの仲間です。カメラは止まっていて、カニが正面を向いたまま左へ横歩きします。はさみの手本は同じ属のチュウゴクモクズガニで、水槽の中で別のカニに乗り上げる場面です。形と色は本種の写真に合わせ、スナガニの長い目の柄と細い足は手本にしません。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Hairy_crab_video.webm",
+      "title": "Hairy crab video.webm",
+      "author": "François Nguyen",
+      "license": "CC BY 2.0",
+      "hash": "sha1:283f1c0f1e52605d2f23bb90ae4e48d3d317eac9",
+      "species": "Eriocheir sinensis",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 320
+    },
+    "legs": {
+      "page": "https://pixabay.com/videos/id-74154/",
+      "title": "crab, ghost crab, beach, sand, shoreline, tropical, palm tree, rock, coastal, wildlife, crustacean, animal, crawling, walking, low angle, close-up, nature, summer, white sand, habitat",
+      "author": "Irewolede",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2021/05/15/74154-549726952_small.mp4",
+      "hash": "sha256:1082842b41abf3e804a0f0e5c57d569a0205f15a7985eb2489c3a4019dcfa783",
+      "species": "スナガニの仲間（Ocypode）",
+      "fps": 25,
+      "start": 0,
+      "frames": 501
+    }
+  },
+  "parts": [
+    {
+      "name": "足",
+      "video": "legs",
+      "summary": "横歩き。左の足が先に伸びて着き、体が足の間を左へ滑る。右の足は 1 本ずつ上がり、体のほうへ寄って着く。隣り合う足は同時に上がらない。1 歩は約 1.4 秒。",
+      "loop": [
+        265,
+        298,
+        3
+      ],
+      "box": [
+        370,
+        250,
+        700,
+        440
+      ],
+      "stills": [
+        [
+          265,
+          "右の奥の足を上げる"
+        ],
+        [
+          274,
+          "左の足が伸びて着く"
+        ],
+        [
+          283,
+          "右の奥の足が下りる"
+        ],
+        [
+          298,
+          "体が左へ寄り、次の足を上げる"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "はさみの 1 往復",
+      "reason": "17〜129 コマ目で、左右のはさみが 2〜3 秒かけて下がり、また上がるのは見えるが、別のカニに乗り上げる動きと混ざる。絵の上げ下げ 1 マスは推測。"
+    },
+    {
+      "name": "本種の歩き方",
+      "reason": "Commons の Eriocheir japonica・Eriocheir sinensis の分類と、Pixabay の crab walking を見たが、横歩きが正面から写った動画は無かった。Pixabay の 139568（淡水のカニ）は立ち止まったままだった。"
+    }
+  ]
+}
