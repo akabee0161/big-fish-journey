@@ -4,6 +4,7 @@ import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
 import worldJson from '../data/world.json';
 import { cameraFor } from './camera';
 import { loadWorld } from './map';
+import { regionAt } from './regions';
 
 describe('頼む人と話したとき、ヒントの印（bigSpot）が画面に映る', () => {
   const world = loadWorld(worldJson);
@@ -11,7 +12,7 @@ describe('頼む人と話したとき、ヒントの印（bigSpot）が画面に
     test(area, () => {
       const r = AREAS[area].requester;
       const s = AREAS[area].bigSpot;
-      const cam = cameraFor({ x: (r.x + 0.5) * TILE, y: (r.y + 0.5) * TILE }, world.width * TILE, world.height * TILE);
+      const cam = cameraFor({ x: (r.x + 0.5) * TILE, y: (r.y + 0.5) * TILE }, regionAt(r.x, r.y));
       const sx = (s.x + 0.5) * TILE - cam.x;
       const sy = (s.y + 0.5) * TILE - cam.y;
       expect(sx).toBeGreaterThanOrEqual(4);

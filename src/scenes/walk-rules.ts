@@ -1,6 +1,6 @@
 import type { Vec2 } from '../core/types';
 import { START_POS, type WorldMap } from '../world/map';
-import { reachable } from '../world/path';
+import { reachableBySea } from '../world/sail';
 
 /** 待っている間に押した水が、いまのウキから 1 マス以内（斜めも）なら、同じ投げとみなす */
 export function isSameCast(floatCell: Vec2, tap: Vec2): boolean {
@@ -8,14 +8,14 @@ export function isSameCast(floatCell: Vec2, tap: Vec2): boolean {
 }
 
 /**
- * 保存された位置から始めてよいか。START_POS から歩いて行ける所だけ使う。
+ * 保存された位置から始めてよいか。START_POS から歩きと船で行ける所だけ使う。
  * まだ開いていない場所の中（大物の記録が消えた保存など）に閉じ込められないため
  */
 export function startCellFor(map: WorldMap, saved: Vec2 | null, caught: Record<string, number>): Vec2 {
   if (!saved || !Number.isInteger(saved.x) || !Number.isInteger(saved.y) || !map.tile(saved.x, saved.y)) {
     return START_POS;
   }
-  return reachable(map, START_POS, caught).has(saved.y * map.width + saved.x) ? { x: saved.x, y: saved.y } : START_POS;
+  return reachableBySea(map, caught).has(saved.y * map.width + saved.x) ? { x: saved.x, y: saved.y } : START_POS;
 }
 
 /** ウキが沈んでいる間は、図鑑へ移らない（投げた状態を失うため） */

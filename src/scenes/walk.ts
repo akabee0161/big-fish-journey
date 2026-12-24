@@ -22,6 +22,7 @@ import { cameraFor } from '../world/camera';
 import { findCastSpot } from '../world/cast';
 import { isWalkable } from '../world/map';
 import { findPath, nearestWalkable } from '../world/path';
+import { regionAt } from '../world/regions';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
@@ -65,6 +66,10 @@ export function createWalkScene(ctx: GameContext): Scene {
 
   const cellOf = (p: Vec2): Vec2 => ({ x: Math.round(p.x), y: Math.round(p.y) });
   const px = (cell: number) => (cell + 0.5) * TILE;
+  const camera = (): Vec2 => {
+    const c = cellOf(pos);
+    return cameraFor({ x: px(pos.x), y: px(pos.y) }, regionAt(c.x, c.y));
+  };
 
   // 立っている物と苔は動かないので、最初に地図全体から集めておく
   const stands = standsIn(map, 0, 0, map.width, map.height);
@@ -143,7 +148,7 @@ export function createWalkScene(ctx: GameContext): Scene {
 
   function handleTap(lx: number, ly: number): void {
     if (casting?.sinkLeft != null) return;
-    const cam = cameraFor({ x: px(pos.x), y: px(pos.y) }, map.width * TILE, map.height * TILE);
+    const cam = camera();
     const cx = Math.floor((lx + cam.x) / TILE);
     const cy = Math.floor((ly + cam.y) / TILE);
     const tile = map.tile(cx, cy);
@@ -213,7 +218,7 @@ export function createWalkScene(ctx: GameContext): Scene {
     },
 
     draw(p, ui) {
-      const cam = cameraFor({ x: px(pos.x), y: px(pos.y) }, map.width * TILE, map.height * TILE);
+      const cam = camera();
       const camX = Math.round(cam.x);
       const camY = Math.round(cam.y);
       p.fillStyle = '#071428';
