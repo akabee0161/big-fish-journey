@@ -2046,5 +2046,17 @@
   "roofteal_lit": {
     "hex": "#97d8c8",
     "note": "青緑の瓦屋根（光）"
+  },
+  "silt_hi": {
+    "hex": "#a9a590",
+    "note": "港の砂泥（明）"
+  },
+  "silt_base": {
+    "hex": "#837d6c",
+    "note": "港の砂泥（中）"
+  },
+  "silt_shadow": {
+    "hex": "#666153",
+    "note": "港の砂泥（暗）"
   }
 }

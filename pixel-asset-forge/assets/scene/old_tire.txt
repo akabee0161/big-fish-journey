@@ -1,0 +1,23 @@
+# type: scene
+# size: 26x17
+# light: upper-left
+# 底の泥に半分うまったタイヤ
+# map: a=scene_block_base b=scene_block_shadow c=scene_silt_base d=scene_silt_hi
+# map: e=scene_tire
+...........ebbe...........
+........bbeebbeebe........
+......beebbbbbbbbeeb......
+.....bbbbaaaaaaaabbbb.....
+....eebbaabbbbbbaabbee....
+...bebaabbbbbbbbbbaabbb...
+...bbbabbbeeeeeebbbabbb...
+..eebabbee......eebbbbee..
+..ebaabbe........ebbbbbb..
+..bbabbe..........ebbbbb..
+.ebbabbe..........ebbbbee.
+.eebabbe..........ebbbbee.
+.bbbabbe..........ebbbbbb.
+.bebabbe..........ebbbbbb.
+..dcabbe.cd.....ddebbbbd..
+..ccddcddccdcddccccddcdc..
+..cccccccccccccccccccccc..

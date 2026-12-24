@@ -1,0 +1,13 @@
+# type: scene
+# size: 16x8
+# light: upper-left
+# 岸壁の上のコンクリート
+# map: a=scene_quay_base b=scene_quay_hi c=scene_quay_shadow
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbc
+aaaaaaaaaaaaaaac
+aaaaaaaaaaaaaaac
+aaaaaccaaaaaaaac
+aaaaaaaaaacaaaac
+aaaaaaaaaaaaaaac
+cccccccccccccccc

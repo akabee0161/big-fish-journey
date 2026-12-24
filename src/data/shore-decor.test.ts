@@ -109,3 +109,10 @@ describe('材質と遠くの景色', () => {
     }
   });
 });
+
+test('みなと: 岩の位置は消波ブロックが増え、草は生えない', () => {
+  expect(nearStart('port', 'rock', 'rock')).toBeGreaterThanOrEqual(Math.max(2, nearStart('port', 'shore', 'rock') * 2));
+  for (const spot of SPOTS) expect(decorFor('port', spot).map((d) => PARTS[d.part]!.kind)).not.toContain('plant');
+  expect(MATERIALS.port).toMatchObject({ top: 'port_top', body: 'port_body', land: 'quay_land', wall: 'quay_wall' });
+  expect(FAR.port).toBe('far_port');
+});

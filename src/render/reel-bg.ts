@@ -21,6 +21,9 @@ const scatter = (a: number, b: number) => (Math.imul(a * 73 + b * 151 + 11, 2654
 /** 底の表面から、暗くし始めるまで */
 const STRATUM = 56;
 
+/** 岸の壁が、水ぎわの底より下へ続く深さ */
+const WALL_FOOT = 16;
+
 /** 世界の x の位置の、底の画面の y */
 type FloorAt = (x: number) => number;
 
@@ -78,11 +81,13 @@ function drawFlow(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, c
 
 /** 底と岸: 2px の列ごとに、中身を積み、地面の線に表面を貼る。崖の面も表面の絵で覆う */
 function drawFloor(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, camX: number): void {
-  const { surfaceY } = SHORES[area];
+  const { surfaceY, waterlineX } = SHORES[area];
   const material = MATERIALS[area];
   const body = reelSprite(material.body);
   const top = reelSprite(material.top);
   const land = reelSprite(material.land);
+  const wall = material.wall ? reelSprite(material.wall) : null;
+  const wallBottom = material.wall ? even(floorAt(waterlineX + 2)) + WALL_FOOT : 0;
   const heightAt = (sx: number) => even(floorAt(camX + sx));
   for (let sx = 0; sx < LOGICAL_W; sx += 2) {
     const fy = heightAt(sx);
@@ -99,12 +104,25 @@ function drawFloor(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, 
         p.drawImage(body, u, (from - y) / 2, 1, (y + h - from) / 2, sx, from, 2, y + h - from);
       }
     }
+    // 岸壁: 水ぎわまでの陸は、底まで続くコンクリートの壁
+    const walled = material.wall !== undefined && camX + sx <= waterlineX;
+    if (walled) {
+      p.fillStyle = material.landColor;
+      p.fillRect(sx, fy, 2, wallBottom - fy);
+      if (wall) {
+        const h = wall.height * 2;
+        for (let y = fy; y < wallBottom; y += h) {
+          const rows = Math.min(h, wallBottom - y);
+          p.drawImage(wall, u, 0, 1, rows / 2, sx, y, 2, rows);
+        }
+      }
+    }
     // 底の深い所は一段暗くする（地面の線に沿わせて、厚みを出す）
-    const deep = fy + STRATUM + (scatter(Math.floor((camX + sx) / 6), 0) % 3) * 2;
+    const deep = (walled ? wallBottom - WALL_FOOT : fy) + STRATUM + (scatter(Math.floor((camX + sx) / 6), 0) % 3) * 2;
     p.fillStyle = 'rgba(0, 0, 0, 0.12)';
     p.fillRect(sx, deep, 2, Math.max(0, LOGICAL_H - deep));
     const dry = fy < surfaceY;
-    const cap = dry ? land : top;
+    const cap = dry || walled ? land : top;
     if (!cap) {
       if (dry) {
         p.fillStyle = material.landColor;
@@ -113,7 +131,8 @@ function drawFloor(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, 
       continue;
     }
     const capH = cap.height * 2;
-    const face = Math.max(capH, Math.max(heightAt(sx - 2), heightAt(sx + 2)) - fy + 4);
+    // 壁の面は壁の絵が見えるので、岸の上の表面は 1 段だけ
+    const face = walled ? capH : Math.max(capH, Math.max(heightAt(sx - 2), heightAt(sx + 2)) - fy + 4);
     for (let y = fy; y < fy + face; y += capH) {
       const h = Math.min(capH, fy + face - y);
       p.drawImage(cap, u, 0, 1, h / 2, sx, y, 2, h);
