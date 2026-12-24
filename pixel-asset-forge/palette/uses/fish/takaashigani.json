@@ -1,0 +1,27 @@
+{
+  "takaashigani_back": {
+    "swatch": "takaashigani_sw_back",
+    "kind": "creature",
+    "note": "タカアシガニの甲羅の影ととげ"
+  },
+  "takaashigani_base": {
+    "swatch": "takaashigani_sw_base",
+    "kind": "creature",
+    "note": "タカアシガニの甲羅と足"
+  },
+  "takaashigani_light": {
+    "swatch": "takaashigani_sw_light",
+    "kind": "creature",
+    "note": "タカアシガニの甲羅の光の当たる所"
+  },
+  "takaashigani_belly": {
+    "swatch": "takaashigani_sw_belly",
+    "kind": "creature",
+    "note": "タカアシガニの甲羅の白い所"
+  },
+  "takaashigani_claw": {
+    "swatch": "takaashigani_sw_claw",
+    "kind": "creature",
+    "note": "タカアシガニの足の白い帯とはさみの先"
+  }
+}
