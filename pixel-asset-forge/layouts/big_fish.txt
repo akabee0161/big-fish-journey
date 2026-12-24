@@ -1,12 +1,20 @@
-# big-fish-journey のマップのタイル（水・岸・海岸・谷・橋・出口）を全点置いた地図。tools/tilemap.py --layout で見る。
-#
-# 1 行目: 淡水の水 5 種と海水の水 4 種（色だけでも種類が見分けられること）。
-# 2〜5 行目: 岸の絵（水の上に重ねる絵。ここでは水が透明のまま並ぶ）。草・砂・泥・岩の 4 つ × h v outer inner。
-# 6 行目から: 陸と物。砂・泥・磯の岩場・葦・崖・橋・こわれた橋・出口と、草原のタイル。
-
-water_shore_fresh water_deep_fresh water_weed_fresh water_rock_fresh water_current_fresh water_shore_salt water_deep_salt water_weed_salt water_rock_salt
-shore_grass_h shore_grass_v shore_grass_outer shore_grass_inner shore_sand_h shore_sand_v shore_sand_outer shore_sand_inner .
-shore_mud_h shore_mud_v shore_mud_outer shore_mud_inner shore_rock_h shore_rock_v shore_rock_outer shore_rock_inner .
-sand sand mud mud rock_shore rock_shore cliff cliff reeds
-sand sand mud mud rock_shore rock_shore cliff cliff reeds
-bridge bridge_broken exit plain tree pine rock village reeds
+# big-fish-journey の歩く画面のタイルを全点置いた一覧。1 マスずつ並べただけなので、組んだ見え方はゲームの画面で確かめる。
+# 透明のある絵（岸・さかい目・ふち・影・飾り・橋）は、水や地面の上に重ねる。
+grass_0 grass_lt_0 sand_0 sand_lt_0 mud_0 mud_lt_0 reef_0 reef_lt_0 grass_1 grass_lt_1 sand_1 sand_lt_1
+mud_1 mud_lt_1 reef_1 reef_lt_1 grass_2 grass_lt_2 sand_2 sand_lt_2 mud_2 mud_lt_2 reef_2 reef_lt_2
+grass_3 grass_lt_3 sand_3 sand_lt_3 mud_3 mud_lt_3 reef_3 reef_lt_3 grass_4 grass_lt_4 sand_4 sand_lt_4
+mud_4 mud_lt_4 reef_4 reef_lt_4 grass_5 grass_lt_5 sand_5 sand_lt_5 mud_5 mud_lt_5 reef_5 reef_lt_5
+grass_lt_h grass_lt_v grass_lt_outer grass_lt_inner sand_lt_h sand_lt_v sand_lt_outer sand_lt_inner mud_lt_h mud_lt_v mud_lt_outer mud_lt_inner
+reef_lt_h reef_lt_v reef_lt_outer reef_lt_inner fringe_grass_h fringe_grass_v fringe_grass_outer fringe_grass_inner shore_sand_fresh_h shore_sand_fresh_v shore_sand_fresh_outer shore_sand_fresh_inner
+shore_mud_fresh_h shore_mud_fresh_v shore_mud_fresh_outer shore_mud_fresh_inner shore_rock_fresh_h shore_rock_fresh_v shore_rock_fresh_outer shore_rock_fresh_inner shore_cliff_fresh_h shore_cliff_fresh_v shore_cliff_fresh_outer shore_cliff_fresh_inner
+shore_sand_salt_h shore_sand_salt_v shore_sand_salt_outer shore_sand_salt_inner shore_mud_salt_h shore_mud_salt_v shore_mud_salt_outer shore_mud_salt_inner shore_rock_salt_h shore_rock_salt_v shore_rock_salt_outer shore_rock_salt_inner
+shore_cliff_salt_h shore_cliff_salt_v shore_cliff_salt_outer shore_cliff_salt_inner shore_grass_h shore_grass_v shore_grass_outer shore_grass_inner water_shore_fresh_0 water_shore_salt_0 water_deep_fresh_0 water_deep_salt_0
+water_shore_fresh_1 water_shore_salt_1 water_deep_fresh_1 water_deep_salt_1 water_shore_fresh_2 water_shore_salt_2 water_deep_fresh_2 water_deep_salt_2 water_shore_fresh_3 water_shore_salt_3 water_deep_fresh_3 water_deep_salt_3
+water_shore_fresh_4 water_shore_salt_4 water_deep_fresh_4 water_deep_salt_4 water_weed_fresh_0 water_weed_salt_0 water_weed_fresh_1 water_weed_salt_1 water_weed_fresh_2 water_weed_salt_2 water_weed_fresh_3 water_weed_salt_3
+water_current_0 water_current_1 water_current_2 water_current_3 edge_weed_fresh_h edge_weed_fresh_v edge_weed_fresh_outer edge_weed_fresh_inner edge_weed_salt_h edge_weed_salt_v edge_weed_salt_outer edge_weed_salt_inner
+edge_deep_fresh_h edge_deep_fresh_v edge_deep_fresh_outer edge_deep_fresh_inner edge_deep_salt_h edge_deep_salt_v edge_deep_salt_outer edge_deep_salt_inner edge_current_h edge_current_v edge_current_outer edge_current_inner
+lily_0 lily_1 lily_2 lily_3 riverweed_0 riverweed_1 riverweed_2 eelgrass_0 eelgrass_1 eelgrass_2 kelp_0 kelp_1
+kelp_2 cliff_top_0 cliff_top_1 cliff_top_2 cliff_top_3 cliff_rim_h cliff_rim_v cliff_rim_outer cliff_rim_inner cliff_face_up_0 cliff_face_low_0 cliff_face_up_1
+cliff_face_low_1 cliff_face_up_2 cliff_face_low_2 cliff_side shade_grass_n shade_grass_w shade_sand_n shade_sand_w shade_mud_n shade_mud_w shade_reef_n shade_reef_w
+deco_grass_0 deco_grass_1 deco_grass_2 deco_grass_3 deco_grass_4 deco_grass_5 deco_sand_0 deco_sand_1 deco_sand_2 deco_sand_3 deco_sand_4 deco_mud_0
+deco_mud_1 deco_mud_2 deco_mud_3 deco_reef_0 deco_reef_1 deco_reef_2 deco_reef_3 bridge_shade_shore_fresh bridge_shade_shore_salt bridge_shade_current bridge bridge_broken

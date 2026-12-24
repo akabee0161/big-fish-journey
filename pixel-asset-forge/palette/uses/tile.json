@@ -409,21 +409,6 @@
     "kind": "plant",
     "note": "水草の葉（暗）"
   },
-  "water_fresh_rock_hi": {
-    "swatch": "fw_rock_hi",
-    "kind": "terrain",
-    "note": "淡水の岩の水（明）"
-  },
-  "water_fresh_rock_base": {
-    "swatch": "fw_rock_base",
-    "kind": "terrain",
-    "note": "淡水の岩の水（中）"
-  },
-  "water_fresh_rock_shadow": {
-    "swatch": "fw_rock_shadow",
-    "kind": "terrain",
-    "note": "淡水の岩の水（暗）"
-  },
   "water_fresh_current_hi": {
     "swatch": "fw_current_hi",
     "kind": "terrain",
@@ -494,21 +479,6 @@
     "kind": "plant",
     "note": "海藻の葉（暗）"
   },
-  "water_salt_rock_hi": {
-    "swatch": "sw_rock_hi",
-    "kind": "terrain",
-    "note": "海水の岩の水（明）"
-  },
-  "water_salt_rock_base": {
-    "swatch": "sw_rock_base",
-    "kind": "terrain",
-    "note": "海水の岩の水（中）"
-  },
-  "water_salt_rock_shadow": {
-    "swatch": "sw_rock_shadow",
-    "kind": "terrain",
-    "note": "海水の岩の水（暗）"
-  },
   "ground_sand_hi": {
     "swatch": "sand_hi",
     "kind": "terrain",
@@ -559,21 +529,6 @@
     "kind": "terrain",
     "note": "磯の岩場（暗）"
   },
-  "reedbed_hi": {
-    "swatch": "reed_hi",
-    "kind": "plant",
-    "note": "葦（明）"
-  },
-  "reedbed_base": {
-    "swatch": "reed_base",
-    "kind": "plant",
-    "note": "葦（中）"
-  },
-  "reedbed_shadow": {
-    "swatch": "reed_shadow",
-    "kind": "plant",
-    "note": "葦（暗）"
-  },
   "cliffface_hi": {
     "swatch": "cliff_hi",
     "kind": "terrain",
@@ -598,5 +553,105 @@
     "swatch": "mud_wet",
     "kind": "terrain",
     "note": "干潟の泥の水際（濡れた泥）"
+  },
+  "field_grasslt_hi": {
+    "swatch": "grasslt_hi",
+    "kind": "terrain",
+    "note": "草の葉（明）"
+  },
+  "field_grasslt_base": {
+    "swatch": "grasslt_base",
+    "kind": "terrain",
+    "note": "明るい草"
+  },
+  "field_grasslt_shadow": {
+    "swatch": "grasslt_shadow",
+    "kind": "terrain",
+    "note": "明るい草の葉（陰）"
+  },
+  "field_sandlt_base": {
+    "swatch": "sandlt_base",
+    "kind": "terrain",
+    "note": "乾いて明るい砂"
+  },
+  "field_mudlt_base": {
+    "swatch": "mudlt_base",
+    "kind": "terrain",
+    "note": "濡れて暗い泥"
+  },
+  "field_reeflt_base": {
+    "swatch": "reeflt_base",
+    "kind": "terrain",
+    "note": "一段高い磯の岩"
+  },
+  "field_mixweed_fresh": {
+    "swatch": "mixweed_fresh",
+    "kind": "terrain",
+    "note": "淡水の草のさかい目"
+  },
+  "field_mixweed_salt": {
+    "swatch": "mixweed_salt",
+    "kind": "terrain",
+    "note": "海の草のさかい目"
+  },
+  "field_mixdeep_fresh": {
+    "swatch": "mixdeep_fresh",
+    "kind": "terrain",
+    "note": "淡水の深い所のさかい目"
+  },
+  "field_mixdeep_salt": {
+    "swatch": "mixdeep_salt",
+    "kind": "terrain",
+    "note": "海の深い所のさかい目"
+  },
+  "field_mixcurrent": {
+    "swatch": "mixcurrent",
+    "kind": "terrain",
+    "note": "流れのさかい目"
+  },
+  "field_blossom_pink": {
+    "swatch": "blossom_pink",
+    "kind": "plant",
+    "note": "桃色の花"
+  },
+  "field_clifftop_base": {
+    "swatch": "clifftop_base",
+    "kind": "terrain",
+    "note": "崖の上の面"
+  },
+  "field_clifftop_lit": {
+    "swatch": "clifftop_lit",
+    "kind": "terrain",
+    "note": "崖のふちの光"
+  },
+  "field_cream_hi": {
+    "swatch": "cream_hi",
+    "kind": "object",
+    "note": "生成りのシャツの明（男の子）"
+  },
+  "field_cream_base": {
+    "swatch": "cream_base",
+    "kind": "object",
+    "note": "生成りのシャツの中"
+  },
+  "field_cream_shadow": {
+    "swatch": "cream_shadow",
+    "kind": "object",
+    "note": "生成りのシャツの暗"
+  },
+  "field_rodwood_hi": {
+    "swatch": "rodwood_hi",
+    "kind": "object",
+    "note": "釣り竿の明"
+  },
+  "field_rodwood_base": {
+    "swatch": "rodwood_base",
+    "kind": "object",
+    "note": "釣り竿の中"
+  },
+  "field_waderred_base": {
+    "swatch": "waderred_base",
+    "kind": "object",
+    "note": "赤い防水ズボンの中（頼む人）"
   }
 }

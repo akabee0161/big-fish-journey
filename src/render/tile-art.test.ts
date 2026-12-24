@@ -2,154 +2,191 @@ import { readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import worldJson from '../data/world.json';
 import { loadWorld } from '../world/map';
-import { cellLayers, shoreShape, type Layer } from './tile-art';
+import { cliffPart, groundAt, hash, isSalt, waterKind } from './field';
+import { cellLayers, edgeShape, type Layer } from './tile-art';
 
 const land = (...cells: [number, number][]) => (dx: number, dy: number) => cells.some(([x, y]) => x === dx && y === dy);
 
-describe('shoreShape', () => {
-  test('まわりが全部水なら open', () => expect(shoreShape('nw', land())).toBe('open'));
-  test('nw: 北が陸なら h、西が陸なら v、両方なら outer', () => {
-    expect(shoreShape('nw', land([0, -1]))).toBe('h');
-    expect(shoreShape('nw', land([-1, 0]))).toBe('v');
-    expect(shoreShape('nw', land([0, -1], [-1, 0]))).toBe('outer');
+describe('edgeShape', () => {
+  test('まわりが全部内側なら open', () => expect(edgeShape('nw', land())).toBe('open'));
+  test('nw: 北が外なら h、西が外なら v、両方なら outer', () => {
+    expect(edgeShape('nw', land([0, -1]))).toBe('h');
+    expect(edgeShape('nw', land([-1, 0]))).toBe('v');
+    expect(edgeShape('nw', land([0, -1], [-1, 0]))).toBe('outer');
   });
-  test('nw: 斜め（北西）だけが陸なら inner', () => expect(shoreShape('nw', land([-1, -1]))).toBe('inner'));
+  test('nw: 斜め（北西）だけが外なら inner', () => expect(edgeShape('nw', land([-1, -1]))).toBe('inner'));
   test('se は南と東と南東を見る', () => {
-    expect(shoreShape('se', land([0, 1]))).toBe('h');
-    expect(shoreShape('se', land([1, 0]))).toBe('v');
-    expect(shoreShape('se', land([1, 1]))).toBe('inner');
-    expect(shoreShape('se', land([0, -1]))).toBe('open');
+    expect(edgeShape('se', land([0, 1]))).toBe('h');
+    expect(edgeShape('se', land([1, 0]))).toBe('v');
+    expect(edgeShape('se', land([1, 1]))).toBe('inner');
+    expect(edgeShape('se', land([0, -1]))).toBe('open');
   });
   test('ne は北と東と北東、sw は南と西と南西を見る', () => {
-    expect(shoreShape('ne', land([0, -1]))).toBe('h');
-    expect(shoreShape('ne', land([1, 0]))).toBe('v');
-    expect(shoreShape('ne', land([1, -1]))).toBe('inner');
-    expect(shoreShape('sw', land([0, 1], [-1, 0]))).toBe('outer');
-    expect(shoreShape('sw', land([-1, 1]))).toBe('inner');
-  });
-  test('4 つの角のどの組み合わせでも、必ず 5 つのどれかに決まる', () => {
-    const shapes = new Set(['open', 'h', 'v', 'outer', 'inner']);
-    for (const q of ['nw', 'ne', 'sw', 'se'] as const) {
-      for (let bits = 0; bits < 8; bits++) {
-        const cells: [number, number][] = [];
-        const sx = q.endsWith('w') ? -1 : 1;
-        const sy = q.startsWith('n') ? -1 : 1;
-        if (bits & 1) cells.push([0, sy]);
-        if (bits & 2) cells.push([sx, 0]);
-        if (bits & 4) cells.push([sx, sy]);
-        expect(shapes.has(shoreShape(q, land(...cells))), `${q} ${bits}`).toBe(true);
-      }
-    }
+    expect(edgeShape('ne', land([0, -1]))).toBe('h');
+    expect(edgeShape('ne', land([1, 0]))).toBe('v');
+    expect(edgeShape('ne', land([1, -1]))).toBe('inner');
+    expect(edgeShape('sw', land([0, 1], [-1, 0]))).toBe('outer');
+    expect(edgeShape('sw', land([-1, 1]))).toBe('inner');
   });
 });
 
-const arts = (layers: Layer[]) => layers.map((l) => (l.quarter ? `${l.art}:${l.quarter}` : l.art));
+/** 描き違いの番号を # にした名前 */
+const arts = (layers: Layer[]) => layers.map((l) => l.art.replace(/_\d$/, '_#') + (l.quarter ? `:${l.quarter}` : ''));
+const world = (terrain: string[], area: string) => loadWorld({ terrain, areas: terrain.map((r) => area.repeat(r.length)) });
 
-describe('cellLayers', () => {
-  const world = (terrain: string[], area: string) => loadWorld({ terrain, areas: terrain.map((r) => area.repeat(r.length)) });
+test('hash は決まった 0 以上の整数（絵の選び方が変わらないことの見張り）', () => {
+  expect(hash(1, 2, 3)).toBe(hash(1, 2, 3));
+  expect(hash(1, 2, 3)).not.toBe(hash(2, 1, 3));
+  for (let i = 0; i < 200; i++) expect(Number.isInteger(hash(i, 7)) && hash(i, 7) >= 0).toBe(true);
+});
 
-  test('まわりが水の深い水は、水の絵 1 枚だけ', () => {
-    const m = world(['www', 'www', 'www'], '1');
-    expect(cellLayers(m, 1, 1, false)).toEqual([{ art: 'water_deep_fresh' }]);
+describe('水', () => {
+  test('まわりが同じ水なら、水の絵 1 枚だけ', () => {
+    expect(arts(cellLayers(world(['www', 'www', 'www'], '1'), 1, 1, false))).toEqual(['water_deep_fresh_#']);
   });
-  test('北が草の岸の水は、水の上に nw・ne が h の岸の絵（open の 8×8 は描かない）', () => {
-    const m = world(['...', '~~~', '~~~'], '1');
-    expect(arts(cellLayers(m, 1, 1, false))).toEqual(['water_shore_fresh', 'shore_grass_h:nw', 'shore_grass_h:ne']);
+  test('投げる位置の種類（岸・深い・草・流れ）と、淡水・海水で、違う絵になる', () => {
+    const base = (g: string, area: string) => arts(cellLayers(world([g.repeat(3), g.repeat(3), g.repeat(3)], area), 1, 1, false))[0];
+    expect(['~', 'w', 'v', 'c'].map((g) => base(g, '1'))).toEqual(['water_shore_fresh_#', 'water_deep_fresh_#', 'water_weed_fresh_#', 'water_current_#']);
+    expect(['~', 'w', 'v'].map((g) => base(g, '5'))).toEqual(['water_shore_salt_#', 'water_deep_salt_#', 'water_weed_salt_#']);
   });
-  test('斜め（北西）だけが陸なら、nw だけ inner', () => {
-    const m = world(['.~~', '~~~', '~~~'], '1');
-    expect(arts(cellLayers(m, 1, 1, false))).toEqual(['water_shore_fresh', 'shore_grass_inner:nw']);
+  test('流れ（川の水）は、海の場所でも淡水', () => {
+    const m = world(['ccc', 'ccc', 'ccc'], '4');
+    expect(isSalt(m, 1, 1)).toBe(false);
   });
-  test('地図の端は陸として扱う（左上の角の水は nw が outer。範囲の外を読んでも例外にならない）', () => {
-    const m = world(['~~', '~~'], '1');
-    expect(arts(cellLayers(m, 0, 0, false))).toEqual([
-      'water_shore_fresh', 'shore_grass_outer:nw', 'shore_grass_h:ne', 'shore_grass_v:sw',
-    ]);
+  test('北が浅いと、深い方のマスの北側に、浅い水と深い水のふちを重ねる', () => {
+    const m = world(['~~~', 'www', 'www'], '1');
     expect(arts(cellLayers(m, 1, 1, false))).toEqual([
-      'water_shore_fresh', 'shore_grass_v:ne', 'shore_grass_h:sw', 'shore_grass_outer:se',
+      'water_deep_fresh_#', 'water_shore_fresh_#:nw', 'edge_deep_fresh_h:nw', 'water_shore_fresh_#:ne', 'edge_deep_fresh_h:ne',
+    ]);
+    expect(arts(cellLayers(m, 1, 0, false)).some((a) => a.startsWith('edge_'))).toBe(false); // 浅い方には描かない
+  });
+  test('角で 2 種類の浅い水に接したら、深い方の種類を下に敷く', () => {
+    const l = arts(cellLayers(world(['~~~', 'vww', 'www'], '1'), 1, 1, false));
+    expect(l.slice(1, 3)).toEqual(['water_weed_fresh_#:nw', 'edge_deep_fresh_outer:nw']);
+  });
+  test('岩・橋・門のマスの水は、まわりの多い種類に合わせる。同じ数なら深い方', () => {
+    expect(waterKind(world(['ccc', 'crc', 'c~c'], '3'), 1, 1)).toBe('current');
+    expect(waterKind(world(['~w~', '~rw', '~~~'], '6'), 1, 1)).toBe('deep');
+    expect(waterKind(world(['...', '.r.', '...'], '6'), 1, 1)).toBe('deep');
+  });
+});
+
+describe('岸', () => {
+  test('北が草の岸は、nw・ne に h', () => {
+    expect(arts(cellLayers(world(['...', '~~~', '~~~'], '1'), 1, 1, false))).toEqual(['water_shore_fresh_#', 'shore_grass_h:nw', 'shore_grass_h:ne']);
+  });
+  test('岸の絵は、隣の陸の種類と、水の淡水・海水で決まる', () => {
+    const shore = (g: string, area: string) => arts(cellLayers(world([g.repeat(3), `${g}~${g}`, g.repeat(3)], area), 1, 1, false))[1];
+    expect(shore('.', '1')).toBe('shore_grass_outer:nw');
+    expect(shore('s', '4')).toBe('shore_sand_salt_outer:nw');
+    expect(shore('m', '5')).toBe('shore_mud_salt_outer:nw');
+    expect(shore('k', '6')).toBe('shore_rock_salt_outer:nw');
+    expect(shore('C', '1')).toBe('shore_cliff_fresh_outer:nw');
+  });
+  test('西が砂・東が泥の川は、それぞれの岸になる', () => {
+    const l = arts(cellLayers(world(['scm', 'scm', 'scm'], '4'), 1, 1, false));
+    expect(l).toContain('shore_sand_fresh_v:nw');
+    expect(l).toContain('shore_mud_fresh_v:ne');
+  });
+  test('地図の外は崖として扱い、例外にならない', () => {
+    expect(arts(cellLayers(world(['~~', '~~'], '1'), 0, 0, false))).toEqual([
+      'water_shore_fresh_#', 'shore_cliff_fresh_outer:nw', 'shore_cliff_fresh_h:ne', 'shore_cliff_fresh_v:sw',
     ]);
   });
-  test('1 マスだけの水は 4 つとも outer', () => {
-    const m = world(['...', '.~.', '...'], '1');
-    expect(arts(cellLayers(m, 1, 1, false))).toEqual([
-      'water_shore_fresh', 'shore_grass_outer:nw', 'shore_grass_outer:ne', 'shore_grass_outer:sw', 'shore_grass_outer:se',
-    ]);
-  });
-  test('ひがたの水の岸は mud、いその水の岸は rock、すなはまは sand', () => {
-    expect(arts(cellLayers(world(['...', '.v.', '...'], '5'), 1, 1, false))[1]).toBe('shore_mud_outer:nw');
-    expect(arts(cellLayers(world(['...', '.w.', '...'], '6'), 1, 1, false))[1]).toBe('shore_rock_outer:nw');
-    expect(arts(cellLayers(world(['...', '.~.', '...'], '4'), 1, 1, false))[1]).toBe('shore_sand_outer:nw');
-  });
-  test('海水の場所の水は salt、ただし流れ（川の水）は海の場所でも fresh', () => {
-    expect(cellLayers(world(['www', 'www', 'www'], '4'), 1, 1, false)[0]).toEqual({ art: 'water_deep_salt' });
-    expect(cellLayers(world(['rrr', 'rrr', 'rrr'], '6'), 1, 1, false)[0]).toEqual({ art: 'water_rock_salt' });
-    expect(cellLayers(world(['ccc', 'ccc', 'ccc'], '4'), 1, 1, false)[0]).toEqual({ art: 'water_current_fresh' });
-    expect(cellLayers(world(['ccc', 'ccc', 'ccc'], '2'), 1, 1, false)[0]).toEqual({ art: 'water_current_fresh' });
-  });
-  test('水の場所が決まっていない（0）水は fresh・grass', () => {
-    const m = loadWorld({ terrain: ['...', '.~.', '...'], areas: ['000', '000', '000'] });
-    expect(arts(cellLayers(m, 1, 1, false))[0]).toBe('water_shore_fresh');
-    expect(arts(cellLayers(m, 1, 1, false))[1]).toBe('shore_grass_outer:nw');
-  });
+});
 
-  describe('橋と門', () => {
-    // 北と南が川、西と東が陸。まん中の列が橋（=）か門（g）
-    const bridge = loadWorld({ terrain: ['.c.', '.=.', '.c.'], areas: ['020', '020', '020'] });
-    const gate = loadWorld({ terrain: ['.c.', '.g.', '.c.'], areas: ['020', '020', '020'] });
-    test('橋は、水の絵と岸の絵の上に bridge', () => {
-      const l = arts(cellLayers(bridge, 1, 1, false));
-      expect(l[0]).toBe('water_shore_fresh');
-      expect(l.at(-1)).toBe('bridge');
-    });
-    test('閉じた門は bridge_broken、開いた門は bridge', () => {
-      expect(arts(cellLayers(gate, 1, 1, false)).at(-1)).toBe('bridge_broken');
-      expect(arts(cellLayers(gate, 1, 1, true)).at(-1)).toBe('bridge');
-    });
-    test('橋のマスの西と東の陸には、v の岸が付く（北と南の水は陸扱いにならない）', () => {
-      const l = arts(cellLayers(bridge, 1, 1, false));
-      expect(l).toContain('shore_grass_v:nw');
-      expect(l).toContain('shore_grass_v:se');
-      expect(l.some((a) => a.includes(':') && a.includes('_h:'))).toBe(false);
-    });
-    test('川の岸は、橋・門のマスを水として扱う（川の途中で切れない）', () => {
-      // 橋の北の水 (1,0) の南は橋。陸とみなさないので、南側（sw・se）に h・outer の岸が付かない（西の陸の v だけ）
-      const l = arts(cellLayers(bridge, 1, 0, false));
-      expect(l).toContain('shore_grass_v:sw');
-      expect(l).not.toContain('shore_grass_h:sw');
-      expect(l).not.toContain('shore_grass_outer:sw');
-      expect(l).not.toContain('shore_grass_h:se');
-    });
-    test('海水の場所の橋・門は、まわりの水が海水なら salt', () => {
-      const m = loadWorld({ terrain: ['.~.', '.g.', '.~.'], areas: ['050', '050', '050'] });
-      expect(arts(cellLayers(m, 1, 1, false))[0]).toBe('water_shore_salt');
-    });
+describe('橋と門', () => {
+  const bridge = loadWorld({ terrain: ['.c.', '.=.', '.c.'], areas: ['020', '020', '020'] });
+  const gate = loadWorld({ terrain: ['.c.', '.g.', '.c.'], areas: ['020', '020', '020'] });
+  test('水と岸の上に、影と橋', () => {
+    const l = arts(cellLayers(bridge, 1, 1, false));
+    expect(l[0]).toBe('water_current_#');
+    expect(l.slice(-2)).toEqual(['bridge_shade_current', 'bridge']);
   });
+  test('閉じた門は bridge_broken、開いた門は bridge', () => {
+    expect(arts(cellLayers(gate, 1, 1, false)).at(-1)).toBe('bridge_broken');
+    expect(arts(cellLayers(gate, 1, 1, true)).at(-1)).toBe('bridge');
+  });
+  test('川の岸は、橋・門のマスを水として扱う（川の途中で切れない）', () => {
+    const l = arts(cellLayers(bridge, 1, 0, false));
+    expect(l).toContain('shore_grass_v:sw');
+    expect(l.some((a) => /_(h|outer):s[we]$/.test(a))).toBe(false);
+  });
+  test('門の場所が海でも、まわりの水が淡水なら淡水の色（ぬまからすなはまへ下る川の橋）', () => {
+    const m = loadWorld({ terrain: ['.~.', '.g.', '.~.'], areas: ['010', '040', '010'] });
+    for (const open of [false, true]) {
+      const l = arts(cellLayers(m, 1, 1, open));
+      expect(l[0]).toBe('water_shore_fresh_#');
+      expect(l).toContain('bridge_shade_shore_fresh');
+    }
+  });
+  test('本物の地図の橋と門は、すぐ隣の水と淡水・海水がそろう', () => {
+    const real = loadWorld(worldJson);
+    let n = 0;
+    for (let y = 0; y < real.height; y++) for (let x = 0; x < real.width; x++) {
+      const kind = real.tile(x, y)?.kind;
+      if (kind !== 'bridge' && kind !== 'gate') continue;
+      for (const dy of [-1, 1]) {
+        if (real.tile(x, y + dy)?.kind !== 'water') continue;
+        expect(isSalt(real, x, y), `${x},${y}`).toBe(isSalt(real, x, y + dy));
+        n++;
+      }
+    }
+    expect(n).toBeGreaterThan(0);
+  });
+  test('海の橋の影は海水の色', () => {
+    const m = loadWorld({ terrain: ['.~.', '.g.', '.~.'], areas: ['050', '050', '050'] });
+    expect(arts(cellLayers(m, 1, 1, false))).toContain('bridge_shade_shore_salt');
+  });
+});
 
-  describe('陸', () => {
-    const m = loadWorld({ terrain: ['.smkTPY', 'RHCX...'], areas: ['0000000', '0000000'] });
-    const one = (x: number, y: number) => cellLayers(m, x, y, false);
-    test('陸の文字はそれぞれの絵 1 枚', () => {
-      expect([0, 1, 2, 3, 4, 5, 6].map((x) => one(x, 0))).toEqual([
-        [{ art: 'plain' }], [{ art: 'sand' }], [{ art: 'mud' }], [{ art: 'rock_shore' }],
-        [{ art: 'tree' }], [{ art: 'pine' }], [{ art: 'reeds' }],
-      ]);
-      expect([0, 1, 2, 3].map((x) => one(x, 1))).toEqual([
-        [{ art: 'rock' }], [{ art: 'village' }], [{ art: 'cliff' }], [{ art: 'exit' }],
-      ]);
-    });
-    test('範囲の外は空', () => {
-      expect(cellLayers(m, -1, 0, false)).toEqual([]);
-      expect(cellLayers(m, 0, 9, false)).toEqual([]);
-    });
+describe('崖', () => {
+  const m = world(['.....', '.CCC.', '.CCC.', '.CCC.', '.CCC.', '.....'], '1');
+  test('手前（南）の 2 マスは壁の上の段と下の段、ほかは上の面', () => {
+    expect([1, 2, 3, 4].map((y) => cliffPart(m, 2, y))).toEqual(['top', 'top', 'up', 'low']);
+    expect(arts(cellLayers(m, 2, 3, false))[0]).toBe('cliff_face_up_#');
+    expect(arts(cellLayers(m, 2, 4, false))[0]).toBe('cliff_face_low_#');
   });
+  test('1 マスだけの崖は、壁の上の段だけ', () => expect(cliffPart(world(['...', '.C.', '...'], '1'), 1, 1)).toBe('up'));
+  test('壁の左右の端と、上の面のふち', () => {
+    expect(arts(cellLayers(m, 1, 4, false))).toEqual(['cliff_face_low_#', 'cliff_side:nw', 'cliff_side:sw']);
+    expect(arts(cellLayers(m, 2, 1, false))).toEqual(['cliff_top_#', 'cliff_rim_h:nw', 'cliff_rim_h:ne']);
+  });
+  test('崖の南と東の地面に影が落ちる', () => {
+    expect(arts(cellLayers(m, 2, 5, false))).toContain('shade_grass_n');
+    expect(arts(cellLayers(m, 4, 2, false))).toContain('shade_grass_w');
+  });
+});
+
+describe('地面', () => {
+  test('木・葦・岩の下は草、家の下は西どなりと同じ地面', () => {
+    const m = world(['TPYR.', 'sHHHH', 'mHHkX'], '1');
+    expect([0, 1, 2, 3, 4].map((x) => groundAt(m, x, 0))).toEqual(['grass', 'grass', 'grass', 'grass', 'grass']);
+    expect(groundAt(m, 4, 1)).toBe('sand');
+    expect(groundAt(m, 2, 2)).toBe('mud');
+    expect(groundAt(m, 4, 2)).toBe('reef');
+  });
+  test('砂の隣が草なら、砂の側に草のふちを重ねる。草の側には何も重ねない', () => {
+    const m = world(['.s', '.s'], '4');
+    expect(arts(cellLayers(m, 1, 0, false))).toContain('fringe_grass_v:nw');
+    expect(arts(cellLayers(m, 0, 0, false)).some((a) => a.startsWith('fringe_'))).toBe(false);
+  });
+  test('物の下と、水の北どなりには飾りを置かない', () => {
+    const row = (g: string) => g.repeat(40);
+    const m = world([row('T'), row('.'), row('~')], '1');
+    for (let x = 0; x < 40; x++) for (const y of [0, 1]) {
+      expect(cellLayers(m, x, y, false).some((l) => l.art.startsWith('deco_')), `${x},${y}`).toBe(false);
+    }
+  });
+  test('範囲の外は空', () => expect(cellLayers(world(['.'], '1'), -1, 0, false)).toEqual([]));
 });
 
 describe('本物の world.json の絵', () => {
-  const world = loadWorld(worldJson);
+  const real = loadWorld(worldJson);
   const used = new Set<string>();
   for (const gate of [false, true]) {
-    for (let y = 0; y < world.height; y++) {
-      for (let x = 0; x < world.width; x++) for (const l of cellLayers(world, x, y, gate)) used.add(l.art);
+    for (let y = 0; y < real.height; y++) {
+      for (let x = 0; x < real.width; x++) for (const l of cellLayers(real, x, y, gate)) used.add(l.art);
     }
   }
   const exported = new Set(readdirSync('assets/tile').filter((f) => f.endsWith('.png')).map((f) => f.replace(/\.png$/, '')));

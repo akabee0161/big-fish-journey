@@ -1,0 +1,36 @@
+# type: stand
+# size: 20x30
+# light: upper-left
+# 葦の茂み。根元は 1x1 マス。横の真ん中が根元の真ん中、下から 5 行目が根元のマスの下の端
+# map: a=stand_wood_hi b=stand_cattail_base c=stand_wood_shadow d=stand_reedgreen_base
+# map: e=stand_reedgreen_hi f=stand_reedgreen_shadow g=stand_reedgreen_lit h=stand_grass_shadow
+..............a.....
+..............bc....
+..............bc....
+..............bc....
+.....a........bc....
+....dbc..d....bc..d.
+....dbcd.d....bc.d..
+.d...bcd.d....e..d..
+.dd..bc.dd..e.e..d..
+..d..bc.dd.deee..d..
+.ed..bc.dd.de.e..d..
+..e..ee.dd.de.e..d..
+..e.eee.df.de.e..d.e
+..ed.ee.f.f.efe..d.e
+..ef.edfffffdfe.ff.e
+..dffedd.fffddedffe.
+..ddfedd.fgdddgdffe.
+.g.dddgd.fgdddgdffdg
+.g.dd.gd.fgdddedffgd
+..gdd.gd.feddeedfdg.
+..edd.ed.feedeedfde.
+..eed.ee.feedeedfee.
+...ee.ee.feedeedfee.
+...ee.ee.feedeedfee.
+...ee.ee.feedeedfee.
+..heeheehheeheehhee.
+....................
+....................
+....................
+....................

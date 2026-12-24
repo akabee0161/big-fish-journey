@@ -1,0 +1,22 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 水の上に重ねる岸のふち
+# map: a=ground_reef_base b=ground_reef_hi c=ground_reef_shadow d=water_fresh_shore_hi
+# map: e=rock_dark
+abcd........dcba
+aabcd......dcbaa
+abcd........dcba
+aabcd......dcbaa
+aabcd......dcbaa
+abed........deba
+aaabcd....dcbaaa
+aabcd......dcbaa
+aabcd......dcbaa
+abcd........dcba
+aabcd......dcbaa
+abcd........dcba
+aabcd......dcbaa
+abed........deba
+aabcd......dcbaa
+aaabcd....dcbaaa

@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 水
+# map: a=water_fresh_current_base b=water_fresh_current_hi c=water_fresh_current_shadow
+aaaaaaaaaaabaaca
+aaaaaaaaaaabaaca
+aaaaaaaaaaabaaca
+aabaaaaaaaabcaca
+aabaaaaaaaaacaaa
+aabaaaaaaaaacaaa
+aabcaaaaaaaacaaa
+aabcaaaaaaaacaaa
+aabcaaaaaaaaaaaa
+aaacaaaaabaaaaaa
+aaacaaaaabaaaaaa
+aaacaaaaabaaaaaa
+aaacbaaaabcaaaaa
+aaaabaaaabcaaaaa
+aaaabaaaabcaaaab
+aaaabcaaabcaaaab

@@ -1,24 +1,22 @@
 # type: tile
 # size: 16x16
 # light: upper-left
-# 岸の絵。水の上に重ねる（水の所は透明。草原のタイルの「背景を使わない」の例外）。
-# 16×16 を 8×8 の 4 つに分けて使う。北と南が陸。上の帯が北の岸、下の帯が南の岸。
-# 帯の厚さは 3〜5px でゆるく揺らし、どの辺も隣の絵と同じ揺らぎでつながる。水に面した 1px と、その内側 1px が岸の縁。
-# map: g=ground_grass_base a=ground_grass_hi s=ground_grass_shadow
-# map: f=ground_dirt_base e=ground_dirt_shadow
-gaggaggggggggggg
-ggggfggsgffagggf
-fggfeffgfeefgffe
-effe.eefe..efee.
-.ee....e....e...
+# 水の上に重ねる岸のふち
+# map: a=ground_grass_base b=ground_grass_shadow c=ground_dirt_base d=ground_dirt_hi
+# map: e=ground_dirt_shadow f=water_fresh_shore_shadow g=water_fresh_shore_hi
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+bbaaabbbaabbaaab
+ccbbbdddbbccbbbd
+cecddcecdccedddc
+ecccceccccecccce
+eeccceeecceeccce
+ffeeefffeeffeeef
 ................
 ................
-................
-................
-................
-................
-..e....e....ee..
-eefe..efee.effe.
-ffgfeefgffefggfe
-ggggffggsgfggggf
-gagsggsgaggggggg
+..ggg...gg..ggg.
+ggeeegggeeggeeeg
+eebbbeeebbeebbbe
+bbaaabbbaabbaaab
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa

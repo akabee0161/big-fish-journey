@@ -1,0 +1,105 @@
+// マスからはみ出す物（木・葦・家・岩など）を、まわりのマスとマスの番号から選ぶ規則と、描く位置（純粋な関数）。
+// 絵の名前は pixel-asset-forge/assets/stand/<名前>.txt と同じ。
+import type { WorldMap } from '../world/map';
+import { hash, isCliffTop, isSalt } from './field';
+import { TILE } from './viewport';
+
+/**
+ * 立っている物 1 つ。x, y は根元の左上のマス、cols × rows は根元のマスの数、dx, dy はずらす量（px）。
+ * foot は並べる順の足もとの行。小さいほど奥（先に描く）
+ */
+export type Stand = { art: string; x: number; y: number; cols: number; rows: number; dx: number; dy: number; foot: number };
+
+/** 絵の下の端は、根元のマスの下の端よりこれだけ下（影と踏み石のぶん。types/stand/SPEC.md） */
+export const BELOW_FOOT = 4;
+
+/** 家の大きさ（マス）。地図の H は、この大きさの四角で置く */
+export const HOUSE_COLS = 4;
+export const HOUSE_ROWS = 2;
+
+function stand(art: string, x: number, y: number, more: Partial<Stand> = {}): Stand {
+  const rows = more.rows ?? 1;
+  return { art, x, y, cols: 1, rows, dx: 0, dy: 0, foot: y + rows - 1, ...more };
+}
+
+/** 偶数のマスから始まる 2×2 が全部同じ木なら、大きな木 1 本にまとめる。その左上のマス。まとめないなら null */
+export function bigTreeOrigin(map: WorldMap, x: number, y: number): { x: number; y: number } | null {
+  const g = map.glyph(x, y);
+  const ox = x - (x & 1);
+  const oy = y - (y & 1);
+  const same = [[0, 0], [1, 0], [0, 1], [1, 1]].every(([dx, dy]) => map.glyph(ox + dx!, oy + dy!) === g);
+  return (g === 'T' || g === 'P') && same ? { x: ox, y: oy } : null;
+}
+
+function houseOrigin(map: WorldMap, x: number, y: number): { x: number; y: number } {
+  let ox = x;
+  let oy = y;
+  while (map.glyph(ox - 1, y) === 'H') ox--;
+  while (map.glyph(x, oy - 1) === 'H') oy--;
+  return { x: ox, y: oy };
+}
+
+/** マス (x, y) を占めている物。大きな木・家は、根元のどのマスからも同じ物を返す。何も無ければ null */
+export function standAt(map: WorldMap, x: number, y: number): Stand | null {
+  const s = hash(x, y, 71);
+  switch (map.glyph(x, y)) {
+    case 'T':
+    case 'P': {
+      const name = map.glyph(x, y) === 'T' ? 'tree' : 'pine';
+      const big = bigTreeOrigin(map, x, y);
+      if (!big) return stand(`${name}_${(s >>> 6) % 3}`, x, y);
+      // まとまって生えても列に見えないよう、少しずつずらす
+      const q = hash(big.x, big.y + 1, 72);
+      return stand(`${name}_big_${(q >>> 8) % 3}`, big.x, big.y, { cols: 2, rows: 2, dx: (q % 7) - 3, dy: 0 - ((q >>> 4) % 6) });
+    }
+    case 'R': return stand(`rock_grass_${s % 2}`, x, y);
+    case 'Y': return stand(`reeds_${s % 3}`, x, y);
+    // 出口は、すぐ東の大きな木の葉に隠れないように、その手前に描く
+    case 'X': return stand('exit', x, y, { foot: y + 2 });
+    case 'r': return stand(`water_rock_${isSalt(map, x, y) ? 'salt' : 'fresh'}_${s % 3}`, x, y);
+    case 'H': {
+      const o = houseOrigin(map, x, y);
+      const area = map.tile(x, y)?.area ?? 'pond';
+      return stand(`house_${area}`, o.x, o.y, { cols: HOUSE_COLS, rows: HOUSE_ROWS });
+    }
+    case 'C': return cliffTopStand(map, x, y, s);
+    default: return null;
+  }
+}
+
+function cliffTopStand(map: WorldMap, x: number, y: number, s: number): Stand | null {
+  const inside = [0, -1, 1].every((dy) => isCliffTop(map, x, y + dy)) && map.glyph(x - 1, y) === 'C' && map.glyph(x + 1, y) === 'C';
+  if (!inside) return null;
+  const k = hash(x, y, 63) % 13;
+  if (k <= 1) return stand(`bush_${s % 3}`, x, y);
+  return k === 5 ? stand(`rock_cliff_${s % 2}`, x, y) : null;
+}
+
+/** 崖の上の苔。地面の絵のすぐ上に描く（人や木の順には入れない） */
+export function mossAt(map: WorldMap, x: number, y: number): Stand | null {
+  if (hash(x, y, 33) % 9 !== 0) return null;
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) if (map.glyph(x + dx, y + dy) !== 'C' || !isCliffTop(map, x + dx, y + dy)) return null;
+  }
+  return stand(`moss_${hash(x, y, 34) % 3}`, x, y);
+}
+
+/** マスの範囲 [x0, x1) × [y0, y1) に根元の左上がある物。1 つの物は 1 回だけ出る */
+export function standsIn(map: WorldMap, x0: number, y0: number, x1: number, y1: number): Stand[] {
+  const out: Stand[] = [];
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const s = standAt(map, x, y);
+      if (s && s.x === x && s.y === y) out.push(s);
+    }
+  }
+  return out;
+}
+
+/** 物の絵（w × h px）の左上の位置（地図の px） */
+export function standPosition(s: Stand, w: number, h: number): { x: number; y: number } {
+  return { x: s.x * TILE + (s.cols * TILE - w) / 2 + s.dx, y: (s.y + s.rows) * TILE + BELOW_FOOT - h + s.dy };
+}
+
+/** 画面の外に根元があっても葉や屋根が画面に入る物のために、描く範囲を広げるマスの数（上・左右・下） */
+export const STAND_MARGIN = { top: 2, side: 5, bottom: 7 };
