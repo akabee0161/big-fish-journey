@@ -116,7 +116,11 @@ describe('本物の world.json', () => {
     }
   });
   test('船は 3×4 マスで 1 そう', () => {
-    expect(all.filter((s) => s.art === 'boat')).toHaveLength(1);
+    const boats = all.filter((s) => s.art === 'boat');
+    expect(boats).toHaveLength(1);
+    for (const s of boats) {
+      for (let dy = 0; dy < BOAT_ROWS; dy++) for (let dx = 0; dx < BOAT_COLS; dx++) expect(real.glyph(s.x + dx, s.y + dy)).toBe('B');
+    }
     let cells = 0;
     for (let y = 0; y < real.height; y++) for (let x = 0; x < real.width; x++) if (real.glyph(x, y) === 'B') cells++;
     expect(cells).toBe(BOAT_COLS * BOAT_ROWS);

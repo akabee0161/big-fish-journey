@@ -3,7 +3,7 @@ import { AREA_ORDER, AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
 import { bigFishOf } from '../game/progress';
 import worldJson from '../data/world.json';
-import { findPath } from './path';
+import { findPath, nearestWalkable, reachable } from './path';
 import { CAST_RANGE, findCastSpot } from './cast';
 import { START_POS, isWalkable, loadWorld } from './map';
 import type { SpotKind } from '../core/types';
@@ -157,11 +157,14 @@ describe('本物の world.json', () => {
   test('開く順に場所を開くと、開いた場所だけ投げられ・頼む人に行ける', () => {
     for (let k = 1; k <= AREA_ORDER.length; k++) {
       const caught = Object.fromEntries(AREA_ORDER.slice(0, k - 1).map((id) => [bigFishOf(id).id, 1]));
+      // findCastSpot は呼ぶたびに地図全体をたどるので、立てるマスを 1 回だけ求めて距離で見る（場所を足しても遅くならない）
+      const stands = [...reachable(world, START_POS, caught).keys()].map((c) => ({ x: c % world.width, y: Math.floor(c / world.width) }));
+      const inRange = (c: { x: number; y: number }) => stands.some((s) => Math.hypot(s.x - c.x, s.y - c.y) <= CAST_RANGE);
       for (let i = 0; i < AREA_ORDER.length; i++) {
         const area = AREA_ORDER[i]!;
         const isOpen = i < k;
         const water = waterOf(area);
-        const castable = water.filter((c) => findCastSpot(world, START_POS, c, caught)?.kind === 'cast');
+        const castable = water.filter(inRange);
         const r = AREAS[area].requester;
         const reach = findPath(world, START_POS, { x: r.x, y: r.y }, caught);
         if (isOpen) {
@@ -222,6 +225,11 @@ describe('本物の world.json', () => {
     expect(world.glyph(71, 120)).toBe('B');
     expect(isWalkable(world, 71, 120, all)).toBe(false);
     expect(findCastSpot(world, START_POS, { x: 71, y: 120 }, all)).toBeNull();
+    // 船のどのマスを押しても、そばの桟橋か岸壁まで歩く
+    for (const c of allCells().filter((c) => world.glyph(c.x, c.y) === 'B')) {
+      const near = nearestWalkable(world, START_POS, c, all);
+      expect(near && world.glyph(near.x, near.y), `${c.x},${c.y}`).toMatch(/^[dq]$/);
+    }
   });
 
   test('みなと の大物には、桟橋の上から投げる', () => {
