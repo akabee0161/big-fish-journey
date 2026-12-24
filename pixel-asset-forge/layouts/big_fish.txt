@@ -18,3 +18,6 @@ kelp_2 cliff_top_0 cliff_top_1 cliff_top_2 cliff_top_3 cliff_rim_h cliff_rim_v c
 cliff_face_low_1 cliff_face_up_2 cliff_face_low_2 cliff_side shade_grass_n shade_grass_w shade_sand_n shade_sand_w shade_mud_n shade_mud_w shade_reef_n shade_reef_w
 deco_grass_0 deco_grass_1 deco_grass_2 deco_grass_3 deco_grass_4 deco_grass_5 deco_sand_0 deco_sand_1 deco_sand_2 deco_sand_3 deco_sand_4 deco_mud_0
 deco_mud_1 deco_mud_2 deco_mud_3 deco_reef_0 deco_reef_1 deco_reef_2 deco_reef_3 bridge_shade_shore_fresh bridge_shade_shore_salt bridge_shade_current bridge bridge_broken
+quay_0 quay_lt_0 quay_1 quay_lt_1 quay_2 quay_lt_2 quay_3 quay_lt_3 quay_4 quay_lt_4 quay_5 quay_lt_5
+quay_lt_h quay_lt_v quay_lt_outer quay_lt_inner shade_quay_n shade_quay_w shore_quay_salt_h shore_quay_salt_v shore_quay_salt_outer shore_quay_salt_inner deco_quay_0 deco_quay_1
+deco_quay_2 deco_quay_3 pier_w_0 pier_w_1 pier_e_0 pier_e_1 . . . . . .

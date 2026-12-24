@@ -68,6 +68,11 @@ describe('loadWorld（足した地形の文字）', () => {
   });
 });
 
+test('q と d は歩ける。B は歩けない', () => {
+  const m = loadWorld({ terrain: ['qdB'], areas: ['000'] });
+  expect([0, 1, 2].map((x) => isWalkable(m, x, 0, {}))).toEqual([true, true, false]);
+});
+
 describe('isWalkable', () => {
   const m = loadWorld({ terrain: ['.s=g~T'], areas: ['000200'] });
   test('地面・砂・橋は歩ける。水・壁は歩けない', () => {

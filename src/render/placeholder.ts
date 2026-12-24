@@ -31,7 +31,7 @@ const WATER: Record<string, string> = {
 export function drawTile(ctx: CanvasRenderingContext2D, tile: Tile, x: number, y: number, glyph = ''): void {
   switch (tile.kind) {
     case 'ground':
-      ctx.fillStyle = glyph === 'm' ? '#8a7a5a' : glyph === 'k' ? '#9a9a96' : GROUND;
+      ctx.fillStyle = glyph === 'm' ? '#8a7a5a' : glyph === 'k' ? '#9a9a96' : glyph === 'q' ? '#b9bab4' : GROUND;
       ctx.fillRect(x, y, TILE, TILE);
       return;
     case 'sand':
@@ -62,6 +62,9 @@ export function drawTile(ctx: CanvasRenderingContext2D, tile: Tile, x: number, y
         ctx.fillRect(x, y, TILE, TILE);
         ctx.fillStyle = '#b5483a';
         ctx.fillRect(x, y, TILE, 6);
+      } else if (glyph === 'B') {
+        ctx.fillStyle = '#e8ecee';
+        ctx.fillRect(x, y, TILE, TILE);
       } else if (glyph === 'C') {
         ctx.fillStyle = '#6a625a';
         ctx.fillRect(x, y, TILE, TILE);

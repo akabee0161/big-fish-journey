@@ -98,7 +98,8 @@ function inPatch(x: number, y: number): boolean {
 }
 
 function groundLayers(map: WorldMap, x: number, y: number, ground: Ground): Layer[] {
-  const variant = hash(x, y, 5) % 6;
+  // 岸壁は 2×3 マスで 1 枚の板。継ぎ目がつながるように、番号をマスの位置で決める
+  const variant = ground === 'quay' ? (x & 1) + (y % 3) * 2 : hash(x, y, 5) % 6;
   const out: Layer[] = [{ art: `${ground}_${variant}` }];
   const patch: CellTest = (cx, cy) => groundAt(map, cx, cy) === ground && inPatch(cx, cy);
   if (patch(x, y)) {
@@ -121,8 +122,8 @@ function groundLayers(map: WorldMap, x: number, y: number, ground: Ground): Laye
 /** 草地の飾り。0〜2=花、3=草むら、4=小石、5=シダ。けいりゅうは花を減らしてシダと小石を増やす */
 const GRASS_DECO = [0, 1, 2, 3, 3, 3, 4];
 const STREAM_DECO = [5, 5, 4, 3, 3, 0];
-/** 砂・泥・岩場の飾りの種類の数と、出やすさ（この数のうち種類の数だけ出る） */
-const COAST_DECO: Record<Exclude<Ground, 'grass'>, [number, number]> = { sand: [5, 34], mud: [4, 26], reef: [4, 26] };
+/** 砂・泥・岩場・岸壁の飾りの種類の数と、出やすさ（この数のうち種類の数だけ出る）。岸壁の 0 番（杭）は水ぎわだけなので数えない */
+const COAST_DECO: Record<Exclude<Ground, 'grass'>, [number, number]> = { sand: [5, 34], mud: [4, 26], reef: [4, 26], quay: [3, 34] };
 /** 水草の絵と種類の数（この数 + 1 マスに 1 マスは何も置かない） */
 const WEED_ART: Record<AreaId, [string, number]> = {
   pond: ['lily', 4], brook: ['riverweed', 3], stream: ['riverweed', 3], beach: ['eelgrass', 3], tideflat: ['eelgrass', 3], rocky: ['kelp', 3],
@@ -138,20 +139,29 @@ function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
   }
   const ground = groundAt(map, x, y);
   // 物の下・崖の影・岸のふちには置かない
-  if (!ground || !'.smk'.includes(glyph) || map.glyph(x, y - 1) === 'C' || isWater(map, x, y + 1)) return [];
+  // 綱をつなぐ杭は、岸壁の水ぎわに 4 マスおき（桟橋の入口は空ける）
+  if (glyph === 'q' && map.tile(x, y + 1)?.kind === 'water') return x % 4 === 2 ? [{ art: 'deco_quay_0' }] : [];
+  if (!ground || !'.smkq'.includes(glyph) || map.glyph(x, y - 1) === 'C' || isWater(map, x, y + 1)) return [];
   if (ground === 'grass') {
     const k = (area === 'stream' ? STREAM_DECO : GRASS_DECO)[hash(x, y, 91) % 34];
     return k === undefined ? [] : [{ art: `deco_grass_${k}` }];
   }
   const [count, of] = COAST_DECO[ground];
   const k = (hash(x * 7 + 3, y * 13 + 5, 91) >>> 7) % of;
-  return k < count ? [{ art: `deco_${ground}_${k}` }] : [];
+  return k < count ? [{ art: `deco_${ground}_${ground === 'quay' ? k + 1 : k}` }] : [];
 }
 
 /** マス (x, y) に下から順に重ねる絵。範囲の外は空 */
 export function cellLayers(map: WorldMap, x: number, y: number, gateOpen: boolean): Layer[] {
   const tile = map.tile(x, y);
   if (!tile) return [];
+  const glyph = map.glyph(x, y);
+  if (glyph === 'B') return waterLayers(map, x, y); // 船は stand-art.ts が描く
+  if (glyph === 'd') {
+    // 桟橋は幅 2 マス。板の影も絵に入っているので、橋の影は重ねない
+    const side = map.glyph(x - 1, y) === 'd' ? 'e' : 'w';
+    return [...waterLayers(map, x, y), { art: `pier_${side}_${y & 1}` }];
+  }
   if (tile.kind === 'water') return [...waterLayers(map, x, y), ...decoLayer(map, x, y)];
   if (tile.kind === 'bridge' || tile.kind === 'gate') {
     const kind = waterKind(map, x, y);

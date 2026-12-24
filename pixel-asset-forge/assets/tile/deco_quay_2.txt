@@ -1,0 +1,22 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 岸壁の飾り（魚の箱）
+# map: a=field_roofblue_ink b=rock_hi c=rock_dark d=field_roofblue_lit
+# map: e=field_concrete_base f=field_roofblue_hi g=field_roofblue_base h=ground_quay_shadow
+................
+................
+................
+................
+..aaaaaaaaaaaa..
+..abcddeebbbba..
+..abeeeecddeea..
+..abbbbbeeeeea..
+..abbbbbbbbbba..
+..affffffffffa..
+..agggggggggga..
+..agggggggggga..
+..aaaaaaaaaaaa..
+...hhhhhhhhhhhh.
+................
+................

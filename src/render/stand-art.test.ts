@@ -56,6 +56,14 @@ describe('家・岩・葦・出口', () => {
   });
 });
 
+test('船は B の四角 1 つに 1 そう。どのマスからも同じ船', () => {
+  const m = world(['BBB', 'BBB', 'BBB', 'BBB']);
+  const s = standAt(m, 0, 0)!;
+  expect(s).toMatchObject({ art: 'boat', x: 0, y: 0, cols: 3, rows: 4 });
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 3; x++) expect(standAt(m, x, y)).toEqual(s);
+  expect(standsIn(m, 0, 0, 3, 4)).toEqual([s]);
+});
+
 describe('崖の上', () => {
   const m = world(Array.from({ length: 30 }, () => 'C'.repeat(30)).concat(['.'.repeat(30)]));
   test('茂みと岩は、手前の壁には置かない', () => {

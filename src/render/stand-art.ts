@@ -16,6 +16,9 @@ export const BELOW_FOOT = 4;
 /** 家の大きさ（マス）。地図の H は、この大きさの四角で置く */
 export const HOUSE_COLS = 4;
 export const HOUSE_ROWS = 2;
+/** 船の大きさ（マス）。地図の B は、この大きさの四角で置く */
+export const BOAT_COLS = 3;
+export const BOAT_ROWS = 4;
 
 function stand(art: string, x: number, y: number, more: Partial<Stand> = {}): Stand {
   const rows = more.rows ?? 1;
@@ -31,11 +34,13 @@ export function bigTreeOrigin(map: WorldMap, x: number, y: number): { x: number;
   return (g === 'T' || g === 'P') && same ? { x: ox, y: oy } : null;
 }
 
-function houseOrigin(map: WorldMap, x: number, y: number): { x: number; y: number } {
+/** 同じ文字の四角（家・船）の左上のマス */
+function blockOrigin(map: WorldMap, x: number, y: number): { x: number; y: number } {
+  const g = map.glyph(x, y);
   let ox = x;
   let oy = y;
-  while (map.glyph(ox - 1, y) === 'H') ox--;
-  while (map.glyph(x, oy - 1) === 'H') oy--;
+  while (map.glyph(ox - 1, y) === g) ox--;
+  while (map.glyph(x, oy - 1) === g) oy--;
   return { x: ox, y: oy };
 }
 
@@ -58,9 +63,13 @@ export function standAt(map: WorldMap, x: number, y: number): Stand | null {
     case 'X': return stand('exit', x, y, { foot: y + 2 });
     case 'r': return stand(`water_rock_${isSalt(map, x, y) ? 'salt' : 'fresh'}_${s % 3}`, x, y);
     case 'H': {
-      const o = houseOrigin(map, x, y);
+      const o = blockOrigin(map, x, y);
       const area = map.tile(x, y)?.area ?? 'pond';
       return stand(`house_${area}`, o.x, o.y, { cols: HOUSE_COLS, rows: HOUSE_ROWS });
+    }
+    case 'B': {
+      const o = blockOrigin(map, x, y);
+      return stand('boat', o.x, o.y, { cols: BOAT_COLS, rows: BOAT_ROWS });
     }
     case 'C': return cliffTopStand(map, x, y, s);
     default: return null;
@@ -102,4 +111,4 @@ export function standPosition(s: Stand, w: number, h: number): { x: number; y: n
 }
 
 /** 画面の外に根元があっても葉や屋根が画面に入る物のために、描く範囲を広げるマスの数（上・左右・下） */
-export const STAND_MARGIN = { top: 2, side: 5, bottom: 7 };
+export const STAND_MARGIN = { top: 4, side: 5, bottom: 7 };

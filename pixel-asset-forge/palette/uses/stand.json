@@ -458,5 +458,50 @@
     "swatch": "cream_shadow",
     "kind": "object",
     "note": "生成りのシャツの暗"
+  },
+  "stand_roofteal_ink": {
+    "swatch": "roofteal_ink",
+    "kind": "building",
+    "note": "青緑の瓦屋根（縁）"
+  },
+  "stand_roofteal_hi": {
+    "swatch": "roofteal_hi",
+    "kind": "building",
+    "note": "青緑の瓦屋根（明）"
+  },
+  "stand_roofteal_lit": {
+    "swatch": "roofteal_lit",
+    "kind": "building",
+    "note": "青緑の瓦屋根（光）"
+  },
+  "stand_roofteal_base": {
+    "swatch": "roofteal_base",
+    "kind": "building",
+    "note": "青緑の瓦屋根（中）"
+  },
+  "stand_roofteal_shadow": {
+    "swatch": "roofteal_shadow",
+    "kind": "building",
+    "note": "青緑の瓦屋根（陰）"
+  },
+  "stand_quay_shadow": {
+    "swatch": "quay_shadow",
+    "kind": "terrain",
+    "note": "岸壁のコンクリート（陰）"
+  },
+  "stand_cream_hi": {
+    "swatch": "cream_hi",
+    "kind": "object",
+    "note": "生成りのシャツの明（男の子）"
+  },
+  "stand_sw_deep_shadow": {
+    "swatch": "sw_deep_shadow",
+    "kind": "terrain",
+    "note": "海水の深い水（暗）"
+  },
+  "stand_rubber_base": {
+    "swatch": "rubber_base",
+    "kind": "object",
+    "note": "岸壁と船の黒いゴム"
   }
 }

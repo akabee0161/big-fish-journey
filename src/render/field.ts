@@ -2,7 +2,7 @@
 import { AREAS } from '../data/areas';
 import type { WorldMap } from '../world/map';
 
-export type Ground = 'grass' | 'sand' | 'mud' | 'reef';
+export type Ground = 'grass' | 'sand' | 'mud' | 'reef' | 'quay';
 export type WaterKind = 'shore' | 'current' | 'weed' | 'deep';
 
 /** 数の組から決まる、散らばった 0 以上の整数。同じマスはいつも同じ絵になる */
@@ -22,9 +22,10 @@ const KINDS_DEEP_FIRST: WaterKind[] = ['deep', 'weed', 'current', 'shore'];
 const NEAR4: [number, number][] = [[0, -1], [0, 1], [-1, 0], [1, 0]];
 const NEAR8: [number, number][] = [...NEAR4, [-1, -1], [1, -1], [-1, 1], [1, 1]];
 
+/** 絵の上で水として扱うマス。橋・桟橋・門・船の下も水 */
 export function isWater(map: WorldMap, x: number, y: number): boolean {
   const kind = map.tile(x, y)?.kind;
-  return kind === 'water' || kind === 'bridge' || kind === 'gate';
+  return kind === 'water' || kind === 'bridge' || kind === 'gate' || map.glyph(x, y) === 'B';
 }
 
 /** 崖。地図の外も崖として扱う（端で絵が切れて見えない） */
@@ -33,7 +34,7 @@ export function isCliff(map: WorldMap, x: number, y: number): boolean {
   return g === 'C' || g === '';
 }
 
-/** 水のマスの見え方の種類。岩・橋・門は、まわりの水のうち多い種類（同じ数なら深い方） */
+/** 水のマスの見え方の種類。岩・橋・門・船は、まわりの水のうち多い種類（同じ数なら深い方） */
 export function waterKind(map: WorldMap, x: number, y: number): WaterKind {
   const own = WATER_KIND[map.glyph(x, y)];
   if (own) return own;
@@ -67,6 +68,7 @@ export function groundAt(map: WorldMap, x: number, y: number): Ground | null {
   if (g === '') return null;
   if (g === 's') return 'sand';
   if (g === 'm') return 'mud';
+  if (g === 'q') return 'quay';
   if (g === 'k' || g === 'X') return 'reef';
   return '.TPYR'.includes(g) ? 'grass' : null;
 }
