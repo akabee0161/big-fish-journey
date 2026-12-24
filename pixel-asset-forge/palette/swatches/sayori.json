@@ -1,0 +1,26 @@
+{
+  "sayori_sw_back": {
+    "hex": "#3f8f92",
+    "note": "サヨリの背（青緑）"
+  },
+  "sayori_sw_base": {
+    "hex": "#b4d2d4",
+    "note": "サヨリの体の横の銀色"
+  },
+  "sayori_sw_belly": {
+    "hex": "#f7faf6",
+    "note": "サヨリの腹"
+  },
+  "sayori_sw_beak": {
+    "hex": "#5d7378",
+    "note": "サヨリの長い下あご"
+  },
+  "sayori_sw_tip": {
+    "hex": "#e0452e",
+    "note": "サヨリの下あごの先の赤"
+  },
+  "sayori_sw_fin": {
+    "hex": "#86aaa2",
+    "note": "サヨリのひれと尾"
+  }
+}
