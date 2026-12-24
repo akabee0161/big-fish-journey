@@ -1,0 +1,90 @@
+{
+  "id": "houbou",
+  "name": "ホウボウ",
+  "note": "本種の動画です。泳ぐ場面は胸びれをたたみ、底にいる場面は胸びれを広げています。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Spiny_red_gurnard_-_Tokyosealifepark_-_2019_1_8.webm",
+      "title": "Spiny red gurnard - Tokyosealifepark - 2019 1 8.webm",
+      "author": "Nesnad",
+      "license": "CC BY 4.0",
+      "hash": "sha1:7ce5e61411bb394dd15d0c0d5d1460cb791ae797",
+      "species": "Chelidonichthys spinosus",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 339
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "video": "swim",
+      "summary": "広く見える形と細い形を、約 10 コマ（0.33 秒）で繰り返す。胸びれは体に付けてたたむ。",
+      "loop": [
+        81,
+        111,
+        5
+      ],
+      "box": [
+        0,
+        256,
+        1600,
+        960
+      ],
+      "stills": [
+        [
+          81,
+          "尾が広い"
+        ],
+        [
+          86,
+          "細い"
+        ],
+        [
+          91,
+          "広い"
+        ],
+        [
+          96,
+          "細い"
+        ]
+      ]
+    },
+    {
+      "name": "胸びれと指",
+      "video": "swim",
+      "summary": "底では胸びれを左右へ広げ、胸の下の指のような足で体を支える。胸びれの内側は緑で、ふちが青い。",
+      "loop": [
+        241,
+        300,
+        6
+      ],
+      "box": [
+        0,
+        0,
+        1920,
+        1075
+      ],
+      "stills": [
+        [
+          241,
+          "広げて底にいる"
+        ],
+        [
+          271,
+          "広げたまま"
+        ],
+        [
+          295,
+          "指で支える"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれを開く・たたむ間の形",
+      "reason": "広げた場面とたたんだ場面は写っているが、横から見た途中の形は写っていない。間の 1 コマは推測。"
+    }
+  ]
+}
