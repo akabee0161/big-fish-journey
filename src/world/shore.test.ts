@@ -245,12 +245,14 @@ test('大物の体の幅は、本番の絵の枠（96px）と同じ', () => {
   expect(bodyReach(BIG_HALF)).toEqual({ head: 48, tail: 48 });
 });
 
-test('体の幅は、絵の無い小さい魚の仮の絵（尾の先まで）を含む', () => {
-  const { w, tailW } = placeholderFishSize(false, 2);
-  const { head, tail } = bodyReach(SMALL_HALF);
-  expect(head).toBeGreaterThanOrEqual(w / 2);
-  expect(tail).toBeGreaterThanOrEqual(w / 2 + tailW);
-});
+test.each([['小さい魚', false, SMALL_HALF], ['大物', true, BIG_HALF]] as const)(
+  '体の幅は、絵が読めないときの仮の絵（尾の先まで）を含む: %s', (_, big, half) => {
+    const { w, tailW } = placeholderFishSize(big, 2);
+    const { head, tail } = bodyReach(half);
+    expect(head).toBeGreaterThanOrEqual(w / 2);
+    expect(tail).toBeGreaterThanOrEqual(w / 2 + tailW);
+  },
+);
 
 test('影の高さの半分は、大物と高さ 24 の魚が大きい方。絵が無ければ大物かどうかで決める', () => {
   expect(shadowHalf(false, 24)).toBe(BIG_HALF);

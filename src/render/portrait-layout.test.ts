@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
+import { AREA_ORDER } from '../data/areas';
 import { BUBBLE_TOP, playerPortrait, portraitHeight, portraitRect, type PortraitName } from './portrait-layout';
 import { LOGICAL_W } from './viewport';
 
@@ -38,8 +39,7 @@ describe('立ち絵の位置', () => {
   });
 
   test('どの組でも 2 人が重ならず、画面の上にはみ出さない', () => {
-    const requesters = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'] as const;
-    for (const who of requesters) {
+    for (const who of AREA_ORDER) {
       for (const player of ['player_boy', 'player_girl'] as const) {
         const l = portraitRect(who, 'left', ...imageSize(who));
         const r = portraitRect(player, 'right', ...imageSize(player));
