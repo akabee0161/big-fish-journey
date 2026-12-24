@@ -1,0 +1,32 @@
+{
+  "madai_back": {
+    "swatch": "madai_sw_back",
+    "kind": "creature",
+    "note": "マダイの背の赤"
+  },
+  "madai_base": {
+    "swatch": "madai_sw_base",
+    "kind": "creature",
+    "note": "マダイの体の桜色"
+  },
+  "madai_spot": {
+    "swatch": "madai_sw_spot",
+    "kind": "creature",
+    "note": "マダイの背の青い点"
+  },
+  "madai_belly": {
+    "swatch": "madai_sw_belly",
+    "kind": "creature",
+    "note": "マダイの腹"
+  },
+  "madai_fin_back": {
+    "swatch": "madai_sw_fin_back",
+    "kind": "creature",
+    "note": "マダイの背びれと尾の上"
+  },
+  "madai_fin_belly": {
+    "swatch": "madai_sw_fin_belly",
+    "kind": "creature",
+    "note": "マダイの胸びれ・腹びれ・尻びれと尾の下"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "tobiuo_sw_back": {
+    "hex": "#2a5a9c",
+    "note": "トビウオの背の青"
+  },
+  "tobiuo_sw_base": {
+    "hex": "#86a8c8",
+    "note": "トビウオの体の横の銀色"
+  },
+  "tobiuo_sw_belly": {
+    "hex": "#f1f5f7",
+    "note": "トビウオの腹"
+  },
+  "tobiuo_sw_wing": {
+    "hex": "#b4e0f0",
+    "note": "トビウオの翼のような胸びれ"
+  },
+  "tobiuo_sw_ray": {
+    "hex": "#3f93cc",
+    "note": "トビウオの胸びれの筋"
+  },
+  "tobiuo_sw_fin": {
+    "hex": "#5c7c98",
+    "note": "トビウオの背びれと尾"
+  },
+  "tobiuo_sw_fin_belly": {
+    "hex": "#b9ccd6",
+    "note": "トビウオの腹びれと尻びれ"
+  }
+}

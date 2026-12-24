@@ -1,0 +1,22 @@
+{
+  "katsuo_sw_back": {
+    "hex": "#2c4a8c",
+    "note": "カツオの背の濃い青"
+  },
+  "katsuo_sw_base": {
+    "hex": "#9fb4cc",
+    "note": "カツオの体の横の銀色"
+  },
+  "katsuo_sw_stripe": {
+    "hex": "#4a5270",
+    "note": "カツオの腹の横じま"
+  },
+  "katsuo_sw_belly": {
+    "hex": "#eef2f6",
+    "note": "カツオの腹"
+  },
+  "katsuo_sw_fin": {
+    "hex": "#5b6fa0",
+    "note": "カツオのひれと尾"
+  }
+}

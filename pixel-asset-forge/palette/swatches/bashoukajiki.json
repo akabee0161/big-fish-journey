@@ -1,0 +1,26 @@
+{
+  "bashoukajiki_sw_back": {
+    "hex": "#27418a",
+    "note": "バショウカジキの背の濃い青"
+  },
+  "bashoukajiki_sw_base": {
+    "hex": "#8fa3c4",
+    "note": "バショウカジキの体の横の銀色"
+  },
+  "bashoukajiki_sw_belly": {
+    "hex": "#eceff2",
+    "note": "バショウカジキの腹"
+  },
+  "bashoukajiki_sw_sail": {
+    "hex": "#5d62c8",
+    "note": "バショウカジキの帆のような背びれの青紫"
+  },
+  "bashoukajiki_sw_spot": {
+    "hex": "#2b2f7c",
+    "note": "バショウカジキの帆の黒っぽい点"
+  },
+  "bashoukajiki_sw_fin": {
+    "hex": "#6a7488",
+    "note": "バショウカジキの尾と尻びれ"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "manbou_sw_back": {
+    "hex": "#6f7f8c",
+    "note": "マンボウの背の灰色"
+  },
+  "manbou_sw_base": {
+    "hex": "#a4b2ba",
+    "note": "マンボウの体の横の灰色"
+  },
+  "manbou_sw_spot": {
+    "hex": "#cfe0e8",
+    "note": "マンボウの体の白っぽいまだら"
+  },
+  "manbou_sw_belly": {
+    "hex": "#dbe4e4",
+    "note": "マンボウの腹"
+  },
+  "manbou_sw_fin": {
+    "hex": "#4c5a66",
+    "note": "マンボウの長い背びれ・尻びれと胸びれ"
+  },
+  "manbou_sw_tail": {
+    "hex": "#7a9ebd",
+    "note": "マンボウの後ろのふち（舵びれ）"
+  },
+  "manbou_sw_edge": {
+    "hex": "#c6dbe4",
+    "note": "マンボウの舵びれのふちの明るい所"
+  }
+}

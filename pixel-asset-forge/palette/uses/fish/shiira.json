@@ -1,0 +1,47 @@
+{
+  "shiira_back": {
+    "swatch": "shiira_sw_back",
+    "kind": "creature",
+    "note": "シイラの背の青緑"
+  },
+  "shiira_base": {
+    "swatch": "shiira_sw_base",
+    "kind": "creature",
+    "note": "シイラの体の緑"
+  },
+  "shiira_spot": {
+    "swatch": "shiira_sw_spot",
+    "kind": "creature",
+    "note": "シイラの体の青い点"
+  },
+  "shiira_belly": {
+    "swatch": "shiira_sw_belly",
+    "kind": "creature",
+    "note": "シイラの腹の黄色"
+  },
+  "shiira_fin_back": {
+    "swatch": "shiira_sw_fin_back",
+    "kind": "creature",
+    "note": "シイラの長い背びれの青"
+  },
+  "shiira_fin_belly": {
+    "swatch": "shiira_sw_fin_belly",
+    "kind": "creature",
+    "note": "シイラの腹びれと尻びれ"
+  },
+  "shiira_tail": {
+    "swatch": "shiira_sw_tail",
+    "kind": "creature",
+    "note": "シイラの尾の黄色"
+  },
+  "shiira_pectoral": {
+    "swatch": "shiira_sw_pectoral",
+    "kind": "creature",
+    "note": "シイラの胸びれ"
+  },
+  "shiira_mouth": {
+    "swatch": "shiira_sw_mouth",
+    "kind": "creature",
+    "note": "シイラの口の中（口を開くコマだけ）"
+  }
+}
