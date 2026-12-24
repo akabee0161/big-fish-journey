@@ -30,7 +30,7 @@
 
 - 画面の文字は、ひらがなとカタカナだけ。魚の名前はカタカナ
 - 絵の正は `pixel-asset-forge/assets/**/*.txt` の文字グリッド。PNG を直接描かない
-- 全部の影が別々の形であること（`silhouette_check.py`、しきい値 0.10）。落ちたら絵を直す。条件をゆるめない
+- **形は実物に合わせる。影が似ることを避けるために、魚の形をゆがめない**（依頼者が決めた、2026-12-24。前の「全魚の影が別々の形」より優先する）。`silhouette_check.py` は似た組を知る道具として使い、しきい値 0.10 未満の組は、まず写真と見比べる。描き方が実物と違っていたら直し、実物も似ているなら理由を `checks/fish_similar.json` に書いて通す。依頼者には聞かず、列のページに書き添える
 - コマは 12 コマ。止まった 1 コマは `c3`。頭が左・尾が右、光源は左上
 - 大きさは、普通・珍しい魚 32×16、縦に長い魚 24×24、大物 48×24。どの魚がどれかは名簿の `frame`
 - Python は `/home/ubuntu/workspace/illust-asset-forge/.venv/bin/python3.14`（以下 `PY`）
@@ -130,7 +130,7 @@
 - Modify: `pixel-asset-forge/types/fish/SPEC.md`・`pixel-asset-forge/UPSTREAM.md`・`README.md`「魚の絵」
 - Create: `pixel-asset-forge/types/fish/moves/README.md`（1 列 1 ファイルで動きの表を書く所、と書くだけ）
 
-- [ ] **Step 1:** SPEC.md に、24×24 の枠、色を魚ごとのファイルに置くこと、足で動く生き物の部品（`leg_*`・`claw_*`・`antenna_*`。手本はザリガニとテナガエビ）、動きの表を `moves/<列>.md` に書くことを足す
+- [ ] **Step 1:** SPEC.md に、24×24 の枠、色を魚ごとのファイルに置くこと、足で動く生き物の部品（`leg_*`・`claw_*`・`antenna_*`。手本はザリガニとテナガエビ）、影の決まり（「全魚の影が別々の形」を「形は実物に合わせ、似た組は理由を書いて通す」に直す。`silhouette_check.py` の説明文も）、動きの表を `moves/<列>.md` に書くことを足す
 - [ ] **Step 2:** UPSTREAM.md の「forge に戻す候補」に、A-1〜A-3 の道具の直しと「足す 42 種の色・部品・組み方・動きの記録」の 2 行を先に書く。列はこのファイルに触らない
 - [ ] **Step 3:** forge のテスト 3 つ、`npx vitest run --shard=1/3`〜`3/3`、`npm run build` を通し、`/verify pre-commit` → **コミット** `docs: 魚を並行で描くときの決まりを足す`
 - [ ] **Step 4:** push と `develop` への PR をしてよいかを依頼者に聞く。**入ったら、描画の列を始められる**
@@ -211,7 +211,7 @@
 - [ ] **Step 3:** 1 種ごとに `validate.py`・`check_colors.py`・`fish_check.py --roster ../docs/fish-roster.json`・`silhouette_check.py --areas ../src/data/fish.json ../docs/fish-roster.json` を通してコミットする
 - [ ] **Step 4:** 列の全部を描いたら、止まった絵・影・釣れた画面の大きさでの動きを `fish_page.py` のページにまとめ、Artifact で**一度に**見せて返事を待つ。迷った所だけを書き添える
   - 例外: 列 port は最初に タツノオトシゴ（24×24 の 1 匹目）、列 now は最初に モクズガニ（カニの 1 匹目）を描いて見せ、返事をもらってから残りへ進む。列 offshore・coral・deep の 24×24 の魚と、列 deep の タカアシガニ は、この 2 匹が承認されてから描く。それまではほかの魚を描く
-- [ ] **Step 5:** 直しが済んだら `origin/develop` を取り込み、Step 3 の検査と forge のテストをもう一度流す。先に入った列の魚と影が似ていたら、**後から入る列が直す**
+- [ ] **Step 5:** 直しが済んだら `origin/develop` を取り込み、Step 3 の検査と forge のテストをもう一度流す。先に入った列の魚と影が似ていたら、後から入る列が写真と見比べ、上の決まりどおりに扱う
 - [ ] **Step 6:** push と `develop` への PR をしてよいかを依頼者に聞く
 
 PR が入っても、本線が組み込むまでゲームには出ない。描き終えた列から順に、どの順で入れてもよい。
