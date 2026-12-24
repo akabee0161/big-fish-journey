@@ -60,6 +60,11 @@ class BuildTest(unittest.TestCase):
         with self.assertRaises(fish_sheet.SheetError):
             fish_sheet.build(frames)
 
+    def test_tall_fish_sheet_of_twelve_frames_is_288_by_48(self):
+        names = [f"{m}{n}" for m in "co" for n in range(1, 13)]
+        frames = {name: frame((24, 24), i) for i, name in enumerate(names)}
+        self.assertEqual(fish_sheet.build(frames).size, (288, 48))
+
     def test_background_is_transparent(self):
         frames = {name: frame((32, 16), i) for i, name in enumerate(NAMES)}
         sheet = fish_sheet.build(frames)

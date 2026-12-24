@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import contextlib
 import io
+import json
 import re
 import sys
 import tempfile
@@ -99,6 +100,44 @@ class FishPageTest(unittest.TestCase):
         path = self.write("aaa", fish_text("48x24"))  # aaa は普通の魚（32x16）のはず
         table = self.dir / "fish.json"
         table.write_text('[{"id": "aaa", "name": "アア", "area": "pond", "big": false}]', encoding="utf-8")
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = main([str(path), "--fish", str(table), "-o", str(self.dir / "out.html"), "--all-fish", str(self.dir)])
+        self.assertEqual(code, 2)
+        self.assertIn("aaa", err.getvalue())
+
+    def test_a_tall_fish_is_accepted_for_a_regular_fish_but_not_for_a_big_one(self):
+        self.write("aaa", fish_text("24x24"))
+        table = self.dir / "fish.json"
+        out_file = self.dir / "out.html"
+        for big, expected in ((False, 0), (True, 2)):
+            table.write_text(json.dumps([{"id": "aaa", "name": "アア", "area": "pond", "big": big}]), encoding="utf-8")
+            err = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                code = main([str(self.dir / "aaa.txt"), "--fish", str(table), "-o", str(out_file), "--all-fish", str(self.dir)])
+            self.assertEqual(code, expected, err.getvalue())
+
+    def test_a_fish_only_in_the_second_table_is_shown(self):
+        self.write("zzz", fish_text("32x16"))
+        game, roster = self.dir / "fish.json", self.dir / "roster.json"
+        game.write_text(json.dumps([FISH[0]]), encoding="utf-8")
+        roster.write_text(json.dumps([{"id": "zzz", "name": "ゼゼ", "area": "port", "big": False},
+                                      dict(FISH[0], name="ニバンメ")]), encoding="utf-8")
+        out_file = self.dir / "out.html"
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = main([str(self.dir / "zzz.txt"), str(self.write("aaa", fish_text("32x16"))),
+                         "--fish", str(game), str(roster), "-o", str(out_file), "--all-fish", str(self.dir)])
+        self.assertEqual(code, 0, err.getvalue())
+        page = out_file.read_text(encoding="utf-8")
+        self.assertIn("ゼゼ", page)
+        self.assertIn("アア", page)  # 同じ ID は先の表を使う
+        self.assertNotIn("ニバンメ", page)
+
+    def test_a_size_differing_from_the_frame_of_the_table_is_reported(self):
+        path = self.write("aaa", fish_text("32x16"))
+        table = self.dir / "roster.json"
+        table.write_text(json.dumps([dict(FISH[0], frame=[24, 24])]), encoding="utf-8")
         err = io.StringIO()
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
             code = main([str(path), "--fish", str(table), "-o", str(self.dir / "out.html"), "--all-fish", str(self.dir)])

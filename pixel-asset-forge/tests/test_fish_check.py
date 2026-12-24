@@ -56,9 +56,16 @@ class FishCheckTest(unittest.TestCase):
     def test_good_big_fish_passes(self):
         self.assertEqual(check(self.grid(fish_text(48, 24))), [])
 
+    def test_good_tall_fish_passes(self):
+        self.assertEqual(check(self.grid(fish_text(24, 24))), [])
+
+    def test_24_by_16_fails(self):
+        problems = check(self.grid(fish_text(24, 16)))
+        self.assertTrue(any("大きさが" in p for p in problems), problems)
+
     def test_wrong_size_fails(self):
         problems = check(self.grid(fish_text(40, 20)))
-        self.assertTrue(any("大きさが 32x16 でも 48x24 でもない" in p for p in problems), problems)
+        self.assertTrue(any("大きさが 32x16・48x24・24x24 のどれでもない" in p for p in problems), problems)
 
     def test_hole_in_outline_fails(self):
         problems = check(self.grid(fish_text(hole=True)))
@@ -121,6 +128,32 @@ class FishCheckTest(unittest.TestCase):
         self.assertIn("contour", allowed)
         self.assertIn("fish_eye_white", allowed)
         self.assertNotIn("blade_base", allowed)  # unit の色は fish に使えない
+
+    def test_main_fails_a_size_differing_from_the_frame_of_the_roster(self):
+        folder = self.dir / "tall"
+        folder.mkdir()
+        (folder / "tall_c3.txt").write_text(fish_text(32, 16), encoding="utf-8")
+        other = self.dir / "old.txt"  # 名簿に無い（今の表の）魚は、今までどおり
+        other.write_text(fish_text(), encoding="utf-8")
+        roster = self.dir / "roster.json"
+        roster.write_text('[{"id": "tall", "frame": [24, 24]}]', encoding="utf-8")
+
+        def run(*args):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                return main([str(a) for a in args]), out.getvalue()
+
+        self.assertEqual(run(folder, other)[0], 0)
+        code, out = run(folder, other, "--roster", roster)
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL tall_c3.txt", out)
+        self.assertIn("tall", out)
+        self.assertIn("24x24", out)
+        self.assertIn("ok   old.txt", out)
+        (folder / "tall_c3.txt").write_text(fish_text(24, 24), encoding="utf-8")
+        self.assertEqual(run(folder, "--roster", roster)[0], 0)
+        roster.write_text('[{"id": "tall"}]', encoding="utf-8")
+        self.assertEqual(run(folder, "--roster", roster)[0], 2)
 
     def test_main_exit_codes(self):
         good = self.dir / "good.txt"

@@ -7,6 +7,7 @@
 上の段がコマ c1〜（口を閉じる）、下の段が o1〜（口を伸ばすか開く）。背景は透明。
 列の数は 4 か 12（5 以上の番号のコマがある魚は 12）。ゲームは列の数で 1 コマの長さを決める（FRAME_MS）。
 大きさは普通・珍しい魚（32x16 のコマ）が 128×32、大物（48x24）が 192×48。12 列なら 384×32・576×48。
+縦に長い魚（24x24）は 96×48、12 列なら 288×48。
 コマは tools/fish_compose.py が書く assets/fish/<ID>/<ID>_<コマ>.txt。1 枚だけの魚（assets/fish/<ID>.txt）は対象外
 （render.py が今までどおり build/fish/<ID>.png に描く）。
 tools/export.py の組み立てで呼ばれるので、書き出しの対応表には "fish/<ID>.png" と書く。
@@ -27,7 +28,7 @@ from render import to_image  # noqa: E402
 
 FRAME_MS = {4: 120, 12: 150}  # 列の数 → 1 コマの長さ（ミリ秒。src/render/fish-sprites.ts の FRAME_MS と同じ）
 ROWS = ("c", "o")  # 上の段が口を閉じる、下の段が伸ばす
-FRAME_SIZES = ((32, 16), (48, 24))
+FRAME_SIZES = ((32, 16), (48, 24), (24, 24))
 
 
 class SheetError(Exception):
@@ -56,7 +57,7 @@ def build(frames: dict[str, Image.Image]) -> Image.Image:
         raise SheetError(f"コマの大きさがそろっていない: {sorted(sizes)}")
     (width, height), = sizes
     if (width, height) not in FRAME_SIZES:
-        raise SheetError(f"コマの大きさ {width}x{height} が 32x16・48x24 のどちらでもない")
+        raise SheetError(f"コマの大きさ {width}x{height} が 32x16・48x24・24x24 のどれでもない")
     sheet = Image.new("RGBA", (width * columns, height * len(ROWS)), (0, 0, 0, 0))
     for i, name in enumerate(order):
         sheet.paste(frames[name].convert("RGBA"), ((i % columns) * width, (i // columns) * height))

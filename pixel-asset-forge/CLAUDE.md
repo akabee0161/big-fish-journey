@@ -98,7 +98,7 @@
 （size で宣言した行数ぶん続く）
 ```
 
-- `map` の値は `palette/uses/<型>.json` か `common.json` の用途の色の名前。色は必ずここ経由で参照する（用途の色が色見本 `palette/swatches.json` と種類 `palette/kinds.json` を指す。README 2.1）。
+- `map` の値は `palette/uses/<型>.json` か `common.json` の用途の色の名前。色は必ずここ経由で参照する（用途の色が色見本 `palette/swatches.json` と種類 `palette/kinds.json` を指す。README 2.1）。足す魚の色は、魚ごとのファイル（`palette/swatches/<ID>.json`・`palette/uses/fish/<ID>.json`）に置く。
 - 用途の色を足すときは、種類と説明を書く。武器の部品は輪郭と刃・武器の種類（盾の部品は輪郭と盾の種類）だけで塗り、それ以外の部品は刃・武器・盾の種類を使わない（`validate.py` が落とす）。
 - `.` は背景。`bg` は `transparent` / `#rrggbb` / `gradient:#rrggbb->#rrggbb`。
 - `# max_colors: N` を書くと使用色数の上限が検査される（任意）。

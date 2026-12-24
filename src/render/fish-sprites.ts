@@ -61,13 +61,20 @@ export function fishFrame(timeMs: number, columns: SheetColumns): FishFrame {
   return { frame: step % columns, mouth: Math.floor(step / columns) % 2 === 1 };
 }
 
-/** シートの大きさから、1 コマの大きさと列の数。1 コマは横が縦の 2 倍（32×16・48×24） */
+/** 縦に長い魚のコマは正方形（24×24） */
+const TALL_SIZE = 24;
+
+/**
+ * シートの大きさから、1 コマの大きさと列の数。1 コマは横が縦の 2 倍（32×16・48×24）か、24×24。
+ * 高さ 24 のシートは 48×24 と 24×24 の両方を試す（4 列か 12 列になるのは、どちらか一方だけ）
+ */
 export function sheetLayout(sheetW: number, sheetH: number): { w: number; h: number; columns: SheetColumns } {
   const h = sheetH / SHEET_ROWS;
-  const w = h * 2;
-  const columns = sheetW / w;
-  if (columns !== 4 && columns !== 12) throw new Error(`魚のシートの大きさ ${sheetW}×${sheetH} が、4 列でも 12 列でもない`);
-  return { w, h, columns };
+  for (const w of h === TALL_SIZE ? [h * 2, h] : [h * 2]) {
+    const columns = sheetW / w;
+    if (columns === 4 || columns === 12) return { w, h, columns };
+  }
+  throw new Error(`魚のシートの大きさ ${sheetW}×${sheetH} が、4 列でも 12 列でもない`);
 }
 
 /** シートの中の、そのコマの位置 */

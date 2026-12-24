@@ -62,6 +62,11 @@ class PairsTest(unittest.TestCase):
         result = pairs(self.grids_in_three_places(), self.AREAS)
         self.assertEqual(sorted((x, y) for x, y, _ in result), [("a", "b"), ("a", "c"), ("b", "c")])
 
+    def test_tall_fish_are_compared_only_with_tall_fish(self):
+        grids = [self.grid("a", block(2, 20), "24x24"), self.grid("b", block(2, 18), "24x24"), self.grid("c", block(2, 20))]
+        result = pairs(grids, {"a": "pond", "b": "pond", "c": "pond"})
+        self.assertEqual([(x, y) for x, y, _ in result], [("a", "b")])
+
     def test_pairs_within_area_only_when_asked(self):
         result = pairs(self.grids_in_three_places(), self.AREAS, across_areas=False)
         self.assertEqual([(x, y) for x, y, _ in result], [("a", "b")])
@@ -119,6 +124,49 @@ class MainTest(unittest.TestCase):
         code, out = self.run_main()
         self.assertEqual(code, 2)
         self.assertIn("c", out)
+
+    def write_tables(self, first: list[dict], second: list[dict]) -> list[str]:
+        paths = []
+        for name, table in (("game.json", first), ("roster.json", second)):
+            (self.dir / name).write_text(json.dumps(table), encoding="utf-8")
+            paths.append(str(self.dir / name))
+        return paths
+
+    def run_tables(self, tables: list[str]) -> tuple[int, str]:
+        self.allow.write_text("{}", encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = main([str(self.dir / "fish"), "--allow", str(self.allow), "--areas", *tables])
+        return code, out.getvalue()
+
+    def test_main_compares_fish_that_are_in_different_tables(self):
+        code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], [{"id": "b", "area": "port"}]))
+        self.assertEqual(code, 1)
+        self.assertIn("a+b", out)
+
+    def test_main_counts_an_id_in_both_tables_once_with_the_first_table(self):
+        both = [{"id": "a", "area": "pond"}, {"id": "b", "area": "pond"}]
+        code, out = self.run_tables(self.write_tables(both, [{"id": "a", "area": "port"}]))
+        self.assertEqual(code, 1)
+        self.assertEqual(out.count("FAIL a+b"), 1)
+        self.assertIn("(pond)", out)
+
+    def test_main_names_the_fish_whose_area_is_missing(self):
+        code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], [{"id": "b"}]))
+        self.assertEqual(code, 2)
+        self.assertRegex(out, r"error: .*b.*area")
+
+    def test_main_stops_on_an_id_that_is_not_a_string(self):
+        for fish in ({"id": 1}, {"id": 1, "area": "pond"}):
+            with self.subTest(fish=fish):
+                code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], [fish]))
+                self.assertEqual(code, 2)
+                self.assertIn("roster.json", out)
+
+    def test_main_fails_on_a_fish_that_is_in_no_table(self):
+        code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], []))
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL b", out)
 
     def test_main_accepts_listed_pair_in_either_order(self):
         self.allow.write_text(json.dumps({"b+a": "実物も似ている"}), encoding="utf-8")
