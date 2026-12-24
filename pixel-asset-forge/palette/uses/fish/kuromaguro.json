@@ -1,0 +1,42 @@
+{
+  "kuromaguro_back": {
+    "swatch": "kuromaguro_sw_back",
+    "kind": "creature",
+    "note": "クロマグロの背の濃い紺"
+  },
+  "kuromaguro_base": {
+    "swatch": "kuromaguro_sw_base",
+    "kind": "creature",
+    "note": "クロマグロの体の横の銀色"
+  },
+  "kuromaguro_line": {
+    "swatch": "kuromaguro_sw_line",
+    "kind": "creature",
+    "note": "クロマグロの腹の淡い模様"
+  },
+  "kuromaguro_belly": {
+    "swatch": "kuromaguro_sw_belly",
+    "kind": "creature",
+    "note": "クロマグロの腹"
+  },
+  "kuromaguro_fin": {
+    "swatch": "kuromaguro_sw_fin",
+    "kind": "creature",
+    "note": "クロマグロの背びれ・胸びれ・尻びれ"
+  },
+  "kuromaguro_tail": {
+    "swatch": "kuromaguro_sw_tail",
+    "kind": "creature",
+    "note": "クロマグロの三日月の尾"
+  },
+  "kuromaguro_finlet": {
+    "swatch": "kuromaguro_sw_finlet",
+    "kind": "creature",
+    "note": "クロマグロの尾の手前の黄色い小さなひれ"
+  },
+  "kuromaguro_mouth": {
+    "swatch": "kuromaguro_sw_mouth",
+    "kind": "creature",
+    "note": "クロマグロの口の中（口を開くコマだけ）"
+  }
+}

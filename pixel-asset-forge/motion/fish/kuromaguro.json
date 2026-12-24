@@ -1,0 +1,43 @@
+{
+  "id": "kuromaguro",
+  "name": "クロマグロ",
+  "note": "手本はクロマグロと同じサバ科の小さな魚の群れで、種は分かりません。形・色・黄色い小さなひれは本種の写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-260398/",
+      "title": "fish, mackerel, fish-school, aquarium, underwater, marine-life, ocean, sea, water, swimming, aquatic, wildlife, nature, blue, silver, fin, scale, close-up, movement, fish-tank",
+      "author": "_marioosh",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2025/02/23/260398_small.mp4",
+      "hash": "sha256:0b5a70e690fab031d3f230e7675e7cf7f112ce51155d4ab607dc5ec2370b0e9d",
+      "species": "Scombridae",
+      "fps": 59.94,
+      "start": 0,
+      "frames": 1139
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "summary": "体の前は動かさず、尾だけを左右に振る。横からは、尾の高さが広い → 細い → 広いと変わって見える。約 0.53 秒で 1 往復。絵では、体の大きい魚なので 0.9 秒に遅くした（推測）。",
+      "loop": [607, 639, 1],
+      "box": [206, 206, 960, 446],
+      "stills": [
+        [607, "広く見える"],
+        [625, "細く見える"],
+        [639, "また広く見える"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれ",
+      "reason": "手本では読めない。1 周に 1 回、体から離して下げる動きは推測。"
+    },
+    {
+      "name": "口",
+      "reason": "本種の写真は、口を少し開けて泳いでいる。食べる場面の動画は無く、1 周に 1 回大きく開く動きは推測。"
+    }
+  ]
+}
