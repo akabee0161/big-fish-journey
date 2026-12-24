@@ -1,0 +1,38 @@
+{
+  "shiira_sw_back": {
+    "hex": "#2f8fb0",
+    "note": "シイラの背の青緑"
+  },
+  "shiira_sw_base": {
+    "hex": "#6cc04e",
+    "note": "シイラの体の緑"
+  },
+  "shiira_sw_spot": {
+    "hex": "#1c4f9c",
+    "note": "シイラの体の青い点"
+  },
+  "shiira_sw_belly": {
+    "hex": "#f4dc4c",
+    "note": "シイラの腹の黄色"
+  },
+  "shiira_sw_fin_back": {
+    "hex": "#24489c",
+    "note": "シイラの長い背びれの青"
+  },
+  "shiira_sw_fin_belly": {
+    "hex": "#c8a830",
+    "note": "シイラの腹びれと尻びれ"
+  },
+  "shiira_sw_tail": {
+    "hex": "#dcc23a",
+    "note": "シイラの尾の黄色"
+  },
+  "shiira_sw_pectoral": {
+    "hex": "#c8f0d8",
+    "note": "シイラの胸びれ"
+  },
+  "shiira_sw_mouth": {
+    "hex": "#b8404a",
+    "note": "シイラの口の中（口を開くコマだけ）"
+  }
+}
