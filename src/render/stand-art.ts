@@ -59,6 +59,7 @@ export function standAt(map: WorldMap, x: number, y: number): Stand | null {
       const q = hash(big.x, big.y + 1, 72);
       return stand(`${name}_big_${(q >>> 8) % 3}`, big.x, big.y, { cols: 2, rows: 2, dx: (q % 7) - 3, dy: 0 - ((q >>> 4) % 6) });
     }
+    case 'L': return stand(`palm_${(s >>> 6) % 3}`, x, y);
     case 'R': return stand(`rock_grass_${s % 2}`, x, y);
     case 'Y': return stand(`reeds_${s % 3}`, x, y);
     case 'r':

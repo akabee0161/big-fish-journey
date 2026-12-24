@@ -62,6 +62,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - `tools/export.py` が `assets/fish_zukan/` の魚のシートも `build/fish_zukan/` に作るようにした。図鑑だけ別の絵を出すため（モクズガニの正面の絵）。このとき 10 種（列 now）の絵をゲームに入れた（2026-12-24）
 - `tools/fish_page.py` が、魚の表の `caughtScale`（釣れた画面の拡大）を見るようにした。リュウグウノツカイを 48x24 で描き直した（大物でない魚で 48x24 は初めて）
 - 大きな釣り船（`assets/stand/ship.txt`、根元 6×10 マス）と、海の潮の流れ（`water_current_salt_<0-3>`、色見本 `sw_current_*`、用途の色 `water_salt_current_*`）を足した。船で行く場所 おき のため（2026-12-24）
+- ヤシの木 3 点（`assets/stand/palm_*`）と、浅い水に重ねるサンゴ 5 点（`assets/tile/coral_*`、色見本 `coralpink_*`、用途の色 `coral_*`）を足した。船で行く場所 さんごのうみ のため（2026-12-24）
 
 ## ゲームの開発が終わったら
 

@@ -244,6 +244,12 @@ describe('地面', () => {
     expect(groundAt(m, 2, 2)).toBe('mud');
     expect(groundAt(m, 4, 2)).toBe('reef');
   });
+  test('ヤシの下の地面は、西どなりの地面と同じ', () => {
+    const m = world(['sLs', '.L.', 'LL.'], '4');
+    expect(groundAt(m, 1, 0)).toBe('sand');
+    expect(groundAt(m, 1, 1)).toBe('grass');
+    expect(groundAt(m, 1, 2)).toBe('grass'); // 西が地図の外なら草
+  });
   test('砂の隣が草なら、砂の側に草のふちを重ねる。草の側には何も重ねない', () => {
     const m = world(['.s', '.s'], '4');
     expect(arts(cellLayers(m, 1, 0, false))).toContain('fringe_grass_v:nw');

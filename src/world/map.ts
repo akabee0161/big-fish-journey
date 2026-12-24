@@ -33,6 +33,7 @@ const TERRAIN: Record<string, Pick<Tile, 'kind' | 'spot'>> = {
   q: { kind: 'ground' }, // 岸壁・防波堤
   d: { kind: 'bridge' }, // 桟橋
   B: { kind: 'block' }, // 船（下は水）
+  L: { kind: 'block' }, // ヤシの木（さんごのうみ）
   '=': { kind: 'bridge' },
   g: { kind: 'gate' },
   '~': { kind: 'water', spot: 'shore' },

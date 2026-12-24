@@ -29,6 +29,13 @@ describe('木', () => {
     expect(bigTreeOrigin(world(['TP', 'TT']), 0, 0)).toBeNull();
     expect(standsIn(world(['TP', 'TT']), 0, 0, 2, 2).map((s) => s.art.replace(/_\d$/, ''))).toEqual(['tree', 'pine', 'tree', 'tree']);
   });
+  test('ヤシは palm_0〜2。根元は 1 マスで、2×2 にそろってもまとめない', () => {
+    const m = world(Array.from({ length: 8 }, () => 'L'.repeat(8)));
+    const all = standsIn(m, 0, 0, 8, 8);
+    expect(all).toHaveLength(64);
+    for (const s of all) expect(s).toMatchObject({ cols: 1, rows: 1 });
+    expect([...new Set(all.map((s) => s.art))].sort()).toEqual(['palm_0', 'palm_1', 'palm_2']);
+  });
   test('針葉樹の大きな木は pine_big', () => expect(standAt(world(['PP', 'PP']), 1, 1)!.art).toMatch(/^pine_big_/));
 });
 

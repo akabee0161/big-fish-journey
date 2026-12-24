@@ -74,6 +74,12 @@ describe('loadWorld（足した地形の文字）', () => {
   });
 });
 
+test('ヤシの木 L は歩けない', () => {
+  const m = loadWorld({ terrain: ['sLs'], areas: ['000'] });
+  expect(m.tile(1, 0)).toEqual({ kind: 'block', area: null });
+  expect(isWalkable(m, 1, 0, {})).toBe(false);
+});
+
 test('q と d は歩ける。B は歩けない', () => {
   const m = loadWorld({ terrain: ['qdB'], areas: ['000'] });
   expect([0, 1, 2].map((x) => isWalkable(m, x, 0, {}))).toEqual([true, true, false]);

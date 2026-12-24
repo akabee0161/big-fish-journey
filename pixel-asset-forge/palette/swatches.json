@@ -2082,5 +2082,13 @@
   "suntan_shadow": {
     "hex": "#96633f",
     "note": "日に焼けた肌（暗）"
+  },
+  "coralpink_hi": {
+    "hex": "#f6bccb",
+    "note": "サンゴの桃（明）"
+  },
+  "coralpink_shadow": {
+    "hex": "#b9799a",
+    "note": "サンゴの桃（暗）"
   }
 }

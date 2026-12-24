@@ -101,12 +101,12 @@ export function isSalt(map: WorldMap, x: number, y: number): boolean {
   return waterKind(map, x, y) !== 'current' || !RIVER_MOUTHS.includes(area);
 }
 
-/** 歩ける地面・物の下の地面の種類。水・崖・地図の外は null。家の下は、西どなりの地面と同じ */
+/** 歩ける地面・物の下の地面の種類。水・崖・地図の外は null。家とヤシの下は、西どなりの地面と同じ */
 export function groundAt(map: WorldMap, x: number, y: number): Ground | null {
-  let g = map.glyph(x, y);
-  if (g === 'H') {
+  const g = map.glyph(x, y);
+  if (g === 'H' || g === 'L') {
     let west = x;
-    while (map.glyph(west, y) === 'H') west--;
+    while (map.glyph(west, y) === g) west--;
     return groundAt(map, west, y) ?? 'grass';
   }
   if (g === '') return null;
