@@ -1,0 +1,110 @@
+{
+  "cutouts": {
+    "fullbody": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [
+        [
+          [
+            180,
+            1111
+          ],
+          [
+            660,
+            1111
+          ],
+          [
+            660,
+            1216
+          ],
+          [
+            180,
+            1216
+          ]
+        ],
+        [
+          [
+            582,
+            1080
+          ],
+          [
+            700,
+            1080
+          ],
+          [
+            700,
+            1216
+          ],
+          [
+            582,
+            1216
+          ]
+        ],
+        [
+          [
+            354,
+            1092
+          ],
+          [
+            458,
+            1092
+          ],
+          [
+            458,
+            1216
+          ],
+          [
+            354,
+            1216
+          ]
+        ]
+      ],
+      "matte_sha256": {
+        "fullbody.png": "0d8e55d5a1b0aaf5fc949d3e1580715fbdaba5233d9893d32206d147f15f83d1"
+      },
+      "outputs": [
+        {
+          "box": null,
+          "suffix": "",
+          "width": null
+        },
+        {
+          "box": [
+            180,
+            64,
+            648,
+            1114
+          ],
+          "suffix": "-talk",
+          "width": 401
+        }
+      ],
+      "source_sha256": {
+        "fullbody.png": "be4947ff6067465c9fe4e562784d54391c21773cbc9344632062e8bcca3a4584"
+      }
+    }
+  },
+  "fullbody.png": {
+    "character": "requester_offshore",
+    "commit": "c549cfb+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1216,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, close-up, portrait, cropped legs, out of frame, nsfw",
+    "num_inference_steps": 28,
+    "overrides": {},
+    "prompt": "1boy, solo, mature male, short hair, brown hair, mustache, plump, tall white chef hat, white chef jacket, long sleeves, red neckerchief, black pants, rubber boots, full body, standing, front view, looking at viewer, simple background, white background, smile, closed mouth, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261224_151031",
+    "sampler": "Euler a",
+    "seed": 33571941,
+    "style": "thick-line-flat",
+    "template": "fullbody",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 832
+  }
+}
