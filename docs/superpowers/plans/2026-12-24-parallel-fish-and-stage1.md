@@ -190,8 +190,8 @@
 | now | `feat/fish-now` | `/home/ubuntu/workspace/bfj-fish-now` | スッポン・モクズガニ・ギギ・サワガニ・ホウボウ・クルマエビ・ガザミ・イセエビ・オニオコゼ・コブダイ |
 | port | `feat/fish-port` | `…/bfj-fish-port` | クサフグ・マサバ・サヨリ・アカカマス・ゴンズイ・コウイカ・タツノオトシゴ・タチウオ |
 | offshore | `feat/fish-offshore` | `…/bfj-fish-offshore` | マダイ・カツオ・シイラ・トビウオ・バショウカジキ・アカシュモクザメ・マンボウ・クロマグロ |
-| coral | `feat/fish-coral` | `…/bfj-fish-coral` | カクレクマノミ・ナンヨウハギ・ツノダシ・ハナミノカサゴ・ハリセンボン・モンガラカワハギ・チンアナゴ・メガネモチノウオ |
-| deep | `feat/fish-deep` | `…/bfj-fish-deep` | チョウチンアンコウ・メンダコ・リュウグウノツカイ・タカアシガニ・オオグソクムシ・キンメダイ・デメニギス・ダイオウイカ |
+| coral | `feat/fish-coral` | `…/bfj-fish-coral` | カクレクマノミ・ナンヨウハギ・ツノダシ・ハナミノカサゴ・ハリセンボン・カンムリブダイ・チンアナゴ・メガネモチノウオ |
+| deep | `feat/fish-deep` | `…/bfj-fish-deep` | チョウチンアンコウ・メンダコ・リュウグウノツカイ・タカアシガニ・シーラカンス・キンメダイ・デメニギス・ダイオウイカ |
 
 `origin/develop` から worktree を作る。描くだけなら `npm ci` は要らない（1 つ約 400MB を使わずに済む）。
 
