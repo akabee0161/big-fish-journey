@@ -628,5 +628,60 @@
     "swatch": "hatwhite_hi",
     "kind": "ornament",
     "note": "頼む人: かごの貝"
+  },
+  "skin_tan_hi": {
+    "swatch": "suntan_hi",
+    "kind": "skin",
+    "note": "日に焼けた肌（明。みなとの船長）"
+  },
+  "skin_tan_base": {
+    "swatch": "suntan_base",
+    "kind": "skin",
+    "note": "日に焼けた肌（中）"
+  },
+  "skin_tan_shadow": {
+    "swatch": "suntan_shadow",
+    "kind": "skin",
+    "note": "日に焼けた肌（暗）"
+  },
+  "jacket_navy_hi": {
+    "swatch": "navypack_hi",
+    "kind": "cloth",
+    "note": "紺の上着（明。みなとの船長）"
+  },
+  "jacket_navy_base": {
+    "swatch": "navypack_base",
+    "kind": "cloth",
+    "note": "紺の上着（中）"
+  },
+  "jacket_navy_shadow": {
+    "swatch": "navypack_shadow",
+    "kind": "cloth",
+    "note": "紺の上着（暗）"
+  },
+  "pants_navy_base": {
+    "swatch": "cloth_base",
+    "kind": "cloth",
+    "note": "紺のズボン（中。みなとの船長）"
+  },
+  "pants_navy_shadow": {
+    "swatch": "navypack_shadow",
+    "kind": "cloth",
+    "note": "紺のズボン（暗）"
+  },
+  "boot_cream_base": {
+    "swatch": "cream_base",
+    "kind": "cloth",
+    "note": "クリーム色の長ぐつ（中。みなとの船長）"
+  },
+  "boot_cream_shadow": {
+    "swatch": "cream_shadow",
+    "kind": "cloth",
+    "note": "クリーム色の長ぐつ（暗）"
+  },
+  "cap_gold": {
+    "swatch": "gold_hi",
+    "kind": "headgear",
+    "note": "船長帽の金の飾り"
   }
 }

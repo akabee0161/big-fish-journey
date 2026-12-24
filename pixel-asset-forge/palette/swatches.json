@@ -2058,5 +2058,17 @@
   "silt_shadow": {
     "hex": "#666153",
     "note": "港の砂泥（暗）"
+  },
+  "suntan_hi": {
+    "hex": "#dca67c",
+    "note": "日に焼けた肌（明）"
+  },
+  "suntan_base": {
+    "hex": "#c28a62",
+    "note": "日に焼けた肌（中）"
+  },
+  "suntan_shadow": {
+    "hex": "#96633f",
+    "note": "日に焼けた肌（暗）"
   }
 }

@@ -1,0 +1,51 @@
+{
+  "unit": "requester_port",
+  "frames": {
+    "down_base": {
+      "body": "assets/part/body/requester_port/core_down_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/requester_port/hair_requester_port_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/requester_port/cap_requester_port_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/requester_port/free_hand_requester_port_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/fist/requester_port/hold_hand_requester_port_down_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "down_idle2": {
+      "body": "assets/part/body/requester_port/core_down_idle2.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/requester_port/hair_requester_port_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/requester_port/cap_requester_port_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/requester_port/free_hand_requester_port_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/fist/requester_port/hold_hand_requester_port_down_idle2.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    }
+  }
+}
