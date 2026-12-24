@@ -1,0 +1,62 @@
+{
+  "id": "tsunodashi",
+  "name": "ツノダシ",
+  "note": "手本は、形の似たハタタテダイの仲間です。本種の使える動画が見つかりませんでした。形・色・長い背びれは本種の写真に合わせます。",
+  "videos": {
+    "banner": {
+      "page": "https://pixabay.com/videos/id-211374/",
+      "title": "fish, aquarium, coral reef, underwater, fish tank, coral, marine life, swimming, tropical fish, reef fish, striped fish, yellow fish, yellow tang, bannerfish, rock formation, aquatic habitat, blue water, colorful, aquarium life, school, movement",
+      "author": "DavidClode",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2024/05/10/211374_small.mp4",
+      "hash": "sha256:5eeb5a593437accdf84c3a2f42cc1a30067ebaa60d7802b8914f32334388a86a",
+      "species": "Heniochus（ハタタテダイの仲間）",
+      "fps": 25,
+      "start": 0,
+      "frames": 574
+    }
+  },
+  "parts": [
+    {
+      "name": "胸びれ",
+      "summary": "体の横で速くあおぐ。約 0.5 秒で 1 回。",
+      "loop": [500, 512, 1],
+      "box": [100, 230, 1000, 730],
+      "stills": [
+        [500, "低い"],
+        [506, "途中"],
+        [512, "また低い"]
+      ],
+      "video": "banner"
+    },
+    {
+      "name": "尾と体",
+      "summary": "ほとんど動かさない。",
+      "loop": [500, 512, 1],
+      "box": [100, 230, 1000, 730],
+      "stills": [
+        [500, "まっすぐ"],
+        [512, "まっすぐ"]
+      ],
+      "video": "banner"
+    }
+  ],
+  "unread": [
+    {
+      "name": "本種の動き",
+      "reason": "本種の動画が無く、別の科の仲間から写した。胸びれの速さが同じかは確かめていない。"
+    },
+    {
+      "name": "長い背びれの揺れ",
+      "reason": "手本の種とは形が違うため読まない。絵では動かさない。"
+    },
+    {
+      "name": "尾",
+      "reason": "手本ではほとんど動かない。絵では 1.8 秒に 1 回だけ小さく振る。推測。"
+    },
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}

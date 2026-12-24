@@ -1,0 +1,30 @@
+{
+  "kanmuribudai_sw_back": {
+    "hex": "#285c5c",
+    "note": "カンムリブダイの背の青緑"
+  },
+  "kanmuribudai_sw_base": {
+    "hex": "#5ca394",
+    "note": "カンムリブダイの体の青緑"
+  },
+  "kanmuribudai_sw_scale": {
+    "hex": "#3f8078",
+    "note": "カンムリブダイのうろこ"
+  },
+  "kanmuribudai_sw_belly": {
+    "hex": "#a4d4b8",
+    "note": "カンムリブダイの腹"
+  },
+  "kanmuribudai_sw_hump": {
+    "hex": "#b8d0a8",
+    "note": "カンムリブダイの頭のこぶと顔の明るい所"
+  },
+  "kanmuribudai_sw_beak": {
+    "hex": "#f6f0dc",
+    "note": "カンムリブダイの歯"
+  },
+  "kanmuribudai_sw_fin_belly": {
+    "hex": "#7cbfa4",
+    "note": "カンムリブダイの腹側のひれ"
+  }
+}
