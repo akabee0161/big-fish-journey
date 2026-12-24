@@ -1,6 +1,7 @@
 import type { AreaId, Fish } from '../core/types';
 import { AREA_ORDER } from '../data/areas';
 import { FISH } from '../data/fish';
+import { LOGICAL_W } from '../render/viewport';
 
 /** 魚が並ぶ見える範囲（論理座標）。上は進み具合、下は「もどる」 */
 export const VIEW = { y: 56, h: 384 };
@@ -36,6 +37,14 @@ export function layoutZukan(): { sections: ZukanSection[]; contentH: number } {
 }
 
 export const SECTION_HEAD_H = SECTION_HEAD;
+
+/** 上の進み具合の、1 場所分の幅 */
+export const PROGRESS_W = LOGICAL_W / AREA_ORDER.length;
+
+/** 上の進み具合の、魚の印の位置（場所の番号と、その場所の中の魚の番号）。10 匹いる場所でも、隣の場所の印と重ならない幅にする */
+export function progressMark(areaIndex: number, fishIndex: number): { x: number; y: number; w: number; h: number } {
+  return { x: areaIndex * PROGRESS_W + 4 + fishIndex * 4, y: 24, w: 3, h: 6 };
+}
 
 export function clampScroll(scroll: number, contentH: number, viewH: number): number {
   return Math.min(Math.max(scroll, 0), Math.max(0, contentH - viewH));
