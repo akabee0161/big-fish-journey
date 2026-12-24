@@ -5,7 +5,7 @@ import { FISH } from '../data/fish';
 import { SHORES } from '../data/shores';
 import { placeholderFishSize } from '../render/placeholder-fish';
 import {
-  BIG_HALF, CATCH_X, SMALL_HALF, bodyReach, cameraX, fishPos, floorY, pickShape, restY, shapeCount, steepness, waterDepth,
+  BIG_HALF, CATCH_X, SMALL_HALF, bodyReach, cameraX, fishPos, floorY, pickShape, restY, shadowHalf, shapeCount, steepness, waterDepth,
 } from './shore';
 
 type Combo = [AreaId, SpotKind];
@@ -246,4 +246,12 @@ test('体の幅は、絵の無い小さい魚の仮の絵（尾の先まで）�
   const { head, tail } = bodyReach(SMALL_HALF);
   expect(head).toBeGreaterThanOrEqual(w / 2);
   expect(tail).toBeGreaterThanOrEqual(w / 2 + tailW);
+});
+
+test('影の高さの半分は、大物と高さ 24 の魚が大きい方。絵が無ければ大物かどうかで決める', () => {
+  expect(shadowHalf(false, 24)).toBe(BIG_HALF);
+  expect(shadowHalf(false, 16)).toBe(SMALL_HALF);
+  expect(shadowHalf(true, 24)).toBe(BIG_HALF);
+  expect(shadowHalf(true, null)).toBe(BIG_HALF);
+  expect(shadowHalf(false, null)).toBe(SMALL_HALF);
 });

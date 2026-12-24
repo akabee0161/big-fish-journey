@@ -81,12 +81,18 @@ describe('sheetRect', () => {
     expect(sheetLayout(128, 32)).toEqual({ w: 32, h: 16, columns: 4 });
     expect(sheetLayout(192, 48)).toEqual({ w: 48, h: 24, columns: 4 });
     expect(sheetLayout(384, 32)).toEqual({ w: 32, h: 16, columns: 12 });
+    expect(sheetLayout(576, 48)).toEqual({ w: 48, h: 24, columns: 12 });
+  });
+
+  it('縦に長い魚の 24×24 のコマは、横と縦が同じ', () => {
+    expect(sheetLayout(288, 48)).toEqual({ w: 24, h: 24, columns: 12 });
   });
 
   it('列の数が 4 でも 12 でもないシートは受け付けない', () => {
     expect(() => sheetLayout(160, 32)).toThrow('160×32');
     expect(() => sheetLayout(130, 32)).toThrow();
     expect(() => sheetLayout(0, 0)).toThrow();
+    expect(() => sheetLayout(192, 32)).toThrow(); // 正方形のコマは 24×24 だけ（16×16 の 12 列は無い）
   });
 });
 

@@ -14,6 +14,11 @@ export const FISH_SCREEN_X = 215;
 /** 大物の影の高さの半分 */
 export const BIG_HALF = 22;
 export const SMALL_HALF = 16;
+
+/** 影の高さの半分。大物と、縦に長い魚（コマの高さ 24）は大きい方。frameH は絵が無ければ null */
+export function shadowHalf(big: boolean, frameH: number | null): number {
+  return big || (frameH !== null && frameH >= 24) ? BIG_HALF : SMALL_HALF;
+}
 /** 大物は横に長いので、その分だけ画面の左に置く */
 export const BIG_SHIFT = 36;
 

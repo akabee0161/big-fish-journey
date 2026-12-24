@@ -4,12 +4,12 @@ import { isThrashing, startReel, stepReel } from '../game/reel';
 import type { ReelState } from '../game/reel';
 import { playSfx } from '../audio/sfx';
 import { preloadVoice } from '../audio/voice';
-import { fishScale } from '../render/fish-sprites';
+import { fishSprite, fishScale } from '../render/fish-sprites';
 import { reelRodBase } from '../render/player-frame';
 import { drawFish, drawPlayerReel, fishHead } from '../render/placeholder';
 import { drawReelBg } from '../render/reel-bg';
 import { LOGICAL_W } from '../render/viewport';
-import { ANGLER_X, BIG_HALF, SMALL_HALF, cameraX, fishPos, floorY, pickShape, restY } from '../world/shore';
+import { ANGLER_X, cameraX, fishPos, floorY, pickShape, restY, shadowHalf } from '../world/shore';
 import type { GameContext } from './context';
 import { INTRO_TIME, introCamera } from './reel-intro';
 import type { Scene } from './scene';
@@ -52,7 +52,7 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
   let intro = 0;
   let sfxClock = 0;
   let snapTimer = 0;
-  const half = fish.big ? BIG_HALF : SMALL_HALF;
+  const half = shadowHalf(!!fish.big, fishSprite(fish.id)?.h ?? null);
   const { surfaceY } = SHORES[fish.area];
 
   return {
