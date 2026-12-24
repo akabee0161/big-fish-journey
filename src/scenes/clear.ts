@@ -37,7 +37,7 @@ export function createClearScene(ctx: GameContext): Scene {
       ui.textAlign = 'center';
       ui.textBaseline = 'middle';
       ui.font = 'bold 22px sans-serif';
-      ui.fillText('ぜんぶの', LOGICAL_W / 2, 70);
+      ui.fillText('6 かしょの', LOGICAL_W / 2, 70);
       ui.fillText('おおものを つったよ！', LOGICAL_W / 2, 106);
       ui.font = 'bold 16px sans-serif';
       ui.fillStyle = '#7a5a20';
