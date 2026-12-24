@@ -139,9 +139,9 @@ function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
     return k < count ? [{ art: `${name}_${k}` }] : [];
   }
   const ground = groundAt(map, x, y);
-  // 物の下・崖の影・岸のふちには置かない
   // 綱をつなぐ杭は、岸壁の水ぎわに 4 マスおき（桟橋の入口は空ける）
   if (glyph === 'q' && map.tile(x, y + 1)?.kind === 'water') return x % 4 === 2 ? [{ art: 'deco_quay_0' }] : [];
+  // ほかの飾りは、物の下・崖の影・岸のふちには置かない
   if (!ground || !'.smkq'.includes(glyph) || map.glyph(x, y - 1) === 'C' || isWater(map, x, y + 1)) return [];
   if (ground === 'grass') {
     const k = (area === 'stream' ? STREAM_DECO : GRASS_DECO)[hash(x, y, 91) % 34];

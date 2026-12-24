@@ -117,7 +117,7 @@ const OUTSIDE: Record<AreaId, Placed[]> = {
     ...floor('reef_c', 200),
   ],
   port: [
-    ...land('bollard', 62),
+    ...land('bollard', 16),
     ...surface('quay_wave', 106),
     ...floor('old_tire', 214),
     ...floor('block_b', 318, 946),

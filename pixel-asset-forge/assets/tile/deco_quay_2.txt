@@ -2,8 +2,8 @@
 # size: 16x16
 # light: upper-left
 # 岸壁の飾り（魚の箱）
-# map: a=field_roofblue_ink b=rock_hi c=rock_dark d=field_roofblue_lit
-# map: e=field_concrete_base f=field_roofblue_hi g=field_roofblue_base h=ground_quay_shadow
+# map: a=field_fishbox_ink b=rock_hi c=rock_dark d=field_fishbox_lit
+# map: e=field_concrete_base f=field_fishbox_hi g=field_fishbox_base h=ground_quay_shadow
 ................
 ................
 ................

@@ -2,12 +2,12 @@
 # size: 48x85
 # light: upper-left
 # 桟橋に着いた、北を向いた漁船。根元は 3x4 マス。横の真ん中が根元の真ん中、下から 5 行目が根元のマスの下の端
-# map: a=stand_stone_dark b=stand_roofred_hi c=stand_stone_hi d=stand_concrete_base
-# map: e=stand_appliance_white f=stand_cream_hi g=stand_gold_hi h=stand_roofblue_lit
-# map: i=stand_cream_base j=stand_roofblue_hi k=stand_sw_deep_shadow l=stand_rubber_base
-# map: m=stand_concrete_shadow n=stand_roofblue_base o=stand_concrete_hi p=stand_housepane_hi
-# map: q=stand_housepane_shadow r=stand_housepane_base s=stand_roofblue_ink t=stand_tealpack_shadow
-# map: u=stand_vestorange_base v=stand_tealpack_base w=stand_roofblue_shadow x=stand_roofred_shadow
+# map: a=stand_stone_dark b=stand_boat_red_hi c=stand_stone_hi d=stand_concrete_base
+# map: e=stand_appliance_white f=stand_boat_cream_hi g=stand_gold_hi h=stand_boat_blue_lit
+# map: i=stand_boat_cream_base j=stand_boat_blue_hi k=stand_sw_deep_shadow l=stand_rubber_base
+# map: m=stand_concrete_shadow n=stand_boat_blue_base o=stand_concrete_hi p=stand_housepane_hi
+# map: q=stand_housepane_shadow r=stand_housepane_base s=stand_boat_blue_ink t=stand_boat_net_shadow
+# map: u=stand_boat_float v=stand_boat_net_base w=stand_boat_blue_shadow x=stand_boat_red_shadow
 # map: y=stand_sw_shore_hi
 ......................aaaa......................
 ......................abba......................

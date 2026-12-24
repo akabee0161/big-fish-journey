@@ -694,39 +694,54 @@
     "kind": "building",
     "note": "基礎のコンクリート（陰）"
   },
-  "field_roofblue_ink": {
+  "field_rope_base": {
+    "swatch": "cream_base",
+    "kind": "object",
+    "note": "岸壁の綱（中）"
+  },
+  "field_rope_shadow": {
+    "swatch": "cream_shadow",
+    "kind": "object",
+    "note": "岸壁の綱（暗）"
+  },
+  "field_fishbox_ink": {
     "swatch": "roofblue_ink",
-    "kind": "building",
-    "note": "青の瓦屋根（縁）"
+    "kind": "object",
+    "note": "青い魚の箱（縁）"
   },
-  "field_roofblue_lit": {
+  "field_fishbox_lit": {
     "swatch": "roofblue_lit",
-    "kind": "building",
-    "note": "青の瓦屋根（光）"
+    "kind": "object",
+    "note": "青い魚の箱（光）"
   },
-  "field_roofblue_hi": {
+  "field_fishbox_hi": {
     "swatch": "roofblue_hi",
-    "kind": "building",
-    "note": "青の瓦屋根（明）"
+    "kind": "object",
+    "note": "青い魚の箱（明）"
   },
-  "field_roofblue_base": {
+  "field_fishbox_base": {
     "swatch": "roofblue_base",
-    "kind": "building",
-    "note": "青の瓦屋根（中）"
+    "kind": "object",
+    "note": "青い魚の箱（中）"
   },
-  "field_tealpack_shadow": {
+  "field_net_shadow": {
     "swatch": "tealpack_shadow",
     "kind": "object",
-    "note": "青緑のリュックの暗"
+    "note": "たたんだ網（暗）"
   },
-  "field_tealpack_base": {
+  "field_net_base": {
     "swatch": "tealpack_base",
     "kind": "object",
-    "note": "青緑のリュックの中"
+    "note": "たたんだ網（中）"
   },
-  "field_vestorange_base": {
+  "field_net_float": {
     "swatch": "vestorange_base",
     "kind": "object",
-    "note": "だいだい色のベストの中（頼む人）"
+    "note": "網の浮き"
+  },
+  "field_net_rope": {
+    "swatch": "rodwood_base",
+    "kind": "object",
+    "note": "網をしばる綱"
   }
 }

@@ -489,11 +489,6 @@
     "kind": "terrain",
     "note": "岸壁のコンクリート（陰）"
   },
-  "stand_cream_hi": {
-    "swatch": "cream_hi",
-    "kind": "object",
-    "note": "生成りのシャツの明（男の子）"
-  },
   "stand_sw_deep_shadow": {
     "swatch": "sw_deep_shadow",
     "kind": "terrain",
@@ -503,5 +498,65 @@
     "swatch": "rubber_base",
     "kind": "object",
     "note": "岸壁と船の黒いゴム"
+  },
+  "stand_boat_blue_lit": {
+    "swatch": "roofblue_lit",
+    "kind": "object",
+    "note": "漁船の青（光）"
+  },
+  "stand_boat_blue_hi": {
+    "swatch": "roofblue_hi",
+    "kind": "object",
+    "note": "漁船の青（明）"
+  },
+  "stand_boat_blue_base": {
+    "swatch": "roofblue_base",
+    "kind": "object",
+    "note": "漁船の青（中）"
+  },
+  "stand_boat_blue_ink": {
+    "swatch": "roofblue_ink",
+    "kind": "object",
+    "note": "漁船の青（縁）"
+  },
+  "stand_boat_blue_shadow": {
+    "swatch": "roofblue_shadow",
+    "kind": "object",
+    "note": "漁船の青（暗）"
+  },
+  "stand_boat_red_hi": {
+    "swatch": "roofred_hi",
+    "kind": "object",
+    "note": "漁船の赤（明）"
+  },
+  "stand_boat_red_shadow": {
+    "swatch": "roofred_shadow",
+    "kind": "object",
+    "note": "漁船の赤（暗）"
+  },
+  "stand_boat_cream_hi": {
+    "swatch": "cream_hi",
+    "kind": "object",
+    "note": "漁船の生成り色（明）"
+  },
+  "stand_boat_cream_base": {
+    "swatch": "cream_base",
+    "kind": "object",
+    "note": "漁船の生成り色（中）"
+  },
+  "stand_boat_net_shadow": {
+    "swatch": "tealpack_shadow",
+    "kind": "object",
+    "note": "漁船に積んだ網（暗）"
+  },
+  "stand_boat_net_base": {
+    "swatch": "tealpack_base",
+    "kind": "object",
+    "note": "漁船に積んだ網（中）"
+  },
+  "stand_boat_float": {
+    "swatch": "vestorange_base",
+    "kind": "object",
+    "note": "漁船に積んだ網の浮き"
   }
 }
