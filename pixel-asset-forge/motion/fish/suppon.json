@@ -1,0 +1,61 @@
+{
+  "id": "suppon",
+  "name": "スッポン",
+  "note": "手本は淡水のカメで、スッポンではありません。足のかき方と速さだけを読みました。形と色は本種の写真に合わせています。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-67512/",
+      "title": "turtle, aquatic turtle, freshwater turtle, reptile, shell, swimming, aquarium, freshwater, water, underwater, aquatic plant, rock, gravel, habitat, animal, nature, close-up, waterline, paddle, movement",
+      "author": "Engin_Akyurt",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2021/03/09/67512-522170700_small.mp4",
+      "hash": "sha256:80ac671c19c4a90d746dcfea4ed7b02d6a2174262f056f528ab3ad95dd02df3f",
+      "species": "淡水のカメ（種は書かれていない）",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 1636
+    }
+  },
+  "parts": [
+    {
+      "name": "足",
+      "video": "swim",
+      "summary": "前足を前へ伸ばし、下へ、後ろへとかいて、また前へ戻す。後ろ足は、前足が前にある間に後ろへ伸び、かくときに引き寄せる。約 40 コマ、1.3 秒で 1 回。",
+      "loop": [
+        1040,
+        1080,
+        4
+      ],
+      "box": [
+        192,
+        224,
+        1376,
+        608
+      ],
+      "stills": [
+        [
+          1042,
+          "前足を下げてかく"
+        ],
+        [
+          1054,
+          "前足が後ろへ寄る"
+        ],
+        [
+          1066,
+          "前へ戻す"
+        ],
+        [
+          1078,
+          "また下げてかく"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "スッポンの泳ぎ",
+      "reason": "Pixabay と Commons を探したが、スッポンの仲間が横向きに泳ぐ動画は無かった。"
+    }
+  ]
+}

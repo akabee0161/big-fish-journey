@@ -1,0 +1,30 @@
+{
+  "suppon_sw_back": {
+    "hex": "#4c5233",
+    "note": "スッポンの甲羅の上のふちと影"
+  },
+  "suppon_sw_base": {
+    "hex": "#6d7547",
+    "note": "スッポンの甲羅"
+  },
+  "suppon_sw_spot": {
+    "hex": "#8f9762",
+    "note": "スッポンの甲羅の光の当たる所"
+  },
+  "suppon_sw_rim": {
+    "hex": "#cfcb9a",
+    "note": "スッポンの甲羅のやわらかいふち"
+  },
+  "suppon_sw_skin": {
+    "hex": "#978a55",
+    "note": "スッポンの頭と首と足"
+  },
+  "suppon_sw_web": {
+    "hex": "#c0b27a",
+    "note": "スッポンの足の水かき"
+  },
+  "suppon_sw_belly": {
+    "hex": "#ece4c6",
+    "note": "スッポンののどと腹"
+  }
+}
