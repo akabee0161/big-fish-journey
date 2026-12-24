@@ -125,6 +125,7 @@ const OUTSIDE: Record<AreaId, Placed[]> = {
     ...floor('shell_a', 150, 520),
     ...floor('pebble', 266, 372, 912),
   ],
+  offshore: [],
 };
 
 /** 始まりのまわり（始まりの x ± 135）の、位置の種類ごとの並び */
@@ -166,6 +167,7 @@ const AROUND_START: Record<AreaId, { shore: Placed[] } & Partial<Record<SpotKind
     deep: [...floor('old_tire', 630), ...floor('pebble', 784)],
     rock: [...floor('block_a', 604, 778), ...floor('block_b', 668, 840)],
   },
+  offshore: { shore: [] },
 };
 
 export function decorFor(area: AreaId, spot: SpotKind): Placed[] {
@@ -188,9 +190,11 @@ export const MATERIALS: Record<AreaId, Material> = {
   tideflat: { top: 'flat_top', body: 'flat_body', land: 'flat_land', color: '#a48e58', landColor: '#8a7a5a' },
   rocky: { top: 'reef_top', body: 'reef_body', land: 'reef_land', color: '#58565c', landColor: '#7a7a78' },
   port: { top: 'port_top', body: 'port_body', land: 'quay_land', color: '#837d6c', landColor: '#aeb1ac', wall: 'quay_wall' },
+  offshore: { top: 'port_top', body: 'port_body', land: 'quay_land', color: '#837d6c', landColor: '#aeb1ac', wall: 'quay_wall' },
 };
 
 /** 遠くの景色の PNG */
 export const FAR: Record<AreaId, string> = {
   pond: 'far_pond', brook: 'far_brook', stream: 'far_stream', beach: 'far_beach', tideflat: 'far_tideflat', rocky: 'far_rocky', port: 'far_port',
+  offshore: 'far_port',
 };

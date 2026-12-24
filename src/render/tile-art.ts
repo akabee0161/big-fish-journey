@@ -127,7 +127,7 @@ const COAST_DECO: Record<Exclude<Ground, 'grass'>, [number, number]> = { sand: [
 /** 水草の絵と種類の数（この数 + 1 マスに 1 マスは何も置かない） */
 const WEED_ART: Record<AreaId, [string, number]> = {
   pond: ['lily', 4], brook: ['riverweed', 3], stream: ['riverweed', 3], beach: ['eelgrass', 3], tideflat: ['eelgrass', 3], rocky: ['kelp', 3],
-  port: ['kelp', 3],
+  port: ['kelp', 3], offshore: ['kelp', 3],
 };
 
 function decoLayer(map: WorldMap, x: number, y: number): Layer[] {

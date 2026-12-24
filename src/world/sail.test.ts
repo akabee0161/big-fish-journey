@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import { bigFishOf } from '../game/progress';
-import { START_POS, loadWorld } from './map';
-import { destinations, reachableBySea, sailStopAt, type SailStop } from './sail';
+import { AREA_ORDER, AREAS } from '../data/areas';
+import worldJson from '../data/world.json';
+import { START_POS, isWalkable, loadWorld } from './map';
+import { SAIL_STOPS, destinations, reachableBySea, sailStopAt, type SailStop } from './sail';
 
 const pond = { [bigFishOf('pond').id]: 1 };
 
@@ -50,5 +52,29 @@ describe('船の停まる所', () => {
     expect(sailStopAt(map, 999, 999, stops)).toBeNull();
     // 停まる所の無い船
     expect(sailStopAt(map, pad + 2, Y, [stops[1]!])).toBeNull();
+  });
+});
+
+describe('本物の地図の停まる所', () => {
+  const world = loadWorld(worldJson);
+  const bigs = (n: number) => Object.fromEntries(AREA_ORDER.slice(0, n).map((a) => [bigFishOf(a).id, 1]));
+
+  test('停まる所は歩けるマスで、船のすぐそば。頼む人から 2 マス以上離れている', () => {
+    expect(SAIL_STOPS.map((s) => s.area)).toEqual(['port', 'offshore']);
+    for (const { area, dock } of SAIL_STOPS) {
+      expect(isWalkable(world, dock.x, dock.y, {}), area).toBe(true);
+      const near = [-2, -1, 0, 1, 2].flatMap((dy) => [-2, -1, 0, 1, 2].map((dx) => sailStopAt(world, dock.x + dx, dock.y + dy)?.area));
+      expect(near, area).toContain(area);
+      const r = AREAS[area].requester;
+      expect(Math.max(Math.abs(r.x - dock.x), Math.abs(r.y - dock.y)), area).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  test('タチウオ を釣る前の おき は open: false、釣れば true。おき からは みなと へ戻れる', () => {
+    const before = bigs(AREA_ORDER.indexOf('port'));
+    const after = bigs(AREA_ORDER.indexOf('offshore'));
+    expect(destinations('port', before)).toEqual([{ area: 'offshore', open: false }]);
+    expect(destinations('port', after)).toEqual([{ area: 'offshore', open: true }]);
+    expect(destinations('offshore', after)).toEqual([{ area: 'port', open: true }]);
   });
 });

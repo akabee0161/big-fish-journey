@@ -1,17 +1,50 @@
-import type { Fish } from '../core/types';
+import type { AreaId, Fish } from '../core/types';
 import { sfxSeconds } from '../audio/sfx';
 import { cancelPendingVoice, playVoice } from '../audio/voice';
-import { isCleared, opensNewArea } from '../game/progress';
+import { isCleared, openedArea } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
 import { drawFish } from '../render/placeholder';
+import { standSprite } from '../render/tile-sprites';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
+import { SAIL_STOPS } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
 import type { Scene } from './scene';
 
+/** 大物をはじめて釣って、つぎの場所が開くときの絵: なおった橋 */
+function drawMendedBridge(p: CanvasRenderingContext2D): void {
+  p.fillStyle = '#2a6fb0';
+  p.fillRect(LOGICAL_W / 2 - 40, 330, 80, 22);
+  p.fillStyle = '#a9794a';
+  p.fillRect(LOGICAL_W / 2 - 46, 326, 92, 8);
+  p.fillRect(LOGICAL_W / 2 - 46, 348, 92, 8);
+  p.fillStyle = '#7d5530';
+  for (let x = -40; x < 40; x += 10) p.fillRect(LOGICAL_W / 2 + x, 334, 6, 14);
+}
+
+/** 船で行く場所が開くときの絵: みなと の船 */
+function drawReadyBoat(p: CanvasRenderingContext2D): void {
+  const cx = LOGICAL_W / 2;
+  p.fillStyle = '#2a6fb0';
+  p.fillRect(cx - 46, 322, 92, 92);
+  const boat = standSprite('boat');
+  if (boat) {
+    p.drawImage(boat, cx - boat.width / 2, 326);
+    return;
+  }
+  p.fillStyle = '#f4f6fa';
+  p.fillRect(cx - 18, 340, 36, 66);
+  p.fillStyle = '#3d7fbb';
+  p.fillRect(cx - 14, 354, 28, 46);
+}
+
+/** 船で行く場所（みなと は歩いて行く） */
+const bySea = (area: AreaId) => area !== 'port' && SAIL_STOPS.some((s) => s.area === area);
+
 export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boolean): Scene {
   let time = 0;
+  const opened = openedArea(fish, firstTime);
   // 釣れたときの効果音が終わってから読み上げる
   playVoice(fish.id, sfxSeconds('caught'));
   return {
@@ -37,16 +70,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
         p.fillStyle = '#ffd54a';
         p.fillRect(16, 40, 112, 4);
       }
-      if (opensNewArea(fish, firstTime)) {
-        // 大物をはじめて釣って、つぎの場所が開くとき: なおった橋の絵
-        p.fillStyle = '#2a6fb0';
-        p.fillRect(LOGICAL_W / 2 - 40, 330, 80, 22);
-        p.fillStyle = '#a9794a';
-        p.fillRect(LOGICAL_W / 2 - 46, 326, 92, 8);
-        p.fillRect(LOGICAL_W / 2 - 46, 348, 92, 8);
-        p.fillStyle = '#7d5530';
-        for (let x = -40; x < 40; x += 10) p.fillRect(LOGICAL_W / 2 + x, 334, 6, 14);
-      }
+      if (opened) (bySea(opened) ? drawReadyBoat : drawMendedBridge)(p);
 
       ui.textAlign = 'center';
       ui.textBaseline = 'middle';

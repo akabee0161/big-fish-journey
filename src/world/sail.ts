@@ -12,6 +12,7 @@ export type SailStop = { area: AreaId; dock: Vec2 };
 /** 船の停まる所。行き先の画面には、この順に並ぶ */
 export const SAIL_STOPS: SailStop[] = [
   { area: 'port', dock: { x: 69, y: 121 } },
+  { area: 'offshore', dock: { x: 12, y: 152 } },
 ];
 
 /** 押したマスが船（地図の B）なら、その場所の停まる所。船でなければ null */

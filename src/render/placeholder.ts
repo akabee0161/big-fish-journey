@@ -286,7 +286,7 @@ function drawPlaceholderPlayer(
 
 export const AREA_COLORS: Record<AreaId, string> = {
   pond: '#e08a3a', brook: '#7fb36a', stream: '#6aa0d8', beach: '#e0c05a', tideflat: '#a07ac0', rocky: '#d86a6a',
-  port: '#4a7fa8',
+  port: '#4a7fa8', offshore: '#2f6fa8',
 };
 
 /** 頼む人。x, y は足もとの中心。timeMs は止まる絵の時計。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */
