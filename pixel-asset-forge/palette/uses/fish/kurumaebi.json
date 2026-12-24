@@ -1,0 +1,37 @@
+{
+  "kurumaebi_band": {
+    "swatch": "kurumaebi_sw_band",
+    "kind": "creature",
+    "note": "クルマエビの茶色の横じま"
+  },
+  "kurumaebi_base": {
+    "swatch": "kurumaebi_sw_base",
+    "kind": "creature",
+    "note": "クルマエビの体"
+  },
+  "kurumaebi_light": {
+    "swatch": "kurumaebi_sw_light",
+    "kind": "creature",
+    "note": "クルマエビの体の光の当たる所と腹"
+  },
+  "kurumaebi_limb": {
+    "swatch": "kurumaebi_sw_limb",
+    "kind": "creature",
+    "note": "クルマエビの足"
+  },
+  "kurumaebi_blue": {
+    "swatch": "kurumaebi_sw_blue",
+    "kind": "creature",
+    "note": "クルマエビの尾の先の青"
+  },
+  "kurumaebi_yellow": {
+    "swatch": "kurumaebi_sw_yellow",
+    "kind": "creature",
+    "note": "クルマエビの尾の黄色"
+  },
+  "kurumaebi_horn": {
+    "swatch": "kurumaebi_sw_horn",
+    "kind": "creature",
+    "note": "クルマエビの触角"
+  }
+}
