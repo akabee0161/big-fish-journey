@@ -1,0 +1,19 @@
+{
+  "fish": "daiouika",
+  "order": ["body", "fin", "arm", "eye"],
+  "frames": {
+    "1": {"fin": "fin_B", "arm": "arm_D"},
+    "2": {"fin": "fin_A", "arm": "arm_A"},
+    "3": {"fin": "fin_A", "arm": "arm_A"},
+    "4": {"fin": "fin_B", "arm": "arm_A"},
+    "5": {"fin": "fin_C", "arm": "arm_B"},
+    "6": {"fin": "fin_C", "arm": "arm_B"},
+    "7": {"fin": "fin_B", "arm": "arm_B"},
+    "8": {"fin": "fin_A", "arm": "arm_C"},
+    "9": {"fin": "fin_A", "arm": "arm_C"},
+    "10": {"fin": "fin_B", "arm": "arm_C"},
+    "11": {"fin": "fin_C", "arm": "arm_D"},
+    "12": {"fin": "fin_C", "arm": "arm_D"}
+  },
+  "mouth": null
+}
