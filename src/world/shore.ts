@@ -19,6 +19,7 @@ export const SMALL_HALF = 16;
 export function shadowHalf(big: boolean, frameH: number | null): number {
   return big || (frameH !== null && frameH >= 24) ? BIG_HALF : SMALL_HALF;
 }
+
 /** 大物は横に長いので、その分だけ画面の左に置く */
 export const BIG_SHIFT = 36;
 

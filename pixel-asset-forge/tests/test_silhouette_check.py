@@ -151,6 +151,11 @@ class MainTest(unittest.TestCase):
         self.assertEqual(out.count("FAIL a+b"), 1)
         self.assertIn("(pond)", out)
 
+    def test_main_names_the_fish_whose_area_is_missing(self):
+        code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], [{"id": "b"}]))
+        self.assertEqual(code, 2)
+        self.assertRegex(out, r"error: .*b.*area")
+
     def test_main_fails_on_a_fish_that_is_in_no_table(self):
         code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], []))
         self.assertEqual(code, 1)

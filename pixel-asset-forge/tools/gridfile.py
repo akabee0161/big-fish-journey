@@ -106,7 +106,8 @@ def hex_to_rgb(value: str) -> tuple[int, int, int]:
 def load_palette(root: Path = PALETTE_DIR) -> dict[str, tuple[int, int, int]]:
     """Every use colour (the names a grid's ``map`` refers to) -> its swatch's ``(r, g, b)``.
 
-    Read through ``palette.load``; the value lives only in ``swatches.json``.
+    Read through ``palette.load``; the values live only in the swatch files
+    (``swatches.json`` and ``swatches/*.json``).
     """
     import palette  # palette imports this module, so import it when called
 

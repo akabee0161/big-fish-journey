@@ -60,26 +60,26 @@ class Palette:
         return frozenset(n for n, u in self.uses.items() if u.type in (type, "common"))
 
 
-def _read_object(path: Path) -> dict:
+def _read_object(path: Path, name: str) -> dict:
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        raise GridError(f"{path.name}: ファイルが見つかりません ({path})") from None
+        raise GridError(f"{name}: ファイルが見つかりません ({path})") from None
     except json.JSONDecodeError as exc:
-        raise GridError(f"{path.name}: JSON として読めません: {exc}") from None
+        raise GridError(f"{name}: JSON として読めません: {exc}") from None
     if not isinstance(raw, dict):
-        raise GridError(f"{path.name}: 名前をキーにしたオブジェクトである必要があります")
+        raise GridError(f"{name}: 名前をキーにしたオブジェクトである必要があります")
     return raw
 
 
-def _entry(path: Path, key: str, value, fields: tuple[str, ...]) -> dict:
+def _entry(name: str, key: str, value, fields: tuple[str, ...]) -> dict:
     """Check ``value`` is an object whose ``fields`` are non-empty strings."""
     if not isinstance(value, dict):
-        raise GridError(f"{path.name}: {key!r} はオブジェクトである必要があります")
+        raise GridError(f"{name}: {key!r} はオブジェクトである必要があります")
     for f in fields:
         v = value.get(f)
         if not isinstance(v, str) or not v.strip():
-            raise GridError(f"{path.name}: {key!r} に {f} がありません (空でない文字列が必要)")
+            raise GridError(f"{name}: {key!r} に {f} がありません (空でない文字列が必要)")
     return value
 
 
@@ -113,8 +113,8 @@ def load(root: Path = PALETTE_DIR) -> Palette:
     swatch_files: dict[str, str] = {}
     for path in _swatch_files(root):
         name = _label(path, root)
-        for key, value in _read_object(path).items():
-            e = _entry(path, key, value, ("hex", "note"))
+        for key, value in _read_object(path, name).items():
+            e = _entry(name, key, value, ("hex", "note"))
             if not HEX_RE.fullmatch(e["hex"]):
                 raise GridError(f"{name}: {key!r} の hex が '#rrggbb' ではありません ({e['hex']!r})")
             if key in swatches:
@@ -125,8 +125,9 @@ def load(root: Path = PALETTE_DIR) -> Palette:
 
     kinds: dict[str, str] = {}
     path = root / "kinds.json"
-    for key, value in _read_object(path).items():
-        kinds[key] = _entry(path, key, value, ("note",))["note"]
+    name = _label(path, root)
+    for key, value in _read_object(path, name).items():
+        kinds[key] = _entry(name, key, value, ("note",))["note"]
 
     uses: dict[str, Use] = {}
     use_files: dict[str, str] = {}
@@ -135,8 +136,8 @@ def load(root: Path = PALETTE_DIR) -> Palette:
         raise GridError(f"uses/: 用途の色のファイルがありません ({root / 'uses'}。uses/<型>.json が要ります)")
     for type_, path in files:
         name = _label(path, root)
-        for key, value in _read_object(path).items():
-            e = _entry(path, key, value, ("swatch", "kind", "note"))
+        for key, value in _read_object(path, name).items():
+            e = _entry(name, key, value, ("swatch", "kind", "note"))
             if e["swatch"] not in swatches:
                 raise GridError(f"{name}: {key!r} の swatch {e['swatch']!r} は swatches.json にも swatches/ にもありません")
             if e["kind"] not in kinds:

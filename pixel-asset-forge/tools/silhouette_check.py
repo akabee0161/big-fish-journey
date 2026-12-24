@@ -45,7 +45,7 @@ def difference(a: Pixels, b: Pixels) -> float:
 def pairs(grids: list[Grid], areas: dict[str, str], *, across_areas: bool = True) -> list[tuple[str, str, float]]:
     """同じ大きさの組 (id1, id2, 違い)。違いの小さい順。魚の表に無い魚は除く。
     across_areas が True（既定。似た組を全魚から知るため）なら場所をまたいで比べ、
-    False なら同じ場所の魚どうしだけ比べる。大物（48x24）と普通の魚（32x16）は大きさで見分けられるので比べない。"""
+    False なら同じ場所の魚どうしだけ比べる。大きさの違う魚（32x16・24x24・48x24）は大きさで見分けられるので比べない。"""
     known = sorted((g for g in grids if fish_id(g.path) in areas), key=lambda g: fish_id(g.path))
     result = []
     for i, a in enumerate(known):
@@ -100,9 +100,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        areas = {fid: f["area"] for fid, f in load_table(args.areas).items()}
+        table = load_table(args.areas)
+        lacking = sorted(fid for fid, f in table.items() if "area" not in f)
+        if lacking:
+            raise GridError(f"魚の表の {', '.join(lacking)} に area が無い")
+        areas = {fid: f["area"] for fid, f in table.items()}
         allowed = load_allowed(args.allow)
-    except (GridError, KeyError) as exc:
+    except GridError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

@@ -23,8 +23,9 @@ the rule about counting false positives before adding a check does not apply.
 It exits non-zero only when a pair it was asked about would be flagged, so it
 can be used as a gate on purpose.
 
-A colour is a swatch name (palette/swatches.json), a use colour name
-(palette/uses/*.json) or a literal '#rrggbb'.
+A colour is a swatch name (palette/swatches.json, palette/swatches/*.json), a
+use colour name (palette/uses/*.json, palette/uses/<type>/*.json) or a literal
+'#rrggbb'.
 """
 from __future__ import annotations
 

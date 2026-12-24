@@ -164,6 +164,19 @@ class PaletteLoadTest(unittest.TestCase):
         _write(self.root, "uses/foo/a.json", {})
         self.assertRejects("uses/foo")
 
+    def test_errors_in_split_files_name_the_folder(self) -> None:
+        # 色見本と用途の色のファイルは同じ名前（<ID>.json）なので、フォルダまで出さないと区別できない
+        _write(self.root, "uses/unit.json", {})
+        _write(self.root, "swatches/a.json", {"x": {"hex": "#000000"}})
+        self.assertRejects("swatches/a.json", "'x'", "note")
+        _write(self.root, "swatches/a.json", {})
+        _write(self.root, "uses/fish/a.json", {"x": {"swatch": "ink", "note": "n"}})
+        self.assertRejects("uses/fish/a.json", "'x'", "kind")
+        _write(self.root, "uses/fish/a.json", [])
+        self.assertRejects("uses/fish/a.json", "オブジェクト")
+        (self.root / "uses/fish/a.json").write_text("{", encoding="utf-8")
+        self.assertRejects("uses/fish/a.json", "JSON")
+
     def test_loads_scene_uses(self) -> None:
         _write(self.root, "uses/scene.json", {"scene_reed": self.use()})
         p = load(self.root)
