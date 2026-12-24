@@ -3,6 +3,9 @@ import type { AreaId, Vec2 } from '../core/types';
 /** 開く順 */
 export const AREA_ORDER: AreaId[] = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'];
 
+/** 大物を全部釣るとクリアになる場所。場所を足しても変えない */
+export const CLEAR_AREAS: AreaId[] = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'];
+
 export type Area = {
   id: AreaId;
   name: string;

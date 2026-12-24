@@ -1,4 +1,4 @@
-import { AREA_ORDER } from '../data/areas';
+import { CLEAR_AREAS } from '../data/areas';
 import { bigFishOf } from '../game/progress';
 import { fishScale } from '../render/fish-sprites';
 import { AREA_COLORS, drawFish } from '../render/placeholder';
@@ -22,7 +22,7 @@ export function createClearScene(ctx: GameContext): Scene {
         p.fillRect(Math.round(LOGICAL_W / 2 + Math.cos(a) * 120), Math.round(240 + Math.sin(a) * 200), 6, 6);
       }
       // 6 匹の大物を 2 列 × 3 段で並べる
-      AREA_ORDER.forEach((area, i) => {
+      CLEAR_AREAS.forEach((area, i) => {
         const col = i % 2;
         const row = Math.floor(i / 2);
         const x = 70 + col * 130;

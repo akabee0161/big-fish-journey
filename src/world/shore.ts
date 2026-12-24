@@ -92,7 +92,7 @@ export function fishPos(area: AreaId, spot: SpotKind, depth: number, half: numbe
 
 /** 影の中心から、頭の先と尾の先まで（half は影の高さの半分） */
 export function bodyReach(half: number): { head: number; tail: number } {
-  return half >= BIG_HALF ? { head: 40, tail: 58 } : { head: 32, tail: 38 };
+  return half >= BIG_HALF ? { head: 48, tail: 48 } : { head: 32, tail: 38 };
 }
 
 /**

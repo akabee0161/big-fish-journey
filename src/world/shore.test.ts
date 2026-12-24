@@ -124,8 +124,8 @@ test('画面は世界の外に出ない・2 の倍数・魚は画面の中', () 
 test('大物は尾が切れないように、画面の少し左に置く', () => {
   for (const area of AREA_ORDER) {
     const { x } = fishPos(area, 'shore', 1, BIG_HALF);
-    // 仮の絵の大物は、中心から尾の先まで 88px
-    expect(x - cameraX(area, x, true) + 88, area).toBeLessThanOrEqual(270);
+    // 大物の絵の枠は 96px で、中心から尾の先まで 48px
+    expect(x - cameraX(area, x, true) + 48, area).toBeLessThanOrEqual(270);
     expect(cameraX(area, CATCH_X, true)).toBe(0);
   }
 });
@@ -239,6 +239,10 @@ test('魚の体は、頭から尾まで底にめり込まない（左右の揺�
     }
   }
   expect([...new Set(sunk.map((s) => s.split(' ').slice(0, 3).join(' ')))]).toEqual([]);
+});
+
+test('大物の体の幅は、本番の絵の枠（96px）と同じ', () => {
+  expect(bodyReach(BIG_HALF)).toEqual({ head: 48, tail: 48 });
 });
 
 test('体の幅は、絵の無い小さい魚の仮の絵（尾の先まで）を含む', () => {

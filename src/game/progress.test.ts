@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { AREA_ORDER } from '../data/areas';
+import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
 import {
   areaCounts, bigFishOf, bigThreshold, isAreaOpen, isBigAvailable, isCleared, opensNewArea, regularFishOf,
@@ -77,9 +77,10 @@ describe('開く場所', () => {
 });
 
 describe('クリア', () => {
-  test('6 匹の大物を全部釣ったときだけ true', () => {
-    const bigs = AREA_ORDER.map((a) => bigFishOf(a).id);
-    expect(isCleared(caughtOf(bigs.slice(0, 5)))).toBe(false);
+  test('クリアは最初の 6 か所の大物で決まる', () => {
+    expect(CLEAR_AREAS).toEqual(['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky']);
+    const bigs = CLEAR_AREAS.map((a) => bigFishOf(a).id);
+    for (const missing of bigs) expect(isCleared(caughtOf(bigs.filter((id) => id !== missing)))).toBe(false);
     expect(isCleared(caughtOf(bigs))).toBe(true);
   });
 });
