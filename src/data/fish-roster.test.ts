@@ -17,6 +17,9 @@ const NEW_AREA_SPOTS: Record<string, SpotKind[]> = {
   deep: ['deep', 'rock'],
 };
 
+/** 大物ではないが、とても長いので 48×24 で描く魚（依頼者が決めた） */
+const LONG_FISH = ['ryuuguunotsukai'];
+
 describe('足す魚の名簿', () => {
   it('ID と名前が重ならない', () => {
     expect(new Set(ROSTER.map((f) => f.id)).size).toBe(ROSTER.length);
@@ -37,9 +40,9 @@ describe('足す魚の名簿', () => {
     }
   });
 
-  it('コマの大きさは、大物が 48×24、ほかは 32×16 か 24×24', () => {
+  it('コマの大きさは、大物ととても長い魚が 48×24、ほかは 32×16 か 24×24', () => {
     for (const f of ROSTER) {
-      const sizes = f.big ? ['48x24'] : ['32x16', '24x24'];
+      const sizes = f.big || LONG_FISH.includes(f.id) ? ['48x24'] : ['32x16', '24x24'];
       expect(sizes, f.id).toContain(f.frame.join('x'));
     }
   });
@@ -48,9 +51,15 @@ describe('足す魚の名簿', () => {
     for (const f of ROSTER) {
       const game = FISH.find((g) => g.id === f.id);
       if (!game) continue;
-      const pick = (x: Fish) => ({ name: x.name, area: x.area, weights: x.weights, big: x.big, rare: x.rare });
+      const pick = (x: Fish) => ({ name: x.name, area: x.area, weights: x.weights, big: x.big, rare: x.rare, caughtScale: x.caughtScale });
       expect(pick(game), f.id).toEqual(pick(f));
     }
+  });
+
+  it('実物が小さく、釣れた画面で 3 倍にする魚は 4 種', () => {
+    const small = ROSTER.filter((f) => f.caughtScale !== undefined);
+    expect(small.map((f) => f.id).sort()).toEqual(['kakurekumanomi', 'kusafugu', 'mendako', 'tatsunootoshigo']);
+    for (const f of small) expect(f.caughtScale, f.id).toBe(3);
   });
 
   it('ゲームの表と合わせて 91 種', () => {

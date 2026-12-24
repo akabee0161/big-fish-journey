@@ -28,4 +28,6 @@ export type Fish = {
   fight: Fight;
   /** 仮の絵の色 */
   color: string;
+  /** 釣れた画面と図鑑の詳しい画面での拡大（整数）。無ければ普通 4・大物 3。実物が小さく、4 倍だと大きすぎる魚に付ける */
+  caughtScale?: number;
 };

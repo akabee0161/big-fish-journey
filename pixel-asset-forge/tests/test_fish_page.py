@@ -84,6 +84,11 @@ class FishPageTest(unittest.TestCase):
                     self.assertEqual(pixel, (*SHADOW_RGB, 255), (x, y))
         self.assertEqual(SHADOW_RGB, (0x10, 0x20, 0x2C))
 
+    def test_caught_scale_of_a_fish_is_used_only_for_the_caught_view(self):
+        page = build(self.grids()[:1], [dict(FISH[0], caughtScale=3)])
+        size = {cls: re.search(rf'<img class="{cls}"[^>]* width="(\d+)"', page).group(1) for cls in ("caught", "zukan", "shadow")}
+        self.assertEqual(size, {"caught": "96", "zukan": "64", "shadow": "64"})
+
     def test_unknown_id_is_reported(self):
         path = self.write("zzz", fish_text("32x16"))
         out_file = self.dir / "out.html"

@@ -33,6 +33,8 @@ export function validateFish(input: unknown): Fish[] {
     if (typeof o.big !== 'boolean') bad('big');
     if (typeof o.rare !== 'boolean') bad('rare');
     if (typeof o.color !== 'string') bad('color');
+    const scale = o.caughtScale;
+    if (scale !== undefined && !(Number.isInteger(scale) && (scale as number) >= 1 && (scale as number) <= 4)) bad('caughtScale');
     const f = o.fight;
     if (!isObj(f)) return bad('fight');
     if (typeof f.strength !== 'number' || !(f.strength >= 0 && f.strength <= 1)) bad('fight.strength');
@@ -48,6 +50,7 @@ export function validateFish(input: unknown): Fish[] {
       rare: o.rare as boolean,
       fight: f as unknown as Fight,
       color: o.color as string,
+      ...(scale === undefined ? {} : { caughtScale: scale as number }),
     };
   });
 }

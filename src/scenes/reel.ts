@@ -90,10 +90,13 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
     draw(p, ui) {
       const fled = state.result === 'snapped';
       // 絵の読み込みが遅いと釣っている途中で仮の絵から替わるので、影の高さは描くたびに見る
-      const half = shadowHalf(!!fish.big, fishSprite(fish.id)?.h ?? null);
+      const sprite = fishSprite(fish.id);
+      const half = shadowHalf(!!fish.big, sprite?.h ?? null);
+      // 大物と同じ幅の絵の魚（リュウグウノツカイ）も、尾が画面の右に出ないように左へ寄せる
+      const long = fish.big || (sprite?.w ?? 0) >= 48;
       const base = fishPos(fish.area, spot, state.depth, half, shape);
       // 画面は揺れに付いて行かない。切れたら depth が変わらないので止まる
-      const camX = introCamera(intro, cameraX(fish.area, base.x, fish.big));
+      const camX = introCamera(intro, cameraX(fish.area, base.x, long));
       drawReelBg(p, fish.area, spot, camX, time, shape);
 
       // 魚: 釣れるまで黒い影。暴れている間は左右に大きく揺らし、底にめり込まないようにする

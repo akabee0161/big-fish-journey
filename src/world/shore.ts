@@ -20,7 +20,7 @@ export function shadowHalf(big: boolean, frameH: number | null): number {
   return big || (frameH !== null && frameH >= 24) ? BIG_HALF : SMALL_HALF;
 }
 
-/** 大物は横に長いので、その分だけ画面の左に置く */
+/** 大物（と、大物と同じ幅の絵の魚）は横に長いので、その分だけ画面の左に置く */
 export const BIG_SHIFT = 36;
 
 /** 深い位置で底を下げる量と、下げ切る幅・もとに戻す幅（始まりの x から） */

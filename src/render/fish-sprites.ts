@@ -12,13 +12,13 @@ export const SHADOW_COLOR = '#10202c';
 const LOAD_TIMEOUT_MS = 5000;
 
 /**
- * 画面ごとの拡大（整数）。釣れた画面（図鑑の詳細も）は普通 4・大物 3、図鑑の一覧とクリア画面は 1、
- * 釣る画面と歩く画面の吹き出しは 2。論理解像度 270×480 に、大物 3 倍（144×72）・普通 4 倍（128×64）が収まる
+ * 画面ごとの拡大（整数）。釣れた画面（図鑑の詳細も）は普通 4・大物 3（魚の表に caughtScale があればその値）、図鑑の一覧とクリア画面は 1、
+ * 釣る画面と歩く画面の吹き出しは 2。論理解像度 270×480 に、大物 3 倍（144×72）・普通 4 倍（128×64。48×24 で描く長い魚は 192×96）が収まる
  */
-export function fishScale(view: FishView, fish: Pick<Fish, 'big'>): number {
+export function fishScale(view: FishView, fish: Pick<Fish, 'big' | 'caughtScale'>): number {
   switch (view) {
     case 'caught':
-      return fish.big ? 3 : 4;
+      return fish.caughtScale ?? (fish.big ? 3 : 4);
     case 'zukan':
     case 'clear':
       return 1;
