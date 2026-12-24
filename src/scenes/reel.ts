@@ -6,7 +6,7 @@ import { playSfx } from '../audio/sfx';
 import { preloadVoice } from '../audio/voice';
 import { fishScale } from '../render/fish-sprites';
 import { reelRodBase } from '../render/player-frame';
-import { drawFish, drawPlayerReel, fishHeadX } from '../render/placeholder';
+import { drawFish, drawPlayerReel, fishHead } from '../render/placeholder';
 import { drawReelBg } from '../render/reel-bg';
 import { LOGICAL_W } from '../render/viewport';
 import { ANGLER_X, BIG_HALF, SMALL_HALF, cameraX, fishPos, floorY, pickShape, restY } from '../world/shore';
@@ -121,8 +121,7 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
       if (!fled) {
         const color = lineColor(state.tension);
         const jitter = state.tension >= 0.8 ? Math.round(Math.sin(time * 60) * 2) : 0;
-        const headX = fishHeadX(fish, Math.round(fishX - camX), scale);
-        const headY = Math.round(fishY);
+        const { x: headX, y: headY } = fishHead(fish, Math.round(fishX - camX), Math.round(fishY), scale);
         const bendX = Math.round((tipX + headX) / 2) + jitter;
         const bendY = Math.round((tipY + headY) / 2);
         plot(p, tipX, tipY, bendX, bendY, color);

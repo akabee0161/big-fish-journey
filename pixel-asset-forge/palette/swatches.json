@@ -1670,5 +1670,65 @@
   "starumber_fin": {
     "hex": "#d08c34",
     "note": "ホシガレイのだいだいのふちのひれと尾"
+  },
+  "catfishmud_back": {
+    "hex": "#47442f",
+    "note": "ナマズの背と、背中側のひれ（尾の上半分）"
+  },
+  "catfishmud_base": {
+    "hex": "#7d7750",
+    "note": "ナマズの体"
+  },
+  "catfishmud_spot": {
+    "hex": "#5f5a3c",
+    "note": "ナマズの体の横の暗いまだら"
+  },
+  "catfishmud_belly": {
+    "hex": "#dcd6b8",
+    "note": "ナマズの腹"
+  },
+  "catfishmud_fin_belly": {
+    "hex": "#a3986a",
+    "note": "ナマズの腹側のひれ（胸びれ・長い尻びれ・尾の下半分）"
+  },
+  "catfishmud_mouth": {
+    "hex": "#a8574c",
+    "note": "ナマズの口の中（口を開くコマだけ）"
+  },
+  "loachbrown_back": {
+    "hex": "#5a4a2e",
+    "note": "ドジョウの背"
+  },
+  "loachbrown_base": {
+    "hex": "#a68c58",
+    "note": "ドジョウの体"
+  },
+  "loachbrown_spot": {
+    "hex": "#75603a",
+    "note": "ドジョウの体の横の斑点と、尾の付け根の上の暗い点"
+  },
+  "loachbrown_belly": {
+    "hex": "#e6dcc0",
+    "note": "ドジョウの腹"
+  },
+  "loachbrown_fin": {
+    "hex": "#c4a86c",
+    "note": "ドジョウのひれ（背びれ・胸びれ・尻びれ・尾）とひげ"
+  },
+  "prawnbrown_back": {
+    "hex": "#5c4a2c",
+    "note": "テナガエビの背と、はさみの先"
+  },
+  "prawnbrown_base": {
+    "hex": "#9c8350",
+    "note": "テナガエビの体"
+  },
+  "prawnbrown_belly": {
+    "hex": "#d8c898",
+    "note": "テナガエビの腹側の明るい所"
+  },
+  "prawnbrown_limb": {
+    "hex": "#b48a4a",
+    "note": "テナガエビの足・触角・はさみの腕・尾"
   }
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  FRAME_MS, STILL_FRAME, fishFrame, fishScale, fishSprite, sheetLayout, headColumn, sheetRect, spriteNameFromUrl,
+  FRAME_MS, STILL_FRAME, fishFrame, fishScale, fishSprite, sheetLayout, headPoint, sheetRect, spriteNameFromUrl,
   type FishView,
 } from './fish-sprites';
 
@@ -90,18 +90,32 @@ describe('sheetRect', () => {
   });
 });
 
-describe('headColumn', () => {
-  it('止まった 1 コマ（c3）で、いちばん左の不透明な画素の列（糸を結ぶ頭の先）', () => {
+describe('headPoint', () => {
+  it('止まった 1 コマ（c3）で、いちばん左の不透明な画素（糸を結ぶ頭の先）', () => {
     // 8×2 のシートを 4 列 × 2 段にした 2×1 のコマ。c3 は x=4〜5 の上の段
     const alpha = new Uint8ClampedArray(8 * 2 * 4);
     const set = (x: number, y: number) => { alpha[(y * 8 + x) * 4 + 3] = 255; };
     set(0, 0); // c1 の左（数えない）
     set(5, 0); // c3 の右の列
     set(4, 1); // o3 の左（下の段は数えない）
-    expect(headColumn(alpha, 8, 2)).toBe(1);
+    expect(headPoint(alpha, 8, 2)).toEqual({ x: 1, y: 0 });
   });
 
-  it('c3 が透明なら 0', () => {
-    expect(headColumn(new Uint8ClampedArray(8 * 2 * 4), 8, 2)).toBe(0);
+  it('左端の列の画素が中心の高さに無くても、その列の、中心にいちばん近い画素を返す', () => {
+    // 64×16 のシートの 16×8 のコマ（中心は y=4）。c3 は x=32〜47
+    const alpha = new Uint8ClampedArray(64 * 16 * 4);
+    const set = (x: number, y: number) => { alpha[(y * 64 + x) * 4 + 3] = 255; };
+    set(33, 6);
+    set(33, 7); // 左端の列は低い所だけ（テナガエビのはさみ）
+    set(36, 4); // 中心の高さの画素は、もっと右
+    expect(headPoint(alpha, 64, 16)).toEqual({ x: 1, y: 6 });
+    set(33, 1); // 上にもあるが、中心から遠い
+    expect(headPoint(alpha, 64, 16)).toEqual({ x: 1, y: 6 });
+    set(33, 4);
+    expect(headPoint(alpha, 64, 16)).toEqual({ x: 1, y: 4 });
+  });
+
+  it('c3 が透明なら、左端の中心', () => {
+    expect(headPoint(new Uint8ClampedArray(64 * 16 * 4), 64, 16)).toEqual({ x: 0, y: 4 });
   });
 });

@@ -1,0 +1,77 @@
+{
+  "id": "tenagaebi",
+  "name": "テナガエビ",
+  "note": "手本はスジエビで、本種ではありませんが同じテナガエビ科です。水槽の底を歩くところを横から撮っています。はさみは本種よりずっと短く細いので、手本にしていません。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Freshwater shrimp (Palaemon paucidens) and Japanese rice fish (Oryzias latipes).webm",
+      "title": "Freshwater shrimp (Palaemon paucidens) and Japanese rice fish (Oryzias latipes).webm",
+      "author": "The Nature Box",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:b8a403001a2da4542127faf35a87b5652fb70bea",
+      "species": "Palaemon paucidens（スジエビ。テナガエビと同じ科の別の種類）",
+      "fps": 23.98,
+      "start": 42.0,
+      "frames": 72,
+      "seconds": 3.0
+    }
+  },
+  "parts": [
+    {
+      "name": "足",
+      "video": "swim",
+      "summary": "前の足を伸ばして着き、約 0.5 秒で体を前へ運ぶ。そのあとは立ち止まり、前の足先で底を小さくつつく。足は 1 本ずつ、ずれて動く。",
+      "loop": [
+        1,
+        57,
+        2
+      ],
+      "box": [
+        520,
+        600,
+        1240,
+        900
+      ],
+      "stills": [
+        [
+          1,
+          "足が後ろに残る"
+        ],
+        [
+          7,
+          "前の足を伸ばす"
+        ],
+        [
+          13,
+          "前に着く"
+        ],
+        [
+          28,
+          "立ち止まる"
+        ],
+        [
+          49,
+          "足先で底をつつく"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "長いはさみ",
+      "reason": "手本のはさみは短く、足に紛れて見える。テナガエビ属（Macrobrachium）の動画は、Commons・Zenodo・Pixabay のどこにも使えるものが無かった。絵では、1 マス上げ下げする推測にした。"
+    },
+    {
+      "name": "触角",
+      "reason": "ゆっくり揺れるのは見えるが、1 往復を確かめられなかった。絵では、先だけ 1 マス動かす推測にした。"
+    },
+    {
+      "name": "腹の足",
+      "reason": "前から後ろへ波のように動くのは見えるが、絵ではこの足を描いていないので使わない。"
+    },
+    {
+      "name": "口",
+      "reason": "甲殻類は口の線を描かない。"
+    }
+  ]
+}

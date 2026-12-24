@@ -1,0 +1,19 @@
+{
+  "fish": "namazu",
+  "order": ["body", "anal", "pectoral", "tail", "eye", "barbel"],
+  "frames": {
+    "1": {"tail": "tail_B", "pectoral": "pectoral_mid"},
+    "2": {"tail": "tail_A", "pectoral": "pectoral_mid"},
+    "3": {"tail": "tail_A", "pectoral": "pectoral_mid"},
+    "4": {"tail": "tail_B", "pectoral": "pectoral_mid"},
+    "5": {"tail": "tail_C", "pectoral": "pectoral_along"},
+    "6": {"tail": "tail_C", "pectoral": "pectoral_along"},
+    "7": {"tail": "tail_B", "pectoral": "pectoral_mid"},
+    "8": {"tail": "tail_A", "pectoral": "pectoral_open"},
+    "9": {"tail": "tail_A", "pectoral": "pectoral_open"},
+    "10": {"tail": "tail_B", "pectoral": "pectoral_open"},
+    "11": {"tail": "tail_C", "pectoral": "pectoral_mid"},
+    "12": {"tail": "tail_C", "pectoral": "pectoral_mid"}
+  },
+  "mouth": {"7": "body_small", "8": {"body": "body_max", "eye": "eye_up"}, "9": {"body": "body_max", "eye": "eye_up"}, "10": "body_small"}
+}

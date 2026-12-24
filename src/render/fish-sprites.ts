@@ -76,18 +76,23 @@ export function sheetRect(w: number, h: number, f: FishFrame): { sx: number; sy:
 }
 
 /**
- * 止まった 1 コマ（c3）の、いちばん左の不透明な画素の列（コマの中の x）。釣る画面で糸を頭の先に結ぶのに使う。
- * rgba はシート全体の RGBA（ImageData.data）。c3 が透明なら 0
+ * 止まった 1 コマ（c3）の、いちばん左の列の不透明な画素のうち、上下の中心にいちばん近いもの（コマの中の x, y）。
+ * 釣る画面で糸を頭の先に結ぶのに使う。中心の高さが透明な絵（はさみが低いテナガエビなど）でも、糸が絵に届く。
+ * rgba はシート全体の RGBA（ImageData.data）。c3 が透明なら、左端の中心
  */
-export function headColumn(rgba: Uint8ClampedArray, sheetW: number, sheetH: number): number {
+export function headPoint(rgba: Uint8ClampedArray, sheetW: number, sheetH: number): { x: number; y: number } {
   const { w, h } = sheetLayout(sheetW, sheetH);
   const { sx, sy } = sheetRect(w, h, STILL_FRAME);
+  const middle = Math.floor(h / 2);
   for (let x = 0; x < w; x++) {
+    let best: number | null = null;
     for (let y = 0; y < h; y++) {
-      if ((rgba[((sy + y) * sheetW + sx + x) * 4 + 3] ?? 0) > 0) return x;
+      if ((rgba[((sy + y) * sheetW + sx + x) * 4 + 3] ?? 0) === 0) continue;
+      if (best === null || Math.abs(y - middle) < Math.abs(best - middle)) best = y;
     }
+    if (best !== null) return { x, y: best };
   }
-  return 0;
+  return { x: 0, y: middle };
 }
 
 export interface FishSprite {
@@ -100,8 +105,8 @@ export interface FishSprite {
   h: number;
   /** 1 周のコマの数 */
   columns: SheetColumns;
-  /** 頭の先の列（headColumn） */
-  head: number;
+  /** 頭の先の画素（headPoint） */
+  head: { x: number; y: number };
 }
 
 const sprites = new Map<string, FishSprite>();
@@ -115,14 +120,14 @@ function spriteUrls(): Record<string, string> {
   return import.meta.glob('/assets/fish/*.png', { eager: true, query: '?url', import: 'default' });
 }
 
-/** 影のシートと、頭の先の列 */
-function makeShadow(image: HTMLImageElement): { shadow: HTMLCanvasElement; head: number } {
+/** 影のシートと、頭の先の画素 */
+function makeShadow(image: HTMLImageElement): { shadow: HTMLCanvasElement; head: FishSprite['head'] } {
   const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
   const c = canvas.getContext('2d')!;
   c.drawImage(image, 0, 0);
-  const head = headColumn(c.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
+  const head = headPoint(c.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
   c.globalCompositeOperation = 'source-in'; // 絵の不透明な画素だけに色を塗る
   c.fillStyle = SHADOW_COLOR;
   c.fillRect(0, 0, canvas.width, canvas.height);

@@ -50,6 +50,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - いその 9 種（メジナ・カサゴ・ウツボ・メバル・イシダイ・カワハギ・アオリイカ・クエ・ナヌカザメ）の色（色見本 `opaleyeblue_*`・`rockfishred_*`・`morayyellow_*`・`rockfishbrown_*`・`beakstripe_*`・`filefishpink_*`・`squidamber_*`・`grouperbrown_*`・`swellsharktan_*`、用途の色 `<魚の ID>_*`）・部品・組み方・動きの記録を足した。ウツボは体の波を尾の部品 12 個で、アオリイカは胴を囲むひれを部品 `fin_*` で動かす（2026-12-23）
 - ひがたの 8 種（マハゼ・ボラ・アナゴ・クロダイ・アカエイ・マダコ・スズキ・トビハゼ）の色（色見本 `gobysand_*`・`mulletgray_*`・`congerbrown_*`・`breamsilver_*`・`raybrown_*`・`octopusred_*`・`bassilver_*`・`mudgray_*`、用途の色 `<魚の ID>_*`）・部品・組み方・動きの記録を足した（2026-12-23）
 - すなはまの 7 種（シロギス・イシガレイ・マゴチ・マアジ・イワシ・ヒラメ・ホシガレイ）の色（色見本 `pearlsand_*`・`stonebrown_*`・`flatheadsand_*`・`jacksilver_*`・`sardineblue_*`・`flounderolive_*`・`starumber_*`、用途の色 `<魚の ID>_*`）・部品・組み方・動きの記録を足した。平たい魚は、ふちのひれ（`dorsal`・`anal`）を波の形ごとに描き、腹びれが動くマアジは腹びれを別の欄（`pelvic`）にした（2026-12-23）
+- ぬまの残り 3 種（ナマズ・ドジョウ・テナガエビ）の色（色見本 `catfishmud_*`・`loachbrown_*`・`prawnbrown_*`、用途の色 `<魚の ID>_*`）・部品・組み方・動きの記録を足した。ナマズは口を大きく開くコマで目も差し替える（2026-12-24）
 
 ## ゲームの開発が終わったら
 
