@@ -6,7 +6,7 @@ import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
 import { isAreaOpen, isBigAvailable } from '../game/progress';
 import { hintVisible, talkTo } from '../game/requests';
-import { nextStep, talkSteps } from '../game/talk-steps';
+import { nextStep, notYetSteps, talkSteps } from '../game/talk-steps';
 import type { TalkStep } from '../game/talk-steps';
 import { portrait, portraitSize } from '../render/illust-sprites';
 import { BUBBLE_TOP, playerPortrait, portraitRect } from '../render/portrait-layout';
@@ -23,7 +23,10 @@ import { findCastSpot } from '../world/cast';
 import { isWalkable } from '../world/map';
 import { findPath, nearestWalkable } from '../world/path';
 import { regionAt } from '../world/regions';
+import { SAIL_STOPS, destinations, sailStopAt, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
+import { canDismiss } from './dismiss';
+import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
 
@@ -37,7 +40,8 @@ export const ZUKAN_BUTTON = { x: LOGICAL_W - 38, y: 6, w: 32, h: 32 };
 type After =
   | { kind: 'none' }
   | { kind: 'cast'; target: Vec2 }
-  | { kind: 'talk'; area: AreaId };
+  | { kind: 'talk'; area: AreaId }
+  | { kind: 'board'; stop: SailStop; ship: Vec2 };
 
 type Bubble = { steps: TalkStep[]; index: number; area: AreaId };
 
@@ -63,6 +67,10 @@ export function createWalkScene(ctx: GameContext): Scene {
   let time = 0;
   let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null; spot: SpotKind; startedAt: number } | null = null;
   let bubble: Bubble | null = null;
+  /** 船の行き先を選ぶ画面 */
+  let menu: { cards: Card[]; openedAt: number } | null = null;
+  /** 船で移る間の暗転。t は出発からの秒 */
+  let sailing: { to: SailStop; t: number; arrived: boolean } | null = null;
 
   const cellOf = (p: Vec2): Vec2 => ({ x: Math.round(p.x), y: Math.round(p.y) });
   const px = (cell: number) => (cell + 0.5) * TILE;
@@ -130,7 +138,30 @@ export function createWalkScene(ctx: GameContext): Scene {
       const req = AREAS[a.area].requester;
       faceToward(req.x - pos.x, req.y - pos.y);
       bubble = { steps: talkSteps(r.result), index: 0, area: a.area };
+    } else if (a.kind === 'board') {
+      faceToward(a.ship.x - pos.x, a.ship.y - pos.y);
+      const list = destinations(a.stop.area, caught());
+      if (list.some((d) => d.open)) menu = { cards: menuCards(list), openedAt: time };
+      else bubble = { steps: notYetSteps(), index: 0, area: 'port' };
     }
+  }
+
+  /** 暗転を進める。真っ暗になったコマで、行き先の船のそばへ移して保存する */
+  function tickSailing(dt: number): void {
+    if (!sailing) return;
+    sailing.t += dt;
+    if (!sailing.arrived && sailFade(sailing.t).arrived) {
+      sailing.t = SAIL_FADE; // 移ったコマを、必ず真っ暗で描く
+      sailing.arrived = true;
+      pos.x = sailing.to.dock.x;
+      pos.y = sailing.to.dock.y;
+      path = [];
+      after = { kind: 'none' };
+      casting = null;
+      dir = 'down';
+      persistPosition();
+    }
+    if (sailFade(sailing.t).done) sailing = null;
   }
 
   /** いま向かっているマス（動いていなければ今のマス）から、to までの道を歩き始める */
@@ -163,6 +194,8 @@ export function createWalkScene(ctx: GameContext): Scene {
           if (walkTo({ x: req.x, y: req.y }, { kind: 'talk', area: id }, true)) return;
         }
       }
+      const stop = sailStopAt(map, cx, cy);
+      if (stop && walkTo(stop.dock, { kind: 'board', stop, ship: { x: cx, y: cy } })) return;
       if (walkTo({ x: cx, y: cy }, { kind: 'none' })) return;
       const near = nearestWalkable(map, from, { x: cx, y: cy }, caught());
       if (near) walkTo(near, { kind: 'none' });
@@ -180,7 +213,11 @@ export function createWalkScene(ctx: GameContext): Scene {
   return {
     update(dt) {
       time += dt;
-      if (bubble) return;
+      if (sailing) {
+        tickSailing(dt);
+        return;
+      }
+      if (bubble || menu) return;
       if (casting) {
         if (casting.sinkLeft !== null) {
           casting.sinkLeft -= dt;
@@ -288,10 +325,24 @@ export function createWalkScene(ctx: GameContext): Scene {
         ui.font = 'bold 18px sans-serif';
         step.lines.flatMap((l) => wrap(l, 12)).forEach((l, i) => ui.fillText(l, LOGICAL_W / 2, by + 22 + i * 24));
       }
+      if (menu) drawSailMenu(p, ui, menu.cards);
+      if (sailing) {
+        p.fillStyle = `rgba(0, 0, 0, ${sailFade(sailing.t).dark})`;
+        p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+      }
     },
 
     onPointer(e) {
-      if (e.kind !== 'down') return;
+      if (e.kind !== 'down' || sailing) return;
+      if (menu) {
+        if (!canDismiss(time - menu.openedAt)) return; // 船を連打した指で、行き先を選ばない
+        const choice = choiceAt(menu.cards, e.x, e.y);
+        if (!choice) return;
+        menu = null;
+        const to = choice.kind === 'go' ? SAIL_STOPS.find((s) => s.area === choice.area) : undefined;
+        if (to) sailing = { to, t: 0, arrived: false };
+        return;
+      }
       if (bubble) {
         // 会話中は、どこを押しても会話が 1 つ進む（または閉じる）だけ
         const next = nextStep(bubble.steps, bubble.index);

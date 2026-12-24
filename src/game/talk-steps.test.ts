@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { fishById } from '../data/fish';
-import { nextStep, talkSteps } from './talk-steps';
+import { nextStep, notYetSteps, talkSteps } from './talk-steps';
 
 const funa = fishById('funa')!;
 
@@ -30,5 +30,11 @@ describe('会話の順番', () => {
     expect(nextStep(ask, 0)).toBe(1);
     expect(nextStep(ask, 1)).toBeNull();
     expect(nextStep(talkSteps({ kind: 'thanks', area: 'pond', firstTime: false }), 0)).toBeNull();
+  });
+
+  test('まだ船に乗れないときは船長が 1 回だけ話す', () => {
+    expect(notYetSteps()).toEqual([
+      { speaker: 'requester', lines: ['まだ のれないよ', 'ここの おおものを', 'つったら のせるね'], fish: null },
+    ]);
   });
 });
