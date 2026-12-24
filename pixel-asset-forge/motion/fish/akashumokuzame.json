@@ -1,0 +1,51 @@
+{
+  "id": "akashumokuzame",
+  "name": "アカシュモクザメ",
+  "note": "本種の、水族館で泳ぐ姿です。魚が少しずつ向きを変え、ほかのサメが横切るので、横を向いている 1.4〜3.2 秒だけを読みました。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead-tokyosealifepark-2019-1-8.webm",
+      "title": "Scalloped hammerhead-tokyosealifepark-2019-1-8.webm",
+      "author": "Nesnad",
+      "license": "CC BY 4.0",
+      "hash": "sha1:9aa17db13b839d4d463f0fcd94482b660ad1036e",
+      "species": "Sphyrna lewini",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 195
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "summary": "体の後ろごと尾を左右に振る。横からは、上の葉の長い尾が 広い → 細い → 広い と変わって見える。約 1 秒で 1 回。",
+      "loop": [58, 88, 1],
+      "box": [400, 300, 1920, 1080],
+      "stills": [
+        [43, "細く見える"],
+        [58, "広く見える"],
+        [73, "また細く見える"],
+        [88, "また広く見える"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "胸びれ",
+      "summary": "下へ張ったまま、ほとんど動かさない。",
+      "loop": [43, 72, 1],
+      "box": [400, 300, 1920, 1080],
+      "stills": [
+        [43, "下へ張る"],
+        [58, "同じ形"],
+        [73, "同じ形"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "開く場面が写っていない。1 周に 1 回、下あごを下げて開く動きは推測。"
+    }
+  ]
+}

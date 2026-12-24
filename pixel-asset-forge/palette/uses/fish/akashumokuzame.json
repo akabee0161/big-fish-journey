@@ -1,0 +1,37 @@
+{
+  "akashumokuzame_back": {
+    "swatch": "akashumokuzame_sw_back",
+    "kind": "creature",
+    "note": "アカシュモクザメの背の灰茶"
+  },
+  "akashumokuzame_base": {
+    "swatch": "akashumokuzame_sw_base",
+    "kind": "creature",
+    "note": "アカシュモクザメの体の横"
+  },
+  "akashumokuzame_head": {
+    "swatch": "akashumokuzame_sw_head",
+    "kind": "creature",
+    "note": "アカシュモクザメの横に広い頭"
+  },
+  "akashumokuzame_gill": {
+    "swatch": "akashumokuzame_sw_gill",
+    "kind": "creature",
+    "note": "アカシュモクザメのえらと頭のくぼみ"
+  },
+  "akashumokuzame_belly": {
+    "swatch": "akashumokuzame_sw_belly",
+    "kind": "creature",
+    "note": "アカシュモクザメの腹"
+  },
+  "akashumokuzame_fin": {
+    "swatch": "akashumokuzame_sw_fin",
+    "kind": "creature",
+    "note": "アカシュモクザメの胸びれなど"
+  },
+  "akashumokuzame_mouth": {
+    "swatch": "akashumokuzame_sw_mouth",
+    "kind": "creature",
+    "note": "アカシュモクザメの口の中（口を開くコマだけ）"
+  }
+}

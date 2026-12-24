@@ -1,0 +1,30 @@
+{
+  "akashumokuzame_sw_back": {
+    "hex": "#7a7b72",
+    "note": "アカシュモクザメの背の灰茶"
+  },
+  "akashumokuzame_sw_base": {
+    "hex": "#a9a99c",
+    "note": "アカシュモクザメの体の横"
+  },
+  "akashumokuzame_sw_head": {
+    "hex": "#c9c8b8",
+    "note": "アカシュモクザメの横に広い頭"
+  },
+  "akashumokuzame_sw_gill": {
+    "hex": "#55574f",
+    "note": "アカシュモクザメのえらと頭のくぼみ"
+  },
+  "akashumokuzame_sw_belly": {
+    "hex": "#f2efe6",
+    "note": "アカシュモクザメの腹"
+  },
+  "akashumokuzame_sw_fin": {
+    "hex": "#8d8e84",
+    "note": "アカシュモクザメの胸びれなど"
+  },
+  "akashumokuzame_sw_mouth": {
+    "hex": "#a83c44",
+    "note": "アカシュモクザメの口の中（口を開くコマだけ）"
+  }
+}
