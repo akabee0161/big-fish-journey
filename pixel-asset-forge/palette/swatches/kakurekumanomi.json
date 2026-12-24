@@ -1,0 +1,22 @@
+{
+  "kakurekumanomi_sw_back": {
+    "hex": "#c8501c",
+    "note": "カクレクマノミの背の濃い橙"
+  },
+  "kakurekumanomi_sw_base": {
+    "hex": "#f28a2e",
+    "note": "カクレクマノミの体の橙"
+  },
+  "kakurekumanomi_sw_belly": {
+    "hex": "#ffb858",
+    "note": "カクレクマノミの腹の明るい橙"
+  },
+  "kakurekumanomi_sw_band": {
+    "hex": "#f4f6fa",
+    "note": "カクレクマノミの白い帯"
+  },
+  "kakurekumanomi_sw_fin": {
+    "hex": "#ffa63c",
+    "note": "カクレクマノミのひれの橙"
+  }
+}
