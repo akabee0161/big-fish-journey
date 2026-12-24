@@ -1,0 +1,52 @@
+{
+  "unit": "requester_port",
+  "compose": "compose/requester_port.json",
+  "body": "female",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_requester_port": {
+      "head": true
+    },
+    "cap_requester_port": {
+      "head": true
+    },
+    "free_hand_requester_port": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hold_hand_requester_port": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_requester_port",
+      "cap_requester_port",
+      "free_hand_requester_port",
+      "hold_hand_requester_port"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        11,
+        12
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true
+}

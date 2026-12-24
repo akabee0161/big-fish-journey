@@ -10,7 +10,7 @@ import {
 
 type Combo = [AreaId, SpotKind];
 
-/** 魚の表の位置の種類（18 通り） */
+/** 魚の表の位置の種類（21 通り） */
 const AREA_SPOTS: Combo[] = AREA_ORDER.flatMap((area) =>
   [...new Set(FISH.filter((f) => f.area === area).flatMap((f) => Object.keys(f.weights) as SpotKind[]))]
     .map((spot): Combo => [area, spot]));
@@ -32,25 +32,25 @@ function maxRise(area: AreaId, spot: SpotKind, v: number, from: number, to: numb
   return max;
 }
 
-test('魚の表の位置の種類は 18 通り', () => {
-  expect(AREA_SPOTS).toHaveLength(18);
+test('魚の表の位置の種類は 21 通り', () => {
+  expect(AREA_SPOTS).toHaveLength(21);
 });
 
-test('急な順は いそ > けいりゅう > ぬま > かわ > すなはま > ひがた', () => {
-  const s = (['rocky', 'stream', 'pond', 'brook', 'beach', 'tideflat'] as const).map((a) => steepness(a));
+test('急な順は いそ > けいりゅう > みなと > ぬま > かわ > すなはま > ひがた', () => {
+  const s = (['rocky', 'stream', 'port', 'pond', 'brook', 'beach', 'tideflat'] as const).map((a) => steepness(a));
   for (let i = 1; i < s.length; i++) expect(s[i - 1]!).toBeGreaterThan(s[i]!);
 });
 
 test('ぬま・かわ・すなはま・ひがた に崖が無い', () => {
   for (const [area, spot, v] of ALL) {
-    if (area === 'rocky' || area === 'stream') continue;
+    if (area === 'rocky' || area === 'stream' || area === 'port') continue;
     expect(maxRise(area, spot, v, SHORES[area].waterlineX, startX(area)), `${area} ${spot}`).toBeLessThan(1);
   }
 });
 
-test('いそ・けいりゅう の足もとは崖', () => {
+test('いそ・けいりゅう・みなと の足もとは崖', () => {
   for (const [area, spot, v] of ALL) {
-    if (area !== 'rocky' && area !== 'stream') continue;
+    if (area !== 'rocky' && area !== 'stream' && area !== 'port') continue;
     const w = SHORES[area].waterlineX;
     expect(maxRise(area, spot, v, w, w + 40), `${area} ${spot}`).toBeGreaterThanOrEqual(2);
   }
@@ -124,8 +124,8 @@ test('画面は世界の外に出ない・2 の倍数・魚は画面の中', () 
 test('大物は尾が切れないように、画面の少し左に置く', () => {
   for (const area of AREA_ORDER) {
     const { x } = fishPos(area, 'shore', 1, BIG_HALF);
-    // 仮の絵の大物は、中心から尾の先まで 88px
-    expect(x - cameraX(area, x, true) + 88, area).toBeLessThanOrEqual(270);
+    // 大物の絵の枠は 96px で、中心から尾の先まで 48px
+    expect(x - cameraX(area, x, true) + 48, area).toBeLessThanOrEqual(270);
     expect(cameraX(area, CATCH_X, true)).toBe(0);
   }
 });
@@ -241,12 +241,18 @@ test('魚の体は、頭から尾まで底にめり込まない（左右の揺�
   expect([...new Set(sunk.map((s) => s.split(' ').slice(0, 3).join(' ')))]).toEqual([]);
 });
 
-test('体の幅は、絵の無い小さい魚の仮の絵（尾の先まで）を含む', () => {
-  const { w, tailW } = placeholderFishSize(false, 2);
-  const { head, tail } = bodyReach(SMALL_HALF);
-  expect(head).toBeGreaterThanOrEqual(w / 2);
-  expect(tail).toBeGreaterThanOrEqual(w / 2 + tailW);
+test('大物の体の幅は、本番の絵の枠（96px）と同じ', () => {
+  expect(bodyReach(BIG_HALF)).toEqual({ head: 48, tail: 48 });
 });
+
+test.each([['小さい魚', false, SMALL_HALF], ['大物', true, BIG_HALF]] as const)(
+  '体の幅は、絵が読めないときの仮の絵（尾の先まで）を含む: %s', (_, big, half) => {
+    const { w, tailW } = placeholderFishSize(big, 2);
+    const { head, tail } = bodyReach(half);
+    expect(head).toBeGreaterThanOrEqual(w / 2);
+    expect(tail).toBeGreaterThanOrEqual(w / 2 + tailW);
+  },
+);
 
 test('影の高さの半分は、大物と高さ 24 の魚が大きい方。絵が無ければ大物かどうかで決める', () => {
   expect(shadowHalf(false, 24)).toBe(BIG_HALF);

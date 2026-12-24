@@ -101,11 +101,18 @@ test('使わない位置の種類は岸と同じ', () => {
 });
 
 describe('材質と遠くの景色', () => {
-  test('6 か所ぶんある', () => {
+  test('全部の場所ぶんある', () => {
     for (const area of AREA_ORDER) {
       expect(MATERIALS[area].color).toMatch(/^#[0-9a-f]{6}$/);
       expect(MATERIALS[area].landColor).toMatch(/^#[0-9a-f]{6}$/);
       expect(FAR[area]).toBeTruthy();
     }
   });
+});
+
+test('みなと: 岩の位置は消波ブロックが増え、草は生えない', () => {
+  expect(nearStart('port', 'rock', 'rock')).toBeGreaterThanOrEqual(Math.max(2, nearStart('port', 'shore', 'rock') * 2));
+  for (const spot of SPOTS) expect(decorFor('port', spot).map((d) => PARTS[d.part]!.kind)).not.toContain('plant');
+  expect(MATERIALS.port).toMatchObject({ top: 'port_top', body: 'port_body', land: 'quay_land', wall: 'quay_wall' });
+  expect(FAR.port).toBe('far_port');
 });

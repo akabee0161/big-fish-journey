@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 桟橋の板の西側（水の上に重ねる）
+# map: a=tree_trunk_dark b=tree_trunk_hi c=tree_trunk_base d=tree_trunk_shadow
+.abbbbbbbbbbbbbb
+.abccccccccccccc
+.abccccccccccccc
+.abaaaaaaaaaaaaa
+.abbbbbbbbbbbbbb
+.abccccccccccccc
+.abcdddccccdddcc
+.abaaaaaaaaaaaaa
+.abbbbbbbbbbbbbb
+.abccccccccccccc
+.abdccccdddccccd
+.abaaaaaaaaaaaaa
+.abbbbbbbbbbbbbb
+.abccccccccccccc
+.abccccccccccccc
+.abaaaaaaaaaaaaa

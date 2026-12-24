@@ -2002,5 +2002,73 @@
   "rooforange_lit": {
     "hex": "#e6b47a",
     "note": "橙の瓦屋根（光）"
+  },
+  "quay_base": {
+    "hex": "#aeb1ac",
+    "note": "岸壁のコンクリート（中）"
+  },
+  "quay_hi": {
+    "hex": "#d2d4ce",
+    "note": "岸壁のコンクリート（明）"
+  },
+  "quay_shadow": {
+    "hex": "#8d918f",
+    "note": "岸壁のコンクリート（陰）"
+  },
+  "quaylt_base": {
+    "hex": "#b8bbb6",
+    "note": "乾いて明るい岸壁"
+  },
+  "quay_joint": {
+    "hex": "#979b97",
+    "note": "岸壁の継ぎ目"
+  },
+  "rubber_base": {
+    "hex": "#2b2f39",
+    "note": "岸壁と船の黒いゴム"
+  },
+  "roofteal_ink": {
+    "hex": "#17443f",
+    "note": "青緑の瓦屋根（縁）"
+  },
+  "roofteal_shadow": {
+    "hex": "#256660",
+    "note": "青緑の瓦屋根（陰）"
+  },
+  "roofteal_base": {
+    "hex": "#3a8c82",
+    "note": "青緑の瓦屋根（中）"
+  },
+  "roofteal_hi": {
+    "hex": "#5fb3a4",
+    "note": "青緑の瓦屋根（明）"
+  },
+  "roofteal_lit": {
+    "hex": "#97d8c8",
+    "note": "青緑の瓦屋根（光）"
+  },
+  "silt_hi": {
+    "hex": "#a9a590",
+    "note": "港の砂泥（明）"
+  },
+  "silt_base": {
+    "hex": "#837d6c",
+    "note": "港の砂泥（中）"
+  },
+  "silt_shadow": {
+    "hex": "#666153",
+    "note": "港の砂泥（暗）"
+  },
+  "suntan_hi": {
+    "hex": "#dca67c",
+    "note": "日に焼けた肌（明）"
+  },
+  "suntan_base": {
+    "hex": "#c28a62",
+    "note": "日に焼けた肌（中）"
+  },
+  "suntan_shadow": {
+    "hex": "#96633f",
+    "note": "日に焼けた肌（暗）"
   }
 }

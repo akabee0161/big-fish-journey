@@ -1,5 +1,5 @@
 import type { AreaId } from '../core/types';
-import { AREA_ORDER } from '../data/areas';
+import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
 import type { Fish } from '../core/types';
 
@@ -39,8 +39,9 @@ export function opensNewArea(fish: Fish, firstTime: boolean): boolean {
   return AREA_ORDER.indexOf(fish.area) < AREA_ORDER.length - 1;
 }
 
+/** 最初の 6 か所の大物を全部釣ったか */
 export function isCleared(caught: Caught): boolean {
-  return AREA_ORDER.every((a) => (caught[bigFishOf(a).id] ?? 0) > 0);
+  return CLEAR_AREAS.every((a) => (caught[bigFishOf(a).id] ?? 0) > 0);
 }
 
 export function areaCounts(area: AreaId, caught: Caught): { caught: number; total: number } {

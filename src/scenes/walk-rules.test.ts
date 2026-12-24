@@ -48,6 +48,9 @@ describe('startCellFor（保存された位置から始めてよいか）', () =
         expect(reachable(world, START_POS, caught).has(cell.y * world.width + cell.x)).toBe(true);
       }
     }
+    // 前の いそ の岩場は、新しい地図では松林
+    const rockyOpen = Object.fromEntries((['pond', 'brook', 'stream', 'beach', 'tideflat'] as const).map((a) => [bigFishOf(a).id, 1]));
+    expect(startCellFor(world, { x: 44, y: 118 }, rockyOpen)).toEqual(START_POS);
     // 前の地図の開始位置・ぬまの頼む人の位置は、新しい地図では崖の中。START_POS に戻る
     expect(startCellFor(world, { x: 30, y: 76 }, {})).toEqual(START_POS);
     expect(startCellFor(world, { x: 13, y: 74 }, {})).toEqual(START_POS);

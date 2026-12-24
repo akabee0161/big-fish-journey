@@ -1,7 +1,10 @@
 import type { AreaId, Vec2 } from '../core/types';
 
 /** 開く順 */
-export const AREA_ORDER: AreaId[] = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'];
+export const AREA_ORDER: AreaId[] = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky', 'port'];
+
+/** 大物を全部釣るとクリアになる場所。場所を足しても変えない */
+export const CLEAR_AREAS: AreaId[] = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'];
 
 export type Area = {
   id: AreaId;
@@ -20,5 +23,6 @@ export const AREAS: Record<AreaId, Area> = {
   stream: { id: 'stream', name: 'けいりゅう', water: 'fresh', bigSpot: { x: 22, y: 5 }, requester: { x: 27, y: 9, wantFishId: 'dojo' } },
   beach: { id: 'beach', name: 'すなはま', water: 'salt', bigSpot: { x: 8, y: 124 }, requester: { x: 8, y: 112, wantFishId: 'ayu' } },
   tideflat: { id: 'tideflat', name: 'ひがた', water: 'salt', bigSpot: { x: 28, y: 122 }, requester: { x: 30, y: 112, wantFishId: 'shirogisu' } },
-  rocky: { id: 'rocky', name: 'いそ', water: 'salt', bigSpot: { x: 43, y: 123 }, requester: { x: 42, y: 112, wantFishId: 'mahaze' } },
+  rocky: { id: 'rocky', name: 'いそ', water: 'salt', bigSpot: { x: 55, y: 123 }, requester: { x: 54, y: 112, wantFishId: 'mahaze' } },
+  port: { id: 'port', name: 'みなと', water: 'salt', bigSpot: { x: 74, y: 123 }, requester: { x: 66, y: 116, wantFishId: 'kasago' } },
 };

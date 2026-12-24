@@ -30,7 +30,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - ブラックバスの 6 色（`bassgreen_*`・`bass_*`）・部品・組み方を足し、`types/fish/SPEC.md` の模様と口の決まりを広げた。コイの決まりがブラックバスで足りなかったため（2026-12-19）
 - `types/fish/SPEC.md` の「型から魚を作る手順」を「部品から魚を作る手順」に書き換えた。型を取り下げ、コイで部品から組む手順を決めたため（2026-12-19）
 - タイルの水・海岸の色を足した（淡水 5 種・海水 4 種の水、砂・干潟の泥・磯の岩場、葦、崖。色見本 `fw_*`・`sw_*`・`sand_*`・`mud_*`・`reef_*`・`reedbed_*`・`cliff_*` など、用途の色は `palette/uses/tile.json`）。水の種類を色だけでも見分けられるようにするため。big-fish-journey（2026-12-20）
-- タイルに、水（淡水 5 種・海水 4 種）・岸（水の上に重ねる絵 16 点）・砂・干潟の泥・磯の岩場・葦・崖・橋・こわれた橋・船着き場を足し、tile の「背景を使わない」に岸・橋の例外（`# bg` 透明）を書いた（`types/tile/SPEC.md`、`layouts/big_fish.txt`）。マップの水と海岸をタイルで描くため。big-fish-journey（2026-12-20）
+- タイルに、水（淡水 5 種・海水 4 種）・岸（水の上に重ねる絵 16 点）・砂・干潟の泥・磯の岩場・葦・崖・橋・こわれた橋を足し、tile の「背景を使わない」に岸・橋の例外（`# bg` 透明）を書いた（`types/tile/SPEC.md`、`layouts/big_fish.txt`）。マップの水と海岸をタイルで描くため。big-fish-journey（2026-12-20）
 - 主人公の色を足した（髪の黒・麦わら帽子・白い帽子・帽子の帯・クリーム色と白のシャツ・ズボンの茶・リュックの紺と青緑・赤いスカート・スパッツ・くつ・竿の木と握り。用途の色は `palette/uses/unit.json` の `hair_black_*`・`hat_*`・`shirt_*`・`trousers_tan_*`・`pack_*`・`skirt_red_*`・`legging_*`・`shoe_brown`・`rod_*`）。主人公の男の子と女の子を描くため。big-fish-journey（2026-12-20）
 - 主人公の部品（麦わら帽子 `part/head/straw_hat/`・リュック `part/cloth/backpack/`・竿 `part/equip/rod/`）と、attack の段を「投げる」に使う並びを足した。竿は武器と同じ専用色の部品で、止まる・歩くコマには空の竿の部品を置いて順序の検査を通した。釣る絵のコマ（糸の張り 3 段）は別ユニット `player_*_reel` にした（左右対の検査のため）。右手で竿を持つので、左向きは竿と竿の手を体の奥（back）、右向きは空き手を奥に重ね（compose の back は後に積むほど奥）、背面は拳と竿をリュックの後ろに重ねた。big-fish-journey（2026-12-20）
 - `scene` 型（`types/scene/SPEC.md`・`palette/uses/scene.json`・`tools/palette.py` の `TYPES`）を足した。釣る画面の背景の部品は大きさが自由で透明を使い、`tile` 型の決まりに入らないため。big-fish-journey（2026-12-21）
@@ -38,6 +38,9 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - `tools/fish_motion.py`・`types/fish/MOTION.md`・`motion/fish/` を足した。魚の動きの手本を、実物の動画から Claude Code だけで作れるようにするため（2026-12-23）
 - 頼む人の色（服・帽子・髪・靴・眼鏡・持ち物。用途の色は `palette/uses/unit.json` の `vest_orange_*`・`dress_green_*`・`jacket_blue_*`・`hoodie_yellow_*`・`apron_purple_*`・`wader_red_*`・`net_*` など）を足した。頼む人 6 人を描くため。big-fish-journey（2026-12-22）
 - `tools/sheet.py` で、`# frames:` に `idle` だけを書いた定義を正面の 1 行のシートとして受け付けるようにした。歩かない人の 2 コマのシート（`sheets/requester_*.txt`）を書き出すため。big-fish-journey（2026-12-22）
+- 港のタイル 30 点（岸壁 `quay*`・`shore_quay_salt_*`・`deco_quay_*`、桟橋 `pier_*`）と `stand` 7 点（`house_port_*`・`boat`・`tetrapod_*`）を足した（色見本 `quay_*`・`quaylt_base`・`rubber_base`・`roofteal_*`）。みなと を足すため。big-fish-journey（2026-12-24）
+- `scene` に、みなと の釣る画面の部品 10 点（`port_*`・`quay_land`・`quay_wall`・`block_*`・`bollard`・`old_tire`・`quay_wave`・`far_port`）と、砂泥の色見本 `silt_*` を足した。big-fish-journey（2026-12-24）
+- みなと の頼む人（船長 `requester_port`）の部品・組み方・検査の設定と、色（色見本 `suntan_*`、用途の色 `skin_tan_*`・`jacket_navy_*`・`pants_navy_*`・`boot_cream_*`・`cap_gold`）を足した。big-fish-journey（2026-12-24）
 - `tools/sheet_gif.py` の既定（`--state all`）を、正面の 1 行だけのシートでは `idle` だけにした。無い `walk` を作ろうとして失敗で終わっていたため。あわせて `tests/test_sheet.py` の正面の 1 行のテストが一時ファイルを残さないようにした（2026-12-22）
 - 魚のコマを 12 コマでも組めるようにし（`fish_compose`・`fish_frames`・`fish_sheet`・`fish_page`）、口を開いた体に差し替える組み方（`mouth` にコマごとの体の部品）を足した。ブラックバスの部品を実物の動画に合わせて描き直し、`types/fish/SPEC.md` のコマの表を魚ごとに分けた。コイの 4 コマの表では、ブラックバスの尾・胸びれ・口が実物と合わなかったため（2026-12-23）
 - `tools/fish_compose.py` が、設定に無い番号の残ったコマを書くときに消し、`--check` で「余り」として落とすようにした。12 コマから 4 コマに減らすと、古いコマがシートに混ざるため。PR #11 のレビューの指摘（2026-12-23）

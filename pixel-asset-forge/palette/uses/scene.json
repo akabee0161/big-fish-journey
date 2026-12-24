@@ -51,5 +51,17 @@
   "scene_shell_pink": { "swatch": "skirtred_hi", "kind": "object", "note": "貝がらの筋" },
   "scene_foam": { "swatch": "fw_current_hi", "kind": "terrain", "note": "泡・波の白" },
   "scene_water_hi": { "swatch": "water_hi", "kind": "terrain", "note": "波と滝の水（明）" },
-  "scene_water_base": { "swatch": "water_base", "kind": "terrain", "note": "波と滝の水（中）" }
+  "scene_water_base": { "swatch": "water_base", "kind": "terrain", "note": "波と滝の水（中）" },
+  "scene_silt_hi": { "swatch": "silt_hi", "kind": "terrain", "note": "釣る画面のみなとの砂泥の底（明）" },
+  "scene_silt_base": { "swatch": "silt_base", "kind": "terrain", "note": "釣る画面のみなとの砂泥の底（中）" },
+  "scene_silt_shadow": { "swatch": "silt_shadow", "kind": "terrain", "note": "釣る画面のみなとの砂泥の底（暗）" },
+  "scene_quay_hi": { "swatch": "quay_hi", "kind": "terrain", "note": "釣る画面の岸壁のコンクリート（明）。歩く画面の岸壁と同じ色" },
+  "scene_quay_base": { "swatch": "quay_base", "kind": "terrain", "note": "釣る画面の岸壁のコンクリート（中）" },
+  "scene_quay_shadow": { "swatch": "quay_shadow", "kind": "terrain", "note": "釣る画面の岸壁のコンクリート（暗）" },
+  "scene_block_hi": { "swatch": "concrete_hi", "kind": "object", "note": "沈んだ消波ブロック（明）。歩く画面と同じ色" },
+  "scene_block_base": { "swatch": "concrete_base", "kind": "object", "note": "沈んだ消波ブロック・杭（中）" },
+  "scene_block_shadow": { "swatch": "concrete_shadow", "kind": "object", "note": "沈んだ消波ブロック・杭・タイヤ（暗）" },
+  "scene_tire": { "swatch": "stone_dark", "kind": "object", "note": "タイヤの溝と杭の影。水の中で広く塗らない" },
+  "scene_lighthouse_hi": { "swatch": "roofred_lit", "kind": "object", "note": "遠くの赤い灯台・船（明）" },
+  "scene_lighthouse_base": { "swatch": "roofred_hi", "kind": "object", "note": "遠くの赤い灯台（暗）" }
 }

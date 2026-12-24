@@ -3,7 +3,7 @@ import { AREA_ORDER, AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
 import { bigFishOf } from '../game/progress';
 import worldJson from '../data/world.json';
-import { findPath } from './path';
+import { findPath, nearestWalkable, reachable } from './path';
 import { CAST_RANGE, findCastSpot } from './cast';
 import { START_POS, isWalkable, loadWorld } from './map';
 import type { SpotKind } from '../core/types';
@@ -43,6 +43,11 @@ describe('loadWorld（小さなマップ）', () => {
     expect(() => loadWorld({ terrain: ['...'], areas: ['0x0'] })).toThrowError(/1 行.*2 列/s);
   });
 
+  test('場所の数字は 7（みなと）まで。8 は Error', () => {
+    expect(loadWorld({ terrain: ['~'], areas: ['7'] }).tile(0, 0)?.area).toBe('port');
+    expect(() => loadWorld({ terrain: ['~'], areas: ['8'] })).toThrowError(/1 行.*1 列/s);
+  });
+
   test('場所の数字が無い門は Error', () => {
     expect(() => loadWorld({ terrain: ['.g.'], areas: ['000'] })).toThrowError(/1 行.*2 列/s);
   });
@@ -53,19 +58,24 @@ describe('loadWorld（小さなマップ）', () => {
 });
 
 describe('loadWorld（足した地形の文字）', () => {
-  const m = loadWorld({ terrain: ['PYCmkX'], areas: ['000000'] });
-  test('P Y C X は歩けない block、m k は歩ける ground', () => {
-    for (const [i, kind] of [[0, 'block'], [1, 'block'], [2, 'block'], [3, 'ground'], [4, 'ground'], [5, 'block']] as const) {
+  const m = loadWorld({ terrain: ['PYCmk'], areas: ['00000'] });
+  test('P Y C は歩けない block、m k は歩ける ground', () => {
+    for (const [i, kind] of [[0, 'block'], [1, 'block'], [2, 'block'], [3, 'ground'], [4, 'ground']] as const) {
       expect(m.tile(i, 0)).toEqual({ kind, area: null });
     }
     expect(isWalkable(m, 3, 0, {})).toBe(true);
     expect(isWalkable(m, 4, 0, {})).toBe(true);
-    for (const i of [0, 1, 2, 5]) expect(isWalkable(m, i, 0, {})).toBe(false);
+    for (const i of [0, 1, 2]) expect(isWalkable(m, i, 0, {})).toBe(false);
   });
   test('glyph で絵を描き分けられる', () => {
     expect(m.glyph(3, 0)).toBe('m');
     expect(m.glyph(4, 0)).toBe('k');
   });
+});
+
+test('q と d は歩ける。B は歩けない', () => {
+  const m = loadWorld({ terrain: ['qdB'], areas: ['000'] });
+  expect([0, 1, 2].map((x) => isWalkable(m, x, 0, {}))).toEqual([true, true, false]);
 });
 
 describe('isWalkable', () => {
@@ -147,11 +157,14 @@ describe('本物の world.json', () => {
   test('開く順に場所を開くと、開いた場所だけ投げられ・頼む人に行ける', () => {
     for (let k = 1; k <= AREA_ORDER.length; k++) {
       const caught = Object.fromEntries(AREA_ORDER.slice(0, k - 1).map((id) => [bigFishOf(id).id, 1]));
+      // findCastSpot は呼ぶたびに地図全体をたどるので、立てるマスを 1 回だけ求めて距離で見る（場所を足しても遅くならない）
+      const stands = [...reachable(world, START_POS, caught).keys()].map((c) => ({ x: c % world.width, y: Math.floor(c / world.width) }));
+      const inRange = (c: { x: number; y: number }) => stands.some((s) => Math.hypot(s.x - c.x, s.y - c.y) <= CAST_RANGE);
       for (let i = 0; i < AREA_ORDER.length; i++) {
         const area = AREA_ORDER[i]!;
         const isOpen = i < k;
         const water = waterOf(area);
-        const castable = water.filter((c) => findCastSpot(world, START_POS, c, caught)?.kind === 'cast');
+        const castable = water.filter(inRange);
         const r = AREAS[area].requester;
         const reach = findPath(world, START_POS, { x: r.x, y: r.y }, caught);
         if (isOpen) {
@@ -203,13 +216,27 @@ describe('本物の world.json', () => {
     }
   });
 
-  test('出口 X があり、地図の端から 2 マス以内にある', () => {
-    const xs = allCells().filter((c) => world.glyph(c.x, c.y) === 'X');
-    expect(xs.length).toBeGreaterThanOrEqual(1);
-    for (const c of xs) {
-      const d = Math.min(c.x, c.y, world.width - 1 - c.x, world.height - 1 - c.y);
-      expect(d).toBeLessThanOrEqual(2);
+  test('地図の大きさは 84×133', () => {
+    expect([world.width, world.height]).toEqual([84, 133]);
+  });
+
+  test('船には歩いて行けず、投げることもできない', () => {
+    const all = Object.fromEntries(AREA_ORDER.map((id) => [bigFishOf(id).id, 1]));
+    expect(world.glyph(71, 120)).toBe('B');
+    expect(isWalkable(world, 71, 120, all)).toBe(false);
+    expect(findCastSpot(world, START_POS, { x: 71, y: 120 }, all)).toBeNull();
+    // 船のどのマスを押しても、そばの桟橋か岸壁まで歩く
+    for (const c of allCells().filter((c) => world.glyph(c.x, c.y) === 'B')) {
+      const near = nearestWalkable(world, START_POS, c, all);
+      expect(near && world.glyph(near.x, near.y), `${c.x},${c.y}`).toMatch(/^[dq]$/);
     }
+  });
+
+  test('みなと の大物には、桟橋の上から投げる', () => {
+    const all = Object.fromEntries(AREA_ORDER.map((id) => [bigFishOf(id).id, 1]));
+    const plan = findCastSpot(world, START_POS, AREAS.port.bigSpot, all);
+    if (plan?.kind !== 'cast') throw new Error('みなと の bigSpot に投げられない');
+    expect(world.glyph(plan.stand.x, plan.stand.y)).toBe('d');
   });
 
   test('CAST_RANGE は 5', () => {

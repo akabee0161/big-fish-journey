@@ -140,6 +140,46 @@ describe('橋と門', () => {
   });
 });
 
+describe('みなと', () => {
+  const names = (m: ReturnType<typeof world>, x: number, y: number) => cellLayers(m, x, y, false).map((l) => l.art);
+  test('岸壁は quay、岸壁に接した海の岸は shore_quay_salt', () => {
+    const m = world(['qqq', 'qqq', 'www'], '6');
+    expect(names(m, 1, 0)[0]).toMatch(/^quay_\d$/);
+    expect(names(m, 1, 2)).toContain('shore_quay_salt_h');
+  });
+  test('岸壁の板は 2×3 マスで 1 枚。番号はマスの位置で決まる（継ぎ目がつながる）', () => {
+    const m = world(Array.from({ length: 6 }, () => 'q'.repeat(4)), '6');
+    for (let y = 0; y < 6; y++) for (let x = 0; x < 4; x++) expect(names(m, x, y)[0]).toBe(`quay_${(x & 1) + (y % 3) * 2}`);
+  });
+  test('岸壁の飾り: 綱をつなぐ杭（deco_quay_0）は水ぎわに等間隔。桟橋の入口には置かない。ほかの 3 種類は水ぎわに置かない', () => {
+    const m = world([...Array.from({ length: 20 }, () => 'q'.repeat(60)), 'w'.repeat(10) + 'dd' + 'w'.repeat(48)], '6');
+    const inland = new Set<string>();
+    const edge: number[] = [];
+    for (let y = 0; y < 20; y++) for (let x = 0; x < 60; x++) {
+      const found = names(m, x, y).filter((a) => a.startsWith('deco_'));
+      if (y < 19) for (const a of found) inland.add(a);
+      else if (found.length > 0) {
+        expect(found).toEqual(['deco_quay_0']);
+        edge.push(x);
+      }
+    }
+    expect([...inland].sort()).toEqual(['deco_quay_1', 'deco_quay_2', 'deco_quay_3']);
+    expect(edge).toEqual([2, 6, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58]);
+  });
+  test('桟橋は水の上に、西側と東側の板を 1 枚ずつ置く。橋の影は使わない', () => {
+    const m = world(['wwww', 'wddw', 'wwww'], '6');
+    expect(names(m, 1, 1).at(-1)).toMatch(/^pier_w_[01]$/);
+    expect(names(m, 2, 1).at(-1)).toMatch(/^pier_e_[01]$/);
+    expect(names(m, 1, 1)[0]).toMatch(/^water_deep_salt_/);
+    expect(names(m, 1, 1).some((a) => a.startsWith('bridge'))).toBe(false);
+  });
+  test('船の下は水で、となりの水に岸を描かない', () => {
+    const m = world(['wwwwwww', 'wwBBBww', 'wwBBBww', 'wwBBBww', 'wwBBBww', 'wwwwwww'], '6');
+    expect(names(m, 3, 2)[0]).toMatch(/^water_deep_salt_/);
+    expect(names(m, 1, 2).some((a) => a.startsWith('shore_'))).toBe(false);
+  });
+});
+
 describe('崖', () => {
   const m = world(['.....', '.CCC.', '.CCC.', '.CCC.', '.CCC.', '.....'], '1');
   test('手前（南）の 2 マスは壁の上の段と下の段、ほかは上の面', () => {
@@ -160,7 +200,7 @@ describe('崖', () => {
 
 describe('地面', () => {
   test('木・葦・岩の下は草、家の下は西どなりと同じ地面', () => {
-    const m = world(['TPYR.', 'sHHHH', 'mHHkX'], '1');
+    const m = world(['TPYR.', 'sHHHH', 'mHHkk'], '1');
     expect([0, 1, 2, 3, 4].map((x) => groundAt(m, x, 0))).toEqual(['grass', 'grass', 'grass', 'grass', 'grass']);
     expect(groundAt(m, 4, 1)).toBe('sand');
     expect(groundAt(m, 2, 2)).toBe('mud');

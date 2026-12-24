@@ -1393,5 +1393,194 @@
    "reelSpeed": 0.9
   },
   "color": "#b0605a"
+ },
+ {
+  "id": "kusafugu",
+  "name": "クサフグ",
+  "area": "port",
+  "weights": {
+   "shore": 3,
+   "rock": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1.1
+  },
+  "color": "#8a9060",
+  "caughtScale": 3
+ },
+ {
+  "id": "masaba",
+  "name": "マサバ",
+  "area": "port",
+  "weights": {
+   "deep": 3
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1.2
+  },
+  "color": "#4a80a0"
+ },
+ {
+  "id": "sayori",
+  "name": "サヨリ",
+  "area": "port",
+  "weights": {
+   "shore": 2,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1.2
+  },
+  "color": "#a8d0d0"
+ },
+ {
+  "id": "akakamasu",
+  "name": "アカカマス",
+  "area": "port",
+  "weights": {
+   "deep": 2,
+   "shore": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1.1
+  },
+  "color": "#b09060"
+ },
+ {
+  "id": "gonzui",
+  "name": "ゴンズイ",
+  "area": "port",
+  "weights": {
+   "rock": 2,
+   "shore": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1.1
+  },
+  "color": "#5a4a3a"
+ },
+ {
+  "id": "kouika",
+  "name": "コウイカ",
+  "area": "port",
+  "weights": {
+   "shore": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1
+  },
+  "color": "#b08a70"
+ },
+ {
+  "id": "tatsunootoshigo",
+  "name": "タツノオトシゴ",
+  "area": "port",
+  "weights": {
+   "rock": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.2,
+   "interval": [
+    3,
+    5
+   ],
+   "duration": [
+    0.8,
+    1.3
+   ],
+   "reelSpeed": 1.1
+  },
+  "color": "#c8a050",
+  "caughtScale": 3
+ },
+ {
+  "id": "tachiuo",
+  "name": "タチウオ",
+  "area": "port",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85,
+   "interval": [
+    2.5,
+    4
+   ],
+   "duration": [
+    1,
+    1.6
+   ],
+   "reelSpeed": 0.8
+  },
+  "color": "#c8d4e0"
  }
 ]

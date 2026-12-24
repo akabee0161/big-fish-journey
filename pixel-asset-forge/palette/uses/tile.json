@@ -653,5 +653,95 @@
     "swatch": "waderred_base",
     "kind": "object",
     "note": "赤い防水ズボンの中（頼む人）"
+  },
+  "field_quay_joint": {
+    "swatch": "quay_joint",
+    "kind": "terrain",
+    "note": "岸壁の継ぎ目"
+  },
+  "field_quaylt_base": {
+    "swatch": "quaylt_base",
+    "kind": "terrain",
+    "note": "乾いて明るい岸壁"
+  },
+  "ground_quay_base": {
+    "swatch": "quay_base",
+    "kind": "terrain",
+    "note": "岸壁のコンクリート（中）"
+  },
+  "ground_quay_shadow": {
+    "swatch": "quay_shadow",
+    "kind": "terrain",
+    "note": "岸壁のコンクリート（陰）"
+  },
+  "ground_quay_hi": {
+    "swatch": "quay_hi",
+    "kind": "terrain",
+    "note": "岸壁のコンクリート（明）"
+  },
+  "field_concrete_base": {
+    "swatch": "concrete_base",
+    "kind": "building",
+    "note": "基礎のコンクリート（中）"
+  },
+  "field_rubber_base": {
+    "swatch": "rubber_base",
+    "kind": "object",
+    "note": "岸壁と船の黒いゴム"
+  },
+  "field_concrete_shadow": {
+    "swatch": "concrete_shadow",
+    "kind": "building",
+    "note": "基礎のコンクリート（陰）"
+  },
+  "field_rope_base": {
+    "swatch": "cream_base",
+    "kind": "object",
+    "note": "岸壁の綱（中）"
+  },
+  "field_rope_shadow": {
+    "swatch": "cream_shadow",
+    "kind": "object",
+    "note": "岸壁の綱（暗）"
+  },
+  "field_fishbox_ink": {
+    "swatch": "roofblue_ink",
+    "kind": "object",
+    "note": "青い魚の箱（縁）"
+  },
+  "field_fishbox_lit": {
+    "swatch": "roofblue_lit",
+    "kind": "object",
+    "note": "青い魚の箱（光）"
+  },
+  "field_fishbox_hi": {
+    "swatch": "roofblue_hi",
+    "kind": "object",
+    "note": "青い魚の箱（明）"
+  },
+  "field_fishbox_base": {
+    "swatch": "roofblue_base",
+    "kind": "object",
+    "note": "青い魚の箱（中）"
+  },
+  "field_net_shadow": {
+    "swatch": "tealpack_shadow",
+    "kind": "object",
+    "note": "たたんだ網（暗）"
+  },
+  "field_net_base": {
+    "swatch": "tealpack_base",
+    "kind": "object",
+    "note": "たたんだ網（中）"
+  },
+  "field_net_float": {
+    "swatch": "vestorange_base",
+    "kind": "object",
+    "note": "網の浮き"
+  },
+  "field_net_rope": {
+    "swatch": "rodwood_base",
+    "kind": "object",
+    "note": "網をしばる綱"
   }
 }

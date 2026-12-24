@@ -35,5 +35,11 @@
   "stand/house_stream.png": "house_stream.png",
   "stand/house_beach.png": "house_beach.png",
   "stand/house_tideflat.png": "house_tideflat.png",
-  "stand/exit.png": "exit.png"
+  "stand/house_port_0.png": "house_port_0.png",
+  "stand/house_port_1.png": "house_port_1.png",
+  "stand/house_port_2.png": "house_port_2.png",
+  "stand/boat.png": "boat.png",
+  "stand/tetrapod_0.png": "tetrapod_0.png",
+  "stand/tetrapod_1.png": "tetrapod_1.png",
+  "stand/tetrapod_2.png": "tetrapod_2.png"
 }

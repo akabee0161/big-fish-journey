@@ -1,0 +1,15 @@
+name: 頼む人（みなとの船長）
+subject: [1girl, solo, adult female]
+appearance: [black hair, ponytail, tan]
+outfit: [white peaked cap, navy blue jacket, white shirt, navy blue pants, rubber boots]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    erase: [[[386, 772], [384, 800], [383, 815], [383, 822], [388, 830], [393, 830], [392, 815], [391, 805], [390, 795], [388, 772]], [[483, 238], [481, 253], [480, 261], [482, 268], [490, 268], [488, 257], [486, 246], [485, 238]]]
+    outputs:
+      - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [240, 47, 541, 1205], width: 234}

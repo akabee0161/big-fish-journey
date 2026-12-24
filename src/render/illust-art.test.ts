@@ -13,6 +13,7 @@ const FILES: Record<string, string> = {
   beach: 'requester_beach',
   tideflat: 'requester_tideflat',
   rocky: 'requester_rocky',
+  port: 'requester_port',
   player_boy: 'player_boy',
   player_girl: 'player_girl',
 };

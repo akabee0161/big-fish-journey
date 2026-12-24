@@ -55,6 +55,12 @@ export const PARTS: Record<string, Part> = {
   kelp: { kind: 'plant', sway: true, depth: [60, 310] },
   sargassum: { kind: 'plant', sway: true, depth: [60, 310] },
   rock_wave: { kind: 'small', frames: 2, lift: 12 },
+  // みなと
+  bollard: { kind: 'land' },
+  block_a: { kind: 'rock' },
+  block_b: { kind: 'rock' },
+  old_tire: { kind: 'small' },
+  quay_wave: { kind: 'small', frames: 2, lift: 4 },
 };
 
 export type Placed = { part: string; x: number; at: 'floor' | 'surface' | 'land' };
@@ -110,6 +116,15 @@ const OUTSIDE: Record<AreaId, Placed[]> = {
     ...floor('reef_b', 528),
     ...floor('reef_c', 200),
   ],
+  port: [
+    ...land('bollard', 16),
+    ...surface('quay_wave', 106),
+    ...floor('old_tire', 214),
+    ...floor('block_b', 318, 946),
+    ...floor('block_a', 436),
+    ...floor('shell_a', 150, 520),
+    ...floor('pebble', 266, 372, 912),
+  ],
 };
 
 /** 始まりのまわり（始まりの x ± 135）の、位置の種類ごとの並び */
@@ -146,6 +161,11 @@ const AROUND_START: Record<AreaId, { shore: Placed[] } & Partial<Record<SpotKind
     deep: [...floor('reef_a', 772)],
     rock: [...floor('reef_a', 590, 776), ...floor('reef_b', 650, 830), ...floor('reef_c', 712)],
   },
+  port: {
+    shore: [...floor('shell_b', 612), ...floor('pebble', 664), ...floor('block_b', 800)],
+    deep: [...floor('old_tire', 630), ...floor('pebble', 784)],
+    rock: [...floor('block_a', 604, 778), ...floor('block_b', 668, 840)],
+  },
 };
 
 export function decorFor(area: AreaId, spot: SpotKind): Placed[] {
@@ -154,16 +174,23 @@ export function decorFor(area: AreaId, spot: SpotKind): Placed[] {
 }
 
 /** 底の表面・中身・岸の上の PNG と、読めないときの色 */
-export const MATERIALS: Record<AreaId, { top: string; body: string; land: string; color: string; landColor: string }> = {
+export type Material = {
+  top: string; body: string; land: string; color: string; landColor: string;
+  /** 岸がまっすぐな壁のとき、水ぎわまでの陸の中身。無ければ底と同じ中身 */
+  wall?: string;
+};
+
+export const MATERIALS: Record<AreaId, Material> = {
   pond: { top: 'mud_top', body: 'mud_body', land: 'grass_land', color: '#7e7060', landColor: '#4f8c36' },
   brook: { top: 'pebble_top', body: 'pebble_body', land: 'gravel_land', color: '#6b7380', landColor: '#9fa8b4' },
   stream: { top: 'crag_top', body: 'crag_body', land: 'crag_land', color: '#6e6478', landColor: '#8a8f98' },
   beach: { top: 'sand_top', body: 'sand_body', land: 'sand_land', color: '#c4ac6a', landColor: '#e8d9a0' },
   tideflat: { top: 'flat_top', body: 'flat_body', land: 'flat_land', color: '#a48e58', landColor: '#8a7a5a' },
   rocky: { top: 'reef_top', body: 'reef_body', land: 'reef_land', color: '#58565c', landColor: '#7a7a78' },
+  port: { top: 'port_top', body: 'port_body', land: 'quay_land', color: '#837d6c', landColor: '#aeb1ac', wall: 'quay_wall' },
 };
 
 /** 遠くの景色の PNG */
 export const FAR: Record<AreaId, string> = {
-  pond: 'far_pond', brook: 'far_brook', stream: 'far_stream', beach: 'far_beach', tideflat: 'far_tideflat', rocky: 'far_rocky',
+  pond: 'far_pond', brook: 'far_brook', stream: 'far_stream', beach: 'far_beach', tideflat: 'far_tideflat', rocky: 'far_rocky', port: 'far_port',
 };

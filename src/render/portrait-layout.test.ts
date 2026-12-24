@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
+import { AREA_ORDER } from '../data/areas';
 import { BUBBLE_TOP, playerPortrait, portraitHeight, portraitRect, type PortraitName } from './portrait-layout';
 import { LOGICAL_W } from './viewport';
 
 const HEIGHTS = {
-  pond: 280, brook: 225, stream: 280, beach: 270, tideflat: 240, rocky: 285, player_boy: 230, player_girl: 230,
+  pond: 280, brook: 225, stream: 280, beach: 270, tideflat: 240, rocky: 285, port: 275, player_boy: 230, player_girl: 230,
 } as const;
 /** 書き出した立ち絵の実際の大きさ（IHDR の幅と高さ）。書き出し直して広くなっても、重なりを見逃さない */
 function imageSize(name: PortraitName): [number, number] {
@@ -38,8 +39,7 @@ describe('立ち絵の位置', () => {
   });
 
   test('どの組でも 2 人が重ならず、画面の上にはみ出さない', () => {
-    const requesters = ['pond', 'brook', 'stream', 'beach', 'tideflat', 'rocky'] as const;
-    for (const who of requesters) {
+    for (const who of AREA_ORDER) {
       for (const player of ['player_boy', 'player_girl'] as const) {
         const l = portraitRect(who, 'left', ...imageSize(who));
         const r = portraitRect(player, 'right', ...imageSize(player));

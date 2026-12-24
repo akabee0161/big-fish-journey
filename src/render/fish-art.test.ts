@@ -49,6 +49,7 @@ describe('魚の絵のシート', () => {
       'oikawa', 'osansho', 'raigyo', 'shirogisu', 'suzuki', 'takahaya', 'tamoroko', 'tenagaebi', 'tobihaze',
       'ugui', 'unagi', 'utsubo', 'zarigani',
       'suppon', 'mokuzugani', 'gigi', 'sawagani', 'houbou', 'kurumaebi', 'gazami', 'iseebi', 'oniokoze', 'kobudai',
+      'kusafugu', 'masaba', 'sayori', 'akakamasu', 'gonzui', 'kouika', 'tatsunootoshigo', 'tachiuo',
     ];
     for (const id of twelve) expect(sheetLayout(...pngSize(`${id}.png`)).columns, id).toBe(12);
   });
