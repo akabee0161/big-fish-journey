@@ -1,0 +1,27 @@
+{
+  "katsuo_back": {
+    "swatch": "katsuo_sw_back",
+    "kind": "creature",
+    "note": "カツオの背の濃い青"
+  },
+  "katsuo_base": {
+    "swatch": "katsuo_sw_base",
+    "kind": "creature",
+    "note": "カツオの体の横の銀色"
+  },
+  "katsuo_stripe": {
+    "swatch": "katsuo_sw_stripe",
+    "kind": "creature",
+    "note": "カツオの腹の横じま"
+  },
+  "katsuo_belly": {
+    "swatch": "katsuo_sw_belly",
+    "kind": "creature",
+    "note": "カツオの腹"
+  },
+  "katsuo_fin": {
+    "swatch": "katsuo_sw_fin",
+    "kind": "creature",
+    "note": "カツオのひれと尾"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "fish": "katsuo",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_C"},
+    "2": {"tail": "tail_B"},
+    "3": {"tail": "tail_A"},
+    "4": {"tail": "tail_C"},
+    "5": {"tail": "tail_B"},
+    "6": {"tail": "tail_A"},
+    "7": {"tail": "tail_C"},
+    "8": {"tail": "tail_B"},
+    "9": {"tail": "tail_A"},
+    "10": {"tail": "tail_C"},
+    "11": {"tail": "tail_B"},
+    "12": {"tail": "tail_A"}
+  },
+  "mouth": null
+}
