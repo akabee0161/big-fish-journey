@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 砂・泥・岩場へかぶさる草のふち
+# map: a=ground_grass_base b=ground_grass_shadow
+aaaaa........aaa
+baaaa........aaa
+.abaa........abb
+.bbab........a..
+...bb........b..
+................
+................
+................
+................
+................
+................
+...bb........b..
+.bbab........a..
+.abaa........abb
+baaaa........aaa
+aaaaa........aaa

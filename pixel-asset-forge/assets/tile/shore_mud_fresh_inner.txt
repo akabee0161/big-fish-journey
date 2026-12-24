@@ -1,0 +1,22 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 水の上に重ねる岸のふち
+# map: a=ground_mud_base b=ground_mud_shadow c=field_mudlt_base d=water_fresh_shore_hi
+# map: e=water_fresh_shore_shadow
+aabcbd....ebbcba
+cbcbbd....ebbbcb
+bcbbbd....ebbbbc
+bbbbe......eebeb
+eeeed.......deee
+...d.........d.d
+................
+................
+................
+................
+...d.........d.d
+eeeed.......deee
+bbbbe......eebeb
+cbbbbd....ebbbbb
+bcbcbd....ebbcbc
+aacbbd....ebbbca

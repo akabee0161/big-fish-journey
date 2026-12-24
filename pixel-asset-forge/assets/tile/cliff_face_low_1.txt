@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 崖の手前の壁（3 マスで 1 周、上下 2 段）
+# map: a=cliffface_shadow b=cliffface_dark c=cliffface_hi d=cliffface_base
+abccccdddccaaccc
+abccccdddaaaaccc
+acccddddaaaabccc
+acccddddaaaabccc
+acccddddaaaabccc
+acccddddaaaabccc
+abcccddddaaaaccc
+abcccddddaaaaccc
+abcccddddaaaaccc
+abdddddddaaaaddd
+adddddddaaaabddd
+addaaaaaaaaabddd
+bddaaaaaaaaabbdd
+bddaaaaaaaaabbdd
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb

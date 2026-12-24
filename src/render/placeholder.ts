@@ -10,9 +10,10 @@ import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
 import { placeholderFishSize } from './placeholder-fish';
 import { FOOT_X, FOOT_Y, FRAME, playerFrame, reelHandLevel, type Pose } from './player-frame';
 import { playerReel, playerSheet } from './player-sprites';
-import { cellLayers, type Quarter } from './tile-art';
-import { tileSprite } from './tile-sprites';
-import { TILE } from './viewport';
+import { standAt, standPosition, type Stand } from './stand-art';
+import { cellLayers, type Layer, type Quarter } from './tile-art';
+import { standSprite, tileSprite } from './tile-sprites';
+import { LOGICAL_H, LOGICAL_W, TILE } from './viewport';
 
 export type Dir = 'down' | 'up' | 'left' | 'right';
 
@@ -117,21 +118,38 @@ export function drawTile(ctx: CanvasRenderingContext2D, tile: Tile, x: number, y
 
 const QUARTER_ORIGIN: Record<Quarter, [number, number]> = { nw: [0, 0], ne: [8, 0], sw: [0, 8], se: [8, 8] };
 
+type CellArt = { layers: Layer[]; stand: string | null };
+/** マスの絵の選び方は変わらないので、地図ごとに覚えておく（毎コマ選び直さない）。門だけは開くと変わる */
+const cellArts = new WeakMap<WorldMap, Map<number, CellArt>>();
+
+function cellArt(map: WorldMap, x: number, y: number, gateOpen: boolean): CellArt {
+  let arts = cellArts.get(map);
+  if (!arts) cellArts.set(map, (arts = new Map()));
+  const key = (y * map.width + x) * 2 + (gateOpen ? 1 : 0);
+  let art = arts.get(key);
+  if (!art) {
+    const stand = map.glyph(x, y) === 'C' ? null : standAt(map, x, y)?.art ?? null;
+    arts.set(key, (art = { layers: cellLayers(map, x, y, gateOpen), stand }));
+  }
+  return art;
+}
+
 /**
  * マス (x, y) を、左上が (sx, sy) の位置に描く。tile-art.ts の cellLayers が選んだ絵を下から重ねる。
- * 絵が 1 枚でも読めていなければ、そのマスは仮の絵（drawTile）で描く（PNG が無くても止まらない）
+ * マスの絵か、そのマスに立つ物の絵が 1 枚でも読めていなければ、仮の絵（drawTile）で描く（PNG が無くても止まらない）。
+ * 返り値は、本番の絵で描けたか
  */
-export function drawMapCell(
+function drawMapCell(
   ctx: CanvasRenderingContext2D, map: WorldMap, x: number, y: number, gateOpen: boolean, sx: number, sy: number,
-): void {
+): boolean {
   const tile = map.tile(x, y);
-  if (!tile) return;
-  const layers = cellLayers(map, x, y, gateOpen);
+  if (!tile) return true;
+  const { layers, stand } = cellArt(map, x, y, gateOpen);
   const images = layers.map((l) => tileSprite(l.art));
-  if (images.some((img) => img === null)) {
+  if (images.some((img) => img === null) || (stand !== null && !standSprite(stand))) {
     const shown: Tile = tile.kind === 'gate' && gateOpen ? { kind: 'bridge', area: tile.area } : tile;
     drawTile(ctx, shown, sx, sy, map.glyph(x, y));
-    return;
+    return false;
   }
   const smoothing = ctx.imageSmoothingEnabled;
   ctx.imageSmoothingEnabled = false;
@@ -144,6 +162,69 @@ export function drawMapCell(
       ctx.drawImage(img, sx, sy);
     }
   });
+  ctx.imageSmoothingEnabled = smoothing;
+  return true;
+}
+
+/** 地面を描きためる大きさ（マス） */
+const CHUNK = 8;
+
+/**
+ * 地面（マスの絵と崖の苔）を描く関数を作る。地面は動かないので、CHUNK×CHUNK マスずつ 1 枚に描きためて使い回す。
+ * まだ読めていない絵があるところは、読めるまで毎回描き直す。門の開き方が変わったら作り直すこと
+ */
+export function groundPainter(
+  map: WorldMap, gateOpen: (x: number, y: number) => boolean, mosses: Stand[],
+): (ctx: CanvasRenderingContext2D, camX: number, camY: number) => void {
+  const size = CHUNK * TILE;
+  const cols = Math.ceil(map.width / CHUNK);
+  const rows = Math.ceil(map.height / CHUNK);
+  const chunks = new Map<number, { canvas: HTMLCanvasElement; done: boolean }>();
+
+  /** (cx, cy) の地面を c に描く。返り値は、全部を本番の絵で描けたか */
+  function paint(c: CanvasRenderingContext2D, cx: number, cy: number): boolean {
+    c.clearRect(0, 0, size, size);
+    let done = true;
+    for (let y = cy * CHUNK; y < (cy + 1) * CHUNK; y++) {
+      for (let x = cx * CHUNK; x < (cx + 1) * CHUNK; x++) {
+        if (!drawMapCell(c, map, x, y, gateOpen(x, y), x * TILE - cx * size, y * TILE - cy * size)) done = false;
+      }
+    }
+    for (const moss of mosses) {
+      // 苔は隣へはみ出すので、2 マス外まで見る
+      if (moss.x < cx * CHUNK - 2 || moss.x > (cx + 1) * CHUNK + 1 || moss.y < cy * CHUNK - 2 || moss.y > (cy + 1) * CHUNK + 1) continue;
+      if (!standSprite(moss.art)) done = false;
+      drawStand(c, moss, cx * size, cy * size);
+    }
+    return done;
+  }
+
+  return (ctx, camX, camY) => {
+    for (let cy = Math.max(0, Math.floor(camY / size)); cy < rows && cy * size < camY + LOGICAL_H; cy++) {
+      for (let cx = Math.max(0, Math.floor(camX / size)); cx < cols && cx * size < camX + LOGICAL_W; cx++) {
+        const key = cy * cols + cx;
+        let chunk = chunks.get(key);
+        if (!chunk) {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          chunks.set(key, (chunk = { canvas, done: false }));
+        }
+        if (!chunk.done) chunk.done = paint(chunk.canvas.getContext('2d')!, cx, cy);
+        ctx.drawImage(chunk.canvas, cx * size - camX, cy * size - camY);
+      }
+    }
+  };
+}
+
+/** 木・家など、マスからはみ出す物。camX, camY は画面の左上の地図の px。絵が読めていなければ描かない（drawMapCell が仮の絵で描いている） */
+export function drawStand(ctx: CanvasRenderingContext2D, stand: Stand, camX: number, camY: number): void {
+  const img = standSprite(stand.art);
+  if (!img) return;
+  const { x, y } = standPosition(stand, img.naturalWidth, img.naturalHeight);
+  const smoothing = ctx.imageSmoothingEnabled;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, x - camX, y - camY);
   ctx.imageSmoothingEnabled = smoothing;
 }
 

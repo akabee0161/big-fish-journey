@@ -1,0 +1,22 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 水の上に重ねる岸のふち
+# map: a=cliffface_shadow b=cliffface_dark c=water_salt_shore_hi d=cliffface_hi
+# map: e=cliffface_base
+aaaaabaaaaaaabaa
+aaaaabaaaaaaabaa
+bbaaabbbaabbabab
+ccbbbcccbbccbbbc
+..ccc...cc..ccc.
+................
+................
+................
+................
+................
+......c........c
+.c.cc.acc.c.c.ca
+cacaacdaacacacad
+adaddbeddadadbde
+dedeedeeedededee
+eeeeeeeeeeeeeeee

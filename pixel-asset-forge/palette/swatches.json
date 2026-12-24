@@ -451,18 +451,6 @@
     "hex": "#236f38",
     "note": "水草の葉（暗）"
   },
-  "fw_rock_hi": {
-    "hex": "#a6c8de",
-    "note": "淡水の岩の水（明）"
-  },
-  "fw_rock_base": {
-    "hex": "#6a8fb0",
-    "note": "淡水の岩の水（中）"
-  },
-  "fw_rock_shadow": {
-    "hex": "#4f7396",
-    "note": "淡水の岩の水（暗）"
-  },
   "fw_current_hi": {
     "hex": "#e8f8ff",
     "note": "淡水の流れの水（明。流れの筋）"
@@ -518,18 +506,6 @@
   "kelp_shadow": {
     "hex": "#5a6428",
     "note": "海藻の葉（暗）"
-  },
-  "sw_rock_hi": {
-    "hex": "#98b8d6",
-    "note": "海水の岩の水（明）"
-  },
-  "sw_rock_base": {
-    "hex": "#5c80a8",
-    "note": "海水の岩の水（中）"
-  },
-  "sw_rock_shadow": {
-    "hex": "#436690",
-    "note": "海水の岩の水（暗）"
   },
   "sand_hi": {
     "hex": "#f4eabc",
@@ -1730,5 +1706,301 @@
   "prawnbrown_limb": {
     "hex": "#b48a4a",
     "note": "テナガエビの足・触角・はさみの腕・尾"
+  },
+  "broadleaf_ink": {
+    "hex": "#0f3024",
+    "note": "広葉樹の葉の縁"
+  },
+  "broadleaf_dark": {
+    "hex": "#17493a",
+    "note": "広葉樹の葉（陰）"
+  },
+  "broadleaf_lit": {
+    "hex": "#58a85c",
+    "note": "広葉樹の葉（日の当たる所）"
+  },
+  "conifer_ink": {
+    "hex": "#10292e",
+    "note": "針葉樹の葉の縁"
+  },
+  "conifer_shadow": {
+    "hex": "#173f42",
+    "note": "針葉樹の葉（陰）"
+  },
+  "conifer_base": {
+    "hex": "#21584f",
+    "note": "針葉樹の葉（中）"
+  },
+  "conifer_hi": {
+    "hex": "#357a60",
+    "note": "針葉樹の葉（明）"
+  },
+  "conifer_lit": {
+    "hex": "#6cab74",
+    "note": "針葉樹の葉（日の当たる所）"
+  },
+  "reedgreen_shadow": {
+    "hex": "#1d5a30",
+    "note": "葦の葉（奥）"
+  },
+  "reedgreen_base": {
+    "hex": "#2f7a38",
+    "note": "葦の葉（中）"
+  },
+  "reedgreen_hi": {
+    "hex": "#4f9f43",
+    "note": "葦の葉（手前）"
+  },
+  "reedgreen_lit": {
+    "hex": "#92cc5c",
+    "note": "葦の葉の先"
+  },
+  "cattail_base": {
+    "hex": "#a4662f",
+    "note": "葦の穂"
+  },
+  "grasslt_base": {
+    "hex": "#569539",
+    "note": "明るい草"
+  },
+  "grasslt_hi": {
+    "hex": "#67a544",
+    "note": "草の葉（明）"
+  },
+  "grasslt_shadow": {
+    "hex": "#427a30",
+    "note": "明るい草の葉（陰）"
+  },
+  "moss_base": {
+    "hex": "#57764a",
+    "note": "崖の上の苔"
+  },
+  "moss_hi": {
+    "hex": "#6d8d54",
+    "note": "苔（明）"
+  },
+  "moss_shadow": {
+    "hex": "#465f42",
+    "note": "苔（陰）"
+  },
+  "mixdeep_fresh": {
+    "hex": "#2b7488",
+    "note": "淡水の深い所のさかい目"
+  },
+  "mixdeep_salt": {
+    "hex": "#2a7a9a",
+    "note": "海の深い所のさかい目"
+  },
+  "mixweed_fresh": {
+    "hex": "#5ab6b8",
+    "note": "淡水の草のさかい目"
+  },
+  "mixweed_salt": {
+    "hex": "#58b8a6",
+    "note": "海の草のさかい目"
+  },
+  "mixcurrent": {
+    "hex": "#62c2e8",
+    "note": "流れのさかい目"
+  },
+  "mudlt_base": {
+    "hex": "#6d6256",
+    "note": "濡れて暗い泥"
+  },
+  "reeflt_base": {
+    "hex": "#8f8c8c",
+    "note": "一段高い磯の岩"
+  },
+  "sandlt_base": {
+    "hex": "#ead99e",
+    "note": "乾いて明るい砂"
+  },
+  "clifftop_base": {
+    "hex": "#837990",
+    "note": "崖の上の面"
+  },
+  "clifftop_lit": {
+    "hex": "#aaa1b4",
+    "note": "崖のふちの光"
+  },
+  "blossom_pink": {
+    "hex": "#e8a0b8",
+    "note": "桃色の花"
+  },
+  "housewall_ink": {
+    "hex": "#4a3a38",
+    "note": "家の壁の縁"
+  },
+  "housewall_hi": {
+    "hex": "#f6eedb",
+    "note": "家の壁（明）"
+  },
+  "housewall_base": {
+    "hex": "#e6dabe",
+    "note": "家の壁（中）"
+  },
+  "housewall_shadow": {
+    "hex": "#cbbc9c",
+    "note": "家の壁（陰）"
+  },
+  "housewall_deep": {
+    "hex": "#a89a7e",
+    "note": "軒の影"
+  },
+  "housewall_sill": {
+    "hex": "#b3a589",
+    "note": "窓台"
+  },
+  "concrete_hi": {
+    "hex": "#b4bac2",
+    "note": "基礎のコンクリート（明）"
+  },
+  "concrete_base": {
+    "hex": "#8a919c",
+    "note": "基礎のコンクリート（中）"
+  },
+  "concrete_shadow": {
+    "hex": "#5a606c",
+    "note": "基礎のコンクリート（陰）"
+  },
+  "frontdoor_hi": {
+    "hex": "#a06c3c",
+    "note": "玄関の戸（明）"
+  },
+  "frontdoor_base": {
+    "hex": "#7c4f29",
+    "note": "玄関の戸（中）"
+  },
+  "frontdoor_shadow": {
+    "hex": "#5e3a1e",
+    "note": "玄関の戸（陰）"
+  },
+  "housepane_hi": {
+    "hex": "#d8f2f8",
+    "note": "窓ガラス（光）"
+  },
+  "housepane_base": {
+    "hex": "#8fcbe0",
+    "note": "窓ガラス（中）"
+  },
+  "housepane_shadow": {
+    "hex": "#5a9cba",
+    "note": "窓ガラス（陰）"
+  },
+  "housepane_door": {
+    "hex": "#a8dcea",
+    "note": "戸のガラス"
+  },
+  "appliance_white": {
+    "hex": "#f4f6fa",
+    "note": "室外機・うきわの白"
+  },
+  "bucketblue_base": {
+    "hex": "#3a86c8",
+    "note": "青いバケツ"
+  },
+  "bucketblue_hi": {
+    "hex": "#8fc8ec",
+    "note": "青いバケツ（光）"
+  },
+  "roofred_ink": {
+    "hex": "#5e2420",
+    "note": "赤の瓦屋根（縁）"
+  },
+  "roofred_shadow": {
+    "hex": "#8c3428",
+    "note": "赤の瓦屋根（陰）"
+  },
+  "roofred_base": {
+    "hex": "#b54632",
+    "note": "赤の瓦屋根（中）"
+  },
+  "roofred_hi": {
+    "hex": "#d0634a",
+    "note": "赤の瓦屋根（明）"
+  },
+  "roofred_lit": {
+    "hex": "#e88f70",
+    "note": "赤の瓦屋根（光）"
+  },
+  "roofgray_ink": {
+    "hex": "#333c4c",
+    "note": "灰色の瓦屋根（縁）"
+  },
+  "roofgray_shadow": {
+    "hex": "#4b586c",
+    "note": "灰色の瓦屋根（陰）"
+  },
+  "roofgray_base": {
+    "hex": "#667790",
+    "note": "灰色の瓦屋根（中）"
+  },
+  "roofgray_hi": {
+    "hex": "#8596ac",
+    "note": "灰色の瓦屋根（明）"
+  },
+  "roofgray_lit": {
+    "hex": "#b0becd",
+    "note": "灰色の瓦屋根（光）"
+  },
+  "roofbrown_ink": {
+    "hex": "#3a271e",
+    "note": "茶色の瓦屋根（縁）"
+  },
+  "roofbrown_shadow": {
+    "hex": "#59402f",
+    "note": "茶色の瓦屋根（陰）"
+  },
+  "roofbrown_base": {
+    "hex": "#775640",
+    "note": "茶色の瓦屋根（中）"
+  },
+  "roofbrown_hi": {
+    "hex": "#967156",
+    "note": "茶色の瓦屋根（明）"
+  },
+  "roofbrown_lit": {
+    "hex": "#bb9879",
+    "note": "茶色の瓦屋根（光）"
+  },
+  "roofblue_ink": {
+    "hex": "#1d3b63",
+    "note": "青の瓦屋根（縁）"
+  },
+  "roofblue_shadow": {
+    "hex": "#2b5c92",
+    "note": "青の瓦屋根（陰）"
+  },
+  "roofblue_base": {
+    "hex": "#3d7fbb",
+    "note": "青の瓦屋根（中）"
+  },
+  "roofblue_hi": {
+    "hex": "#62a2d6",
+    "note": "青の瓦屋根（明）"
+  },
+  "roofblue_lit": {
+    "hex": "#9acbec",
+    "note": "青の瓦屋根（光）"
+  },
+  "rooforange_ink": {
+    "hex": "#553016",
+    "note": "橙の瓦屋根（縁）"
+  },
+  "rooforange_shadow": {
+    "hex": "#824c22",
+    "note": "橙の瓦屋根（陰）"
+  },
+  "rooforange_base": {
+    "hex": "#a96a30",
+    "note": "橙の瓦屋根（中）"
+  },
+  "rooforange_hi": {
+    "hex": "#c98a4a",
+    "note": "橙の瓦屋根（明）"
+  },
+  "rooforange_lit": {
+    "hex": "#e6b47a",
+    "note": "橙の瓦屋根（光）"
   }
 }

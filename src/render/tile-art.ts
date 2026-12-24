@@ -1,89 +1,164 @@
-// マスに重ねるタイルの絵を、隣のマスから選ぶ規則（純粋な関数。描くのは placeholder.ts の drawMapCell）。
-// 絵の名前は pixel-asset-forge/assets/tile/<名前>.txt と同じ。
+// マスに重ねる 16×16 の絵を、まわりのマスとマスの番号から選ぶ規則（純粋な関数。描くのは placeholder.ts の drawMapCell）。
+// 絵の名前は pixel-asset-forge/assets/tile/<名前>.txt と同じ。木・家など、マスからはみ出す物は stand-art.ts。
 import type { AreaId } from '../core/types';
-import { AREAS } from '../data/areas';
-import type { Tile, WorldMap } from '../world/map';
+import type { WorldMap } from '../world/map';
+import {
+  WATER_RANK, cliffPart, groundAt, hash, isCliff, isSalt, isWater, waterKind, type Ground, type WaterKind,
+} from './field';
 
 /** 8×8 の 4 つの位置 */
 export type Quarter = 'nw' | 'ne' | 'sw' | 'se';
-/** 岸の 8×8 の形。open=水だけ、h=北か南が陸、v=西か東が陸、outer=2 辺が陸、inner=斜めだけが陸 */
-export type ShoreShape = 'open' | 'h' | 'v' | 'outer' | 'inner';
+/** ふちの 8×8 の形。h=北か南が外、v=西か東が外、outer=2 辺が外、inner=斜めだけが外、open=ふち無し */
+export type EdgeShape = 'open' | 'h' | 'v' | 'outer' | 'inner';
 /** 1 枚の 16×16 の絵の名前。quarter があれば、その 8×8 だけを同じ位置に描く */
 export type Layer = { art: string; quarter?: Quarter };
 
 const QUARTERS: Quarter[] = ['nw', 'ne', 'sw', 'se'];
 
-/** 8×8 の quarter が見る 3 マス（縦・横・斜め）の向き */
-function sides(quarter: Quarter): { sx: -1 | 1; sy: -1 | 1 } {
-  return { sx: quarter.endsWith('w') ? -1 : 1, sy: quarter.startsWith('n') ? -1 : 1 };
+type CellTest = (x: number, y: number) => boolean;
+
+/** 8×8 の quarter が見る 3 マス（縦・横・斜めの順）の、マスから見た向き */
+function lookedCells(quarter: Quarter): [number, number][] {
+  const sx = quarter.endsWith('w') ? -1 : 1;
+  const sy = quarter.startsWith('n') ? -1 : 1;
+  return [[0, sy], [sx, 0], [sx, sy]];
 }
 
-/** isLand(dx, dy) は、このマスから見た隣のマスが陸かどうか */
-export function shoreShape(quarter: Quarter, isLand: (dx: number, dy: number) => boolean): ShoreShape {
-  const { sx, sy } = sides(quarter);
-  const v = isLand(0, sy);
-  const h = isLand(sx, 0);
+/** isOutside(dx, dy) は、このマスから見た隣のマスがふちの外側かどうか */
+export function edgeShape(quarter: Quarter, isOutside: (dx: number, dy: number) => boolean): EdgeShape {
+  const [v, h, d] = lookedCells(quarter).map(([dx, dy]) => isOutside(dx, dy));
   if (v && h) return 'outer';
   if (v) return 'h';
   if (h) return 'v';
-  return isLand(sx, sy) ? 'inner' : 'open';
+  return d ? 'inner' : 'open';
 }
 
-const isWaterLike = (t: Tile | null) => t !== null && (t.kind === 'water' || t.kind === 'bridge' || t.kind === 'gate');
-
-/** 水・橋・門のどれでもないマスと、範囲の外が陸 */
-function landAt(map: WorldMap, x: number, y: number): boolean {
-  return !isWaterLike(map.tile(x, y));
-}
-
-function isSalt(tile: Tile): boolean {
-  // 流れ（川の水）は、海の場所の中でも淡水
-  return tile.kind === 'water' && tile.spot !== 'current' && tile.area !== null && AREAS[tile.area].water === 'salt';
-}
-
-const LAND_OF_AREA: Record<AreaId, string> = {
-  pond: 'grass', brook: 'grass', stream: 'grass', beach: 'sand', tideflat: 'mud', rocky: 'rock',
-};
-
-const LAND_ART: Record<string, string> = {
-  '.': 'plain', s: 'sand', m: 'mud', k: 'rock_shore', T: 'tree', P: 'pine', Y: 'reeds', R: 'rock', H: 'village', C: 'cliff', X: 'exit',
-};
-
-const DIRS: [number, number][] = [[0, -1], [0, 1], [-1, 0], [1, 0]]; // 北・南・西・東
-
-/** 橋・門のマスの水の種類は、上下左右の水のうち最初に見つかったもの（北・南・西・東の順）で決める */
-function neighbourWater(map: WorldMap, x: number, y: number): Tile | null {
-  for (const [dx, dy] of DIRS) {
-    const t = map.tile(x + dx, y + dy);
-    if (t?.kind === 'water') return t;
-  }
-  return null;
-}
-
-function shoreLayers(map: WorldMap, x: number, y: number, land: string): Layer[] {
-  const out: Layer[] = [];
+/** ふちのある 8×8 ごとに、形と、外側になっている隣のマス（縦・横・斜めの順） */
+function eachEdge(
+  x: number, y: number, isOutside: CellTest, use: (quarter: Quarter, shape: EdgeShape, outside: [number, number][]) => void,
+): void {
   for (const quarter of QUARTERS) {
-    const shape = shoreShape(quarter, (dx, dy) => landAt(map, x + dx, y + dy));
-    if (shape !== 'open') out.push({ art: `shore_${land}_${shape}`, quarter });
+    const shape = edgeShape(quarter, (dx, dy) => isOutside(x + dx, y + dy));
+    if (shape === 'open') continue;
+    const cells = lookedCells(quarter).map(([dx, dy]): [number, number] => [x + dx, y + dy]);
+    use(quarter, shape, cells.filter(([cx, cy]) => isOutside(cx, cy)));
   }
+}
+
+// ---- 水 ----
+
+function waterBase(x: number, y: number, kind: WaterKind, salt: boolean): string {
+  if (kind === 'current') return `water_current_${(x & 1) + (y & 1) * 2}`; // 2×2 マスで 1 回りする流れの筋
+  return `water_${kind}_${salt ? 'salt' : 'fresh'}_${hash(x, y, 8) % (kind === 'weed' ? 4 : 5)}`;
+}
+
+function waterLayers(map: WorldMap, x: number, y: number): Layer[] {
+  const kind = waterKind(map, x, y);
+  const salt = isSalt(map, x, y);
+  const out: Layer[] = [{ art: waterBase(x, y, kind, salt) }];
+  // 浅い種類の水との境: 浅い方の絵を敷いて、深い方のふちを重ねる
+  const rank = (cx: number, cy: number) => WATER_RANK[waterKind(map, cx, cy)];
+  eachEdge(x, y, (cx, cy) => isWater(map, cx, cy) && rank(cx, cy) < WATER_RANK[kind], (quarter, shape, cells) => {
+    const [cx, cy] = cells.reduce((a, b) => (rank(...b) > rank(...a) ? b : a));
+    out.push({ art: waterBase(x, y, waterKind(map, cx, cy), isSalt(map, cx, cy)), quarter });
+    const edge = kind === 'current' ? 'edge_current' : `edge_${kind}_${salt ? 'salt' : 'fresh'}`;
+    out.push({ art: `${edge}_${shape}`, quarter });
+  });
+  // 岸: 隣の陸の種類に合わせる
+  eachEdge(x, y, (cx, cy) => !isWater(map, cx, cy), (quarter, shape, cells) => {
+    const [cx, cy] = cells[0]!;
+    const land = isCliff(map, cx, cy) ? 'cliff' : groundAt(map, cx, cy) ?? 'grass';
+    const name = land === 'grass' ? 'shore_grass' : `shore_${land === 'reef' ? 'rock' : land}_${salt ? 'salt' : 'fresh'}`;
+    out.push({ art: `${name}_${shape}`, quarter });
+  });
   return out;
+}
+
+// ---- 崖 ----
+
+function cliffLayers(map: WorldMap, x: number, y: number): Layer[] {
+  const part = cliffPart(map, x, y);
+  if (part === 'top') {
+    const k = hash(x, y, 31) % 20;
+    const out: Layer[] = [{ art: `cliff_top_${k >= 1 && k <= 3 ? k : 0}` }];
+    eachEdge(x, y, (cx, cy) => !isCliff(map, cx, cy), (quarter, shape) => out.push({ art: `cliff_rim_${shape}`, quarter }));
+    return out;
+  }
+  const out: Layer[] = [{ art: `cliff_face_${part}_${x % 3}` }];
+  if (!isCliff(map, x - 1, y)) out.push({ art: 'cliff_side', quarter: 'nw' }, { art: 'cliff_side', quarter: 'sw' });
+  if (!isCliff(map, x + 1, y)) out.push({ art: 'cliff_side', quarter: 'ne' }, { art: 'cliff_side', quarter: 'se' });
+  return out;
+}
+
+// ---- 地面 ----
+
+/** 地面の濃淡（明るい草・乾いた砂・濡れた泥・一段高い岩）が広がる所。ゆるい大きな模様 */
+function inPatch(x: number, y: number): boolean {
+  return Math.sin(x * 0.55 + y * 0.21) + Math.sin(y * 0.62 - x * 0.17 + 1.3) + Math.sin((x + y) * 0.33 + 0.6) > 0.75;
+}
+
+function groundLayers(map: WorldMap, x: number, y: number, ground: Ground): Layer[] {
+  const variant = hash(x, y, 5) % 6;
+  const out: Layer[] = [{ art: `${ground}_${variant}` }];
+  const patch: CellTest = (cx, cy) => groundAt(map, cx, cy) === ground && inPatch(cx, cy);
+  if (patch(x, y)) {
+    for (const quarter of QUARTERS) {
+      const shape = edgeShape(quarter, (dx, dy) => !patch(x + dx, y + dy));
+      out.push({ art: `${ground}_lt_${shape === 'open' ? variant : shape}`, quarter });
+    }
+  }
+  if (ground !== 'grass') {
+    eachEdge(x, y, (cx, cy) => groundAt(map, cx, cy) === 'grass',
+      (quarter, shape) => out.push({ art: `fringe_grass_${shape}`, quarter }));
+  }
+  if (map.glyph(x, y - 1) === 'C') out.push({ art: `shade_${ground}_n` });
+  if (map.glyph(x - 1, y) === 'C') out.push({ art: `shade_${ground}_w` });
+  return out;
+}
+
+// ---- 飾り ----
+
+/** 草地の飾り。0〜2=花、3=草むら、4=小石、5=シダ。けいりゅうは花を減らしてシダと小石を増やす */
+const GRASS_DECO = [0, 1, 2, 3, 3, 3, 4];
+const STREAM_DECO = [5, 5, 4, 3, 3, 0];
+/** 砂・泥・岩場の飾りの種類の数と、出やすさ（この数のうち種類の数だけ出る） */
+const COAST_DECO: Record<Exclude<Ground, 'grass'>, [number, number]> = { sand: [5, 34], mud: [4, 26], reef: [4, 26] };
+/** 水草の絵と種類の数（この数 + 1 マスに 1 マスは何も置かない） */
+const WEED_ART: Record<AreaId, [string, number]> = {
+  pond: ['lily', 4], brook: ['riverweed', 3], stream: ['riverweed', 3], beach: ['eelgrass', 3], tideflat: ['eelgrass', 3], rocky: ['kelp', 3],
+};
+
+function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
+  const glyph = map.glyph(x, y);
+  const area = map.tile(x, y)?.area ?? null;
+  if (glyph === 'v') {
+    const [name, count] = WEED_ART[area ?? 'pond'];
+    const k = (name === 'lily' ? hash(x, y, 55) : hash(x * 5 + 1, y * 11 + 2, 55) >>> 5) % (count + 1);
+    return k < count ? [{ art: `${name}_${k}` }] : [];
+  }
+  const ground = groundAt(map, x, y);
+  // 物の下・崖の影・岸のふちには置かない
+  if (!ground || !'.smk'.includes(glyph) || map.glyph(x, y - 1) === 'C' || isWater(map, x, y + 1)) return [];
+  if (ground === 'grass') {
+    const k = (area === 'stream' ? STREAM_DECO : GRASS_DECO)[hash(x, y, 91) % 34];
+    return k === undefined ? [] : [{ art: `deco_grass_${k}` }];
+  }
+  const [count, of] = COAST_DECO[ground];
+  const k = (hash(x * 7 + 3, y * 13 + 5, 91) >>> 7) % of;
+  return k < count ? [{ art: `deco_${ground}_${k}` }] : [];
 }
 
 /** マス (x, y) に下から順に重ねる絵。範囲の外は空 */
 export function cellLayers(map: WorldMap, x: number, y: number, gateOpen: boolean): Layer[] {
   const tile = map.tile(x, y);
   if (!tile) return [];
-  if (tile.kind === 'water') {
-    const land = LAND_OF_AREA[tile.area ?? 'pond'];
-    const water = { art: `water_${tile.spot}_${isSalt(tile) ? 'salt' : 'fresh'}` };
-    return [water, ...shoreLayers(map, x, y, land)];
-  }
+  if (tile.kind === 'water') return [...waterLayers(map, x, y), ...decoLayer(map, x, y)];
   if (tile.kind === 'bridge' || tile.kind === 'gate') {
-    const near = neighbourWater(map, x, y);
-    const salt = near ? isSalt(near) : false;
-    const land = LAND_OF_AREA[near?.area ?? 'pond'];
+    const kind = waterKind(map, x, y);
+    const shade = kind === 'current' ? 'current' : isSalt(map, x, y) ? 'shore_salt' : 'shore_fresh';
     const deck = tile.kind === 'gate' && !gateOpen ? 'bridge_broken' : 'bridge';
-    return [{ art: `water_shore_${salt ? 'salt' : 'fresh'}` }, ...shoreLayers(map, x, y, land), { art: deck }];
+    return [...waterLayers(map, x, y), { art: `bridge_shade_${shade}` }, { art: deck }];
   }
-  return [{ art: LAND_ART[map.glyph(x, y)] ?? 'plain' }];
+  if (isCliff(map, x, y)) return cliffLayers(map, x, y);
+  return [...groundLayers(map, x, y, groundAt(map, x, y) ?? 'grass'), ...decoLayer(map, x, y)];
 }

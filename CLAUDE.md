@@ -49,9 +49,10 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 ## 絵
 
 - `pixel-asset-forge/` は forge の写し（`UPSTREAM.md` に写した commit がある）。直したら `UPSTREAM.md` の「forge に戻す候補」に 1 行足す
-- タイルは本番の絵。どの絵を使うかは `src/render/tile-art.ts`（隣のマスで決まる純粋な関数）、描くのは `src/render/placeholder.ts` の `drawMapCell`。PNG が読めないマスは仮の色で描く。作り方は README.md「タイルの絵」
+- 歩く画面は本番の絵。どの絵を使うかは、マスに敷く絵が `src/render/tile-art.ts`、木・葦・家などマスからはみ出す物が `src/render/stand-art.ts`（どちらも、まわりのマスで決まる純粋な関数）。描くのは `src/render/placeholder.ts` の `groundPainter`・`drawStand`。PNG が読めないマスは仮の色で描く。作り方は README.md「タイルの絵」
+- 木や家の後ろに立った人は透かさない（依頼者が決めた）。家を置く・動かすときは、`src/data/world.json` の `H` を 4×2 マスの四角にする
 - 主人公は本番の絵（男の子・女の子の 2 種）。どのコマを使うかは `src/render/player-frame.ts`、描くのは `placeholder.ts` の `drawPlayer`・`drawPlayerReel`（PNG が無ければ仮の絵）。作り方は README.md「主人公の絵」。見本のイラストと生成の道具の写しは `illust-asset-forge/`（`UPSTREAM.md` に写した commit がある）
 - 釣る画面の背景は `src/render/reel-bg.ts` が描く。地形は `src/data/shores.ts` の数字で、直したら `src/world/shore.test.ts` を通す。置く部品は `src/data/shore-decor.ts`。作り方は README.md「釣る画面の背景」
-- 頼む人は本番の絵（6 人、正面の 2 コマ）。描くのは `placeholder.ts` の `drawPerson`（PNG が無ければ仮の絵）。主人公との描く順は `src/render/person-frame.ts`。作り方は README.md「頼む人の絵」
+- 頼む人は本番の絵（6 人、正面の 2 コマ）。描くのは `placeholder.ts` の `drawPerson`（PNG が無ければ仮の絵）。主人公・木・家との描く順は `src/render/person-frame.ts`。作り方は README.md「頼む人の絵」
 - 会話の立ち絵は `assets/illust/`（`illust-asset-forge` の書き出しのコピー）。文字の層に描くのはドット絵の層だと荒れるためで、文字の層は手前に貼られるので吹き出しの上端で切る（`src/scenes/walk.ts` の `drawPortraits`）。作り方は README.md「会話の立ち絵」
 - 魚も 49 種とも本番の絵。描くのは `placeholder.ts` の `drawFish`（PNG が無ければ仮の絵。魚を足したときも、絵ができるまで仮の絵で出る）。作り方は README.md「魚の絵」

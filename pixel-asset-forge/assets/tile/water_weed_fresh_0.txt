@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 水
+# map: a=water_fresh_weed_base b=water_fresh_weed_shadow
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaabbaaa
+aaaaaaaaabbbbbaa
+aaaaaaaabbbbbbaa
+aaaaaaabbbbbbaaa
+aaaaaaabbbbbaaaa
+aaaaaaaabbaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa

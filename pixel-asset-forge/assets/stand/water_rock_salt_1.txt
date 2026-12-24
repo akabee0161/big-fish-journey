@@ -1,0 +1,26 @@
+# type: stand
+# size: 16x20
+# light: upper-left
+# 水から出た岩。根元は 1x1 マス。横の真ん中が根元の真ん中、下から 5 行目が根元のマスの下の端
+# map: a=stand_stone_dark b=stand_stone_hi c=stand_stone_base d=stand_stone_shadow
+# map: e=stand_sw_shore_hi f=stand_sw_shore_base
+.......aaaa.....
+.....aabbbbaa...
+....abbbbbccca..
+...aabbbbccccaa.
+...abbbccccccca.
+..abbbccccccddda
+..abbccccccdddda
+.bbbccccccddddda
+bbbcccccddddddda
+bcccddaddddddda.
+cccdddaddddddaae
+cedddddddddddaee
+ffeddeeeddeeaeef
+..feefffeeffeef.
+...f.....f...f..
+................
+................
+................
+................
+................

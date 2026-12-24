@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 種類の違う水のさかい目。水の上に重ねる
+# map: a=field_mixdeep_fresh b=water_fresh_deep_base
+...aabbbbbbaaa..
+a.a.abbbbbbaaaa.
+aaaabbbbbbbababa
+ababbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bababbbbbbbbbaba
+aaaaabbbbbbbaaaa
+.aaaabbbbbbabaaa
+..a.abbbbbaaa.a.

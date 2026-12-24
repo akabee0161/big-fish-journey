@@ -1,0 +1,85 @@
+// 歩く画面の絵を選ぶための、地図の読み方（純粋な関数）。tile-art.ts（地面と水）と stand-art.ts（木・家など）が使う。
+import { AREAS } from '../data/areas';
+import type { WorldMap } from '../world/map';
+
+export type Ground = 'grass' | 'sand' | 'mud' | 'reef';
+export type WaterKind = 'shore' | 'current' | 'weed' | 'deep';
+
+/** 数の組から決まる、散らばった 0 以上の整数。同じマスはいつも同じ絵になる */
+export function hash(...values: number[]): number {
+  let n = 2166136261;
+  for (const v of values) {
+    n = Math.imul(n ^ (v & 0xffff), 16777619) >>> 0;
+    n = (n ^ (n >>> 13)) >>> 0;
+  }
+  return n;
+}
+
+const WATER_KIND: Record<string, WaterKind> = { '~': 'shore', w: 'deep', v: 'weed', c: 'current' };
+/** 浅い方から。さかい目は、深い方のマスに描く */
+export const WATER_RANK: Record<WaterKind, number> = { shore: 0, current: 1, weed: 2, deep: 3 };
+const KINDS_DEEP_FIRST: WaterKind[] = ['deep', 'weed', 'current', 'shore'];
+const NEAR4: [number, number][] = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+const NEAR8: [number, number][] = [...NEAR4, [-1, -1], [1, -1], [-1, 1], [1, 1]];
+
+export function isWater(map: WorldMap, x: number, y: number): boolean {
+  const kind = map.tile(x, y)?.kind;
+  return kind === 'water' || kind === 'bridge' || kind === 'gate';
+}
+
+/** 崖。地図の外も崖として扱う（端で絵が切れて見えない） */
+export function isCliff(map: WorldMap, x: number, y: number): boolean {
+  const g = map.glyph(x, y);
+  return g === 'C' || g === '';
+}
+
+/** 水のマスの見え方の種類。岩・橋・門は、まわりの水のうち多い種類（同じ数なら深い方） */
+export function waterKind(map: WorldMap, x: number, y: number): WaterKind {
+  const own = WATER_KIND[map.glyph(x, y)];
+  if (own) return own;
+  for (const near of [NEAR4, NEAR8]) {
+    const kinds = near.map(([dx, dy]) => WATER_KIND[map.glyph(x + dx, y + dy)]);
+    const count = (k: WaterKind) => kinds.filter((n) => n === k).length;
+    const best = KINDS_DEEP_FIRST.reduce((a, b) => (count(b) > count(a) ? b : a));
+    if (count(best) > 0) return best;
+  }
+  return 'deep';
+}
+
+/** 海水か。流れ（川の水）は、海の場所の中でも淡水 */
+export function isSalt(map: WorldMap, x: number, y: number): boolean {
+  const area = map.tile(x, y)?.area;
+  return !!area && AREAS[area].water === 'salt' && waterKind(map, x, y) !== 'current';
+}
+
+/** 歩ける地面・物の下の地面の種類。水・崖・地図の外は null。家の下は、西どなりの地面と同じ */
+export function groundAt(map: WorldMap, x: number, y: number): Ground | null {
+  let g = map.glyph(x, y);
+  if (g === 'H') {
+    let west = x;
+    while (map.glyph(west, y) === 'H') west--;
+    return groundAt(map, west, y) ?? 'grass';
+  }
+  if (g === '') return null;
+  if (g === 's') return 'sand';
+  if (g === 'm') return 'mud';
+  if (g === 'k' || g === 'X') return 'reef';
+  return '.TPYR'.includes(g) ? 'grass' : null;
+}
+
+/** 崖のマスの見え方。top=上の面、up・low=手前（南）の壁の上の段と下の段。壁が 1 マスしか取れない所は up だけ */
+export function cliffPart(map: WorldMap, x: number, y: number): 'top' | 'up' | 'low' {
+  const wallRow = (cy: number): 0 | 1 | null => {
+    if (!isCliff(map, x, cy + 1)) return 0;
+    if (!isCliff(map, x, cy + 2) && isCliff(map, x, cy - 1)) return 1;
+    return null;
+  };
+  const row = wallRow(y);
+  if (row === null) return 'top';
+  if (row === 1) return 'up';
+  return isCliff(map, x, y - 1) && wallRow(y - 1) === 1 ? 'low' : 'up';
+}
+
+export function isCliffTop(map: WorldMap, x: number, y: number): boolean {
+  return isCliff(map, x, y) && cliffPart(map, x, y) === 'top';
+}

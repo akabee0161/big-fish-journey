@@ -6,7 +6,7 @@
 
 ## 今の状態（仕組みの工程）
 
-仕組みは一通り遊べる。**タイル（地面・水・岸・橋など）は本番の絵**（forge の `tile` 型で作った 16×16。下の「タイルの絵」）、**主人公も本番の絵**（男の子・女の子の 2 種、32×32。下の「主人公の絵」）、**釣る画面の背景も本番の絵**（6 か所。下の「釣る画面の背景」）、**頼む人も本番の絵**（6 人、32×32。下の「頼む人の絵」）、**魚の絵も 49 種とも本番の絵**（32×16・大物 48×24。下の「魚の絵」）、**魚は 49 種類の表**（岐阜県・愛知県の水辺の、実在の魚・タコ・イカ・ザリガニ・オオサンショウウオ。場所ごと・魚ごとの出どころは `docs/fish-table.md`。愛知・岐阜での記録までは確かめておらず、図鑑の分布の範囲を根拠にしている。確かめきれない項目は同じ文書に「未確認」と書いてある。ほかの地域・外国は別の作業で、別の表を足す）、**魚の名前の声は 49 種類とも本番の声**（下の「魚の名前の声」）。
+仕組みは一通り遊べる。**歩く画面の地面・水・木・家などは本番の絵**（下の「タイルの絵」）、**主人公も本番の絵**（男の子・女の子の 2 種、32×32。下の「主人公の絵」）、**釣る画面の背景も本番の絵**（6 か所。下の「釣る画面の背景」）、**頼む人も本番の絵**（6 人、32×32。下の「頼む人の絵」）、**魚の絵も 49 種とも本番の絵**（32×16・大物 48×24。下の「魚の絵」）、**魚は 49 種類の表**（岐阜県・愛知県の水辺の、実在の魚・タコ・イカ・ザリガニ・オオサンショウウオ。場所ごと・魚ごとの出どころは `docs/fish-table.md`。愛知・岐阜での記録までは確かめておらず、図鑑の分布の範囲を根拠にしている。確かめきれない項目は同じ文書に「未確認」と書いてある。ほかの地域・外国は別の作業で、別の表を足す）、**魚の名前の声は 49 種類とも本番の声**（下の「魚の名前の声」）。
 
 ## 遊び方
 
@@ -59,12 +59,22 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 
 ## タイルの絵
 
-タイル（16×16）は `pixel-asset-forge/` の `tile` 型で作る（手順と決まりは `pixel-asset-forge/types/tile/SPEC.md`、末尾の「水と海岸のセット」）。元は `pixel-asset-forge/assets/tile/<名前>.txt` の文字の格子で、PNG は書き出して作る。
+歩く画面の絵は 2 種類ある。元はどちらも `pixel-asset-forge/assets/` の文字の格子で、PNG は書き出して作る。
 
-- 水は 水の種類（深い・草・岩・流れ・岸）× 淡水／海水、岸は 角・辺・内角を 8×8 の 4 つの四半分に分けて、隣のマスの形に合わせて重ねる
-- どの絵を重ねるかは `src/render/tile-art.ts` の `cellLayers`（隣のマスだけで決まる純粋な関数。テストあり）。描くのは `src/render/placeholder.ts` の `drawMapCell`
-- `pixel-asset-forge/` で `.venv/bin/python tools/export.py ../tile-sprites.json ../assets/tile` を走らせると `assets/tile/<名前>.png` に書き出す。新しい絵は `tile-sprites.json` に `"tile/<名前>.png": "<名前>.png"` を足す
-- 色は `pixel-asset-forge/palette/` の swatches と `uses/tile.json`。直したら `validate.py` と `check_colors.py` を通す
+- **マスに敷く絵**（16×16。地面・水・岸・崖・橋・小さな飾り）: `tile` 型。決まりは `pixel-asset-forge/types/tile/SPEC.md` の「フィールドのセット」
+- **マスからはみ出す物**（大きさは自由。木・葦・家・岩・茂み・船着き場・苔）: `stand` 型。決まりは `pixel-asset-forge/types/stand/SPEC.md`
+
+絵の選び方と描き方:
+
+- どの絵を使うかは、まわりのマスとマスの番号だけで決まる純粋な関数（テストあり）。地図の読み方が `src/render/field.ts`、マスに重ねる絵が `src/render/tile-art.ts` の `cellLayers`、はみ出す物が `src/render/stand-art.ts`。地図を直すと絵も変わる
+- 岸・水の境・地面の濃淡のふちは、角・辺・内角を 8×8 の 4 つの四半分に分けて、隣のマスの形に合わせて重ねる
+- 描くのは `src/render/placeholder.ts`。地面（`groundPainter`）は 8×8 マスずつ 1 枚に描きためて使い回す。木や家（`drawStand`）は、人と一緒に足もとが奥の物から描く（順は `person-frame.ts` の `standingOrder`）。波紋・ヒントの印・ウキは隠れないように最後に描く
+- 2×2 マスそろった木は 1 本の大きな木にする。家は地図の `H` を 4×2 マスの四角で置く
+
+絵を直すとき:
+
+- `pixel-asset-forge/` で `.venv/bin/python tools/export.py ../tile-sprites.json ../assets/tile` を走らせると `assets/tile/<名前>.png` に書き出す。はみ出す物は `../stand-sprites.json ../assets/stand`。新しい絵は、その JSON に `"tile/<名前>.png": "<名前>.png"`（`"stand/<名前>.png"`）を足す
+- 色は `pixel-asset-forge/palette/` の swatches と `uses/tile.json`・`uses/stand.json`。直したら `validate.py` と `check_colors.py` を通す
 - ゲームは `src/render/tile-sprites.ts` で PNG を読む。読めなかった絵のマスは、仮の色の四角で描く（ゲームは止まらない）
 
 ## 主人公の絵
@@ -134,7 +144,7 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 | `src/game/` | 規則: 釣れる魚の抽選・糸の張り・大物の条件と開く場所・頼まれごと・会話の順番（`talk-steps.ts`）・ウキが沈むまで |
 | `src/world/` | マップの読み込み・道探し・投げる場所・カメラ・釣る画面の地形と魚の位置（`shore.ts`） |
 | `src/save/` | セーブ |
-| `src/render/` | 論理解像度と拡大（270×480）、仮の絵と地図の描画（`placeholder.ts`）、タイルの選び方（`tile-art.ts`）と読み込み（`tile-sprites.ts`）、釣る画面の背景（`reel-bg.ts`・`reel-sprites.ts`）、主人公のコマの選び方（`player-frame.ts`）と読み込み（`player-sprites.ts`）、頼む人のコマと描く順（`person-frame.ts`）と読み込み（`people-sprites.ts`）、会話の立ち絵の位置（`portrait-layout.ts`）と読み込み（`illust-sprites.ts`） |
+| `src/render/` | 論理解像度と拡大（270×480）、仮の絵と地図の描画（`placeholder.ts`）、地図の読み方（`field.ts`）、タイルの選び方（`tile-art.ts`）、木や家の選び方（`stand-art.ts`）、その PNG の読み込み（`tile-sprites.ts`）、釣る画面の背景（`reel-bg.ts`・`reel-sprites.ts`）、主人公のコマの選び方（`player-frame.ts`）と読み込み（`player-sprites.ts`）、頼む人のコマと、人・木・家の描く順（`person-frame.ts`）と読み込み（`people-sprites.ts`）、会話の立ち絵の位置（`portrait-layout.ts`）と読み込み（`illust-sprites.ts`） |
 | `src/scenes/` | 最初の画面・男女を選ぶ（`choose.ts`）・歩く・釣り上げる・釣れた・図鑑・クリア |
 | `src/audio/` | 音の出口（`context.ts`）・効果音（Web Audio で合成、`sfx.ts`）・魚の名前の声（`voice.ts`） |
 | `assets/` | ゲームが読む PNG。会話の立ち絵は `assets/illust/` |

@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 砂浜
+# map: a=field_sandlt_base
+.....aaaaaaa.a..
+....aaaaaaaaa.a.
+...a.aaaaaaaaa..
+..aaaaaaaaaaaaa.
+.aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+.aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaa.
+.aaaaaaaaaaaaa..
+..aaaaaaaaaaa...
+.a.aaaaaaaaa....
+..a.aaaaaaa.....

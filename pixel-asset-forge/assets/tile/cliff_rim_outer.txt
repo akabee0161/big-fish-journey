@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 崖の上の面のふち
+# map: a=cliffface_dark b=cliffface_hi c=cliffface_shadow
+aaaaaaaaaaaaaaaa
+aaaaabbbaabaaaaa
+aaaaab..bbbbaaaa
+aaabb.......baaa
+aaab........baaa
+abb..........cca
+ab............ca
+ab............ca
+aab..........caa
+aab..........caa
+abb..........cca
+aab..........caa
+aa............aa
+a..............a
+................
+................

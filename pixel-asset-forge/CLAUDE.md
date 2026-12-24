@@ -26,6 +26,7 @@
   ```
   色を足した後も `tools/check_colors.py` は通すこと。ただし**目視の代替にはならない**
   （実測で、目視が見つけた11件のうちこのチェックが拾えたものは0件）。
+- **マスからはみ出す木・家などは `stand` 型**（`types/stand/SPEC.md`。big-fish-journey の歩く画面だけで使う）。
 - **`tile` 型は1枚の目視では終わらない。`tools/tilemap.py` で3通り見る。**
   どれも `validate.py` と `check_colors.py` を通過する欠陥で、機械チェックは無い。
   1. `--repeat` で継ぎ目（川の初版は境界に暗い帯が出た）

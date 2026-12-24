@@ -11,9 +11,10 @@ import type { TalkStep } from '../game/talk-steps';
 import { portrait, portraitSize } from '../render/illust-sprites';
 import { BUBBLE_TOP, playerPortrait, portraitRect } from '../render/portrait-layout';
 import {
-  drawFish, drawFloat, drawHintMark, drawPerson, drawMapCell, drawPlayer, drawRipple,
+  drawFish, drawFloat, drawHintMark, drawPerson, drawPlayer, drawRipple, drawStand, groundPainter,
 } from '../render/placeholder';
 import { standingOrder } from '../render/person-frame';
+import { STAND_MARGIN, mossAt, standsIn, type Stand } from '../render/stand-art';
 import type { Dir } from '../render/placeholder';
 import { fishScale } from '../render/fish-sprites';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
@@ -64,6 +65,19 @@ export function createWalkScene(ctx: GameContext): Scene {
 
   const cellOf = (p: Vec2): Vec2 => ({ x: Math.round(p.x), y: Math.round(p.y) });
   const px = (cell: number) => (cell + 0.5) * TILE;
+
+  // 立っている物と苔は動かないので、最初に地図全体から集めておく
+  const stands = standsIn(map, 0, 0, map.width, map.height);
+  const mosses: Stand[] = [];
+  for (let y = 0; y < map.height; y++) {
+    for (let x = 0; x < map.width; x++) {
+      const moss = mossAt(map, x, y);
+      if (moss) mosses.push(moss);
+    }
+  }
+
+  // 門が開くのは大物を釣ったとき（釣り上げる画面）で、戻るとこの画面は作り直される
+  const drawGround = groundPainter(map, (x, y) => isWalkable(map, x, y, caught()), mosses);
 
   /** 会話の立ち絵（左に頼む人・右に主人公）。文字の層はドット絵の層より手前に貼られるので、吹き出しの上端で切る */
   function drawPortraits(ui: CanvasRenderingContext2D, area: AreaId, speaker: TalkStep['speaker']): void {
@@ -209,26 +223,17 @@ export function createWalkScene(ctx: GameContext): Scene {
       const y0 = Math.floor(camY / TILE);
       const x1 = Math.ceil((camX + LOGICAL_W) / TILE);
       const y1 = Math.ceil((camY + LOGICAL_H) / TILE);
-      for (let y = y0; y < y1; y++) {
-        for (let x = x0; x < x1; x++) {
-          drawMapCell(p, map, x, y, isWalkable(map, x, y, caught()), x * TILE - camX, y * TILE - camY);
-        }
-      }
+      drawGround(p, camX, camY);
 
-      for (const id of AREA_ORDER) {
-        const s = AREAS[id].bigSpot;
-        const sx = px(s.x) - camX;
-        const sy = px(s.y) - camY;
-        if (isBigAvailable(id, caught())) drawRipple(p, sx, sy, time);
-        if (hintVisible(id, ctx.save)) drawHintMark(p, sx, sy, time);
-      }
-      // ウキは水面にあるので、人より先に描く
-      if (casting) {
-        drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
-      }
-      // 頼む人と主人公は、奥にいる方から描く
-      for (const s of standingOrder(pos.y, AREA_ORDER.filter((id) => isAreaOpen(id, caught())))) {
-        if (s.kind === 'person') {
+      const near = (s: Stand) =>
+        s.x >= x0 - STAND_MARGIN.side && s.x < x1 + STAND_MARGIN.side && s.y >= y0 - STAND_MARGIN.top && s.y < y1 + STAND_MARGIN.bottom;
+
+      // 木・家などと、頼む人・主人公は、足もとが奥の方から描く
+      const open = AREA_ORDER.filter((id) => isAreaOpen(id, caught()));
+      for (const s of standingOrder(pos.y, open, stands.filter(near))) {
+        if (s.kind === 'stand') {
+          drawStand(p, s.stand, camX, camY);
+        } else if (s.kind === 'person') {
           const r = AREAS[s.area].requester;
           drawPerson(p, s.area, px(r.x) - camX, px(r.y) - camY + TILE / 2, time * 1000);
         } else {
@@ -237,6 +242,18 @@ export function createWalkScene(ctx: GameContext): Scene {
             casting ? 'cast' : path.length > 0 ? 'walk' : 'stand', time, casting ? (time - casting.startedAt) * 1000 : 0,
           );
         }
+      }
+
+      // 波紋・ヒントの印・ウキは遊びの手がかりなので、木や葦に隠れないように最後に描く
+      for (const id of AREA_ORDER) {
+        const s = AREAS[id].bigSpot;
+        const sx = px(s.x) - camX;
+        const sy = px(s.y) - camY;
+        if (isBigAvailable(id, caught())) drawRipple(p, sx, sy, time);
+        if (hintVisible(id, ctx.save)) drawHintMark(p, sx, sy, time);
+      }
+      if (casting) {
+        drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
       }
 
       // 図鑑の枠（本の絵）
