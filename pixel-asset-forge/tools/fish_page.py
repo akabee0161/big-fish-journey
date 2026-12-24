@@ -41,7 +41,7 @@ SHADOW_RGB = (0x10, 0x20, 0x2C)  # ゲームの drawFish の影と同じ色
 CAUGHT_SCALE = {False: 4, True: 3}  # 釣れた画面: 普通 4 倍・大物 3 倍（src/render/fish-sprites.ts の fishScale と同じ）
 ZUKAN_SHOWN = 2  # 図鑑の一覧は 1 倍。ゲームの画面が 2 倍表示なので、ページでも 2 倍で見せる
 SHADOW_SCALE = 2  # 釣る画面
-SIZE_BY_BIG = {False: (32, 16), True: (48, 24)}
+SIZES_BY_BIG = {False: ((32, 16), (24, 24)), True: ((48, 24),)}  # 普通・珍しい魚は、縦に長ければ 24x24
 
 
 def data_uri(image: Image.Image) -> str:
@@ -240,10 +240,11 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if args.area and table[fid].get("area") != args.area:
             continue
-        expected = SIZE_BY_BIG[bool(table[fid].get("big"))]
-        if (grid.width, grid.height) != expected:
+        expected = SIZES_BY_BIG[bool(table[fid].get("big"))]
+        if (grid.width, grid.height) not in expected:
             print(f"error: {fid}: 大きさ {grid.width}x{grid.height} が、"
-                  f"{'大物' if table[fid].get('big') else '普通・珍しい魚'}の {expected[0]}x{expected[1]} と違う", file=sys.stderr)
+                  f"{'大物' if table[fid].get('big') else '普通・珍しい魚'}の"
+                  f" {'・'.join(f'{w}x{h}' for w, h in expected)} と違う", file=sys.stderr)
             problems += 1
             continue
         palette = palette or load_palette()

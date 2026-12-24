@@ -62,6 +62,11 @@ class PairsTest(unittest.TestCase):
         result = pairs(self.grids_in_three_places(), self.AREAS)
         self.assertEqual(sorted((x, y) for x, y, _ in result), [("a", "b"), ("a", "c"), ("b", "c")])
 
+    def test_tall_fish_are_compared_only_with_tall_fish(self):
+        grids = [self.grid("a", block(2, 20), "24x24"), self.grid("b", block(2, 18), "24x24"), self.grid("c", block(2, 20))]
+        result = pairs(grids, {"a": "pond", "b": "pond", "c": "pond"})
+        self.assertEqual([(x, y) for x, y, _ in result], [("a", "b")])
+
     def test_pairs_within_area_only_when_asked(self):
         result = pairs(self.grids_in_three_places(), self.AREAS, across_areas=False)
         self.assertEqual([(x, y) for x, y, _ in result], [("a", "b")])

@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import contextlib
 import io
+import json
 import re
 import sys
 import tempfile
@@ -104,6 +105,17 @@ class FishPageTest(unittest.TestCase):
             code = main([str(path), "--fish", str(table), "-o", str(self.dir / "out.html"), "--all-fish", str(self.dir)])
         self.assertEqual(code, 2)
         self.assertIn("aaa", err.getvalue())
+
+    def test_a_tall_fish_is_accepted_for_a_regular_fish_but_not_for_a_big_one(self):
+        self.write("aaa", fish_text("24x24"))
+        table = self.dir / "fish.json"
+        out_file = self.dir / "out.html"
+        for big, expected in ((False, 0), (True, 2)):
+            table.write_text(json.dumps([{"id": "aaa", "name": "アア", "area": "pond", "big": big}]), encoding="utf-8")
+            err = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                code = main([str(self.dir / "aaa.txt"), "--fish", str(table), "-o", str(out_file), "--all-fish", str(self.dir)])
+            self.assertEqual(code, expected, err.getvalue())
 
     def test_page_has_search_meta_right_after_title(self):
         page = build(self.grids(), FISH)

@@ -5,7 +5,7 @@
     tools/fish_compose.py compose/fish/koi.json --check     # 書いてあるコマが部品から組んだものと同じか（違えば終了 1）
     tools/fish_compose.py compose/fish/koi.json --out /tmp/koi
 
-部品は assets/part/fish/<魚の ID>/<部品>.txt。どれも魚と同じ大きさ（32x16 か 48x24）の fish グリッドで、
+部品は assets/part/fish/<魚の ID>/<部品>.txt。どれも魚と同じ大きさ（32x16・24x24・48x24 のどれか）の fish グリッドで、
 単品として完全に描く（types/fish/SPEC.md の「部品から魚を作る手順」）。組んだコマは道具が書き、手で直さない。
 
 設定（compose/fish/<魚の ID>.json）の形:

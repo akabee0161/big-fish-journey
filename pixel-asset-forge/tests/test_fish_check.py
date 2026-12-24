@@ -56,9 +56,16 @@ class FishCheckTest(unittest.TestCase):
     def test_good_big_fish_passes(self):
         self.assertEqual(check(self.grid(fish_text(48, 24))), [])
 
+    def test_good_tall_fish_passes(self):
+        self.assertEqual(check(self.grid(fish_text(24, 24))), [])
+
+    def test_24_by_16_fails(self):
+        problems = check(self.grid(fish_text(24, 16)))
+        self.assertTrue(any("大きさが" in p for p in problems), problems)
+
     def test_wrong_size_fails(self):
         problems = check(self.grid(fish_text(40, 20)))
-        self.assertTrue(any("大きさが 32x16 でも 48x24 でもない" in p for p in problems), problems)
+        self.assertTrue(any("大きさが 32x16・48x24・24x24 のどれでもない" in p for p in problems), problems)
 
     def test_hole_in_outline_fails(self):
         problems = check(self.grid(fish_text(hole=True)))
