@@ -120,6 +120,15 @@ describe('FISH（実在の魚、出どころは docs/fish-table.md）', () => {
 });
 
 describe('validateFish', () => {
+  test('caughtScale は無くてもよく、あれば残す。1〜4 の整数だけ', () => {
+    const base = FISH.find((f) => !f.big)!;
+    expect(validateFish([{ ...base, caughtScale: 3 }])[0]!.caughtScale).toBe(3);
+    expect('caughtScale' in validateFish([{ ...base }])[0]!).toBe(false);
+    for (const bad of [0, 2.5, 5, '3', null]) {
+      expect(() => validateFish([{ ...base, caughtScale: bad }])).toThrowError(/caughtScale/);
+    }
+  });
+
   test("{ id: 'x' } は魚の ID と欠けた欄の名前を含む Error を投げる", () => {
     expect(() => validateFish([{ id: 'x' }])).toThrowError(/x.*name/s);
   });

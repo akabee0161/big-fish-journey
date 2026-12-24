@@ -50,7 +50,7 @@ Node 22 以上。見た目の確認はヘッドレス Chromium を CDP で動か
 
 魚の本番の絵は `pixel-asset-forge/` の `fish` 型で作る（手順と決まりは `pixel-asset-forge/types/fish/SPEC.md`）。
 
-- コマの大きさは、普通・珍しい魚 32×16、縦に長い魚 24×24、大物 48×24。まだゲームに入れていない魚の値は名簿 `docs/fish-roster.json`（91 種に増やす作業。調べた資料は `docs/fish-table.md`「足す 42 種」）
+- コマの大きさは、普通・珍しい魚 32×16、縦に長い魚 24×24、大物 48×24（大物でないリュウグウノツカイも、長いので 48×24）。釣れた画面の拡大は普通 4 倍・大物 3 倍で、魚の表に `caughtScale` があればその値（実物が小さい 4 種は 3 倍）。まだゲームに入れていない魚の値は名簿 `docs/fish-roster.json`（91 種に増やす作業。調べた資料は `docs/fish-table.md`「足す 42 種」）
 - 動きの手本は、実物の動画から資料にしてから描く。手順は `pixel-asset-forge/types/fish/MOTION.md`、道具は `tools/fish_motion.py`、読み取った記録は `pixel-asset-forge/motion/fish/<魚の ID>.json`
 - 1 匹の絵は部品（体・尾・背びれ・胸びれ・尻びれ・目・口）を重ねて組む。部品は `pixel-asset-forge/assets/part/fish/<魚の ID>/`、組み方は `pixel-asset-forge/compose/fish/<魚の ID>.json`
 - `tools/fish_compose.py` がコマ（尾・ひれの 4 コマか 12 コマ × 口を閉じる／伸ばすか開く）を `pixel-asset-forge/assets/fish/<魚の ID>/` に組む。口を動かさない魚は組み方の `mouth` を `null` にする（2 段とも口を閉じた同じ絵になる）

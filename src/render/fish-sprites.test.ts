@@ -28,6 +28,14 @@ describe('fishScale', () => {
   });
 });
 
+describe('fishScale: 魚ごとの caughtScale', () => {
+  it('釣れた画面だけに効き、ほかの画面は変わらない', () => {
+    for (const view of VIEWS) {
+      expect(fishScale(view, { big: false, caughtScale: 3 })).toBe(view === 'caught' ? 3 : EXPECTED[view][0]);
+    }
+  });
+});
+
 describe('spriteNameFromUrl', () => {
   it('ファイル名から拡張子とクエリを除く', () => {
     expect(spriteNameFromUrl('/assets/fish/funa.png')).toBe('funa');

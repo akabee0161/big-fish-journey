@@ -8,7 +8,7 @@
 
 1 匹の行に並べるもの:
   1. 名前（カタカナ）と ID
-  2. 釣れた画面の見え方（普通 4 倍・大物 3 倍）
+  2. 釣れた画面の見え方（普通 4 倍・大物 3 倍。表に caughtScale があればその値）
   3. 動き（部品から組んだ魚だけ。釣れた画面と同じ拡大で、tools/fish_sheet.py のシートを再生する。
      全部のコマを口を閉じて 1 周、伸ばして 1 周。止める・1 コマ送る・速さ 3 段。
      「ふつう」はゲームと同じ、4 コマの魚 120ms・12 コマの魚 150ms。2026-12-19）
@@ -89,7 +89,7 @@ def build(grids: list[Grid], fish: list[dict], others: list[Grid] | None = None)
         fid = fish_id(grid.path)
         f = table[fid]
         image = to_image(grid, palette)
-        scale = CAUGHT_SCALE[bool(f.get("big"))]
+        scale = f.get("caughtScale") or CAUGHT_SCALE[bool(f.get("big"))]
         rows.append(
             "<tr>"
             f'<th>{html.escape(f["name"])}<br><small>{html.escape(fid)}'
@@ -131,7 +131,7 @@ canvas.swim {{ image-rendering: pixelated; display: block; }}
 .bar button:focus-visible, .bar input:focus-visible + label {{ outline: 2px solid #e2b54a; outline-offset: 2px; }}
 </style></head><body>
 <h1>魚の絵</h1>
-<p>左から: 名前／釣れた画面（普通 4 倍・大物 3 倍。止まった 1 コマ）／動き（釣れた画面と同じ拡大。全部のコマを口を閉じて 1 周、伸ばして 1 周）／図鑑の一覧（1 倍をゲームの 2 倍表示で）／釣る画面の影（2 倍）</p>
+<p>左から: 名前／釣れた画面（普通 4 倍・大物 3 倍、小さい魚の一部は 3 倍。止まった 1 コマ）／動き（釣れた画面と同じ拡大。全部のコマを口を閉じて 1 周、伸ばして 1 周）／図鑑の一覧（1 倍をゲームの 2 倍表示で）／釣る画面の影（2 倍）</p>
 <div class="bar" role="toolbar" aria-label="動きの操作">
   <button id="play" type="button">止める</button>
   <button id="step" type="button">1 コマ送る</button>
