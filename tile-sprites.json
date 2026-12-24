@@ -249,6 +249,8 @@
   "tile/pier_w_1.png": "pier_w_1.png",
   "tile/pier_e_0.png": "pier_e_0.png",
   "tile/pier_e_1.png": "pier_e_1.png",
+  "tile/pier_e_land_0.png": "pier_e_land_0.png",
+  "tile/pier_e_land_1.png": "pier_e_land_1.png",
   "tile/coral_0.png": "coral_0.png",
   "tile/coral_1.png": "coral_1.png",
   "tile/coral_2.png": "coral_2.png",

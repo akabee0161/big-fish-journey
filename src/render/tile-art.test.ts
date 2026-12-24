@@ -82,6 +82,28 @@ describe('水', () => {
     expect(waterKind(world(['~w~', '~rw', '~~~'], '6'), 1, 1)).toBe('deep');
     expect(waterKind(world(['...', '.r.', '...'], '6'), 1, 1)).toBe('deep');
   });
+  test('となりに水が無い桟橋・船は、つながった全体を囲む水のうち多い種類に合わせる', () => {
+    const shallow = world(['~~~~~~~', '~ddBBBw', '~ddBBBw', '~ddBBBw', '~~~~~~~'], '9');
+    expect(waterKind(shallow, 2, 2)).toBe('shore');
+    expect(waterKind(shallow, 3, 2)).toBe('shore');
+    expect(waterKind(shallow, 5, 2)).toBe('deep'); // 深い水のとなりは、そちらに合わせる
+    const harbor = world(['~~~~~~~', 'wddBBBw', 'wddBBBw', 'wddBBBw', 'wwwwwww'], '7');
+    expect(waterKind(harbor, 2, 2)).toBe('deep');
+    // 陸ごしの水は見ない
+    expect(waterKind(world(['~~~~~', 'sssss', 'ssdss', 'sssss', '~~~~~'], '9'), 2, 2)).toBe('deep');
+  });
+  test('さんごのうみ の桟橋は、どのマスも浅い水の上にある', () => {
+    const real = loadWorld(worldJson);
+    const r = REGIONS[2]!;
+    const m = regionMap(real, r);
+    let count = 0;
+    for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) {
+      if (m.glyph(x, y) !== 'd') continue;
+      count++;
+      expect(waterKind(m, x, y), `${x},${y}`).toBe('shore');
+    }
+    expect(count).toBeGreaterThan(0);
+  });
 });
 
 describe('さんごのうみ のサンゴ', () => {
@@ -224,6 +246,13 @@ describe('みなと', () => {
     expect(names(m, 2, 1).at(-1)).toMatch(/^pier_e_[01]$/);
     expect(names(m, 1, 1)[0]).toMatch(/^water_deep_salt_/);
     expect(names(m, 1, 1).some((a) => a.startsWith('bridge'))).toBe(false);
+  });
+  test('東どなりが陸の桟橋は、その地面の上に、水へ落ちる影の無い板を置く', () => {
+    const m = world(['sdds', 'sdds', 'wddw'], '9');
+    expect(names(m, 2, 1)[0]).toMatch(/^sand_\d$/);
+    expect(names(m, 2, 1).at(-1)).toMatch(/^pier_e_land_[01]$/);
+    expect(names(m, 2, 1).some((a) => a.startsWith('water_'))).toBe(false);
+    expect(names(m, 2, 2).at(-1)).toMatch(/^pier_e_[01]$/);
   });
   test('大きな船の甲板は水だけを敷き、桟橋の板を置かない', () => {
     const m = world(SHIP, '7');

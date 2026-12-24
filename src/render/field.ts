@@ -40,18 +40,43 @@ export function isCoral(map: WorldMap, x: number, y: number): boolean {
   return map.glyph(x, y) === 'r' && map.tile(x, y)?.area === 'coral';
 }
 
-/** 水のマスの見え方の種類。サンゴは浅い水。ほかの岩・橋・門・船は、まわりの水のうち多い種類（同じ数なら深い方） */
+/** 数の多い種類。同じ数なら深い方。1 つも無ければ null */
+function mostKind(kinds: (WaterKind | undefined)[]): WaterKind | null {
+  const count = (k: WaterKind) => kinds.filter((n) => n === k).length;
+  const best = KINDS_DEEP_FIRST.reduce((a, b) => (count(b) > count(a) ? b : a));
+  return count(best) > 0 ? best : null;
+}
+
+/** 上下左右につながった桟橋と船の全体を囲む水のうち、多い種類。陸ごしの水は見ない */
+function waterAroundDeck(map: WorldMap, x: number, y: number): WaterKind | null {
+  const isDeck = (cx: number, cy: number) => map.glyph(cx, cy) === 'd' || map.glyph(cx, cy) === 'B';
+  if (!isDeck(x, y)) return null;
+  const seen = new Set<string>([`${x},${y}`]);
+  const queue: [number, number][] = [[x, y]];
+  const kinds: (WaterKind | undefined)[] = [];
+  for (const [cx, cy] of queue) {
+    for (const [dx, dy] of NEAR4) {
+      const next: [number, number] = [cx + dx, cy + dy];
+      if (seen.has(next.join())) continue;
+      seen.add(next.join());
+      if (isDeck(...next)) queue.push(next);
+      else kinds.push(WATER_KIND[map.glyph(...next)]);
+    }
+  }
+  return mostKind(kinds);
+}
+
+/** 水のマスの見え方の種類。サンゴは浅い水。ほかの岩・橋・桟橋・門・船は、まわりの水のうち多い種類（同じ数なら深い方）。
+ * となりに水が無い桟橋・船は、つながった全体を囲む水に合わせる */
 export function waterKind(map: WorldMap, x: number, y: number): WaterKind {
   const own = WATER_KIND[map.glyph(x, y)];
   if (own) return own;
   if (isCoral(map, x, y)) return 'shore';
   for (const near of [NEAR4, NEAR8]) {
-    const kinds = near.map(([dx, dy]) => WATER_KIND[map.glyph(x + dx, y + dy)]);
-    const count = (k: WaterKind) => kinds.filter((n) => n === k).length;
-    const best = KINDS_DEEP_FIRST.reduce((a, b) => (count(b) > count(a) ? b : a));
-    if (count(best) > 0) return best;
+    const best = mostKind(near.map(([dx, dy]) => WATER_KIND[map.glyph(x + dx, y + dy)]));
+    if (best) return best;
   }
-  return 'deep';
+  return waterAroundDeck(map, x, y) ?? 'deep';
 }
 
 /** 大きな船の大きさ（マス）。まわり 1 マスが船べり（B）、中が甲板（d） */

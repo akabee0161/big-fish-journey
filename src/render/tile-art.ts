@@ -163,6 +163,9 @@ export function cellLayers(map: WorldMap, x: number, y: number, gateOpen: boolea
   if (glyph === 'd') {
     // 桟橋は幅 2 マス。板の影も絵に入っているので、橋の影は重ねない
     const side = map.glyph(x - 1, y) === 'd' ? 'e' : 'w';
+    const beside = side === 'e' ? groundAt(map, x + 1, y) : null;
+    // 東どなりが陸なら、水に落ちる影の無い板を、その地面の上に置く
+    if (beside) return [...groundLayers(map, x, y, beside), { art: `pier_e_land_${y & 1}` }];
     return [...waterLayers(map, x, y), { art: `pier_${side}_${y & 1}` }];
   }
   if (tile.kind === 'water') return [...waterLayers(map, x, y), ...decoLayer(map, x, y)];
