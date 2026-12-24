@@ -1,0 +1,34 @@
+{
+  "meganemochinouo_sw_back": {
+    "hex": "#1f6a74",
+    "note": "メガネモチノウオの背とこぶの青緑"
+  },
+  "meganemochinouo_sw_base": {
+    "hex": "#36989a",
+    "note": "メガネモチノウオの体の青緑"
+  },
+  "meganemochinouo_sw_scale": {
+    "hex": "#2a7f86",
+    "note": "メガネモチノウオのうろこの縦の筋"
+  },
+  "meganemochinouo_sw_belly": {
+    "hex": "#a6dcba",
+    "note": "メガネモチノウオの腹の明るい緑"
+  },
+  "meganemochinouo_sw_lip": {
+    "hex": "#a8e0d8",
+    "note": "メガネモチノウオの厚いくちびると顔の模様"
+  },
+  "meganemochinouo_sw_fin": {
+    "hex": "#6cc0a0",
+    "note": "メガネモチノウオの腹側のひれ"
+  },
+  "meganemochinouo_sw_edge": {
+    "hex": "#e8dc6a",
+    "note": "メガネモチノウオの尾の黄色いふち"
+  },
+  "meganemochinouo_sw_mouth": {
+    "hex": "#8a3a48",
+    "note": "メガネモチノウオの口の中（口を開くコマだけ）"
+  }
+}
