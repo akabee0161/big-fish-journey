@@ -25,10 +25,10 @@ const caughtOf = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, 1]))
 const regularIds = (area: Parameters<typeof regularFishOf>[0]) => regularFishOf(area).map((f) => f.id);
 
 describe('大物が出る条件', () => {
-  test('しきい値は、普通の魚の種類数の半分を切り上げ（pond は 8 種類で 4）', () => {
+  test('しきい値は、普通の魚の種類数の半分を切り上げ（pond は 9 種類で 5）', () => {
     for (const area of AREA_ORDER) expect(bigThreshold(area), area).toBe(Math.ceil(regularFishOf(area).length / 2));
-    expect(regularFishOf('pond')).toHaveLength(8);
-    expect(bigThreshold('pond')).toBe(4);
+    expect(regularFishOf('pond')).toHaveLength(9);
+    expect(bigThreshold('pond')).toBe(5);
   });
 
   test('しきい値より 1 種類少ないと大物は出ず、しきい値の種類数で出る', () => {
@@ -65,6 +65,14 @@ describe('開く場所', () => {
   test('stream は brook の大物まで開かない', () => {
     expect(isAreaOpen('stream', caughtOf([bigFishOf('pond').id]))).toBe(false);
     expect(isAreaOpen('stream', caughtOf([bigFishOf('brook').id]))).toBe(true);
+  });
+
+  test('かわ の大物を釣ってあれば、かわ の魚が増えても けいりゅう は開いたまま（波紋は釣り足せば戻る）', () => {
+    // 魚を足す前のセーブ: かわ の普通の魚を当時のしきい値（3 種類）だけ釣り、大物も釣った
+    const before = caughtOf(['oikawa', 'kawamutsu', 'ayu', bigFishOf('brook').id]);
+    expect(isAreaOpen('stream', before)).toBe(true);
+    expect(isBigAvailable('brook', before)).toBe(false);
+    expect(isBigAvailable('brook', { ...before, ...caughtOf(['gigi']) })).toBe(true);
   });
 });
 

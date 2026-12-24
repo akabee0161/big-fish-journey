@@ -128,6 +128,8 @@ def build() -> int:
         lambda: sets.main([]),
         *(lambda p=p: sheet.main([str(p)]) for p in sorted(SHEET_DIR.glob("*.txt"))),
         lambda: fish_sheet.main(["--out", str(BUILD_DIR / "fish")]),
+        # 図鑑だけに使う魚の絵（名簿の魚と同じ ID を持たないので assets/fish には置けない）
+        lambda: fish_sheet.main(["--out", str(BUILD_DIR / "fish_zukan"), str(REPO_ROOT / "assets" / "fish_zukan")]),
     )
     for step in steps:
         code = step()

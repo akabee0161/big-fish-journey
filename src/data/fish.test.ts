@@ -19,21 +19,20 @@ function spotsOfAreas(): Record<AreaId, Set<SpotKind>> {
   return out;
 }
 
-describe('FISH（岐阜県・愛知県の実在の魚、出どころは docs/fish-table.md）', () => {
-  test('42〜50 種類で、ID も名前も重ならない', () => {
-    expect(FISH.length).toBeGreaterThanOrEqual(42);
-    expect(FISH.length).toBeLessThanOrEqual(50);
+describe('FISH（実在の魚、出どころは docs/fish-table.md）', () => {
+  test('59 種類で、ID も名前も重ならない', () => {
+    expect(FISH).toHaveLength(59);
     expect(new Set(FISH.map((f) => f.id)).size).toBe(FISH.length);
     expect(new Set(FISH.map((f) => f.name)).size).toBe(FISH.length);
   });
 
-  test('場所ごとに大物はちょうど 1 匹、普通の魚は 5〜8 種類', () => {
+  test('場所ごとに大物はちょうど 1 匹、普通の魚は 5〜10 種類', () => {
     for (const area of AREA_ORDER) {
       const inArea = FISH.filter((f) => f.area === area);
       expect(inArea.filter((f) => f.big), area).toHaveLength(1);
       const regular = inArea.filter((f) => !f.big && !f.rare).length;
       expect(regular, area).toBeGreaterThanOrEqual(5);
-      expect(regular, area).toBeLessThanOrEqual(8);
+      expect(regular, area).toBeLessThanOrEqual(10);
     }
   });
 

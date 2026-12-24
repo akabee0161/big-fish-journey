@@ -238,6 +238,30 @@
   "color": "#c9d6a3"
  },
  {
+  "id": "suppon",
+  "name": "スッポン",
+  "area": "pond",
+  "weights": {
+   "weed": 2,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 0.9
+  },
+  "color": "#6f7a52"
+ },
+ {
   "id": "oikawa",
   "name": "オイカワ",
   "area": "brook",
@@ -400,6 +424,54 @@
    "reelSpeed": 1.0
   },
   "color": "#9a8a60"
+ },
+ {
+  "id": "mokuzugani",
+  "name": "モクズガニ",
+  "area": "brook",
+  "weights": {
+   "shore": 1,
+   "weed": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1
+  },
+  "color": "#6a5a3a"
+ },
+ {
+  "id": "gigi",
+  "name": "ギギ",
+  "area": "brook",
+  "weights": {
+   "current": 2,
+   "weed": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1
+  },
+  "color": "#7a7040"
  },
  {
   "id": "ugui",
@@ -590,6 +662,29 @@
   "color": "#8fb0c8"
  },
  {
+  "id": "sawagani",
+  "name": "サワガニ",
+  "area": "stream",
+  "weights": {
+   "rock": 3
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1.2
+  },
+  "color": "#c0603a"
+ },
+ {
   "id": "shirogisu",
   "name": "シロギス",
   "area": "beach",
@@ -753,6 +848,54 @@
    "reelSpeed": 0.9
   },
   "color": "#a8947a"
+ },
+ {
+  "id": "houbou",
+  "name": "ホウボウ",
+  "area": "beach",
+  "weights": {
+   "deep": 2,
+   "current": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1.1
+  },
+  "color": "#c8503a"
+ },
+ {
+  "id": "kurumaebi",
+  "name": "クルマエビ",
+  "area": "beach",
+  "weights": {
+   "shore": 1,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1.2
+  },
+  "color": "#d8a878"
  },
  {
   "id": "mahaze",
@@ -942,6 +1085,30 @@
    "reelSpeed": 0.9
   },
   "color": "#6a8a7a"
+ },
+ {
+  "id": "gazami",
+  "name": "ガザミ",
+  "area": "tideflat",
+  "weights": {
+   "shore": 1,
+   "weed": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1
+  },
+  "color": "#5a7a6a"
  },
  {
   "id": "mejina",
@@ -1155,5 +1322,76 @@
    "reelSpeed": 0.9
   },
   "color": "#a08060"
+ },
+ {
+  "id": "iseebi",
+  "name": "イセエビ",
+  "area": "rocky",
+  "weights": {
+   "rock": 3
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 0.9
+  },
+  "color": "#a83a2a"
+ },
+ {
+  "id": "oniokoze",
+  "name": "オニオコゼ",
+  "area": "rocky",
+  "weights": {
+   "rock": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 1
+  },
+  "color": "#8a5a4a"
+ },
+ {
+  "id": "kobudai",
+  "name": "コブダイ",
+  "area": "rocky",
+  "weights": {
+   "rock": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6,
+   "interval": [
+    4,
+    7
+   ],
+   "duration": [
+    0.6,
+    1
+   ],
+   "reelSpeed": 0.9
+  },
+  "color": "#b0605a"
  }
 ]
