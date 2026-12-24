@@ -1,0 +1,22 @@
+{
+  "kouika_sw_back": {
+    "hex": "#7a4a30",
+    "note": "コウイカの背の濃い褐色"
+  },
+  "kouika_sw_base": {
+    "hex": "#b07c56",
+    "note": "コウイカの胴と腕の褐色"
+  },
+  "kouika_sw_spot": {
+    "hex": "#f0e2c8",
+    "note": "コウイカの白い斑点"
+  },
+  "kouika_sw_belly": {
+    "hex": "#e2c9a6",
+    "note": "コウイカの胴の下側"
+  },
+  "kouika_sw_fin": {
+    "hex": "#c3d6d2",
+    "note": "コウイカの胴のふちの薄いひれ"
+  }
+}

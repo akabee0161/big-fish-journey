@@ -1,0 +1,26 @@
+{
+  "tachiuo_sw_back": {
+    "hex": "#5f7690",
+    "note": "タチウオの背の暗い銀色"
+  },
+  "tachiuo_sw_base": {
+    "hex": "#b9c9d8",
+    "note": "タチウオの体の銀色"
+  },
+  "tachiuo_sw_line": {
+    "hex": "#93a8bd",
+    "note": "タチウオの体の横の筋"
+  },
+  "tachiuo_sw_belly": {
+    "hex": "#eef4f8",
+    "note": "タチウオの腹の明るい銀色"
+  },
+  "tachiuo_sw_fin": {
+    "hex": "#c9c3a0",
+    "note": "タチウオの長い背びれ"
+  },
+  "tachiuo_sw_mouth": {
+    "hex": "#a8404a",
+    "note": "タチウオの口の中（口を開くコマだけ）"
+  }
+}

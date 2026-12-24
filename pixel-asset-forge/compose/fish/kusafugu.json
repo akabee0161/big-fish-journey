@@ -1,0 +1,19 @@
+{
+  "fish": "kusafugu",
+  "order": ["body", "tail", "dorsal", "anal", "pectoral", "eye"],
+  "frames": {
+    "1": {"dorsal": "dorsal_C", "anal": "anal_C", "pectoral": "pectoral_along"},
+    "2": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_mid"},
+    "3": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_open"},
+    "4": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_mid"},
+    "5": {"dorsal": "dorsal_C", "anal": "anal_C", "pectoral": "pectoral_along"},
+    "6": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_mid"},
+    "7": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_open"},
+    "8": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_mid"},
+    "9": {"dorsal": "dorsal_C", "anal": "anal_C", "pectoral": "pectoral_along"},
+    "10": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_mid"},
+    "11": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_open"},
+    "12": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_mid"}
+  },
+  "mouth": null
+}

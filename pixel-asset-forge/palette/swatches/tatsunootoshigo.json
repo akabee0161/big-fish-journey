@@ -1,0 +1,22 @@
+{
+  "tatsunootoshigo_sw_back": {
+    "hex": "#7a4e26",
+    "note": "タツノオトシゴの背と冠"
+  },
+  "tatsunootoshigo_sw_base": {
+    "hex": "#c08a3c",
+    "note": "タツノオトシゴの体と尾"
+  },
+  "tatsunootoshigo_sw_ring": {
+    "hex": "#966228",
+    "note": "タツノオトシゴの体の輪の節"
+  },
+  "tatsunootoshigo_sw_belly": {
+    "hex": "#eccb84",
+    "note": "タツノオトシゴの腹と口先の明るい所"
+  },
+  "tatsunootoshigo_sw_fin": {
+    "hex": "#f4e8c0",
+    "note": "タツノオトシゴの背びれ（透ける明るい色）"
+  }
+}

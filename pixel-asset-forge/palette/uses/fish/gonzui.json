@@ -1,0 +1,22 @@
+{
+  "gonzui_back": {
+    "swatch": "gonzui_sw_back",
+    "kind": "creature",
+    "note": "ゴンズイの体（暗い褐色）"
+  },
+  "gonzui_stripe": {
+    "swatch": "gonzui_sw_stripe",
+    "kind": "creature",
+    "note": "ゴンズイの黄色い縦線"
+  },
+  "gonzui_belly": {
+    "swatch": "gonzui_sw_belly",
+    "kind": "creature",
+    "note": "ゴンズイの腹"
+  },
+  "gonzui_fin": {
+    "swatch": "gonzui_sw_fin",
+    "kind": "creature",
+    "note": "ゴンズイのひれ（背びれ・尻びれ・尾が 1 つにつながる）"
+  }
+}

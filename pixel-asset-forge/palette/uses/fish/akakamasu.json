@@ -1,0 +1,27 @@
+{
+  "akakamasu_back": {
+    "swatch": "akakamasu_sw_back",
+    "kind": "creature",
+    "note": "アカカマスの背（黄褐色）"
+  },
+  "akakamasu_base": {
+    "swatch": "akakamasu_sw_base",
+    "kind": "creature",
+    "note": "アカカマスの体の横（金色がかった銀）"
+  },
+  "akakamasu_belly": {
+    "swatch": "akakamasu_sw_belly",
+    "kind": "creature",
+    "note": "アカカマスの腹"
+  },
+  "akakamasu_fin": {
+    "swatch": "akakamasu_sw_fin",
+    "kind": "creature",
+    "note": "アカカマスの黄色いひれと尾"
+  },
+  "akakamasu_mouth": {
+    "swatch": "akakamasu_sw_mouth",
+    "kind": "creature",
+    "note": "アカカマスの口の中（口を開くコマだけ）"
+  }
+}

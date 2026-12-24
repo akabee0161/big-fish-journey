@@ -1,0 +1,22 @@
+{
+  "akakamasu_sw_back": {
+    "hex": "#7d6a34",
+    "note": "アカカマスの背（黄褐色）"
+  },
+  "akakamasu_sw_base": {
+    "hex": "#c9ad6a",
+    "note": "アカカマスの体の横（金色がかった銀）"
+  },
+  "akakamasu_sw_belly": {
+    "hex": "#f5f0e0",
+    "note": "アカカマスの腹"
+  },
+  "akakamasu_sw_fin": {
+    "hex": "#dcb440",
+    "note": "アカカマスの黄色いひれと尾"
+  },
+  "akakamasu_sw_mouth": {
+    "hex": "#a8483e",
+    "note": "アカカマスの口の中（口を開くコマだけ）"
+  }
+}
