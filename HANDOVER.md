@@ -44,7 +44,7 @@
 - 全体マップの見直しは済み。ひがた と いそ の間に岬（松林）を入れ、いそ の東に みなと を足した（2026-12-24）
 
 - 船で行く場所を足すときは、`src/world/sail.ts` の `SAIL_STOPS`・`src/world/regions.ts` の `REGIONS`・地図の空き（133 行目から下の x=24〜83）を使う。仕組みは README.md「場所と開く順」
-- おき の 8 種の声は、依頼者の試聴の OK 待ち（2026-12-24）。下がる位置の裏付けを辞書で確かめられておらず、機械の読みのまま
+- おき の 8 種の声は、機械の読みのままで依頼者が聞いて OK にした（2026-12-24）。下がる位置の辞書での裏付けは無い
 
 - 設計書: `docs/superpowers/specs/2026-12-09-big-fish-journey-design.md`（依頼者が承認済み、2026-12-09）
 - 実装計画: 仕組みは `docs/superpowers/plans/2026-12-10-big-fish-journey-mechanics.md`、魚の絵は `docs/superpowers/plans/2026-12-11-fish-art.md`（末尾の「2026-12-19 の改訂 2」が最新の範囲）
