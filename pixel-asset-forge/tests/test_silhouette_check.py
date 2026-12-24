@@ -156,6 +156,13 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertRegex(out, r"error: .*b.*area")
 
+    def test_main_stops_on_an_id_that_is_not_a_string(self):
+        for fish in ({"id": 1}, {"id": 1, "area": "pond"}):
+            with self.subTest(fish=fish):
+                code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], [fish]))
+                self.assertEqual(code, 2)
+                self.assertIn("roster.json", out)
+
     def test_main_fails_on_a_fish_that_is_in_no_table(self):
         code, out = self.run_tables(self.write_tables([{"id": "a", "area": "pond"}], []))
         self.assertEqual(code, 1)

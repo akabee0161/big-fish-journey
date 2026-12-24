@@ -62,6 +62,8 @@ def load_table(paths: list[Path]) -> dict[str, dict]:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
             for f in data:
+                if not isinstance(f["id"], str):
+                    raise TypeError(f"id が文字列でない ({f['id']!r})")
                 table.setdefault(f["id"], f)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise GridError(f"{path}: 魚の表として読めない: {exc}") from None

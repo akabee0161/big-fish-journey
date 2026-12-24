@@ -8,6 +8,11 @@ import { sheetLayout } from './fish-sprites';
 
 const ROOT = join(__dirname, '..', '..');
 const DIR = join(ROOT, 'assets', 'fish');
+/** 名簿（docs/fish-roster.json）にある魚の、1 コマの大きさ。縦に長い魚は 24×24 */
+const FRAMES = new Map(
+  (JSON.parse(readFileSync(join(ROOT, 'docs', 'fish-roster.json'), 'utf-8')) as { id: string; frame: [number, number] }[])
+    .map((f) => [f.id, f.frame]),
+);
 const sheets = readdirSync(DIR).filter((f) => f.endsWith('.png'));
 
 /** PNG の幅と高さ（IHDR の 16〜23 バイト目） */
@@ -26,10 +31,11 @@ describe('魚の絵のシート', () => {
     for (const file of sheets) expect(ids.has(file.replace(/\.png$/, '')), file).toBe(true);
   });
 
-  it('1 コマの大きさが、普通・珍しい魚は 32×16、大物は 48×24', () => {
+  it('1 コマの大きさが、名簿の魚は名簿どおり、ほかは普通・珍しい魚 32×16、大物 48×24', () => {
     for (const file of sheets) {
       const fish = FISH.find((f) => `${f.id}.png` === file);
-      expect(sheetLayout(...pngSize(file)), file).toMatchObject(fish?.big ? { w: 48, h: 24 } : { w: 32, h: 16 });
+      const [w, h] = FRAMES.get(file.replace(/\.png$/, '')) ?? (fish?.big ? [48, 24] : [32, 16]);
+      expect(sheetLayout(...pngSize(file)), file).toMatchObject({ w, h });
     }
   });
 

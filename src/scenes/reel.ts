@@ -52,7 +52,6 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
   let intro = 0;
   let sfxClock = 0;
   let snapTimer = 0;
-  const half = shadowHalf(!!fish.big, fishSprite(fish.id)?.h ?? null);
   const { surfaceY } = SHORES[fish.area];
 
   return {
@@ -90,6 +89,8 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
 
     draw(p, ui) {
       const fled = state.result === 'snapped';
+      // 絵の読み込みが遅いと釣っている途中で仮の絵から替わるので、影の高さは描くたびに見る
+      const half = shadowHalf(!!fish.big, fishSprite(fish.id)?.h ?? null);
       const base = fishPos(fish.area, spot, state.depth, half, shape);
       // 画面は揺れに付いて行かない。切れたら depth が変わらないので止まる
       const camX = introCamera(intro, cameraX(fish.area, base.x, fish.big));
