@@ -1,0 +1,47 @@
+{
+  "id": "gonzui",
+  "name": "ゴンズイ",
+  "note": "手本は同じゴンズイ属の群れです。体は写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Striped_eel_catfish_-_2014_11_08.ogv",
+      "title": "Striped eel catfish - 2014 11 08.ogv",
+      "author": "Nesnad",
+      "license": "CC BY 4.0",
+      "hash": "sha1:a9bb2933e92a9e077a49a617ba8357a2ea04a2ea",
+      "species": "Plotosus lineatus",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 570,
+      "seconds": 40.0
+    }
+  },
+  "parts": [
+    {
+      "name": "体の後ろ",
+      "summary": "頭は動かさず、体の後ろへ小さなうねりを送る。コマ 136〜148 で後ろの端が曲がって戻る。",
+      "loop": [130, 160, 1],
+      "box": [0, 0, 720, 480],
+      "stills": [
+        [136, "曲がり始める"],
+        [142, "曲がっている"],
+        [148, "戻る"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "うねりの回数",
+      "reason": "群れで重なり、1 匹を続けて追えない。約 0.5 秒で 1 回と見えるが正確ではない。絵の 0.9 秒で 1 回は、それより遅くしている。"
+    },
+    {
+      "name": "ひげ",
+      "reason": "先が揺れるのは見えたが、32×16 では 1 マスに満たないので動かさない。"
+    },
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}
