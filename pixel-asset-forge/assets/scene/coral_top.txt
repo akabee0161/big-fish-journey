@@ -1,0 +1,13 @@
+# type: scene
+# size: 16x8
+# light: upper-left
+# 白いサンゴの砂の底の表面
+# map: a=scene_coral_pink_hi b=scene_coralsand_base c=scene_coralsand_hi d=scene_coralsand_shadow
+cccccccccccccccc
+bbccccccbbbcccbb
+bbbbbbbbbbbbbbbb
+bbbbddddbbbbbbbb
+bbbbbbbbbbbbdddb
+babbbbbbbbbbbbbb
+bbbbbbbbcccbbbbb
+bbbbbbbbbbbbbbbb

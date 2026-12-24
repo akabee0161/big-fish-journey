@@ -1,0 +1,20 @@
+# type: scene
+# size: 24x15
+# light: upper-left
+# 丸いサンゴ。曲がった溝がある
+# map: a=scene_coral_purple_base b=scene_coral_purple_hi c=scene_coral_purple_shadow
+........................
+........bbbbbaca........
+......aabbbbbccaaa......
+.....bbaabbbaccaaaa.....
+....bbbbaaaaaaacaaaa....
+...abbbbbccaaaaaccaaa...
+..baabbbaacaaaaaccaaaa..
+..aabbaaaccaaaaacaaaac..
+.aabbaaaccaaaaccaaaaccc.
+.abbaaccaaaaaccaaaccccc.
+.bbaaaccaaaaaccaacccccc.
+acaaaaaccaaaaccacccccccc
+aacaaaaaccaaaaaccccccccc
+aaaccaaaaccaaccccccccccc
+aaaccaaaaacacccccccccccc

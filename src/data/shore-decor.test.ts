@@ -126,3 +126,10 @@ test('おき: 底の物は 1 つも置かず、水面の物だけ', () => {
   // 底の無い海にだけ船の横腹があり、そこには底の絵が無い
   for (const area of AREA_ORDER) expect(MATERIALS[area].hull !== undefined, area).toBe(SHORES[area].bottomless === true);
 });
+
+test('さんごのうみ: 岩の位置はサンゴが増え、深い位置は砂が広い', () => {
+  expect(nearStart('coral', 'rock', 'rock')).toBeGreaterThanOrEqual(Math.max(3, nearStart('coral', 'shore', 'rock') * 2));
+  expect(nearStart('coral', 'deep', 'rock')).toBeLessThanOrEqual(1);
+  expect(MATERIALS.coral).toMatchObject({ top: 'coral_top', body: 'coral_body', land: 'sand_land' });
+  expect(FAR.coral).toBe('far_coral');
+});
