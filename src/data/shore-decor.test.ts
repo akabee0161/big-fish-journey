@@ -123,8 +123,13 @@ test('おき: 底の物は 1 つも置かず、水面の物だけ', () => {
   expect(decorFor('offshore', 'deep').map((d) => d.part)).not.toContain('drift_weed');
   expect(MATERIALS.offshore.hull).toBe('ship_side');
   expect(FAR.offshore).toBe('far_offshore');
-  // 底の無い海にだけ船の横腹があり、そこには底の絵が無い
-  for (const area of AREA_ORDER) expect(MATERIALS[area].hull !== undefined, area).toBe(SHORES[area].bottomless === true);
+});
+
+test('船の横腹は おき と しんかい。底の絵が無いのは、底の無い海（おき）だけ', () => {
+  for (const area of AREA_ORDER) {
+    expect(MATERIALS[area].hull !== undefined, area).toBe(area === 'offshore' || area === 'deep');
+    expect(MATERIALS[area].top === undefined, area).toBe(SHORES[area].bottomless === true);
+  }
 });
 
 test('さんごのうみ: 岩の位置はサンゴが増え、深い位置は砂が広い', () => {
@@ -132,4 +137,16 @@ test('さんごのうみ: 岩の位置はサンゴが増え、深い位置は砂
   expect(nearStart('coral', 'deep', 'rock')).toBeLessThanOrEqual(1);
   expect(MATERIALS.coral).toMatchObject({ top: 'coral_top', body: 'coral_body', land: 'sand_land' });
   expect(FAR.coral).toBe('far_coral');
+});
+
+test('しんかい: 岩の位置は岩山が増え、どの位置でも光る物が見える', () => {
+  expect(nearStart('deep', 'rock', 'rock')).toBeGreaterThanOrEqual(Math.max(3, nearStart('deep', 'deep', 'rock') * 2));
+  for (const spot of ['deep', 'rock'] as const) {
+    const glow = decorFor('deep', spot).filter((d) => d.part.startsWith('glow_')).map((d) => d.x);
+    expect(glow.length).toBeGreaterThanOrEqual(4);
+    // 1 画面（幅 270）に 3 つまで
+    for (const x of glow) expect(glow.filter((v) => v >= x && v < x + 270).length, `${spot} ${x}`).toBeLessThanOrEqual(3);
+  }
+  expect(MATERIALS.deep).toMatchObject({ top: 'abyss_top', body: 'abyss_body', hull: 'ship_side' });
+  expect(FAR.deep).toBe('far_deep');
 });

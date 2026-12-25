@@ -3,7 +3,7 @@
 import type { AreaId } from '../core/types';
 import type { WorldMap } from '../world/map';
 import {
-  WATER_RANK, cliffPart, groundAt, hash, isCliff, isCoral, isSalt, isShipDeck, isWater, waterKind, type Ground, type WaterKind,
+  WATER_RANK, cliffPart, groundAt, hash, isCliff, isCoral, isSalt, isSeamount, isShipDeck, isWater, waterKind, type Ground, type WaterKind,
 } from './field';
 
 /** 8×8 の 4 つの位置 */
@@ -47,20 +47,21 @@ function eachEdge(
 
 // ---- 水 ----
 
-function waterBase(x: number, y: number, kind: WaterKind, salt: boolean): string {
+function waterBase(map: WorldMap, x: number, y: number, kind: WaterKind, salt: boolean): string {
   if (kind === 'current') return `water_current_${salt ? 'salt_' : ''}${(x & 1) + (y & 1) * 2}`; // 2×2 マスで 1 回りする流れの筋
+  if (kind === 'deep' && map.tile(x, y)?.area === 'deep') return `water_deep_abyss_${hash(x, y, 8) % 5}`; // しんかい
   return `water_${kind}_${salt ? 'salt' : 'fresh'}_${hash(x, y, 8) % (kind === 'weed' ? 4 : 5)}`;
 }
 
 function waterLayers(map: WorldMap, x: number, y: number): Layer[] {
   const kind = waterKind(map, x, y);
   const salt = isSalt(map, x, y);
-  const out: Layer[] = [{ art: waterBase(x, y, kind, salt) }];
+  const out: Layer[] = [{ art: waterBase(map, x, y, kind, salt) }];
   // 浅い種類の水との境: 浅い方の絵を敷いて、深い方のふちを重ねる
   const rank = (cx: number, cy: number) => WATER_RANK[waterKind(map, cx, cy)];
   eachEdge(x, y, (cx, cy) => isWater(map, cx, cy) && rank(cx, cy) < WATER_RANK[kind], (quarter, shape, cells) => {
     const [cx, cy] = cells.reduce((a, b) => (rank(...b) > rank(...a) ? b : a));
-    out.push({ art: waterBase(x, y, waterKind(map, cx, cy), isSalt(map, cx, cy)), quarter });
+    out.push({ art: waterBase(map, x, y, waterKind(map, cx, cy), isSalt(map, cx, cy)), quarter });
     const edge = kind === 'current' ? 'edge_current' : `edge_${kind}_${salt ? 'salt' : 'fresh'}`;
     out.push({ art: `${edge}_${shape}`, quarter });
   });
@@ -128,8 +129,15 @@ const COAST_DECO: Record<Exclude<Ground, 'grass'>, [number, number]> = { sand: [
 /** 水草の絵と種類の数（この数 + 1 マスに 1 マスは何も置かない） */
 const WEED_ART: Record<AreaId, [string, number]> = {
   pond: ['lily', 4], brook: ['riverweed', 3], stream: ['riverweed', 3], beach: ['eelgrass', 3], tideflat: ['eelgrass', 3], rocky: ['kelp', 3],
-  port: ['kelp', 3], offshore: ['kelp', 3], coral: ['kelp', 3],
+  port: ['kelp', 3], offshore: ['kelp', 3], coral: ['kelp', 3], deep: ['kelp', 3],
 };
+
+/** 海の底の岩山: 暗いすそを敷いてから、尾根を 1 枚置く。すそは、となりの岩山とつなげ、外側だけ丸める */
+function seamountLayers(map: WorldMap, x: number, y: number): Layer[] {
+  const foot = QUARTERS.map((quarter): Layer => (
+    { art: `seabed_${edgeShape(quarter, (dx, dy) => !isSeamount(map, x + dx, y + dy))}`, quarter }));
+  return [...foot, { art: `seamount_${(hash(x * 3 + 2, y * 7 + 1, 59) >>> 5) % 5}` }];
+}
 
 function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
   const glyph = map.glyph(x, y);
@@ -140,6 +148,7 @@ function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
     return k < count ? [{ art: `${name}_${k}` }] : [];
   }
   if (isCoral(map, x, y)) return [{ art: `coral_${(hash(x * 3 + 2, y * 7 + 1, 57) >>> 5) % 5}` }];
+  if (isSeamount(map, x, y)) return seamountLayers(map, x, y);
   const ground = groundAt(map, x, y);
   // 綱をつなぐ杭は、岸壁の水ぎわに 4 マスおき（桟橋の入口は空ける）
   if (glyph === 'q' && map.tile(x, y + 1)?.kind === 'water') return x % 4 === 2 ? [{ art: 'deco_quay_0' }] : [];

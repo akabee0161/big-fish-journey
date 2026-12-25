@@ -291,7 +291,7 @@ function drawPlaceholderPlayer(
 
 export const AREA_COLORS: Record<AreaId, string> = {
   pond: '#e08a3a', brook: '#7fb36a', stream: '#6aa0d8', beach: '#e0c05a', tideflat: '#a07ac0', rocky: '#d86a6a',
-  port: '#4a7fa8', offshore: '#2f6fa8', coral: '#3ab0a8',
+  port: '#4a7fa8', offshore: '#2f6fa8', coral: '#3ab0a8', deep: '#3a4a8a',
 };
 
 /** 頼む人。x, y は足もとの中心。timeMs は止まる絵の時計。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */
@@ -315,7 +315,7 @@ export function drawPerson(
 }
 
 /**
- * 魚。x, y は中心。silhouette が true なら黒い影。
+ * 魚。x, y は中心。silhouette が true なら黒い影（光る魚は、光の所だけ元の色。GLOW_COLORS）。
  * 本番の絵（assets/fish/<ID>.png のシート）があれば、整数倍で拡大してにじませずに描く。無ければ仮の絵。
  * timeMs を渡すとその時間のコマで動かす（釣る画面・釣れた画面・図鑑の詳しい画面）。渡さなければ止まった 1 コマ（c3）
  */

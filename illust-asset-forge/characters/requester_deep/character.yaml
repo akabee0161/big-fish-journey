@@ -1,0 +1,15 @@
+name: 頼む人（しんかいの博士）
+subject: [1girl, solo, adult female]
+appearance: [long hair, curly hair, big hair, brown hair, round eyewear]
+outfit: [open lab coat, long coat, navy shirt, navy pants, holding clipboard]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    erase: [[[213, 240], [218, 231], [223, 225], [229, 220], [236, 219], [248, 220], [251, 229], [244, 230], [236, 231], [226, 235], [217, 240]], [[199, 521], [205, 530], [212, 534], [221, 536], [229, 535], [235, 530], [231, 520], [222, 524], [214, 525], [206, 523]]]
+    outputs:
+      - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [128, 37, 708, 1187], width: 454}

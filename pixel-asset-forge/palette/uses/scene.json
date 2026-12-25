@@ -91,5 +91,15 @@
   "scene_palm_base": { "swatch": "reedgreen_base", "kind": "plant", "note": "岸のヤシの葉（中）" },
   "scene_palm_shadow": { "swatch": "reedgreen_shadow", "kind": "plant", "note": "岸のヤシの葉（暗）" },
   "scene_outer_sea": { "swatch": "sw_current_base", "kind": "terrain", "note": "遠くの、礁の外の濃い青の海" },
-  "scene_lagoon": { "swatch": "sw_shore_base", "kind": "terrain", "note": "遠くの、礁の内の明るい海" }
+  "scene_lagoon": { "swatch": "sw_shore_base", "kind": "terrain", "note": "遠くの、礁の内の明るい海" },
+  "scene_abyss_hi": { "swatch": "abyssrock_hi", "kind": "terrain", "note": "しんかい の底の岩（明）" },
+  "scene_abyss_base": { "swatch": "abyssrock_base", "kind": "terrain", "note": "しんかい の底の岩（中）" },
+  "scene_abyss_shadow": { "swatch": "abyssrock_shadow", "kind": "terrain", "note": "しんかい の底の岩（暗）" },
+  "scene_sealily_hi": { "swatch": "apronpurple_hi", "kind": "plant", "note": "ウミユリの羽（明）" },
+  "scene_sealily_base": { "swatch": "apronpurple_base", "kind": "plant", "note": "ウミユリの羽（中）" },
+  "scene_sealily_shadow": { "swatch": "apronpurple_shadow", "kind": "plant", "note": "ウミユリの茎" },
+  "scene_glow_hi": { "swatch": "glowteal_hi", "kind": "creature", "note": "光るクラゲ・光る粒（明）" },
+  "scene_glow_base": { "swatch": "glowteal_base", "kind": "creature", "note": "光るクラゲ・光る粒（中）" },
+  "scene_glow_shadow": { "swatch": "glowteal_shadow", "kind": "creature", "note": "光るクラゲ・光る粒（弱い光）" },
+  "scene_navy_sea": { "swatch": "offsea_navy", "kind": "terrain", "note": "遠くの、深い海の濃い紺" }
 }

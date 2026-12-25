@@ -2,8 +2,28 @@ import { describe, expect, test } from 'vitest';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
 import {
-  areaCounts, bigFishOf, bigThreshold, isAreaOpen, isBigAvailable, isCleared, openedArea, regularFishOf,
+  areaCounts, bigFishOf, bigThreshold, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextCelebration, openedArea, regularFishOf,
 } from './progress';
+
+describe('お祝い', () => {
+  const bigs = (areas: typeof AREA_ORDER) => Object.fromEntries(areas.map((a) => [bigFishOf(a).id, 1]));
+
+  test('10 か所の大物を 1 匹でも釣っていなければ、全部は釣っていない', () => {
+    expect(isAllCleared(bigs(AREA_ORDER))).toBe(true);
+    for (const area of AREA_ORDER) expect(isAllCleared(bigs(AREA_ORDER.filter((a) => a !== area))), area).toBe(false);
+  });
+
+  test('6 か所 → 10 か所の順で、見たものは出ない', () => {
+    const six = bigs(CLEAR_AREAS);
+    const all = bigs(AREA_ORDER);
+    expect(nextCelebration({ caught: {}, clearSeen: false, allClearSeen: false })).toBeNull();
+    expect(nextCelebration({ caught: six, clearSeen: false, allClearSeen: false })).toBe('six');
+    expect(nextCelebration({ caught: six, clearSeen: true, allClearSeen: false })).toBeNull();
+    expect(nextCelebration({ caught: all, clearSeen: false, allClearSeen: false })).toBe('six');
+    expect(nextCelebration({ caught: all, clearSeen: true, allClearSeen: false })).toBe('all');
+    expect(nextCelebration({ caught: all, clearSeen: true, allClearSeen: true })).toBeNull();
+  });
+});
 
 describe('openedArea（釣った魚で新しく開く場所）', () => {
   const big = (i: number) => bigFishOf(AREA_ORDER[i]!);
@@ -15,10 +35,12 @@ describe('openedArea（釣った魚で新しく開く場所）', () => {
     expect(openedArea(bigFishOf('port'), true)).toBe('offshore');
     expect(bigFishOf('offshore').id).toBe('kuromaguro');
     expect(openedArea(bigFishOf('offshore'), true)).toBe('coral');
+    expect(bigFishOf('coral').id).toBe('meganemochinouo');
+    expect(openedArea(bigFishOf('coral'), true)).toBe('deep');
   });
   test('最後の場所の大物は、つぎが無いので null', () => {
-    expect(bigFishOf('coral').id).toBe('meganemochinouo');
-    expect(openedArea(bigFishOf('coral'), true)).toBeNull();
+    expect(bigFishOf('deep').id).toBe('daiouika');
+    expect(openedArea(bigFishOf('deep'), true)).toBeNull();
     expect(openedArea(big(AREA_ORDER.length - 1), true)).toBeNull();
   });
   test('同じ大物の 2 回目と、大物でない魚は null', () => {

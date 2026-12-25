@@ -26,7 +26,8 @@ describe('regionAt（画面を止める区画）', () => {
 describe('本物の地図の区画', () => {
   const world = loadWorld(worldJson);
 
-  test('区画どうしは重ならず、地図の中にある', () => {
+  test('区画は、陸と船で行く 3 か所の 4 つで、重ならず、地図の中にある', () => {
+    expect(REGIONS).toHaveLength(4);
     REGIONS.forEach((a, i) => {
       expect(a.x >= 0 && a.y >= 0 && a.x + a.w <= world.width && a.y + a.h <= world.height, `${i}`).toBe(true);
       for (const b of REGIONS.slice(i + 1)) {

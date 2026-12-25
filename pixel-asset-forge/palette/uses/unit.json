@@ -798,5 +798,70 @@
     "swatch": "hoodie_shadow",
     "kind": "cloth",
     "note": "黄色い足ひれ（暗）"
+  },
+  "hair_chestnut_hi": {
+    "swatch": "chestnut_hi",
+    "kind": "hair",
+    "note": "栗色のくせ毛（明。しんかい の博士）"
+  },
+  "hair_chestnut_base": {
+    "swatch": "chestnut_base",
+    "kind": "hair",
+    "note": "栗色のくせ毛（中）"
+  },
+  "hair_chestnut_shadow": {
+    "swatch": "chestnut_shadow",
+    "kind": "hair",
+    "note": "栗色のくせ毛（暗）"
+  },
+  "labcoat_hi": {
+    "swatch": "hatwhite_hi",
+    "kind": "cloth",
+    "note": "白衣（明。しんかい の博士）"
+  },
+  "labcoat_base": {
+    "swatch": "hatwhite_base",
+    "kind": "cloth",
+    "note": "白衣（中）"
+  },
+  "labcoat_shadow": {
+    "swatch": "hatwhite_shadow",
+    "kind": "cloth",
+    "note": "白衣（暗）"
+  },
+  "shirt_blue_hi": {
+    "swatch": "roofblue_base",
+    "kind": "cloth",
+    "note": "白衣の下の青いシャツ（明）"
+  },
+  "shirt_blue_base": {
+    "swatch": "roofblue_shadow",
+    "kind": "cloth",
+    "note": "白衣の下の青いシャツ（中）"
+  },
+  "shoe_ink_base": {
+    "swatch": "jet_hair_hi",
+    "kind": "cloth",
+    "note": "黒い靴（中）"
+  },
+  "shoe_ink_shadow": {
+    "swatch": "jet_hair_base",
+    "kind": "cloth",
+    "note": "黒い靴（暗）"
+  },
+  "board_dark": {
+    "swatch": "jet_hair_base",
+    "kind": "cloth",
+    "note": "記録の板（しんかい の博士の持ち物）"
+  },
+  "board_paper": {
+    "swatch": "hatwhite_hi",
+    "kind": "cloth",
+    "note": "記録の板の紙"
+  },
+  "board_line": {
+    "swatch": "hatwhite_shadow",
+    "kind": "cloth",
+    "note": "記録の板の紙の字"
   }
 }

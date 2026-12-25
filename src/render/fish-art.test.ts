@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FISH } from '../data/fish';
-import { sheetLayout } from './fish-sprites';
+import { GLOW_COLORS, sheetLayout } from './fish-sprites';
 
 const ROOT = join(__dirname, '..', '..');
 const DIR = join(ROOT, 'assets', 'fish');
@@ -52,6 +52,7 @@ describe('魚の絵のシート', () => {
       'kusafugu', 'masaba', 'sayori', 'akakamasu', 'gonzui', 'kouika', 'tatsunootoshigo', 'tachiuo',
       'madai', 'katsuo', 'shiira', 'tobiuo', 'bashoukajiki', 'akashumokuzame', 'manbou', 'kuromaguro',
       'kakurekumanomi', 'nanyouhagi', 'tsunodashi', 'hanaminokasago', 'harisenbon', 'kanmuribudai', 'chinanago', 'meganemochinouo',
+      'chouchinankou', 'mendako', 'ryuuguunotsukai', 'takaashigani', 'shiirakansu', 'kinmedai', 'demenigisu', 'daiouika',
     ];
     for (const id of twelve) expect(sheetLayout(...pngSize(`${id}.png`)).columns, id).toBe(12);
   });
@@ -81,5 +82,30 @@ describe('図鑑だけの魚の絵（assets/fish-zukan）', () => {
   it('zukan-fish-sprites.json の対応が assets/fish-zukan の PNG と一致', () => {
     const map = JSON.parse(readFileSync(join(ROOT, 'zukan-fish-sprites.json'), 'utf-8')) as Record<string, string>;
     expect(Object.values(map).sort()).toEqual([...zukan].sort());
+  });
+});
+
+describe('影の中で光る色（GLOW_COLORS）', () => {
+  const forge = join(ROOT, 'pixel-asset-forge');
+
+  it('光るのは チョウチンアンコウ だけ', () => {
+    expect(Object.keys(GLOW_COLORS)).toEqual(['chouchinankou']);
+  });
+
+  it('その魚の光の色と同じで、どのコマの絵にもある', () => {
+    for (const [id, colors] of Object.entries(GLOW_COLORS)) {
+      const swatches = JSON.parse(readFileSync(join(forge, 'palette', 'swatches', `${id}.json`), 'utf-8')) as Record<string, { hex: string }>;
+      expect(colors).toEqual([swatches[`${id}_sw_light`]!.hex, swatches[`${id}_sw_light_core`]!.hex]);
+      const dir = join(forge, 'assets', 'fish', id);
+      const frames = readdirSync(dir).filter((f) => f.endsWith('.txt'));
+      expect(frames).toHaveLength(24);
+      for (const file of frames) {
+        const lines = readFileSync(join(dir, file), 'utf-8').split('\n');
+        const names = lines.filter((l) => l.startsWith('# map:')).flatMap((l) => l.slice(6).trim().split(/\s+/)).map((v) => v.split('='));
+        const light = names.filter(([, name]) => name === `${id}_light` || name === `${id}_light_core`).map(([char]) => char!);
+        const pixels = lines.filter((l) => !l.startsWith('#')).join('');
+        expect(light.some((char) => pixels.includes(char)), file).toBe(true);
+      }
+    }
   });
 });

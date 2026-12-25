@@ -134,6 +134,47 @@ describe('さんごのうみ のサンゴ', () => {
   });
 });
 
+describe('しんかい の暗い水と岩山', () => {
+  const ridge = (area: string) => world(['wwwww', 'wrrrw', 'wrrrw', 'wrrrw', 'wwwww'], area);
+  test('どのマスも 1 枚目は暗い水。岩山のマスは、広がりの内側でも、いちばん上に岩山を 1 枚置く', () => {
+    const m = ridge('a');
+    for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+      const l = arts(cellLayers(m, x, y, false));
+      expect(l[0], `${x},${y}`).toBe('water_deep_abyss_#');
+      const rock = x >= 1 && x <= 3 && y >= 1 && y <= 3;
+      expect(l.filter((a) => a.startsWith('seamount_')), `${x},${y}`).toEqual(rock ? ['seamount_#'] : []);
+      if (rock) expect(l.at(-1), `${x},${y}`).toBe('seamount_#');
+    }
+  });
+  test('岩山の下に、暗いすそを 8×8 ずつ敷く。内側はすき間なく、外側はまわりに合わせて丸める', () => {
+    const m = ridge('a');
+    const foot = (x: number, y: number) => cellLayers(m, x, y, false).filter((l) => l.art.startsWith('seabed_')).map((l) => `${l.quarter}:${l.art}`);
+    expect(foot(2, 2)).toEqual(['nw:seabed_open', 'ne:seabed_open', 'sw:seabed_open', 'se:seabed_open']);
+    expect(foot(1, 1)).toEqual(['nw:seabed_outer', 'ne:seabed_h', 'sw:seabed_v', 'se:seabed_open']);
+    expect(foot(0, 0)).toEqual([]);
+  });
+  test('岩山は 5 種類をどれも使う', () => {
+    const m = world(Array.from({ length: 12 }, () => 'r'.repeat(12)), 'a');
+    const used = new Set<string>();
+    for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) used.add(cellLayers(m, x, y, false).at(-1)!.art);
+    expect([...used].sort()).toEqual(['seamount_0', 'seamount_1', 'seamount_2', 'seamount_3', 'seamount_4']);
+  });
+  test('船の下も暗い水', () => {
+    const m = world(['wwwwwwww', 'wwBBBBww', ...Array.from({ length: 8 }, () => 'wBddddBw'), 'wBBBBBBw', 'wwwwwwww'], 'a');
+    for (const [x, y] of [[2, 1], [1, 5], [3, 5]] as const) expect(arts(cellLayers(m, x, y, false)), `${x},${y}`).toEqual(['water_deep_abyss_#']);
+  });
+  test('おき の深い水は今までどおりで、ほかの場所の岩に岩山を置かない', () => {
+    expect(arts(cellLayers(world(['www', 'www', 'www'], '8'), 1, 1, false))).toEqual(['water_deep_salt_#']);
+    for (const area of ['1', '2', '3', '4', '5', '6', '7', '8', '9']) {
+      const m = ridge(area);
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+        const l = cellLayers(m, x, y, false).map((v) => v.art);
+        expect(l.some((a) => a.startsWith('seamount_') || a.includes('abyss')), `${area} ${x},${y}`).toBe(false);
+      }
+    }
+  });
+});
+
 describe('岸', () => {
   test('北が草の岸は、nw・ne に h', () => {
     expect(arts(cellLayers(world(['...', '~~~', '~~~'], '1'), 1, 1, false))).toEqual(['water_shore_fresh_#', 'shore_grass_h:nw', 'shore_grass_h:ne']);

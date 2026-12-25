@@ -255,5 +255,20 @@
   "tile/coral_1.png": "coral_1.png",
   "tile/coral_2.png": "coral_2.png",
   "tile/coral_3.png": "coral_3.png",
-  "tile/coral_4.png": "coral_4.png"
+  "tile/coral_4.png": "coral_4.png",
+  "tile/water_deep_abyss_0.png": "water_deep_abyss_0.png",
+  "tile/water_deep_abyss_1.png": "water_deep_abyss_1.png",
+  "tile/water_deep_abyss_2.png": "water_deep_abyss_2.png",
+  "tile/water_deep_abyss_3.png": "water_deep_abyss_3.png",
+  "tile/water_deep_abyss_4.png": "water_deep_abyss_4.png",
+  "tile/seamount_0.png": "seamount_0.png",
+  "tile/seamount_1.png": "seamount_1.png",
+  "tile/seamount_2.png": "seamount_2.png",
+  "tile/seamount_3.png": "seamount_3.png",
+  "tile/seamount_4.png": "seamount_4.png",
+  "tile/seabed_open.png": "seabed_open.png",
+  "tile/seabed_h.png": "seabed_h.png",
+  "tile/seabed_v.png": "seabed_v.png",
+  "tile/seabed_outer.png": "seabed_outer.png",
+  "tile/seabed_inner.png": "seabed_inner.png"
 }

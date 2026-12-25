@@ -40,6 +40,11 @@ export function isCoral(map: WorldMap, x: number, y: number): boolean {
   return map.glyph(x, y) === 'r' && map.tile(x, y)?.area === 'coral';
 }
 
+/** 海の底の岩山のマス（しんかい の水の中の岩）。立つ物ではなく、暗い水の上に敷く絵で描く */
+export function isSeamount(map: WorldMap, x: number, y: number): boolean {
+  return map.glyph(x, y) === 'r' && map.tile(x, y)?.area === 'deep';
+}
+
 /** 数の多い種類。同じ数なら深い方。1 つも無ければ null */
 function mostKind(kinds: (WaterKind | undefined)[]): WaterKind | null {
   const count = (k: WaterKind) => kinds.filter((n) => n === k).length;

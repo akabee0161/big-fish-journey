@@ -13,7 +13,7 @@ export type Part = {
   depth?: [min: number, max: number];
   /** 横に並べたコマの数（波と滝） */
   frames?: number;
-  /** 水面に置く部品の、水面より上に出る高さ（絵の画素） */
+  /** 水面に置く部品の、絵の上の端が水面より上に出る高さ（絵の画素）。負なら、その分だけ水の中に浮く */
   lift?: number;
 };
 
@@ -71,6 +71,13 @@ export const PARTS: Record<string, Part> = {
   coral_table: { kind: 'rock' },
   coral_round: { kind: 'rock' },
   anemone: { kind: 'plant', sway: true, depth: [40, 170] },
+  // しんかい
+  seamount_a: { kind: 'rock' },
+  seamount_b: { kind: 'rock' },
+  seamount_c: { kind: 'rock' },
+  sea_lily: { kind: 'plant', sway: true, depth: [190, 330] },
+  glow_jelly: { kind: 'small', frames: 2, lift: -36 },
+  glow_dots: { kind: 'small', frames: 2, lift: -58 },
 };
 
 export type Placed = { part: string; x: number; at: 'floor' | 'surface' | 'land' };
@@ -149,6 +156,15 @@ const OUTSIDE: Record<AreaId, Placed[]> = {
     ...floor('shell_a', 160, 394, 558),
     ...floor('shell_b', 256),
   ],
+  // 光る物は、暗い水の中の目印。1 画面に 3 つまで
+  deep: [
+    ...floor('seamount_b', 196),
+    ...floor('seamount_a', 334, 930),
+    ...floor('seamount_c', 462),
+    ...floor('sea_lily', 262, 404, 520, 884),
+    ...surface('glow_jelly', 230, 540),
+    ...surface('glow_dots', 392, 930),
+  ],
 };
 
 /** 始まりのまわり（始まりの x ± 135）の、位置の種類ごとの並び */
@@ -203,6 +219,13 @@ const AROUND_START: Record<AreaId, { shore: Placed[] } & Partial<Record<SpotKind
     ],
     deep: [...floor('coral_round', 806), ...floor('shell_a', 636), ...floor('shell_b', 752)],
   },
+  deep: {
+    shore: [...floor('seamount_c', 610), ...floor('seamount_b', 806), ...floor('sea_lily', 668, 742), ...surface('glow_dots', 672), ...surface('glow_jelly', 800)],
+    rock: [
+      ...floor('seamount_a', 604, 770), ...floor('seamount_c', 662, 836), ...floor('seamount_b', 712), ...floor('sea_lily', 640),
+      ...surface('glow_dots', 672), ...surface('glow_jelly', 800),
+    ],
+  },
 };
 
 export function decorFor(area: AreaId, spot: SpotKind): Placed[] {
@@ -215,10 +238,11 @@ type Ground = {
   top: string; body: string; land: string; color: string; landColor: string;
   /** 岸がまっすぐな壁のとき、水ぎわまでの陸の中身。無ければ底と同じ中身 */
   wall?: string;
-  hull?: undefined;
+  /** 船から投げる場所で、陸の代わりに置く船の横腹 */
+  hull?: string;
 };
 /** 底の無い海（shores.ts の bottomless）で、底と陸の代わりに置く船の横腹の PNG と、読めないときの色（横腹と甲板） */
-type Hull = { hull: string; color: string; landColor: string };
+type Hull = { top?: undefined; hull: string; color: string; landColor: string };
 export type Material = Ground | Hull;
 
 export const MATERIALS: Record<AreaId, Material> = {
@@ -231,10 +255,12 @@ export const MATERIALS: Record<AreaId, Material> = {
   port: { top: 'port_top', body: 'port_body', land: 'quay_land', color: '#837d6c', landColor: '#aeb1ac', wall: 'quay_wall' },
   offshore: { hull: 'ship_side', color: '#3d7fbb', landColor: '#c08b52' },
   coral: { top: 'coral_top', body: 'coral_body', land: 'sand_land', color: '#eadfbd', landColor: '#e8d9a0' },
+  // 水ぎわの陸の側は船で隠れるので、land は画面に出ない
+  deep: { top: 'abyss_top', body: 'abyss_body', land: 'abyss_top', color: '#5d6985', landColor: '#c08b52', hull: 'ship_side' },
 };
 
 /** 遠くの景色の PNG */
 export const FAR: Record<AreaId, string> = {
   pond: 'far_pond', brook: 'far_brook', stream: 'far_stream', beach: 'far_beach', tideflat: 'far_tideflat', rocky: 'far_rocky', port: 'far_port',
-  offshore: 'far_offshore', coral: 'far_coral',
+  offshore: 'far_offshore', coral: 'far_coral', deep: 'far_deep',
 };

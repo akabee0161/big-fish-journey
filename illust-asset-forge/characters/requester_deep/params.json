@@ -1,0 +1,144 @@
+{
+  "cutouts": {
+    "fullbody": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [
+        [
+          [
+            213,
+            240
+          ],
+          [
+            218,
+            231
+          ],
+          [
+            223,
+            225
+          ],
+          [
+            229,
+            220
+          ],
+          [
+            236,
+            219
+          ],
+          [
+            248,
+            220
+          ],
+          [
+            251,
+            229
+          ],
+          [
+            244,
+            230
+          ],
+          [
+            236,
+            231
+          ],
+          [
+            226,
+            235
+          ],
+          [
+            217,
+            240
+          ]
+        ],
+        [
+          [
+            199,
+            521
+          ],
+          [
+            205,
+            530
+          ],
+          [
+            212,
+            534
+          ],
+          [
+            221,
+            536
+          ],
+          [
+            229,
+            535
+          ],
+          [
+            235,
+            530
+          ],
+          [
+            231,
+            520
+          ],
+          [
+            222,
+            524
+          ],
+          [
+            214,
+            525
+          ],
+          [
+            206,
+            523
+          ]
+        ]
+      ],
+      "matte_sha256": {
+        "fullbody.png": "0d9304084b6eaf1b931c613c858c7e5767b26a78c0e1ed91098645817d64859d"
+      },
+      "outputs": [
+        {
+          "box": null,
+          "suffix": "",
+          "width": null
+        },
+        {
+          "box": [
+            128,
+            37,
+            708,
+            1187
+          ],
+          "suffix": "-talk",
+          "width": 454
+        }
+      ],
+      "source_sha256": {
+        "fullbody.png": "912b41b8184b9f6185cb9dba7c4d6152c1b8ba073bcfd29821f91aa28d425f58"
+      }
+    }
+  },
+  "fullbody.png": {
+    "character": "requester_deep",
+    "commit": "c99f60c+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1216,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, close-up, portrait, cropped legs, out of frame, nsfw",
+    "num_inference_steps": 28,
+    "overrides": {},
+    "prompt": "1girl, solo, adult female, long hair, curly hair, big hair, brown hair, round eyewear, open lab coat, long coat, navy shirt, navy pants, holding clipboard, full body, standing, front view, looking at viewer, simple background, white background, smile, closed mouth, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261225_012345",
+    "sampler": "Euler a",
+    "seed": 124614325,
+    "style": "thick-line-flat",
+    "template": "fullbody",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 832
+  }
+}

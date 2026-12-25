@@ -823,5 +823,35 @@
     "swatch": "mixdeep_salt",
     "kind": "terrain",
     "note": "サンゴの下に落ちる水の中の影"
+  },
+  "water_abyss_hi": {
+    "swatch": "abysswater_hi",
+    "kind": "terrain",
+    "note": "しんかい の暗い水（明）"
+  },
+  "water_abyss_base": {
+    "swatch": "abysswater_base",
+    "kind": "terrain",
+    "note": "しんかい の暗い水（中）"
+  },
+  "water_abyss_shadow": {
+    "swatch": "abysswater_shadow",
+    "kind": "terrain",
+    "note": "しんかい の暗い水（暗）"
+  },
+  "tile_seamount_hi": {
+    "swatch": "seamount_hi",
+    "kind": "terrain",
+    "note": "しんかい の海の底の岩山（明）"
+  },
+  "tile_seamount_base": {
+    "swatch": "seamount_base",
+    "kind": "terrain",
+    "note": "しんかい の海の底の岩山（中）"
+  },
+  "tile_seamount_shadow": {
+    "swatch": "seamount_shadow",
+    "kind": "terrain",
+    "note": "しんかい の海の底の岩山（暗）"
   }
 }

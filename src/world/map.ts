@@ -19,6 +19,9 @@ export type WorldMap = {
   glyph(x: number, y: number): string;
 };
 
+/** areas の文字。0 はどの場所でもなく、1 からは AREA_ORDER の順。10 番目は a */
+const AREA_GLYPHS = '0123456789a';
+
 const TERRAIN: Record<string, Pick<Tile, 'kind' | 'spot'>> = {
   '.': { kind: 'ground' },
   s: { kind: 'sand' },
@@ -69,10 +72,11 @@ export function loadWorld(raw: unknown): WorldMap {
       const ac = a[x]!;
       const def = TERRAIN[tc];
       if (!def) throw new Error(`world: terrain の ${y + 1} 行 ${x + 1} 列に知らない文字 '${tc}'`);
-      if (!/^[0-9]$/.test(ac)) throw new Error(`world: areas の ${y + 1} 行 ${x + 1} 列に知らない文字 '${ac}'`);
-      const area = ac === '0' ? null : AREA_ORDER[Number(ac) - 1]!;
+      const areaNo = AREA_GLYPHS.indexOf(ac);
+      if (areaNo < 0) throw new Error(`world: areas の ${y + 1} 行 ${x + 1} 列に知らない文字 '${ac}'`);
+      const area = areaNo === 0 ? null : AREA_ORDER[areaNo - 1]!;
       if (def.kind === 'gate' && area === null) {
-        throw new Error(`world: 門の ${y + 1} 行 ${x + 1} 列に、開く場所の数字（1〜9）が無い`);
+        throw new Error(`world: 門の ${y + 1} 行 ${x + 1} 列に、開く場所の文字（1〜9・a）が無い`);
       }
       tiles.push(def.spot ? { kind: def.kind, spot: def.spot, area } : { kind: def.kind, area });
     }
