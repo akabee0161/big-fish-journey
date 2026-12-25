@@ -12,13 +12,16 @@ export type SaveData = {
   caught: Record<string, number>;
   requestsDone: AreaId[];
   player: Vec2 | null;
+  /** 6 か所のお祝いを見たか */
   clearSeen: boolean;
+  /** 10 か所のお祝いを見たか */
+  allClearSeen: boolean;
   /** 選んだ主人公。まだ選んでいない・古いセーブは null（描くときは男の子） */
   look: Look | null;
 };
 
 export function emptySave(): SaveData {
-  return { version: 2, caught: {}, requestsDone: [], player: null, clearSeen: false, look: null };
+  return { version: 2, caught: {}, requestsDone: [], player: null, clearSeen: false, allClearSeen: false, look: null };
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
@@ -70,6 +73,7 @@ export function parseSave(raw: string | null): SaveData {
     out.player = { x: v.player.x, y: v.player.y };
   }
   if (typeof v.clearSeen === 'boolean') out.clearSeen = v.clearSeen;
+  if (typeof v.allClearSeen === 'boolean') out.allClearSeen = v.allClearSeen;
   if (v.look === 'boy' || v.look === 'girl') out.look = v.look;
   return out;
 }

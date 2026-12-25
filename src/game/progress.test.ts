@@ -2,8 +2,28 @@ import { describe, expect, test } from 'vitest';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
 import {
-  areaCounts, bigFishOf, bigThreshold, isAreaOpen, isBigAvailable, isCleared, openedArea, regularFishOf,
+  areaCounts, bigFishOf, bigThreshold, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextCelebration, openedArea, regularFishOf,
 } from './progress';
+
+describe('お祝い', () => {
+  const bigs = (areas: typeof AREA_ORDER) => Object.fromEntries(areas.map((a) => [bigFishOf(a).id, 1]));
+
+  test('10 か所の大物を 1 匹でも釣っていなければ、全部は釣っていない', () => {
+    expect(isAllCleared(bigs(AREA_ORDER))).toBe(true);
+    for (const area of AREA_ORDER) expect(isAllCleared(bigs(AREA_ORDER.filter((a) => a !== area))), area).toBe(false);
+  });
+
+  test('6 か所 → 10 か所の順で、見たものは出ない', () => {
+    const six = bigs(CLEAR_AREAS);
+    const all = bigs(AREA_ORDER);
+    expect(nextCelebration({ caught: {}, clearSeen: false, allClearSeen: false })).toBeNull();
+    expect(nextCelebration({ caught: six, clearSeen: false, allClearSeen: false })).toBe('six');
+    expect(nextCelebration({ caught: six, clearSeen: true, allClearSeen: false })).toBeNull();
+    expect(nextCelebration({ caught: all, clearSeen: false, allClearSeen: false })).toBe('six');
+    expect(nextCelebration({ caught: all, clearSeen: true, allClearSeen: false })).toBe('all');
+    expect(nextCelebration({ caught: all, clearSeen: true, allClearSeen: true })).toBeNull();
+  });
+});
 
 describe('openedArea（釣った魚で新しく開く場所）', () => {
   const big = (i: number) => bigFishOf(AREA_ORDER[i]!);

@@ -1,7 +1,7 @@
 import type { AreaId, Fish } from '../core/types';
 import { sfxSeconds } from '../audio/sfx';
 import { cancelPendingVoice, playVoice } from '../audio/voice';
-import { isCleared, openedArea } from '../game/progress';
+import { nextCelebration, openedArea } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
 import { drawFish } from '../render/placeholder';
@@ -90,7 +90,8 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
     onPointer(e) {
       if (e.kind !== 'down' || !canDismiss(time)) return;
       cancelPendingVoice(); // 鳴り始める前に先へ進んだら鳴らさない
-      if (isCleared(ctx.save.caught) && !ctx.save.clearSeen) ctx.go('clear');
+      const celebration = nextCelebration(ctx.save);
+      if (celebration) ctx.go('clear', celebration);
       else ctx.go('walk');
     },
   };

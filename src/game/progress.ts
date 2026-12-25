@@ -2,6 +2,7 @@ import type { AreaId } from '../core/types';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
 import type { Fish } from '../core/types';
+import type { SaveData } from '../save/save';
 
 type Caught = Record<string, number>;
 
@@ -42,6 +43,21 @@ export function openedArea(fish: Fish, firstTime: boolean): AreaId | null {
 /** 最初の 6 か所の大物を全部釣ったか */
 export function isCleared(caught: Caught): boolean {
   return CLEAR_AREAS.every((a) => (caught[bigFishOf(a).id] ?? 0) > 0);
+}
+
+/** 10 か所の大物を全部釣ったか */
+export function isAllCleared(caught: Caught): boolean {
+  return AREA_ORDER.every((a) => (caught[bigFishOf(a).id] ?? 0) > 0);
+}
+
+/** お祝いの種類。最初の 6 か所と、10 か所の全部 */
+export type Celebration = 'six' | 'all';
+
+/** つぎに出すお祝い。6 か所が先。もう見たか、まだ釣っていなければ null */
+export function nextCelebration(save: Pick<SaveData, 'caught' | 'clearSeen' | 'allClearSeen'>): Celebration | null {
+  if (isCleared(save.caught) && !save.clearSeen) return 'six';
+  if (isAllCleared(save.caught) && !save.allClearSeen) return 'all';
+  return null;
 }
 
 export function areaCounts(area: AreaId, caught: Caught): { caught: number; total: number } {

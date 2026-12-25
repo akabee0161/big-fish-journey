@@ -18,6 +18,7 @@ import { createZukanScene } from './scenes/zukan';
 import { createTitleScene } from './scenes/title';
 import { createWalkScene } from './scenes/walk';
 import { latestSave, loadSave, safeStorage, writeSave } from './save/save';
+import type { Celebration } from './game/progress';
 import { loadWorld } from './world/map';
 
 /** 1 フレームの最大の時間（秒）。別のアプリから戻ったときに一気に進まないため */
@@ -93,7 +94,7 @@ const ctx: GameContext = {
         setScene(createZukanScene(ctx));
         return;
       case 'clear':
-        setScene(createClearScene(ctx));
+        setScene(createClearScene(ctx, arg as Celebration));
         return;
       case 'caught': {
         const a = arg as { fish: Fish; firstTime: boolean };
