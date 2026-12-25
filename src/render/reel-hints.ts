@@ -1,8 +1,21 @@
 // 釣る画面の手がかりの絵: はじく向きの矢印、手本の指、走る魚の泡。
 import type { FlickDir } from '../game/flick';
-import { FINGER_START } from '../scenes/reel-feel';
+import type { Vec2 } from '../core/types';
 
 const ANGLE: Record<FlickDir, number> = { left: Math.PI, up: -Math.PI / 2, down: Math.PI / 2 };
+
+/** 手本の指がはじき始める所 */
+export const FINGER_START: Vec2 = { x: 150, y: 330 };
+
+/** 角の丸い四角の道。roundRect は Safari 16 より前に無いので、弧と直線で作る */
+function capsule(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
+  ctx.beginPath();
+  ctx.arc(x + w - r, y + r, r, -Math.PI / 2, 0);
+  ctx.arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+  ctx.arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+  ctx.arc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  ctx.closePath();
+}
 
 /** 太い矢印。dir は はじく向き */
 export function drawFlickArrow(
@@ -53,13 +66,11 @@ export function drawFinger(ctx: CanvasRenderingContext2D, x: number, y: number, 
   ctx.fillStyle = '#ffd9b8';
   ctx.strokeStyle = '#5a3420';
   ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.roundRect(-10, -10, 20, 66, 10);
+  capsule(ctx, -10, -10, 20, 66, 10);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = '#fff1e4';
-  ctx.beginPath();
-  ctx.roundRect(-5.5, -6, 11, 13, 5);
+  capsule(ctx, -5.5, -6, 11, 13, 5);
   ctx.fill();
   ctx.restore();
 }

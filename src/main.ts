@@ -59,7 +59,7 @@ function toLogical(e: PointerEvent) {
 function forward(kind: 'down' | 'move' | 'up' | 'cancel') {
   return (e: PointerEvent) => {
     const p = toLogical(e);
-    currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId });
+    currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId, isPrimary: e.isPrimary });
   };
 }
 // iPhone は指で触れた瞬間の処理では音を許さず、離したときの処理で許すことがあるため、両方で呼ぶ

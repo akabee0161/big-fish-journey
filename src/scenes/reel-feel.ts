@@ -2,6 +2,7 @@
 import type { Vec2 } from '../core/types';
 import type { FlickDir } from '../game/flick';
 import type { ReelState } from '../game/reel';
+import { FINGER_START } from '../render/reel-hints';
 
 export type Feel = {
   /** 目に見える距離。depth を追う */
@@ -52,8 +53,6 @@ export function hitFeel(f: Feel, hit: 'good' | 'wrong' | 'pull'): Feel {
   return { ...shaken, flash: { good, left: good ? GOOD_FLASH : WRONG_FLASH }, sinceFlash: 0 };
 }
 
-/** 手本の指がはじき始める所 */
-export const FINGER_START: Vec2 = { x: 150, y: 330 };
 const FINGER_REACH = 78;
 const FINGER_MOVE = 0.3; // はじく（秒）
 const FINGER_WAIT = 0.5; // 離して待つ（秒）

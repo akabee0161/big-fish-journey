@@ -50,6 +50,27 @@ describe('readFlick（指をはじいた向き）', () => {
     expect(feed([ev('down'), ev('cancel')]).finger).toBeNull();
   });
 
+  test('離した合図が届かなくても、次に押した指を数える（主な指）', () => {
+    const again: PointerInput = { ...ev('down', 0, 0, 2), isPrimary: true };
+    expect(feed([ev('down'), again, ev('move', -30, 0, 2)]).dirs).toEqual([null, null, 'left']);
+  });
+
+  test('同じ番号の指を押し直すと、押した所が新しくなる', () => {
+    expect(feed([ev('down'), ev('down', 100), ev('move', 60)]).dirs).toEqual([null, null, 'left']);
+  });
+
+  test('2 本目（主な指でない）は、押しても見ない', () => {
+    const second: PointerInput = { ...ev('down', 0, 0, 2), isPrimary: false };
+    expect(feed([ev('down'), second, ev('move', -30, 0, 2), ev('move', -30)]).dirs).toEqual([null, null, null, 'left']);
+  });
+
+  test('離した位置が 26 ドット以上なら、その時点で数える（画面の外へはじいたとき）', () => {
+    expect(feed([ev('down'), ev('move', -18), ev('up', -50)]).dirs).toEqual([null, null, 'left']);
+    expect(feed([ev('down'), ev('up', -25)]).dirs).toEqual([null, null]);
+    expect(feed([ev('down'), ev('cancel', -50)]).dirs).toEqual([null, null]);
+    expect(feed([ev('down'), ev('move', -30), ev('up', -50)]).dirs).toEqual([null, 'left', null]);
+  });
+
   test('押していない指の move は無視', () => {
     expect(readFlick(null, ev('move', -40))).toEqual({ finger: null, dir: null });
   });
