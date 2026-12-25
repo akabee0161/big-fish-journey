@@ -2142,5 +2142,17 @@
   "offsea_navy": {
     "hex": "#2f4a7e",
     "note": "遠くの、深い海の濃い紺"
+  },
+  "chestnut_hi": {
+    "hex": "#cf9478",
+    "note": "栗色の髪（明）"
+  },
+  "chestnut_base": {
+    "hex": "#a5674f",
+    "note": "栗色の髪（中）"
+  },
+  "chestnut_shadow": {
+    "hex": "#784434",
+    "note": "栗色の髪（暗）"
   }
 }

@@ -1,0 +1,59 @@
+{
+  "unit": "requester_deep",
+  "frames": {
+    "down_base": {
+      "body": "assets/part/body/requester_deep/core_down_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/requester_deep/hair_requester_deep_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/requester_deep/glasses_requester_deep_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/requester_deep/board_requester_deep_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/requester_deep/free_hand_requester_deep_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/fist/requester_deep/hold_hand_requester_deep_down_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "down_idle2": {
+      "body": "assets/part/body/requester_deep/core_down_idle2.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/requester_deep/hair_requester_deep_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/requester_deep/glasses_requester_deep_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/requester_deep/board_requester_deep_down_idle2.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/requester_deep/free_hand_requester_deep_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/fist/requester_deep/hold_hand_requester_deep_down_idle2.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    }
+  }
+}
