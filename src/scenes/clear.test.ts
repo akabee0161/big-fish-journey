@@ -84,4 +84,11 @@ describe('押した後', () => {
     expect(stored.caught).toEqual({ ...caught, medaka: 2 });
     expect(stored.clearSeen).toBe(true);
   });
+
+  test.each(['six', 'all'] as const)('お祝い（%s）の間に別のタブで「はじめから」にしたら、見たことにせず、消した記録も戻さない', (kind) => {
+    const save = { ...emptySave(), caught: bigs(AREA_ORDER), clearSeen: kind === 'all' };
+    const { go, stored } = dismiss(kind, save, () => emptySave());
+    expect(stored).toEqual(emptySave());
+    expect(go.mock.calls).toEqual([['walk']]);
+  });
 });

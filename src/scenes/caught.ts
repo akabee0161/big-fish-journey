@@ -90,7 +90,8 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
     onPointer(e) {
       if (e.kind !== 'down' || !canDismiss(time)) return;
       cancelPendingVoice(); // 鳴り始める前に先へ進んだら鳴らさない
-      const celebration = nextCelebration(ctx.save);
+      // 別のタブで見たお祝いをもう一度出さないように、最新のセーブで決める
+      const celebration = nextCelebration(ctx.latestSave());
       if (celebration) ctx.go('clear', celebration);
       else ctx.go('walk');
     },

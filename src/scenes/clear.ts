@@ -1,6 +1,6 @@
 import type { AreaId } from '../core/types';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
-import { bigFishOf, nextCelebration, type Celebration } from '../game/progress';
+import { bigFishOf, isAllCleared, isCleared, nextCelebration, type Celebration } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
 import { AREA_COLORS, drawFish } from '../render/placeholder';
@@ -96,8 +96,11 @@ export function createClearScene(ctx: GameContext, kind: Celebration): Scene {
     },
     onPointer(e) {
       if (e.kind !== 'down' || !canDismiss(time)) return;
-      // 別のタブで進んだ分を消さないように、最新のセーブに書き足す
-      ctx.persist({ ...ctx.latestSave(), ...(kind === 'six' ? { clearSeen: true } : { allClearSeen: true }) });
+      // 別のタブで進んだ分を消さないように、最新のセーブに書き足す。
+      // 別のタブで「はじめから」にしていたら、新しい遊びのお祝いが出なくなるので、見たことにしない
+      const latest = ctx.latestSave();
+      if (kind === 'six') ctx.persist({ ...latest, clearSeen: latest.clearSeen || isCleared(latest.caught) });
+      else ctx.persist({ ...latest, allClearSeen: latest.allClearSeen || isAllCleared(latest.caught) });
       const next = nextCelebration(ctx.save);
       if (next) ctx.go('clear', next);
       else ctx.go('walk');
