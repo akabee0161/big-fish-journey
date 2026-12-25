@@ -4,14 +4,15 @@ import { startBite, tickBite } from '../game/bite';
 import type { BiteTimer } from '../game/bite';
 import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
-import { isAreaOpen, isBigAvailable } from '../game/progress';
+import { bigFishOf, isAreaOpen, isBigAvailable } from '../game/progress';
 import { hintVisible, talkTo } from '../game/requests';
 import { nextStep, notYetSteps, talkSteps } from '../game/talk-steps';
 import type { TalkStep } from '../game/talk-steps';
+import { RING_RADIUS } from '../render/big-mark';
 import { portrait, portraitSize } from '../render/illust-sprites';
 import { BUBBLE_TOP, playerPortrait, portraitRect } from '../render/portrait-layout';
 import {
-  drawFish, drawFloat, drawHintMark, drawPerson, drawPlayer, drawRipple, drawStand, groundPainter,
+  drawBigRing, drawBigShadow, drawFish, drawFloat, drawPerson, drawPlayer, drawStand, groundPainter,
 } from '../render/placeholder';
 import { standingOrder } from '../render/person-frame';
 import { STAND_MARGIN, mossAt, standsIn, type Stand } from '../render/stand-art';
@@ -32,6 +33,8 @@ import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
 
 /** 歩く速さ（マス / 秒） */
 const WALK_SPEED = 4;
+/** 大物の輪と影が、中心からはみ出す長さ（論理 px）。画面からこれより離れた印は描かない */
+const MARK_MARGIN = RING_RADIUS + 8;
 /** 沈んでから釣り上げる画面へ入るまで（秒） */
 const SINK_TIME = 0.4;
 /** 図鑑の押せる枠（論理座標。24px 以上） */
@@ -290,13 +293,14 @@ export function createWalkScene(ctx: GameContext): Scene {
         }
       }
 
-      // 波紋・ヒントの印・ウキは遊びの手がかりなので、木や葦に隠れないように最後に描く
-      for (const id of AREA_ORDER) {
+      // 大物の影と輪・ウキは遊びの手がかりなので、木や葦に隠れないように最後に描く
+      for (const [i, id] of AREA_ORDER.entries()) {
         const s = AREAS[id].bigSpot;
         const sx = px(s.x) - camX;
         const sy = px(s.y) - camY;
-        if (isBigAvailable(id, caught())) drawRipple(p, sx, sy, time);
-        if (hintVisible(id, ctx.save)) drawHintMark(p, sx, sy, time);
+        if (sx < -MARK_MARGIN || sy < -MARK_MARGIN || sx > LOGICAL_W + MARK_MARGIN || sy > LOGICAL_H + MARK_MARGIN) continue;
+        if (isBigAvailable(id, caught())) drawBigShadow(p, bigFishOf(id), sx, sy, time, i);
+        if (hintVisible(id, ctx.save)) drawBigRing(p, sx, sy, time);
       }
       if (casting) {
         drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);

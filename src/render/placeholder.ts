@@ -4,6 +4,7 @@ import type { AreaId, Fish } from '../core/types';
 import type { Look } from '../save/save';
 import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
+import { RING_RADIUS, shadowPose } from './big-mark';
 import { personSheet } from './people-sprites';
 import { personFrame } from './person-frame';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
@@ -383,23 +384,31 @@ export function drawFloat(ctx: CanvasRenderingContext2D, x: number, y: number, s
   }
 }
 
-/** 大物の位置の印（頼まれごとのヒント） */
-export function drawHintMark(ctx: CanvasRenderingContext2D, x: number, y: number, t = 0): void {
-  const bob = Math.round(Math.sin(t * 5) * 2);
-  ctx.fillStyle = '#ffd54a';
-  ctx.fillRect(x - 1, y - 14 + bob, 3, 7);
-  ctx.fillRect(x - 1, y - 5 + bob, 3, 3);
-  ctx.fillStyle = '#7a4f00';
-  ctx.fillRect(x - 2, y - 15 + bob, 1, 9);
-  ctx.fillRect(x + 2, y - 15 + bob, 1, 9);
+/** 大物の範囲を囲む黄色い点の輪（頼みごとのお礼で教わる）。x, y は輪の中心、t は秒 */
+export function drawBigRing(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
+  const DOTS = 28;
+  const r = RING_RADIUS - 2 + Math.sin(t * 3) * 1.5;
+  for (let i = 0; i < DOTS; i++) {
+    if (i % 4 === 3) continue; // 3 つずつの切れ目で、回っているのが分かる
+    const a = (i / DOTS) * Math.PI * 2 + t * 0.25;
+    const dx = Math.round(x + Math.cos(a) * r) - 3;
+    const dy = Math.round(y + Math.sin(a) * r) - 2;
+    ctx.fillStyle = 'rgba(60, 40, 0, 0.55)';
+    ctx.fillRect(dx, dy + 2, 6, 4);
+    ctx.fillStyle = '#ffd54a';
+    ctx.fillRect(dx, dy, 6, 4);
+  }
 }
 
-/** 水面の小さな波紋（大物が出るようになった印） */
-export function drawRipple(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
-  const phase = (t * 0.8) % 1;
-  const r = 2 + Math.floor(phase * 6);
-  ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - phase) * 0.9})`;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(x - r + 0.5, y - r / 2 + 0.5, r * 2, r);
+/** 輪の中を泳ぐ大物の影（大物が出るようになった印）。x, y は輪の中心、t は秒、seed は場所ごとの動きの違い */
+export function drawBigShadow(
+  ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, t: number, seed: number,
+): void {
+  const pose = shadowPose(t, seed);
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  ctx.translate(Math.round(x + pose.x), Math.round(y + pose.y));
+  if (pose.flip) ctx.scale(-1, 1); // 魚の絵は左向き
+  drawFish(ctx, fish, 0, 0, 1, true, t * 1000);
+  ctx.restore();
 }
-
