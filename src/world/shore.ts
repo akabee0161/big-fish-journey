@@ -124,3 +124,21 @@ export function steepness(area: AreaId, shape = 0): number {
   }
   return max / (end - waterlineX);
 }
+
+/** 走って dart だけずれた魚の中心。水面より上・底の中・世界の右端の外に出ない。tail は中心から尾まで */
+export function dartPos(area: AreaId, spot: SpotKind, base: Vec2, dart: Vec2, half: number, tail: number, shape = 0): Vec2 {
+  const { surfaceY, width } = SHORES[area];
+  const x = Math.min(base.x + dart.x, width - tail);
+  // 釣れる手前の岸ぎわで、走っていない魚を押し下げないため、base.y とも比べる
+  const y = Math.max(Math.min(surfaceY + half, base.y), base.y + dart.y);
+  return { x, y: restY(area, spot, x, y, half, shape) };
+}
+
+/** 魚の尾が右に切れない画面の左端。2 の倍数。baseX は走る前の魚の x */
+export function chaseX(area: AreaId, baseX: number, fishX: number, tail: number, big = false): number {
+  const cam = cameraX(area, baseX, big);
+  const over = fishX + tail - cam - LOGICAL_W;
+  if (over <= 0) return cam;
+  const end = Math.floor((SHORES[area].width - LOGICAL_W) / 2) * 2;
+  return Math.min(end, Math.ceil((cam + over) / 2) * 2);
+}
