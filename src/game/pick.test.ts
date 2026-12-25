@@ -10,8 +10,6 @@ import { BIG_CHANCE, BIG_RANGE, pickFish } from './pick';
 import { bigFishOf, bigThreshold, regularFishOf } from './progress';
 
 const NONE = {};
-/** 全部の大物を釣った記録（どの門も開く） */
-const EVERY = Object.fromEntries(AREA_ORDER.map((a) => [bigFishOf(a).id, 1]));
 /** 大物が出る条件を満たした pond の記録 */
 const pondReady = Object.fromEntries(regularFishOf('pond').slice(0, bigThreshold('pond')).map((f) => [f.id, 1]));
 const far = { x: 0, y: 0 };
@@ -96,7 +94,7 @@ describe('pickFish', () => {
     test.each(AREA_ORDER)('%s の範囲の中に、投げられる水が 20 マス以上ある', (area) => {
       const world = loadWorld(worldJson);
       const { bigSpot, requester } = AREAS[area];
-      const stands = [...reachable(world, requester, EVERY).keys()].map((k) => ({ x: k % world.width, y: Math.floor(k / world.width) }));
+      const stands = [...reachable(world, requester, AREA_ORDER).keys()].map((k) => ({ x: k % world.width, y: Math.floor(k / world.width) }));
       let n = 0;
       for (let y = bigSpot.y - BIG_RANGE; y <= bigSpot.y + BIG_RANGE; y++) {
         for (let x = bigSpot.x - BIG_RANGE; x <= bigSpot.x + BIG_RANGE; x++) {

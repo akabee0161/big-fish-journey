@@ -32,14 +32,14 @@ export function isBigAvailable(area: AreaId, caught: Caught): boolean {
   return bigsLeft(area, caught) === 0;
 }
 
-/** 最初の場所は最初から、ほかは 1 つ前の場所の大物を釣ると開く */
-export function isAreaOpen(area: AreaId, caught: Caught): boolean {
+/** 最初の場所は最初から、ほかは 1 つ前の場所の大物を大工か船長に見せると開く。shown は大物を見せた場所 */
+export function isAreaOpen(area: AreaId, shown: readonly AreaId[]): boolean {
   const i = AREA_ORDER.indexOf(area);
   if (i <= 0) return true;
-  return (caught[bigFishOf(AREA_ORDER[i - 1]!).id] ?? 0) > 0;
+  return shown.includes(AREA_ORDER[i - 1]!);
 }
 
-/** 釣った魚で新しく開く場所。大物をはじめて釣り、しかもつぎの場所があるときだけ。無ければ null */
+/** 釣った魚を、大工か船長に見せると開く場所。大物をはじめて釣り、しかもつぎの場所があるときだけ。無ければ null */
 export function openedArea(fish: Fish, firstTime: boolean): AreaId | null {
   if (!fish.big || !firstTime) return null;
   return AREA_ORDER[AREA_ORDER.indexOf(fish.area) + 1] ?? null;

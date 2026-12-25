@@ -1,0 +1,84 @@
+import { describe, expect, test } from 'vitest';
+import type { AreaId } from '../core/types';
+import { AREA_ORDER, AREAS } from '../data/areas';
+import worldJson from '../data/world.json';
+import { bigFishOf } from '../game/progress';
+import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
+import { loadWorld } from '../world/map';
+import { SAIL_STOPS, sailStopAt } from '../world/sail';
+import { edgeArrow, mendAt, panAt, showSpot } from './journey-view';
+import { ZUKAN_BUTTON } from './walk';
+
+describe('大物の場所を映す動き', () => {
+  test('1 秒で着き、2.4 秒止まり、0.9 秒で戻る', () => {
+    expect(panAt(0)).toEqual({ k: 0, label: false, done: false });
+    expect(panAt(1)).toEqual({ k: 1, label: true, done: false });
+    expect(panAt(3.39)).toEqual({ k: 1, label: true, done: false });
+    expect(panAt(4.31)).toEqual({ k: 0, label: false, done: true });
+  });
+  test('間は飛ばない', () => {
+    for (let t = 0; t < 4.4; t += 0.02) expect(Math.abs(panAt(t + 0.02).k - panAt(t).k), `${t}`).toBeLessThan(0.05);
+  });
+});
+
+describe('橋を直す動き', () => {
+  test('4 回ふるい、2.1 秒で直り、3 秒で終わる', () => {
+    expect([0.3, 0.4, 0.85, 2, 2.9].map((t) => mendAt(t).hits)).toEqual([0, 1, 2, 4, 4]);
+    expect([2, 2.1, 2.9].map((t) => mendAt(t).fixed)).toEqual([false, true, true]);
+    expect([2.9, 3].map((t) => mendAt(t).done)).toEqual([false, true]);
+  });
+});
+
+describe('画面の端の矢印', () => {
+  test('相手が画面の中なら出ない', () => {
+    expect(edgeArrow({ x: LOGICAL_W / 2, y: LOGICAL_H / 2 })).toBeNull();
+    expect(edgeArrow({ x: 20, y: LOGICAL_H - 20 })).toBeNull();
+  });
+  test('頭の上の印が画面の上に切れるときは、矢印を出す', () => {
+    expect(edgeArrow({ x: LOGICAL_W / 2, y: 20 })).not.toBeNull();
+  });
+  test('どの向きでも、端から 20 ドット以上内側で、図鑑の枠に重ならず、相手を向く', () => {
+    const c = { x: LOGICAL_W / 2, y: LOGICAL_H / 2 };
+    const HALF = 18; // 矢印の中心から先までの長さ
+    for (let deg = 0; deg < 360; deg += 5) {
+      const rad = (deg / 180) * Math.PI;
+      const target = { x: c.x + Math.cos(rad) * 900, y: c.y + Math.sin(rad) * 900 };
+      const a = edgeArrow(target)!;
+      expect(a.x, `${deg}`).toBeGreaterThanOrEqual(20);
+      expect(a.x, `${deg}`).toBeLessThanOrEqual(LOGICAL_W - 20);
+      expect(a.y, `${deg}`).toBeGreaterThanOrEqual(20);
+      expect(a.y, `${deg}`).toBeLessThanOrEqual(LOGICAL_H - 20);
+      const z = ZUKAN_BUTTON;
+      expect(a.x + HALF <= z.x || a.x - HALF >= z.x + z.w || a.y + HALF <= z.y || a.y - HALF >= z.y + z.h, `${deg}`).toBe(true);
+      expect(Math.cos(a.angle - Math.atan2(target.y - a.y, target.x - a.x)), `${deg}`).toBeGreaterThan(0.99);
+    }
+  });
+});
+
+describe('見せる相手のいるマス', () => {
+  const world = loadWorld(worldJson);
+  const before = (area: AreaId) => AREA_ORDER.slice(0, AREA_ORDER.indexOf(area));
+  /** area の大物を釣って、まだ見せていない記録 */
+  const holding = (area: AreaId) => ({ caught: { [bigFishOf(area).id]: 1 }, shown: before(area) });
+  const land = { x: 8, y: 84 };
+
+  test('見せる大物が無ければ null', () => {
+    expect(showSpot({ caught: {}, shown: [] }, land)).toBeNull();
+    expect(showSpot({ caught: { [bigFishOf('deep').id]: 1 }, shown: before('deep') }, land)).toBeNull();
+  });
+  test('橋の場所は大工、みなと の大物は船長', () => {
+    expect(showSpot(holding('pond'), land)).toEqual({ x: 20, y: 72 });
+    expect(showSpot(holding('rocky'), land)).toEqual({ x: 56, y: 112 });
+    const { x, y } = AREAS.port.requester;
+    expect(showSpot(holding('port'), land)).toEqual({ x, y });
+  });
+  test('おき・さんごのうみ の大物は、いまいる区画の船。そのマスを押すと船に乗る', () => {
+    for (const area of ['offshore', 'coral'] as const) {
+      for (const stop of SAIL_STOPS) {
+        const at = stop.area === 'port' ? land : stop.dock;
+        const spot = showSpot(holding(area), at)!;
+        expect(sailStopAt(world, spot.x, spot.y)?.area, `${area} を ${stop.area} で`).toBe(stop.area);
+      }
+    }
+  });
+});

@@ -4,7 +4,7 @@ import { AREA_ORDER, AREAS } from '../data/areas';
 import { fishById } from '../data/fish';
 import { emptySave, type SaveData } from '../save/save';
 import {
-  CARPENTER_SPOTS, applyTalk, boatTalks, carpenterBridge, carpenterTalks, nextClosed, prevArea, readyToShow, requesterTalks,
+  CARPENTER_SPOTS, applyTalk, nextStep, boatTalks, carpenterBridge, carpenterTalks, nextClosed, prevArea, readyToShow, requesterTalks,
   type Talk, type TalkStep,
 } from './journey';
 import { bigFishOf, bigThreshold, regularFishOf } from './progress';
@@ -211,6 +211,27 @@ describe('会話が終わったときの記録', () => {
 
   test('頼まれた魚の記録が消えていたら、済んだことにしない', () => {
     expect(applyTalk(emptySave(), talk('hint', 'pond'))).toEqual({ ...emptySave(), met: ['pond'] });
+  });
+});
+
+test('会話の段は、最後の次が無い', () => {
+  const [talk] = requesterTalks('pond', emptySave());
+  expect(nextStep(talk!.steps, 0)).toBe(1);
+  expect(nextStep(talk!.steps, 1)).toBeNull();
+});
+
+describe('頼む魚のデータ', () => {
+  test("every request is catchable before the requester's big fish", () => {
+    AREA_ORDER.forEach((area, i) => {
+      const fish = fishById(AREAS[area].requester.wantFishId);
+      expect(fish, area).toBeDefined();
+      const reachable = i === 0 ? ['pond'] : AREA_ORDER.slice(0, i);
+      expect(reachable, `${area} の頼む魚 ${fish!.id}（${fish!.area}）`).toContain(fish!.area);
+    });
+  });
+
+  test('wantFishId は大物でない', () => {
+    for (const a of AREA_ORDER) expect(fishById(AREAS[a].requester.wantFishId)!.big, a).toBe(false);
   });
 });
 

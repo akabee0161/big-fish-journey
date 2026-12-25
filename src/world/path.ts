@@ -1,16 +1,15 @@
-import type { Vec2 } from '../core/types';
+import type { AreaId, Vec2 } from '../core/types';
 import { isWalkable } from './map';
 import type { WorldMap } from './map';
 
-type Caught = Record<string, number>;
 const DIRS = [
   { x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 },
 ];
 
 /** from から歩いて行けるマスと、そこまでの歩数。from が歩けなければ空 */
-export function reachable(map: WorldMap, from: Vec2, caught: Caught): Map<number, number> {
+export function reachable(map: WorldMap, from: Vec2, shown: readonly AreaId[]): Map<number, number> {
   const dist = new Map<number, number>();
-  if (!isWalkable(map, from.x, from.y, caught)) return dist;
+  if (!isWalkable(map, from.x, from.y, shown)) return dist;
   const key = (x: number, y: number) => y * map.width + x;
   const queue: Vec2[] = [from];
   dist.set(key(from.x, from.y), 0);
@@ -20,7 +19,7 @@ export function reachable(map: WorldMap, from: Vec2, caught: Caught): Map<number
     for (const dir of DIRS) {
       const nx = c.x + dir.x;
       const ny = c.y + dir.y;
-      if (!isWalkable(map, nx, ny, caught) || dist.has(key(nx, ny))) continue;
+      if (!isWalkable(map, nx, ny, shown) || dist.has(key(nx, ny))) continue;
       dist.set(key(nx, ny), d + 1);
       queue.push({ x: nx, y: ny });
     }
@@ -29,8 +28,8 @@ export function reachable(map: WorldMap, from: Vec2, caught: Caught): Map<number
 }
 
 /** 4 方向の A*。出発点を含まず到着点を含む道を返す。到着点が歩けない・行けないなら null */
-export function findPath(map: WorldMap, from: Vec2, to: Vec2, caught: Caught): Vec2[] | null {
-  if (!isWalkable(map, from.x, from.y, caught) || !isWalkable(map, to.x, to.y, caught)) return null;
+export function findPath(map: WorldMap, from: Vec2, to: Vec2, shown: readonly AreaId[]): Vec2[] | null {
+  if (!isWalkable(map, from.x, from.y, shown) || !isWalkable(map, to.x, to.y, shown)) return null;
   if (from.x === to.x && from.y === to.y) return [];
   const key = (x: number, y: number) => y * map.width + x;
   const h = (x: number, y: number) => Math.abs(x - to.x) + Math.abs(y - to.y);
@@ -58,7 +57,7 @@ export function findPath(map: WorldMap, from: Vec2, to: Vec2, caught: Caught): V
     for (const dir of DIRS) {
       const nx = cur.x + dir.x;
       const ny = cur.y + dir.y;
-      if (!isWalkable(map, nx, ny, caught)) continue;
+      if (!isWalkable(map, nx, ny, shown)) continue;
       const nk = key(nx, ny);
       if (closed.has(nk)) continue;
       const ng = cg + 1;
@@ -73,8 +72,8 @@ export function findPath(map: WorldMap, from: Vec2, to: Vec2, caught: Caught): V
 }
 
 /** from から歩いて行けるマスのうち、target にいちばん近いもの（同じなら歩数が少ない方）。from が歩けなければ null */
-export function nearestWalkable(map: WorldMap, from: Vec2, target: Vec2, caught: Caught): Vec2 | null {
-  const dist = reachable(map, from, caught);
+export function nearestWalkable(map: WorldMap, from: Vec2, target: Vec2, shown: readonly AreaId[]): Vec2 | null {
+  const dist = reachable(map, from, shown);
   if (dist.size === 0) return null;
   let best: Vec2 | null = null;
   let bestD = Infinity;

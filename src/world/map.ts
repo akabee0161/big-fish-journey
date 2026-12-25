@@ -97,10 +97,10 @@ export function loadWorld(raw: unknown): WorldMap {
 }
 
 /** 地面・砂・橋と、開いた場所の門 */
-export function isWalkable(map: WorldMap, x: number, y: number, caught: Record<string, number>): boolean {
+export function isWalkable(map: WorldMap, x: number, y: number, shown: readonly AreaId[]): boolean {
   const t = map.tile(x, y);
   if (!t) return false;
   if (t.kind === 'ground' || t.kind === 'sand' || t.kind === 'bridge') return true;
-  if (t.kind === 'gate') return t.area !== null && isAreaOpen(t.area, caught);
+  if (t.kind === 'gate') return t.area !== null && isAreaOpen(t.area, shown);
   return false;
 }

@@ -1,19 +1,23 @@
-import { expect, test } from 'vitest';
-import { AREA_ORDER } from '../data/areas';
+import { describe, expect, test, vi } from 'vitest';
+import type { AreaId, Vec2 } from '../core/types';
+import { AREA_ORDER, AREAS } from '../data/areas';
 import worldJson from '../data/world.json';
-import { bigFishOf } from '../game/progress';
+import { CARPENTER_SPOTS } from '../game/journey';
+import { bigFishOf, bigThreshold, regularFishOf } from '../game/progress';
 import { emptySave, type SaveData } from '../save/save';
-import { loadWorld } from '../world/map';
+import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
+import { isWalkable, loadWorld } from '../world/map';
 import { SAIL_STOPS } from '../world/sail';
 import type { GameContext } from './context';
 import { MIN_SHOW_TIME } from './dismiss';
 import { SAIL_FADE, menuCards } from './sail-menu';
-import { createWalkScene } from './walk';
+import { ZUKAN_BUTTON, createWalkScene } from './walk';
 
 test('船で着いた位置の保存で、別のタブで進んだ釣果を消さない（保存済みの最新のセーブに位置だけ足す）', () => {
   const [port, offshore] = SAIL_STOPS;
-  const caught = Object.fromEntries(AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore')).map((a) => [bigFishOf(a).id, 1]));
-  let stored: SaveData = { ...emptySave(), caught, player: offshore!.dock };
+  const shown = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));
+  const caught = Object.fromEntries(shown.map((a) => [bigFishOf(a).id, 1]));
+  let stored: SaveData = { ...emptySave(), caught, shown, player: offshore!.dock };
   const ctx = {
     map: loadWorld(worldJson),
     save: stored,
@@ -33,4 +37,146 @@ test('船で着いた位置の保存で、別のタブで進んだ釣果を消�
 
   expect(stored.player).toEqual(port!.dock);
   expect(stored.caught).toEqual({ ...caught, madai: 2 });
+});
+
+/** 歩く画面と、保存（stored を書き換えると、別のタブが保存したことになる） */
+function play(start: Partial<SaveData> & { player: Vec2 }) {
+  const go = vi.fn();
+  const map = loadWorld(worldJson);
+  const tab = { stored: { ...emptySave(), ...start } as SaveData };
+  const ctx = {
+    map,
+    save: tab.stored,
+    persist(save: SaveData) { ctx.save = tab.stored = save; },
+    latestSave: () => tab.stored,
+    go,
+    rng: () => 0.5,
+  } as unknown as GameContext;
+  const scene = createWalkScene(ctx);
+  const tapAt = (x: number, y: number) => scene.onPointer({ kind: 'down', x, y, id: 1 });
+  return {
+    tab, go, map,
+    /** 主人公が from に立っているとき（画面のまん中）に、マス cell を押す */
+    tap: (from: Vec2, cell: Vec2) => tapAt(LOGICAL_W / 2 + (cell.x - from.x) * TILE, LOGICAL_H / 2 + (cell.y - from.y) * TILE),
+    talk: (times: number) => { for (let i = 0; i < times; i++) tapAt(LOGICAL_W / 2, LOGICAL_H - 60); },
+    zukan: () => tapAt(ZUKAN_BUTTON.x + 5, ZUKAN_BUTTON.y + 5),
+    wait: (seconds: number) => { for (let i = 0; i < Math.round(seconds / 0.05); i++) scene.update(0.05); },
+  };
+}
+
+describe('大工に大物を見せる', () => {
+  const carpenter = CARPENTER_SPOTS.brook!;
+  const beside = { x: carpenter.x, y: carpenter.y + 1 };
+  const across = { x: carpenter.x + 4, y: carpenter.y };
+  const holding = { caught: { [bigFishOf('pond').id]: 1 }, player: beside };
+
+  test('大工に見せると橋が直り、渡れる', () => {
+    const g = play(holding);
+    g.tap(beside, carpenter);
+    g.talk(1);
+    expect(g.tab.stored.shown).toEqual([]); // まだ話の途中
+    g.talk(1);
+    expect(g.tab.stored.shown).toEqual(['pond']);
+    g.wait(3.1);
+    g.tap(beside, across);
+    g.wait(3);
+    g.zukan();
+    expect(g.go).toHaveBeenCalledWith('zukan');
+    expect(g.tab.stored.player).toEqual(across);
+  });
+
+  test('直している間の操作は無視される', () => {
+    const g = play(holding);
+    g.tap(beside, carpenter);
+    g.talk(2);
+    g.wait(1);
+    g.tap(beside, { x: beside.x + 1, y: beside.y });
+    g.zukan();
+    g.wait(1.5);
+    g.zukan();
+    expect(g.go).not.toHaveBeenCalled();
+    g.wait(1);
+    g.zukan();
+    expect(g.go).toHaveBeenCalledTimes(1);
+    expect(g.tab.stored.player).toEqual(beside);
+  });
+
+  test('会話の間に別のタブで釣った分が残る', () => {
+    const g = play(holding);
+    g.tap(beside, carpenter);
+    g.tab.stored = { ...g.tab.stored, caught: { ...holding.caught, madai: 2 } };
+    g.talk(2);
+    expect(g.tab.stored.shown).toEqual(['pond']);
+    expect(g.tab.stored.caught).toEqual({ ...holding.caught, madai: 2 });
+  });
+
+  test('会話の間に別のタブで「はじめから」にされたら、見せたことにならず、橋も直らない', () => {
+    const g = play(holding);
+    g.tap(beside, carpenter);
+    g.tab.stored = emptySave();
+    g.talk(2);
+    expect(g.tab.stored.shown).toEqual([]);
+    g.tap(beside, across);
+    g.wait(3);
+    g.zukan();
+    expect(g.go).toHaveBeenCalledTimes(1);
+    expect(g.tab.stored.player!.x).toBeLessThan(carpenter.x + 2); // 橋の手前
+  });
+
+  test('直した後の橋の前では、大工の隣のマスを押すと歩き、大工のマスを押すと話す', () => {
+    const g = play(holding);
+    g.tap(beside, carpenter);
+    g.talk(2);
+    g.wait(3.1);
+    const next = { x: carpenter.x + 1, y: carpenter.y };
+    g.tap(beside, next);
+    g.wait(1);
+    g.zukan();
+    expect(g.go).toHaveBeenCalledTimes(1);
+    expect(g.tab.stored.player).toEqual(next);
+    g.tap(next, carpenter);
+    g.zukan(); // 会話を閉じるだけ
+    expect(g.go).toHaveBeenCalledTimes(1);
+    g.zukan();
+    expect(g.go).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('頼む人のお礼', () => {
+  test('はじめて話し、もう釣っていれば、お礼まで進む。大物の場所を映す間は動けない', () => {
+    const { requester } = AREAS.pond;
+    const map = loadWorld(worldJson);
+    const beside = [[0, 1], [1, 0], [-1, 0]].map(([dx, dy]) => ({ x: requester.x + dx!, y: requester.y + dy! })).find((c) => isWalkable(map, c.x, c.y, []))!;
+    const fish = [...regularFishOf('pond').slice(0, bigThreshold('pond')).map((f) => f.id), requester.wantFishId];
+    const g = play({ caught: Object.fromEntries(fish.map((id) => [id, 1])), player: beside });
+    g.tap(beside, requester);
+    g.talk(3);
+    expect(g.tab.stored.requestsDone).toEqual(['pond']);
+    expect(g.tab.stored.met).toEqual(['pond']);
+    g.wait(2);
+    g.zukan();
+    g.wait(2.2);
+    g.zukan();
+    expect(g.go).not.toHaveBeenCalled();
+    g.wait(0.2);
+    g.zukan();
+    expect(g.go).toHaveBeenCalledTimes(1);
+    expect(g.tab.stored.player).toEqual(beside);
+  });
+});
+
+describe('船長に大物を見せる', () => {
+  test('船を押して見せると、続けて行き先の画面が開き、新しい場所へ行ける', () => {
+    const [port, offshore, coral] = SAIL_STOPS;
+    const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));
+    const g = play({ shown, caught: { [bigFishOf('offshore').id]: 1 }, player: offshore!.dock });
+    g.tap(offshore!.dock, { x: offshore!.dock.x, y: offshore!.dock.y - 2 }); // 船首
+    g.talk(2);
+    expect(g.tab.stored.shown).toEqual([...shown, 'offshore']);
+    g.wait(MIN_SHOW_TIME + 0.05);
+    const card = menuCards([port!, coral!].map((s) => ({ area: s.area, open: true })))[1]!;
+    g.tap({ x: 0, y: 0 }, { x: 0, y: (card.y + 5 - LOGICAL_H / 2) / TILE });
+    g.wait(SAIL_FADE * 2 + 0.1);
+    expect(g.tab.stored.player).toEqual(coral!.dock);
+  });
 });

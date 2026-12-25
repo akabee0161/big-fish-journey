@@ -3,7 +3,7 @@ import type { AreaId, Fish, Vec2 } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
 import { fishById } from '../data/fish';
 import type { SaveData } from '../save/save';
-import { bigFishOf, bigsLeft } from './progress';
+import { bigFishOf, bigsLeft, isAreaOpen } from './progress';
 
 /** 話す相手。頼む人は場所の ID、船長は port */
 export type PersonName = AreaId | 'carpenter';
@@ -30,10 +30,7 @@ export function prevArea(area: AreaId): AreaId | null {
 
 /** 開いていない最初の場所。全部開いていれば null */
 export function nextClosed(shown: readonly AreaId[]): AreaId | null {
-  return AREA_ORDER.find((area) => {
-    const prev = prevArea(area);
-    return prev !== null && !shown.includes(prev);
-  }) ?? null;
+  return AREA_ORDER.find((area) => !isAreaOpen(area, shown)) ?? null;
 }
 
 /** 大工のいる橋。船の場所だけが残っていれば null */
@@ -134,6 +131,11 @@ export function boatTalks(save: SaveData, anyOpen: boolean): Talk[] {
   if (area && !CARPENTER_SPOTS[area]) return [captainTalk(area, 'みて！ おおものだよ！')];
   if (anyOpen) return [];
   return [{ who: 'port', steps: [other(['まだ のれないよ', 'ここの おおものを', 'みせて くれたら のせるね'])], end: 'none', area: 'port' }];
+}
+
+/** 会話の次の段の番号。もう無ければ null（会話が終わる） */
+export function nextStep(steps: readonly TalkStep[], index: number): number | null {
+  return index + 1 < steps.length ? index + 1 : null;
 }
 
 const withArea = (list: AreaId[], area: AreaId) => (list.includes(area) ? list : [...list, area]);

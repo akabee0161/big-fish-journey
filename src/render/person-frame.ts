@@ -1,5 +1,5 @@
-// 頼む人のコマの選び方と、主人公・頼む人・立っている物（木・家など）の描く順（絵の読み込みは people-sprites.ts、描くのは placeholder.ts の drawPerson）
-import type { AreaId } from '../core/types';
+// 頼む人のコマの選び方と、主人公・頼む人・大工・立っている物（木・家など）の描く順（絵の読み込みは people-sprites.ts、描くのは placeholder.ts の drawPerson）
+import type { AreaId, Vec2 } from '../core/types';
 import { AREAS } from '../data/areas';
 import { STAND_FRAME_MS } from './player-frame';
 import type { Stand } from './stand-art';
@@ -13,13 +13,14 @@ export function personFrame(timeMs: number, hammering = false): 0 | 1 | 2 | 3 {
   return Math.floor(timeMs / STAND_FRAME_MS) % 2 === 0 ? 0 : 1;
 }
 
-export type Standing = { kind: 'player' } | { kind: 'person'; area: AreaId } | { kind: 'stand'; stand: Stand };
+export type Standing = { kind: 'player' } | { kind: 'person'; area: AreaId } | { kind: 'carpenter' } | { kind: 'stand'; stand: Stand };
 
-/** 奥から順。足もとの y（マスの単位、小数可）が小さい順で、同じなら 物・頼む人・主人公の順 */
-export function standingOrder(playerY: number, openAreas: AreaId[], stands: Stand[] = []): Standing[] {
+/** 奥から順。足もとの y（マスの単位、小数可）が小さい順で、同じなら 物・頼む人・大工・主人公の順。carpenter は大工のいるマス */
+export function standingOrder(playerY: number, openAreas: AreaId[], stands: Stand[] = [], carpenter: Vec2 | null = null): Standing[] {
   const things = stands.map((stand) => ({ y: stand.foot, who: { kind: 'stand', stand } as Standing }));
   const people = openAreas.map((area) => ({ y: AREAS[area].requester.y, who: { kind: 'person', area } as Standing }));
-  return [...things, ...people, { y: playerY, who: { kind: 'player' } as Standing }]
+  const mender = carpenter ? [{ y: carpenter.y, who: { kind: 'carpenter' } as Standing }] : [];
+  return [...things, ...people, ...mender, { y: playerY, who: { kind: 'player' } as Standing }]
     .sort((a, b) => a.y - b.y) // 同じ y は並べた順のまま
     .map((s) => s.who);
 }

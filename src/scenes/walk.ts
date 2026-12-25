@@ -4,10 +4,11 @@ import { startBite, tickBite } from '../game/bite';
 import type { BiteTimer } from '../game/bite';
 import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
+import {
+  CARPENTER_SPOTS, applyTalk, boatTalks, carpenterBridge, carpenterTalks, nextStep, prevArea, requesterTalks,
+  type PersonName, type Talk, type TalkStep,
+} from '../game/journey';
 import { bigFishOf, isAreaOpen, isBigAvailable } from '../game/progress';
-import { hintVisible, talkTo } from '../game/requests';
-import { nextStep, notYetSteps, talkSteps } from '../game/talk-steps';
-import type { TalkStep } from '../game/talk-steps';
 import { RING_RADIUS } from '../render/big-mark';
 import { portrait, portraitSize } from '../render/illust-sprites';
 import { BUBBLE_TOP, playerPortrait, portraitRect } from '../render/portrait-layout';
@@ -27,6 +28,7 @@ import { REGIONS, regionAt, regionMap } from '../world/regions';
 import { SAIL_STOPS, destinations, sailStopAt, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
+import { HIT, MARK_TOP, edgeArrow, mendAt, panAt, showSpot } from './journey-view';
 import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
@@ -35,8 +37,14 @@ import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
 const WALK_SPEED = 4;
 /** 大物の輪と影が、中心からはみ出す長さ（論理 px）。画面からこれより離れた印は描かない */
 const MARK_MARGIN = RING_RADIUS + 8;
+/** 直した大工が、つぎの橋へ移るまでに離れる長さ（マス） */
+const LEAVE_RANGE = 20;
+/** 「〇〇へ いけるよ！」の帯を出す長さ（秒） */
+const BANNER_TIME = 3;
 /** 沈んでから釣り上げる画面へ入るまで（秒） */
 const SINK_TIME = 0.4;
+/** 木づちを下ろすコマを、音の鳴る時刻に合わせるずれ（秒。コマは 0.22 秒ごとで、上げる → 下ろす） */
+const HAMMER_SHIFT = 0.66 - HIT.first;
 /** 図鑑の押せる枠（論理座標。24px 以上） */
 export const ZUKAN_BUTTON = { x: LOGICAL_W - 38, y: 6, w: 32, h: 32 };
 
@@ -44,24 +52,21 @@ type After =
   | { kind: 'none' }
   | { kind: 'cast'; target: Vec2 }
   | { kind: 'talk'; area: AreaId }
+  | { kind: 'carpenter'; bridge: AreaId; at: Vec2 }
   | { kind: 'board'; stop: SailStop; ship: Vec2 };
 
-type Bubble = { steps: TalkStep[]; index: number; area: AreaId };
+/** 会話。talks の先頭を話している。stop は、船を押して始まったときの停まる所（終わると行き先の画面へ） */
+type Conversation = { talks: Talk[]; index: number; stop: SailStop | null };
 
 const inRect = (r: { x: number; y: number; w: number; h: number }, x: number, y: number) =>
   x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
 
-function wrap(text: string, perLine: number): string[] {
-  const lines: string[] = [];
-  for (let i = 0; i < text.length; i += perLine) lines.push(text.slice(i, i + perLine));
-  return lines;
-}
-
 export function createWalkScene(ctx: GameContext): Scene {
   const { map } = ctx;
   const caught = () => ctx.save.caught;
+  const shown = () => ctx.save.shown;
 
-  const startCell = startCellFor(map, ctx.save.player, caught());
+  const startCell = startCellFor(map, ctx.save.player, shown());
   /** 位置（マスの座標。マス (i, j) の中心が (i, j)） */
   const pos: Vec2 = { x: startCell.x, y: startCell.y };
   let path: Vec2[] = [];
@@ -69,7 +74,14 @@ export function createWalkScene(ctx: GameContext): Scene {
   let dir: Dir = 'down';
   let time = 0;
   let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null; spot: SpotKind; startedAt: number } | null = null;
-  let bubble: Bubble | null = null;
+  let chat: Conversation | null = null;
+  /** 大工のいる橋。直した後も、離れるまではそこにいる */
+  let bridge: AreaId | null = carpenterBridge(shown());
+  /** 大工が橋を直している間。t は始まりからの秒 */
+  let mending: { area: AreaId; t: number } | null = null;
+  /** 大物の場所を映している間。t は始まりからの秒 */
+  let pan: { to: Vec2; t: number } | null = null;
+  let banner: { text: string; left: number } | null = null;
   /** 船の行き先を選ぶ画面 */
   let menu: { cards: Card[]; openedAt: number } | null = null;
   /** 船で移る間の暗転。t は出発からの秒 */
@@ -79,7 +91,12 @@ export function createWalkScene(ctx: GameContext): Scene {
   const px = (cell: number) => (cell + 0.5) * TILE;
   const camera = (): Vec2 => {
     const c = cellOf(pos);
-    return cameraFor({ x: px(pos.x), y: px(pos.y) }, regionAt(c.x, c.y));
+    const region = regionAt(c.x, c.y);
+    const own = cameraFor({ x: px(pos.x), y: px(pos.y) }, region);
+    if (!pan) return own;
+    const far = cameraFor({ x: px(pan.to.x), y: px(pan.to.y) }, region);
+    const { k } = panAt(pan.t);
+    return { x: own.x + (far.x - own.x) * k, y: own.y + (far.y - own.y) * k };
   };
 
   // 立っている物と苔は動かないので、最初に地図全体から集めておく
@@ -95,11 +112,18 @@ export function createWalkScene(ctx: GameContext): Scene {
     }
   }
 
-  // 門が開くのは大物を釣ったとき（釣り上げる画面）で、戻るとこの画面は作り直される
-  const drawGround = groundPainter(map, (x, y) => isWalkable(map, x, y, caught()), mosses);
+  let ground: { shown: string; draw: ReturnType<typeof groundPainter> } | null = null;
+  /** 地面を描く。開いた場所が変わったら、直った橋の絵にするため作り直す（直している間は、直るまで前の絵のまま） */
+  function drawGround(p: CanvasRenderingContext2D, camX: number, camY: number): void {
+    const now = shown().filter((id) => !(mending && !mendAt(mending.t).fixed && id === prevArea(mending.area)));
+    if (ground?.shown !== now.join()) {
+      ground = { shown: now.join(), draw: groundPainter(map, (x, y) => isWalkable(map, x, y, now), mosses) };
+    }
+    ground.draw(p, camX, camY);
+  }
 
-  /** 会話の立ち絵（左に頼む人・右に主人公）。文字の層はドット絵の層より手前に貼られるので、吹き出しの上端で切る */
-  function drawPortraits(ui: CanvasRenderingContext2D, area: AreaId, speaker: TalkStep['speaker']): void {
+  /** 会話の立ち絵（左に相手・右に主人公）。文字の層はドット絵の層より手前に貼られるので、吹き出しの上端で切る */
+  function drawPortraits(ui: CanvasRenderingContext2D, who: PersonName, speaker: TalkStep['speaker']): void {
     ui.save();
     ui.beginPath();
     ui.rect(0, 0, LOGICAL_W, BUBBLE_TOP);
@@ -107,7 +131,7 @@ export function createWalkScene(ctx: GameContext): Scene {
     ui.imageSmoothingEnabled = true;
     ui.imageSmoothingQuality = 'high';
     const people = [
-      { name: area, side: 'left', talking: speaker === 'requester' },
+      { name: who, side: 'left', talking: speaker === 'other' },
       { name: playerPortrait(ctx.save.look), side: 'right', talking: speaker === 'player' },
     ] as const;
     for (const { name, side, talking } of people) {
@@ -130,6 +154,85 @@ export function createWalkScene(ctx: GameContext): Scene {
     else if (dy !== 0) dir = dy > 0 ? 'down' : 'up';
   }
 
+  /** 会話を始める。話すことが無ければ、船なら行き先の画面へ */
+  function startChat(talks: Talk[], stop: SailStop | null = null): void {
+    chat = { talks, index: 0, stop };
+    if (talks.length === 0) endChat();
+  }
+
+  function endChat(): void {
+    const stop = chat?.stop;
+    chat = null;
+    if (!stop) return;
+    const list = destinations(stop.area, shown());
+    if (list.some((d) => d.open)) menu = { cards: menuCards(list), openedAt: time };
+  }
+
+  /** つぎの会話へ。無ければ終わる */
+  function nextTalk(): void {
+    if (!chat) return;
+    chat.talks = chat.talks.slice(1);
+    chat.index = 0;
+    if (chat.talks.length === 0) endChat();
+  }
+
+  /** 会話が 1 つ終わった。保存済みの最新に結果を足してから、起きることを見せる */
+  function finishTalk(talk: Talk): void {
+    if (talk.end === 'none') return nextTalk();
+    ctx.persist(applyTalk(ctx.latestSave(), talk));
+    if (talk.end === 'met') return nextTalk();
+    const kept = talk.end === 'open' ? isAreaOpen(talk.area, shown()) : ctx.save.requestsDone.includes(talk.area);
+    if (!kept) {
+      chat = null; // 会話の間に、別のタブで魚の記録が消えていた
+      return;
+    }
+    if (talk.end === 'hint') {
+      pan = { to: AREAS[talk.area].bigSpot, t: 0 };
+    } else if (talk.who === 'carpenter') {
+      mending = { area: talk.area, t: 0 };
+    } else {
+      announce(talk.area);
+      nextTalk();
+    }
+  }
+
+  function announce(area: AreaId): void {
+    playSfx('caught');
+    banner = { text: `${AREAS[area].name}へ いけるよ！`, left: BANNER_TIME };
+  }
+
+  /** 大物の場所を映す・橋を直す動きを進める。終わったら会話の続きへ */
+  function tickShow(dt: number): void {
+    if (pan) {
+      const before = panAt(pan.t).label;
+      pan.t += dt;
+      const now = panAt(pan.t);
+      if (now.label && !before) playSfx('bite');
+      if (now.done) {
+        pan = null;
+        nextTalk();
+      }
+    } else if (mending) {
+      const before = mendAt(mending.t);
+      mending.t += dt;
+      const now = mendAt(mending.t);
+      if (now.hits > before.hits) playSfx('reel');
+      if (now.fixed && !before.fixed) announce(mending.area);
+      if (now.done) {
+        mending = null;
+        nextTalk();
+      }
+    }
+  }
+
+  /** 直した大工は、主人公が離れたらつぎの橋へ移る */
+  function moveCarpenter(): void {
+    const next = carpenterBridge(shown());
+    if (next === bridge) return;
+    const at = bridge && isAreaOpen(bridge, shown()) ? CARPENTER_SPOTS[bridge] : null;
+    if (!at || Math.hypot(pos.x - at.x, pos.y - at.y) >= LEAVE_RANGE) bridge = next;
+  }
+
   function arrive(): void {
     persistPosition();
     const a = after;
@@ -139,16 +242,15 @@ export function createWalkScene(ctx: GameContext): Scene {
       casting = { target: a.target, timer: startBite(ctx.rng), sinkLeft: null, fish: null, spot: 'shore', startedAt: time };
       playSfx('cast');
     } else if (a.kind === 'talk') {
-      const r = talkTo(a.area, ctx.save);
-      if (r.save !== ctx.save) ctx.persist(r.save);
       const req = AREAS[a.area].requester;
       faceToward(req.x - pos.x, req.y - pos.y);
-      bubble = { steps: talkSteps(r.result), index: 0, area: a.area };
+      startChat(requesterTalks(a.area, ctx.save));
+    } else if (a.kind === 'carpenter') {
+      faceToward(a.at.x - pos.x, a.at.y - pos.y);
+      startChat(carpenterTalks(a.bridge, ctx.save));
     } else if (a.kind === 'board') {
       faceToward(a.ship.x - pos.x, a.ship.y - pos.y);
-      const list = destinations(a.stop.area, caught());
-      if (list.some((d) => d.open)) menu = { cards: menuCards(list), openedAt: time };
-      else bubble = { steps: notYetSteps(), index: 0, area: 'port' };
+      startChat(boatTalks(ctx.save, destinations(a.stop.area, shown()).some((d) => d.open)), a.stop);
     }
   }
 
@@ -173,7 +275,7 @@ export function createWalkScene(ctx: GameContext): Scene {
   /** いま向かっているマス（動いていなければ今のマス）から、to までの道を歩き始める */
   function walkTo(to: Vec2, next: After, dropLast = false): boolean {
     const from = path[0] ?? cellOf(pos);
-    const found = findPath(map, from, to, caught());
+    const found = findPath(map, from, to, shown());
     if (!found) return false;
     const rest = dropLast ? found.slice(0, -1) : found;
     path = path[0] ? [path[0], ...rest] : rest;
@@ -196,25 +298,95 @@ export function createWalkScene(ctx: GameContext): Scene {
     if (stop && walkTo(stop.dock, { kind: 'board', stop, ship: { x: cx, y: cy } })) return;
 
     if (tile.kind !== 'water') {
+      // 大工。直した後は、橋の前の道をふさがないよう、大工のマスだけ
+      const at = bridge && CARPENTER_SPOTS[bridge];
+      if (bridge && at && Math.max(Math.abs(cx - at.x), Math.abs(cy - at.y)) <= (isAreaOpen(bridge, shown()) ? 0 : 1)) {
+        if (walkTo(at, { kind: 'carpenter', bridge, at }, true)) return;
+      }
       // 頼む人（その場所が開いていて、近くを押したとき）
       for (const id of AREA_ORDER) {
         const req = AREAS[id].requester;
-        if (isAreaOpen(id, caught()) && Math.abs(cx - req.x) <= 1 && Math.abs(cy - req.y) <= 1) {
+        if (isAreaOpen(id, shown()) && Math.abs(cx - req.x) <= 1 && Math.abs(cy - req.y) <= 1) {
           if (walkTo({ x: req.x, y: req.y }, { kind: 'talk', area: id }, true)) return;
         }
       }
       if (walkTo({ x: cx, y: cy }, { kind: 'none' })) return;
-      const near = nearestWalkable(map, from, { x: cx, y: cy }, caught());
+      const near = nearestWalkable(map, from, { x: cx, y: cy }, shown());
       if (near) walkTo(near, { kind: 'none' });
       return;
     }
 
     // 待っている間に、いまのウキのあたりを押しても、待ちをやり直さない
     if (casting && isSameCast(casting.target, { x: cx, y: cy })) return;
-    const plan = findCastSpot(map, from, { x: cx, y: cy }, caught());
+    const plan = findCastSpot(map, from, { x: cx, y: cy }, shown());
     if (!plan) return;
     if (plan.kind === 'cast') walkTo(plan.stand, { kind: 'cast', target: plan.target });
     else walkTo(plan.to, { kind: 'none' });
+  }
+
+  /** 直している橋の、木くず（直る前）と光（直った後） */
+  function drawMending(p: CanvasRenderingContext2D, m: { area: AreaId; t: number }, camX: number, camY: number): void {
+    const { fixed } = mendAt(m.t);
+    const x0 = Math.floor(camX / TILE);
+    const y0 = Math.floor(camY / TILE);
+    for (let y = y0; y <= y0 + Math.ceil(LOGICAL_H / TILE); y++) {
+      for (let x = x0; x <= x0 + Math.ceil(LOGICAL_W / TILE); x++) {
+        const t = map.tile(x, y);
+        if (t?.kind !== 'gate' || t.area !== m.area) continue;
+        for (let i = 0; i < 7; i++) {
+          const rise = (m.t * 1.7 + i / 7) % 1;
+          p.fillStyle = fixed ? (i % 2 ? '#fff3b0' : '#ffd54a') : 'rgba(240, 226, 200, 0.8)';
+          p.fillRect(Math.round(px(x) - camX - 9 + ((i * 37 + x * 11) % 18)), Math.round(px(y) - camY + 6 - rise * (fixed ? 26 : 13)), 3, 3);
+        }
+      }
+    }
+  }
+
+  /** 大物を見せる相手の目印。画面の中なら頭の上の「!」、外なら画面の端の矢印 */
+  function drawGoal(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, camX: number, camY: number): void {
+    const goal = showSpot(ctx.save, cellOf(pos));
+    if (!goal) return;
+    const x = px(goal.x) - camX;
+    const y = px(goal.y) - camY;
+    const arrow = edgeArrow({ x, y });
+    if (!arrow) {
+      const top = y - MARK_TOP + Math.round(Math.sin(time * 5) * 2);
+      p.fillStyle = '#7a4f00';
+      p.fillRect(x - 7, top, 14, 18);
+      p.fillStyle = '#ffd54a';
+      p.fillRect(x - 6, top + 1, 12, 16);
+      p.fillStyle = '#c0392b';
+      p.fillRect(x - 1, top + 3, 3, 7);
+      p.fillRect(x - 1, top + 12, 3, 3);
+      return;
+    }
+    const back = 2 + Math.sin(time * 5) * 2; // 端へはみ出さないよう、内側へだけ揺らす
+    ui.save();
+    ui.translate(arrow.x - Math.cos(arrow.angle) * back, arrow.y - Math.sin(arrow.angle) * back);
+    ui.rotate(arrow.angle);
+    ui.beginPath();
+    ui.moveTo(18, 0);
+    for (const [ax, ay] of [[-2, -15], [-2, -6], [-16, -6], [-16, 6], [-2, 6], [-2, 15]] as const) ui.lineTo(ax, ay);
+    ui.closePath();
+    ui.lineWidth = 5;
+    ui.lineJoin = 'round';
+    ui.strokeStyle = '#ffffff';
+    ui.stroke();
+    ui.fillStyle = '#ff7a2f';
+    ui.fill();
+    ui.restore();
+  }
+
+  function drawBanner(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, text: string): void {
+    p.fillStyle = '#4a3200';
+    p.fillRect(15, 74, 240, 46);
+    p.fillStyle = '#ffe9a8';
+    p.fillRect(18, 77, 234, 40);
+    ui.fillStyle = '#4a3200';
+    ui.textAlign = 'center';
+    ui.textBaseline = 'middle';
+    ui.font = 'bold 18px sans-serif';
+    ui.fillText(text, LOGICAL_W / 2, 98);
   }
 
   return {
@@ -224,7 +396,13 @@ export function createWalkScene(ctx: GameContext): Scene {
         tickSailing(dt);
         return;
       }
-      if (bubble || menu) return;
+      if (banner && (banner.left -= dt) <= 0) banner = null;
+      if (pan || mending) {
+        tickShow(dt);
+        return;
+      }
+      if (chat || menu) return;
+      moveCarpenter();
       if (casting) {
         if (casting.sinkLeft !== null) {
           casting.sinkLeft -= dt;
@@ -277,14 +455,18 @@ export function createWalkScene(ctx: GameContext): Scene {
       const near = (s: Stand) =>
         s.x >= x0 - STAND_MARGIN.side && s.x < x1 + STAND_MARGIN.side && s.y >= y0 - STAND_MARGIN.top && s.y < y1 + STAND_MARGIN.bottom;
 
-      // 木・家などと、頼む人・主人公は、足もとが奥の方から描く
-      const open = AREA_ORDER.filter((id) => isAreaOpen(id, caught()));
-      for (const s of standingOrder(pos.y, open, stands.filter(near))) {
+      // 木・家などと、頼む人・大工・主人公は、足もとが奥の方から描く
+      const open = AREA_ORDER.filter((id) => isAreaOpen(id, shown()));
+      const mender = (bridge && CARPENTER_SPOTS[bridge]) ?? null;
+      for (const s of standingOrder(pos.y, open, stands.filter(near), mender)) {
         if (s.kind === 'stand') {
           drawStand(p, s.stand, camX, camY);
         } else if (s.kind === 'person') {
           const r = AREAS[s.area].requester;
           drawPerson(p, s.area, px(r.x) - camX, px(r.y) - camY + TILE / 2, time * 1000);
+        } else if (s.kind === 'carpenter') {
+          const hammering = mending !== null && !mendAt(mending.t).fixed;
+          drawPerson(p, 'carpenter', px(mender!.x) - camX, px(mender!.y) - camY + TILE / 2, (hammering ? mending!.t + HAMMER_SHIFT : time) * 1000, hammering);
         } else {
           drawPlayer(
             p, ctx.save.look, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
@@ -293,6 +475,8 @@ export function createWalkScene(ctx: GameContext): Scene {
         }
       }
 
+      if (mending) drawMending(p, mending, camX, camY);
+
       // 大物の影と輪・ウキは遊びの手がかりなので、木や葦に隠れないように最後に描く
       for (const [i, id] of AREA_ORDER.entries()) {
         const s = AREAS[id].bigSpot;
@@ -300,11 +484,13 @@ export function createWalkScene(ctx: GameContext): Scene {
         const sy = px(s.y) - camY;
         if (sx < -MARK_MARGIN || sy < -MARK_MARGIN || sx > LOGICAL_W + MARK_MARGIN || sy > LOGICAL_H + MARK_MARGIN) continue;
         if (isBigAvailable(id, caught())) drawBigShadow(p, bigFishOf(id), sx, sy, time, i);
-        if (hintVisible(id, ctx.save)) drawBigRing(p, sx, sy, time);
+        if (ctx.save.requestsDone.includes(id)) drawBigRing(p, sx, sy, time);
       }
       if (casting) {
         drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
       }
+
+      if (!chat && !menu && !sailing && !pan && !mending) drawGoal(p, ui, camX, camY);
 
       // 図鑑の枠（本の絵）
       const z = ZUKAN_BUTTON;
@@ -317,21 +503,26 @@ export function createWalkScene(ctx: GameContext): Scene {
       p.fillRect(z.x + 8, z.y + 15, z.w - 16, 3);
       p.fillRect(z.x + 8, z.y + 21, z.w - 16, 3);
 
-      if (bubble) {
-        const step = bubble.steps[bubble.index]!;
-        drawPortraits(ui, bubble.area, step.speaker);
+      const notice = pan ? (panAt(pan.t).label ? 'この あたりだよ！' : null) : banner?.text;
+      const talking = chat !== null && !pan && !mending; // 映す・直す動きの間は、吹き出しを閉じておく
+      if (notice && !talking && !menu && !sailing) drawBanner(p, ui, notice);
+
+      if (chat && talking) {
+        const talk = chat.talks[0]!;
+        const step = talk.steps[chat.index]!;
+        drawPortraits(ui, talk.who, step.speaker);
         const by = BUBBLE_TOP;
         p.fillStyle = '#ffffff';
         p.fillRect(12, by, LOGICAL_W - 24, 130);
         p.fillStyle = '#4a3200';
         p.fillRect(12, by, LOGICAL_W - 24, 3);
         p.fillRect(12, by + 127, LOGICAL_W - 24, 3);
-        if (step.fish) drawFish(p, step.fish, LOGICAL_W / 2, by + 90, fishScale('bubble', step.fish), true);
+        if (step.fish) drawFish(p, step.fish, LOGICAL_W / 2, by + 90, fishScale('bubble', step.fish), step.shadow, step.shadow ? undefined : time * 1000);
         ui.fillStyle = '#4a3200';
         ui.textAlign = 'center';
         ui.textBaseline = 'middle';
         ui.font = 'bold 18px sans-serif';
-        step.lines.flatMap((l) => wrap(l, 12)).forEach((l, i) => ui.fillText(l, LOGICAL_W / 2, by + 22 + i * 24));
+        step.lines.forEach((l, i) => ui.fillText(l, LOGICAL_W / 2, by + 22 + i * 24));
       }
       if (menu) drawSailMenu(p, ui, menu.cards);
       if (sailing) {
@@ -341,7 +532,7 @@ export function createWalkScene(ctx: GameContext): Scene {
     },
 
     onPointer(e) {
-      if (e.kind !== 'down' || sailing) return;
+      if (e.kind !== 'down' || sailing || pan || mending) return;
       if (menu) {
         if (!canDismiss(time - menu.openedAt)) return; // 船を連打した指で、行き先を選ばない
         const choice = choiceAt(menu.cards, e.x, e.y);
@@ -351,11 +542,12 @@ export function createWalkScene(ctx: GameContext): Scene {
         if (to) sailing = { to, t: 0, arrived: false };
         return;
       }
-      if (bubble) {
-        // 会話中は、どこを押しても会話が 1 つ進む（または閉じる）だけ
-        const next = nextStep(bubble.steps, bubble.index);
-        if (next === null) bubble = null;
-        else bubble.index = next;
+      if (chat) {
+        // 会話中は、どこを押しても会話が 1 つ進む（または終わる）だけ
+        const talk = chat.talks[0]!;
+        const next = nextStep(talk.steps, chat.index);
+        if (next === null) finishTalk(talk);
+        else chat.index = next;
         return;
       }
       if (inRect(ZUKAN_BUTTON, e.x, e.y)) {

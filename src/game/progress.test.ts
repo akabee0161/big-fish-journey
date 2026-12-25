@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
+import { emptySave } from '../save/save';
 import {
   areaCounts, bigFishOf, bigThreshold, bigsLeft, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextCelebration, openedArea, regularFishOf,
 } from './progress';
@@ -25,9 +26,9 @@ describe('お祝い', () => {
   });
 });
 
-describe('openedArea（釣った魚で新しく開く場所）', () => {
+describe('openedArea（釣った魚を見せると開く場所）', () => {
   const big = (i: number) => bigFishOf(AREA_ORDER[i]!);
-  test('大物をはじめて釣ると、つぎの場所が開く', () => {
+  test('大物をはじめて釣ると、見せれば開く場所が返る', () => {
     expect(openedArea(big(0), true)).toBe('brook');
     expect(bigFishOf('rocky').id).toBe('kue');
     expect(openedArea(bigFishOf('rocky'), true)).toBe('port');
@@ -90,21 +91,22 @@ describe('大物が出る条件', () => {
 });
 
 describe('開く場所', () => {
-  test('pond は最初から、brook は pond の大物を釣ったあと', () => {
-    expect(isAreaOpen('pond', {})).toBe(true);
-    expect(isAreaOpen('brook', {})).toBe(false);
-    expect(isAreaOpen('brook', caughtOf([bigFishOf('pond').id]))).toBe(true);
+  test('pond は最初から、brook は pond の大物を見せたあと。釣っただけでは開かない', () => {
+    const save = { ...emptySave(), caught: caughtOf([bigFishOf('pond').id]) };
+    expect(isAreaOpen('pond', save.shown)).toBe(true);
+    expect(isAreaOpen('brook', save.shown)).toBe(false);
+    expect(isAreaOpen('brook', ['pond'])).toBe(true);
   });
 
-  test('stream は brook の大物まで開かない', () => {
-    expect(isAreaOpen('stream', caughtOf([bigFishOf('pond').id]))).toBe(false);
-    expect(isAreaOpen('stream', caughtOf([bigFishOf('brook').id]))).toBe(true);
+  test('stream は brook の大物を見せるまで開かない', () => {
+    expect(isAreaOpen('stream', ['pond'])).toBe(false);
+    expect(isAreaOpen('stream', ['pond', 'brook'])).toBe(true);
   });
 
-  test('かわ の大物を釣ってあれば、かわ の魚が増えても けいりゅう は開いたまま（波紋は釣り足せば戻る）', () => {
-    // 魚を足す前のセーブ: かわ の普通の魚を当時のしきい値（3 種類）だけ釣り、大物も釣った
+  test('かわ の大物を見せてあれば、かわ の魚が増えても けいりゅう は開いたまま（大物の影は釣り足せば戻る）', () => {
+    // 魚を足す前のセーブ: かわ の普通の魚を当時のしきい値（3 種類）だけ釣り、大物も釣って見せた
     const before = caughtOf(['oikawa', 'kawamutsu', 'ayu', bigFishOf('brook').id]);
-    expect(isAreaOpen('stream', before)).toBe(true);
+    expect(isAreaOpen('stream', ['pond', 'brook'])).toBe(true);
     expect(isBigAvailable('brook', before)).toBe(false);
     expect(isBigAvailable('brook', { ...before, ...caughtOf(['gigi']) })).toBe(true);
   });
@@ -116,7 +118,7 @@ describe('クリア', () => {
     const bigs = CLEAR_AREAS.map((a) => bigFishOf(a).id);
     for (const missing of bigs) expect(isCleared(caughtOf(bigs.filter((id) => id !== missing)))).toBe(false);
     expect(isCleared(caughtOf(bigs))).toBe(true);
-    expect(isAreaOpen('port', caughtOf(bigs))).toBe(true);
+    expect(isAreaOpen('port', CLEAR_AREAS)).toBe(true);
   });
 });
 

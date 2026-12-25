@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest';
 import { AREA_ORDER, AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
-import { bigFishOf } from '../game/progress';
 import worldJson from '../data/world.json';
 import { nearestWalkable, reachable } from './path';
 import { reachableBySea } from './sail';
 import { CAST_RANGE, findCastSpot } from './cast';
 import { START_POS, isWalkable, loadWorld } from './map';
-import type { SpotKind } from '../core/types';
+import type { AreaId, SpotKind, Vec2 } from '../core/types';
+import { CARPENTER_SPOTS, prevArea } from '../game/journey';
 
 describe('loadWorld（小さなマップ）', () => {
   const small = loadWorld({ terrain: ['.s=', 'T~w', 'vrc', 'HRg'], areas: ['001', '000', '222', '003'] });
@@ -65,9 +65,9 @@ describe('loadWorld（足した地形の文字）', () => {
     for (const [i, kind] of [[0, 'block'], [1, 'block'], [2, 'block'], [3, 'ground'], [4, 'ground']] as const) {
       expect(m.tile(i, 0)).toEqual({ kind, area: null });
     }
-    expect(isWalkable(m, 3, 0, {})).toBe(true);
-    expect(isWalkable(m, 4, 0, {})).toBe(true);
-    for (const i of [0, 1, 2]) expect(isWalkable(m, i, 0, {})).toBe(false);
+    expect(isWalkable(m, 3, 0, [])).toBe(true);
+    expect(isWalkable(m, 4, 0, [])).toBe(true);
+    for (const i of [0, 1, 2]) expect(isWalkable(m, i, 0, [])).toBe(false);
   });
   test('glyph で絵を描き分けられる', () => {
     expect(m.glyph(3, 0)).toBe('m');
@@ -78,27 +78,27 @@ describe('loadWorld（足した地形の文字）', () => {
 test('ヤシの木 L は歩けない', () => {
   const m = loadWorld({ terrain: ['sLs'], areas: ['000'] });
   expect(m.tile(1, 0)).toEqual({ kind: 'block', area: null });
-  expect(isWalkable(m, 1, 0, {})).toBe(false);
+  expect(isWalkable(m, 1, 0, [])).toBe(false);
 });
 
 test('q と d は歩ける。B は歩けない', () => {
   const m = loadWorld({ terrain: ['qdB'], areas: ['000'] });
-  expect([0, 1, 2].map((x) => isWalkable(m, x, 0, {}))).toEqual([true, true, false]);
+  expect([0, 1, 2].map((x) => isWalkable(m, x, 0, []))).toEqual([true, true, false]);
 });
 
 describe('isWalkable', () => {
   const m = loadWorld({ terrain: ['.s=g~T'], areas: ['000200'] });
   test('地面・砂・橋は歩ける。水・壁は歩けない', () => {
-    expect(isWalkable(m, 0, 0, {})).toBe(true);
-    expect(isWalkable(m, 1, 0, {})).toBe(true);
-    expect(isWalkable(m, 2, 0, {})).toBe(true);
-    expect(isWalkable(m, 4, 0, {})).toBe(false);
-    expect(isWalkable(m, 5, 0, {})).toBe(false);
-    expect(isWalkable(m, 9, 9, {})).toBe(false);
+    expect(isWalkable(m, 0, 0, [])).toBe(true);
+    expect(isWalkable(m, 1, 0, [])).toBe(true);
+    expect(isWalkable(m, 2, 0, [])).toBe(true);
+    expect(isWalkable(m, 4, 0, [])).toBe(false);
+    expect(isWalkable(m, 5, 0, [])).toBe(false);
+    expect(isWalkable(m, 9, 9, [])).toBe(false);
   });
   test('門は、その場所が開くまで通れない', () => {
-    expect(isWalkable(m, 3, 0, {})).toBe(false);
-    expect(isWalkable(m, 3, 0, { [bigFishOf('pond').id]: 1 })).toBe(true);
+    expect(isWalkable(m, 3, 0, [])).toBe(false);
+    expect(isWalkable(m, 3, 0, ['pond'])).toBe(true);
   });
 });
 
@@ -130,8 +130,8 @@ describe('本物の world.json', () => {
     }
     return out;
   };
-  /** はじめの n か所の大物を釣った記録 */
-  const bigsOf = (n: number) => Object.fromEntries(AREA_ORDER.slice(0, n).map((id) => [bigFishOf(id).id, 1]));
+  /** はじめの n か所の大物を見せた記録 */
+  const bigsOf = (n: number) => AREA_ORDER.slice(0, n);
 
   test('全部の水のマスに場所がある', () => {
     for (const c of allCells()) {
@@ -158,8 +158,7 @@ describe('本物の world.json', () => {
       const t = world.tile(a.bigSpot.x, a.bigSpot.y);
       expect(t?.kind, `${area} bigSpot`).toBe('water');
       expect(t?.area, `${area} bigSpot`).toBe(area);
-      const open = Object.fromEntries(AREA_ORDER.map((id) => [bigFishOf(id).id, 1]));
-      expect(isWalkable(world, a.requester.x, a.requester.y, open), `${area} requester`).toBe(true);
+      expect(isWalkable(world, a.requester.x, a.requester.y, AREA_ORDER), `${area} requester`).toBe(true);
     }
   });
 
@@ -177,7 +176,7 @@ describe('本物の world.json', () => {
   });
 
   test('START_POS は歩けるマス', () => {
-    expect(isWalkable(world, START_POS.x, START_POS.y, {})).toBe(true);
+    expect(isWalkable(world, START_POS.x, START_POS.y, [])).toBe(true);
   });
 
   test('開く順に場所を開くと、開いた場所だけ投げられ・頼む人に行け、開いた時点で bigSpot にも投げられる（M9）', () => {
@@ -201,13 +200,13 @@ describe('本物の world.json', () => {
   });
 
   test('陸と、船で行く 3 か所は、どれも歩いてつながらず、ほかの所の水には 1 つも届かない', () => {
-    const caught = bigsOf(AREA_ORDER.length);
+    const shown = bigsOf(AREA_ORDER.length);
     const bySea = ['offshore', 'coral', 'deep'] as const;
     const from = {
-      land: reachable(world, START_POS, caught),
-      offshore: reachable(world, AREAS.offshore.requester, caught),
-      coral: reachable(world, AREAS.coral.requester, caught),
-      deep: reachable(world, AREAS.deep.requester, caught),
+      land: reachable(world, START_POS, shown),
+      offshore: reachable(world, AREAS.offshore.requester, shown),
+      coral: reachable(world, AREAS.coral.requester, shown),
+      deep: reachable(world, AREAS.deep.requester, shown),
     };
     for (const [here, cells] of Object.entries(from)) {
       const castable = castableFrom(cells.keys());
@@ -261,7 +260,7 @@ describe('本物の world.json', () => {
   });
 
   test('船には歩いて行けず、投げることもできない', () => {
-    const all = Object.fromEntries(AREA_ORDER.map((id) => [bigFishOf(id).id, 1]));
+    const all = AREA_ORDER;
     expect(world.glyph(71, 120)).toBe('B');
     expect(isWalkable(world, 71, 120, all)).toBe(false);
     expect(findCastSpot(world, START_POS, { x: 71, y: 120 }, all)).toBeNull();
@@ -273,10 +272,26 @@ describe('本物の world.json', () => {
   });
 
   test('みなと の大物には、桟橋の上から投げる', () => {
-    const all = Object.fromEntries(AREA_ORDER.map((id) => [bigFishOf(id).id, 1]));
+    const all = AREA_ORDER;
     const plan = findCastSpot(world, START_POS, AREAS.port.bigSpot, all);
     if (plan?.kind !== 'cast') throw new Error('みなと の bigSpot に投げられない');
     expect(world.glyph(plan.stand.x, plan.stand.y)).toBe('d');
+  });
+
+  test.each(Object.entries(CARPENTER_SPOTS) as [AreaId, Vec2][])('%s の橋の大工は、そばまで行けて、道をふさがない', (area, at) => {
+    const shown = bigsOf(AREA_ORDER.indexOf(area) - 1); // 1 つ前の場所まで開いている
+    expect(isWalkable(world, at.x, at.y, shown)).toBe(true);
+    const cells = reachable(world, START_POS, shown);
+    const beside = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => cells.has(keyOf({ x: at.x + dx!, y: at.y + dy! })));
+    expect(beside.length).toBeGreaterThan(0);
+
+    const blocked: typeof world = { ...world, tile: (x, y) => (x === at.x && y === at.y ? { kind: 'block', area: null } : world.tile(x, y)) };
+    const far = reachable(blocked, START_POS, [...shown, prevArea(area)!]);
+    expect(far.has(keyOf(AREAS[area].requester))).toBe(true);
+
+    const gates = allCells().filter((c) => world.tile(c.x, c.y)!.kind === 'gate' && world.tile(c.x, c.y)!.area === area);
+    expect(gates.length).toBeGreaterThan(0);
+    for (const g of gates) expect(Math.max(Math.abs(g.x - at.x), Math.abs(g.y - at.y)), `${g.x},${g.y}`).toBeGreaterThanOrEqual(2);
   });
 
   test('CAST_RANGE は 5', () => {
