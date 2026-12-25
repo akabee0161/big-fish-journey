@@ -181,6 +181,33 @@ describe('頼む人のお礼', () => {
 });
 
 describe('船長に大物を見せる', () => {
+  test('はじめて会ったときに頼まれた魚も大物もあれば、お礼 → 場所を映す → 大物を見せる と続き、おき が開く', () => {
+    const { requester } = AREAS.port;
+    const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('port'));
+    const beside = { x: requester.x, y: requester.y + 1 };
+    const g = play({ shown, caught: { [requester.wantFishId]: 1, [bigFishOf('port').id]: 1 }, player: beside });
+    g.tap(beside, requester);
+    expect(g.texts()[0]).toBe('カサゴが');
+    g.talk(1);
+    expect(g.texts()).toEqual(['もう つったよ！ みて！']);
+    g.talk(1);
+    expect(g.texts()[0]).toBe('わあ！ ありがとう！');
+    g.talk(1);
+    expect(g.tab.stored.requestsDone).toEqual(['port']);
+    g.wait(2);
+    expect(g.texts()).toEqual(['この あたりだよ！']);
+    g.wait(2.4);
+    expect(g.texts()[0]).toMatch(/^あと \d しゅるい$/);
+    g.talk(1);
+    expect(g.texts()).toEqual(['それから これも みて！']);
+    g.talk(1);
+    expect(g.texts()).toContain('ふねを さわってね');
+    expect(g.tab.stored.shown).toEqual(shown);
+    g.talk(1);
+    expect(g.tab.stored.shown).toEqual([...shown, 'port']);
+    expect(g.texts()).toEqual(['おきへ いけるよ！']);
+  });
+
   test('船を押して見せると、続けて行き先の画面が開き、新しい場所へ行ける', () => {
     const [port, offshore, coral] = SAIL_STOPS;
     const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));

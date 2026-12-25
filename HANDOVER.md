@@ -46,6 +46,7 @@
 
 - 旅の進み方の設計は `docs/superpowers/specs/2026-12-25-journey-design.md`、計画は `docs/superpowers/plans/2026-12-25-journey.md`。今の動きは README.md「場所と開く順」「頼まれごと」
 - 大工の立ち絵は、Modal で作った 8 枚から 5 番を仮に選んだ。帽子の影で目が描かれていない。替えるときは README.md「会話の立ち絵」の手順で書き出し直す
+- 直した大工は、主人公が 20 マス離れるまでつぎの橋へ移らない（設計書の数字）。すなはま → ひがた、ひがた → いそ はまっすぐ歩くと大工がまだおらず、いそ → みなと は 2 マス先に急に出る。釣りか図鑑で画面が変われば移る。直すかは依頼者が決める（`src/scenes/journey-view.ts` の `workingBridge`）
 - 釣りの操作の設計は `docs/superpowers/specs/2026-12-25-reel-flick-design.md`、計画は `docs/superpowers/plans/2026-12-25-reel-flick.md`。数字は `src/game/reel.ts`、釣れる割合の目安は `src/game/reel-odds.test.ts` で固定している。割合は試算で、子どもが遊んだ結果ではない
 - 底の形の違い（3 通り）は ぬま だけ。ほかの場所にも作るかは未定
 - 魚が底に潜らないようにする体の幅（`src/world/shore.ts` の `bodyReach`）は、小さい魚も大物も、本番の絵の枠に合わせてある

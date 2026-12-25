@@ -28,7 +28,7 @@ import { REGIONS, regionAt, regionMap } from '../world/regions';
 import { SAIL_STOPS, destinations, sailStopAt, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
-import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panBannerTop, showSpot } from './journey-view';
+import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panBannerTop, showSpot, workingBridge } from './journey-view';
 import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
@@ -37,8 +37,6 @@ import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
 const WALK_SPEED = 4;
 /** 大物の輪と影が、中心からはみ出す長さ（論理 px）。画面からこれより離れた印は描かない */
 const MARK_MARGIN = RING_RADIUS + 8;
-/** 直した大工が、つぎの橋へ移るまでに離れる長さ（マス） */
-const LEAVE_RANGE = 20;
 /** 「〇〇へ いけるよ！」の帯を出す長さ（秒） */
 const BANNER_TIME = 3;
 /** 沈んでから釣り上げる画面へ入るまで（秒） */
@@ -225,14 +223,6 @@ export function createWalkScene(ctx: GameContext): Scene {
     }
   }
 
-  /** 直した大工は、主人公が離れたらつぎの橋へ移る */
-  function moveCarpenter(): void {
-    const next = carpenterBridge(shown());
-    if (next === bridge) return;
-    const at = bridge && isAreaOpen(bridge, shown()) ? CARPENTER_SPOTS[bridge] : null;
-    if (!at || Math.hypot(pos.x - at.x, pos.y - at.y) >= LEAVE_RANGE) bridge = next;
-  }
-
   function arrive(): void {
     persistPosition();
     const a = after;
@@ -402,7 +392,7 @@ export function createWalkScene(ctx: GameContext): Scene {
         return;
       }
       if (chat || menu) return;
-      moveCarpenter();
+      bridge = workingBridge(bridge, shown(), pos);
       if (casting) {
         if (casting.sinkLeft !== null) {
           casting.sinkLeft -= dt;

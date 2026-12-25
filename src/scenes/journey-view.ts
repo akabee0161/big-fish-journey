@@ -1,7 +1,8 @@
 // 旅の進み方の見せ方のうち、数で決まる所（純粋な関数）。描画と操作は walk.ts。
 import type { AreaId, Vec2 } from '../core/types';
 import { AREAS } from '../data/areas';
-import { CARPENTER_SPOTS, readyToShow } from '../game/journey';
+import { CARPENTER_SPOTS, carpenterBridge, readyToShow } from '../game/journey';
+import { isAreaOpen } from '../game/progress';
 import { RING_RADIUS } from '../render/big-mark';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { SaveData } from '../save/save';
@@ -36,6 +37,16 @@ export const HIT = { first: 0.35, every: 0.45, times: 4 };
 export function mendAt(t: number): { hits: number; fixed: boolean; done: boolean } {
   const hits = t < HIT.first ? 0 : Math.min(HIT.times, Math.floor((t - HIT.first) / HIT.every) + 1);
   return { hits, fixed: t >= 2.1, done: t >= 3 };
+}
+
+/** 直した大工が、つぎの橋へ移るまでに離れる長さ（マス） */
+const LEAVE_RANGE = 20;
+
+/** 大工のいる橋。bridge は今いる橋、at は主人公の位置。直した後は、主人公が離れるまでそこにいて、つぎの橋へ移る */
+export function workingBridge(bridge: AreaId | null, shown: readonly AreaId[], at: Vec2): AreaId | null {
+  const spot = bridge && isAreaOpen(bridge, shown) ? CARPENTER_SPOTS[bridge] : null;
+  const stays = spot && Math.hypot(at.x - spot.x, at.y - spot.y) < LEAVE_RANGE;
+  return stays ? bridge : carpenterBridge(shown);
 }
 
 /** 相手のマスの中心から、頭の上の「!」の上端まで */

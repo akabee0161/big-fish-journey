@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import type { AreaId } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
 import worldJson from '../data/world.json';
+import { CARPENTER_SPOTS } from '../game/journey';
 import { bigFishOf } from '../game/progress';
 import { RING_RADIUS } from '../render/big-mark';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
@@ -9,7 +10,7 @@ import { cameraFor } from '../world/camera';
 import { loadWorld } from '../world/map';
 import { regionAt } from '../world/regions';
 import { SAIL_STOPS, sailStopAt } from '../world/sail';
-import { BANNER_H, edgeArrow, mendAt, panAt, panBannerTop, showSpot } from './journey-view';
+import { BANNER_H, edgeArrow, mendAt, panAt, panBannerTop, showSpot, workingBridge } from './journey-view';
 import { ZUKAN_BUTTON } from './walk';
 
 describe('大物の場所を映す動き', () => {
@@ -97,5 +98,27 @@ describe('見せる相手のいるマス', () => {
         expect(sailStopAt(world, spot.x, spot.y)?.area, `${area} を ${stop.area} で`).toBe(stop.area);
       }
     }
+  });
+});
+
+describe('大工のいる橋', () => {
+  const before = (area: AreaId) => AREA_ORDER.slice(0, AREA_ORDER.indexOf(area));
+  const bridges: AreaId[] = ['brook', 'stream', 'beach', 'tideflat', 'rocky', 'port'];
+
+  test.each(bridges)('%s の橋を直した後は、20 マス離れるまでそこにいて、離れたらつぎの橋へ移る（船の場所だけが残ればいなくなる）', (area) => {
+    const at = CARPENTER_SPOTS[area]!;
+    const next = bridges[bridges.indexOf(area) + 1] ?? null;
+    const shown = before(area); // 前の場所まで見せて、area が開いた記録
+    expect(workingBridge(area, shown, at)).toBe(area);
+    expect(workingBridge(area, shown, { x: at.x, y: at.y + 19.9 })).toBe(area);
+    expect(workingBridge(area, shown, { x: at.x, y: at.y + 20 })).toBe(next);
+  });
+  test('まだ直していない橋からは、離れても動かない', () => {
+    expect(workingBridge('brook', [], { x: 20, y: 172 })).toBe('brook');
+  });
+  test('別のタブで先へ進んでいても、離れれば今の橋へ移る。記録が消えて橋がまた閉じたら、すぐ戻る', () => {
+    expect(workingBridge('brook', before('beach'), { x: 8, y: 112 })).toBe('tideflat');
+    expect(workingBridge('stream', [], CARPENTER_SPOTS.stream!)).toBe('brook');
+    expect(workingBridge(null, [], { x: 8, y: 84 })).toBe('brook');
   });
 });
