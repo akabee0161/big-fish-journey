@@ -315,7 +315,7 @@ export function drawPerson(
 }
 
 /**
- * 魚。x, y は中心。silhouette が true なら黒い影。
+ * 魚。x, y は中心。silhouette が true なら黒い影（光る魚は、光の所だけ元の色。GLOW_COLORS）。
  * 本番の絵（assets/fish/<ID>.png のシート）があれば、整数倍で拡大してにじませずに描く。無ければ仮の絵。
  * timeMs を渡すとその時間のコマで動かす（釣る画面・釣れた画面・図鑑の詳しい画面）。渡さなければ止まった 1 コマ（c3）
  */

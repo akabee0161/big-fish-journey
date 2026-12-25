@@ -255,6 +255,7 @@ export const MATERIALS: Record<AreaId, Material> = {
   port: { top: 'port_top', body: 'port_body', land: 'quay_land', color: '#837d6c', landColor: '#aeb1ac', wall: 'quay_wall' },
   offshore: { hull: 'ship_side', color: '#3d7fbb', landColor: '#c08b52' },
   coral: { top: 'coral_top', body: 'coral_body', land: 'sand_land', color: '#eadfbd', landColor: '#e8d9a0' },
+  // 水ぎわの陸の側は船で隠れるので、land は画面に出ない
   deep: { top: 'abyss_top', body: 'abyss_body', land: 'abyss_top', color: '#5d6985', landColor: '#c08b52', hull: 'ship_side' },
 };
 

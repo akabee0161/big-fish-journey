@@ -40,8 +40,8 @@ const CARD_W = 100;
 const CARD_H = 48;
 
 /** 大物のカードの中心。2 列に並べ、10 匹のときは段の間を詰める */
-export function clearCards(count: 6 | 10): { x: number; y: number }[] {
-  const [top, gap] = count === 6 ? [190, 70] : [150, 54];
+export function clearCards(count: number): { x: number; y: number }[] {
+  const [top, gap] = count <= 6 ? [190, 70] : [150, 54];
   return Array.from({ length: count }, (_, i) => ({ x: 75 + (i % 2) * 130, y: top + Math.floor(i / 2) * gap }));
 }
 
@@ -59,7 +59,7 @@ function drawTwinkles(p: CanvasRenderingContext2D, time: number): void {
 export function createClearScene(ctx: GameContext, kind: Celebration): Scene {
   let time = 0;
   const look = LOOKS[kind];
-  const cards = clearCards(kind === 'six' ? 6 : 10);
+  const cards = clearCards(look.areas.length);
   return {
     update(dt) {
       time += dt;

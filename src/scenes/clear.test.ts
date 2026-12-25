@@ -31,6 +31,11 @@ function dismiss(kind: Celebration, save: SaveData, before: (stored: SaveData) =
 }
 
 describe('カードの並び', () => {
+  test('並べる大物は、6 か所と 10 か所のぶん（題の数字と、カードの並べ方がこの数で決まる）', () => {
+    expect(CLEAR_AREAS).toHaveLength(6);
+    expect(AREA_ORDER).toHaveLength(10);
+  });
+
   test('10 匹のカードは重ならず、題（y=106）より下・下の文（y=420）より上に収まる', () => {
     const cards = clearCards(10);
     expect(cards).toHaveLength(10);
