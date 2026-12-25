@@ -5,9 +5,10 @@ import type { BiteTimer } from '../game/bite';
 import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
 import {
-  CARPENTER_SPOTS, applyTalk, boatTalks, carpenterBridge, carpenterTalks, nextStep, prevArea, requesterTalks,
+  CARPENTER_SPOTS, applyTalk, boatTalks, carpenterTalks, leaveTalk, nextStep, prevArea, requesterTalks,
   type PersonName, type Talk, type TalkStep,
 } from '../game/journey';
+import { sendMender, startMender, stepMender } from '../game/mender';
 import { bigFishOf, isAreaOpen, isBigAvailable } from '../game/progress';
 import { RING_RADIUS } from '../render/big-mark';
 import { portrait, portraitSize } from '../render/illust-sprites';
@@ -15,7 +16,7 @@ import { BUBBLE_TOP, playerPortrait, portraitRect } from '../render/portrait-lay
 import {
   drawBigRing, drawBigShadow, drawFish, drawFloat, drawPerson, drawPlayer, drawStand, groundPainter,
 } from '../render/placeholder';
-import { standingOrder } from '../render/person-frame';
+import { standingOrder, type PersonAct } from '../render/person-frame';
 import { STAND_MARGIN, mossAt, standsIn, type Stand } from '../render/stand-art';
 import type { Dir } from '../render/placeholder';
 import { fishScale } from '../render/fish-sprites';
@@ -28,12 +29,12 @@ import { REGIONS, regionAt, regionMap } from '../world/regions';
 import { SAIL_STOPS, destinations, sailStopAt, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
-import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panBannerTop, showSpot, workingBridge } from './journey-view';
+import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panBannerTop, showSpot, spriteOnScreen } from './journey-view';
 import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
 
-/** 歩く速さ（マス / 秒） */
+/** 主人公と大工の歩く速さ（マス / 秒） */
 const WALK_SPEED = 4;
 /** 大物の輪と影が、中心からはみ出す長さ（論理 px）。画面からこれより離れた印は描かない */
 const MARK_MARGIN = RING_RADIUS + 8;
@@ -73,8 +74,8 @@ export function createWalkScene(ctx: GameContext): Scene {
   let time = 0;
   let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null; spot: SpotKind; startedAt: number } | null = null;
   let chat: Conversation | null = null;
-  /** 大工のいる橋。直した後も、離れるまではそこにいる */
-  let bridge: AreaId | null = carpenterBridge(shown());
+  /** 大工。橋を直すと、つぎの橋へ歩く。画面を開き直したら、もう着いている */
+  let mender = startMender(shown());
   /** 大工が橋を直している間。t は始まりからの秒 */
   let mending: { area: AreaId; t: number } | null = null;
   /** 大物の場所を映している間。t は始まりからの秒 */
@@ -85,6 +86,10 @@ export function createWalkScene(ctx: GameContext): Scene {
   /** 船で移る間の暗転。t は出発からの秒 */
   let sailing: { to: SailStop; t: number; arrived: boolean } | null = null;
 
+  /** 会話・行き先の画面・映す動き・直す動き・船の移動が、どれも無い */
+  const free = () => !chat && !menu && !pan && !mending && !sailing;
+  /** 大工が着いている橋。歩いていれば null */
+  const menderAt = () => (mender.path.length === 0 ? mender.bridge : null);
   const cellOf = (p: Vec2): Vec2 => ({ x: Math.round(p.x), y: Math.round(p.y) });
   const px = (cell: number) => (cell + 0.5) * TILE;
   const camera = (): Vec2 => {
@@ -217,8 +222,54 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (now.hits > before.hits) playSfx('reel');
       if (now.fixed && !before.fixed) announce(mending.area);
       if (now.done) {
+        if (chat) chat.talks.splice(1, 0, leaveTalk(mending.area));
         mending = null;
         nextTalk();
+      }
+    }
+  }
+
+  /** 大工を、直していない橋へ歩かせる */
+  function tickMender(dt: number): void {
+    const cam = camera();
+    mender = stepMender(sendMender(mender, map, shown()), WALK_SPEED * dt, (cell) => spriteOnScreen(cell, cam));
+  }
+
+  /** ウキを待つ・沈んだら釣る画面へ */
+  function tickCasting(dt: number): void {
+    if (!casting) return;
+    if (casting.sinkLeft !== null) {
+      casting.sinkLeft -= dt;
+      if (casting.sinkLeft <= 0 && casting.fish) ctx.go('reel', { fish: casting.fish, spot: casting.spot });
+    } else if (tickBite(casting.timer, dt)) {
+      const t = map.tile(casting.target.x, casting.target.y);
+      const area = t?.area ?? 'pond';
+      const spot = t?.spot ?? 'shore';
+      casting.spot = spot;
+      casting.fish = pickFish(area, spot, casting.target, caught(), ctx.rng);
+      casting.sinkLeft = SINK_TIME;
+      playSfx('bite');
+    }
+  }
+
+  function tickWalk(dt: number): void {
+    let budget = WALK_SPEED * dt;
+    while (budget > 0 && path.length > 0) {
+      const next = path[0]!;
+      const dx = next.x - pos.x;
+      const dy = next.y - pos.y;
+      const d = Math.hypot(dx, dy);
+      faceToward(dx, dy);
+      if (d <= budget) {
+        pos.x = next.x;
+        pos.y = next.y;
+        budget -= d;
+        path.shift();
+        if (path.length === 0) arrive();
+      } else {
+        pos.x += (dx / d) * budget;
+        pos.y += (dy / d) * budget;
+        budget = 0;
       }
     }
   }
@@ -289,6 +340,7 @@ export function createWalkScene(ctx: GameContext): Scene {
 
     if (tile.kind !== 'water') {
       // 大工。直した後は、橋の前の道をふさがないよう、大工のマスだけ
+      const bridge = menderAt();
       const at = bridge && CARPENTER_SPOTS[bridge];
       if (bridge && at && Math.max(Math.abs(cx - at.x), Math.abs(cy - at.y)) <= (isAreaOpen(bridge, shown()) ? 0 : 1)) {
         if (walkTo(at, { kind: 'carpenter', bridge, at }, true)) return;
@@ -334,7 +386,7 @@ export function createWalkScene(ctx: GameContext): Scene {
 
   /** 大物を見せる相手の目印。画面の中なら頭の上の「!」、外なら画面の端の矢印 */
   function drawGoal(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, camX: number, camY: number): void {
-    const goal = showSpot(ctx.save, cellOf(pos), bridge);
+    const goal = showSpot(ctx.save, cellOf(pos), menderAt());
     if (!goal) return;
     const x = px(goal.x) - camX;
     const y = px(goal.y) - camY;
@@ -386,47 +438,16 @@ export function createWalkScene(ctx: GameContext): Scene {
         tickSailing(dt);
         return;
       }
-      if (banner && (banner.left -= dt) <= 0) banner = null;
+      const talking = chat !== null && !pan && !mending;
+      if (banner && !talking && (banner.left -= dt) <= 0) banner = null; // 会話で隠れている間は、時間を進めない
       if (pan || mending) {
         tickShow(dt);
         return;
       }
       if (chat || menu) return;
-      bridge = workingBridge(bridge, shown(), pos);
-      if (casting) {
-        if (casting.sinkLeft !== null) {
-          casting.sinkLeft -= dt;
-          if (casting.sinkLeft <= 0 && casting.fish) ctx.go('reel', { fish: casting.fish, spot: casting.spot });
-        } else if (tickBite(casting.timer, dt)) {
-          const t = map.tile(casting.target.x, casting.target.y);
-          const area = t?.area ?? 'pond';
-          const spot = t?.spot ?? 'shore';
-          casting.spot = spot;
-          casting.fish = pickFish(area, spot, casting.target, caught(), ctx.rng);
-          casting.sinkLeft = SINK_TIME;
-          playSfx('bite');
-        }
-        return;
-      }
-      let budget = WALK_SPEED * dt;
-      while (budget > 0 && path.length > 0) {
-        const next = path[0]!;
-        const dx = next.x - pos.x;
-        const dy = next.y - pos.y;
-        const d = Math.hypot(dx, dy);
-        faceToward(dx, dy);
-        if (d <= budget) {
-          pos.x = next.x;
-          pos.y = next.y;
-          budget -= d;
-          path.shift();
-          if (path.length === 0) arrive();
-        } else {
-          pos.x += (dx / d) * budget;
-          pos.y += (dy / d) * budget;
-          budget = 0;
-        }
-      }
+      if (casting) tickCasting(dt);
+      else tickWalk(dt);
+      if (free()) tickMender(dt); // 着いて会話が始まったコマからは止まる
     },
 
     draw(p, ui) {
@@ -447,16 +468,17 @@ export function createWalkScene(ctx: GameContext): Scene {
 
       // 木・家などと、頼む人・大工・主人公は、足もとが奥の方から描く
       const open = AREA_ORDER.filter((id) => isAreaOpen(id, shown()));
-      const mender = (bridge && CARPENTER_SPOTS[bridge]) ?? null;
-      for (const s of standingOrder(pos.y, open, stands.filter(near), mender)) {
+      for (const s of standingOrder(pos.y, open, stands.filter(near), mender.pos)) {
         if (s.kind === 'stand') {
           drawStand(p, s.stand, camX, camY);
         } else if (s.kind === 'person') {
           const r = AREAS[s.area].requester;
           drawPerson(p, s.area, px(r.x) - camX, px(r.y) - camY + TILE / 2, time * 1000);
         } else if (s.kind === 'carpenter') {
-          const hammering = mending !== null && !mendAt(mending.t).fixed;
-          drawPerson(p, 'carpenter', px(mender!.x) - camX, px(mender!.y) - camY + TILE / 2, (hammering ? mending!.t + HAMMER_SHIFT : time) * 1000, { kind: hammering ? 'hammer' : 'stand' });
+          const [act, clock]: [PersonAct, number] = mending && !mendAt(mending.t).fixed ? [{ kind: 'hammer' }, mending.t + HAMMER_SHIFT]
+            : mender.path.length > 0 ? [{ kind: 'walk', dir: mender.dir }, free() ? time : 0] // 止まっている間は、足をそろえたコマ
+              : [{ kind: 'stand' }, time];
+          drawPerson(p, 'carpenter', px(mender.pos.x) - camX, px(mender.pos.y) - camY + TILE / 2, clock * 1000, act);
         } else {
           drawPlayer(
             p, ctx.save.look, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
@@ -480,7 +502,7 @@ export function createWalkScene(ctx: GameContext): Scene {
         drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
       }
 
-      if (!chat && !menu && !sailing && !pan && !mending) drawGoal(p, ui, camX, camY);
+      if (free()) drawGoal(p, ui, camX, camY);
 
       // 図鑑の枠（本の絵）
       const z = ZUKAN_BUTTON;
