@@ -5,11 +5,19 @@ import { personFrame, standingOrder } from './person-frame';
 import type { Stand } from './stand-art';
 
 describe('頼む人のコマ', () => {
-  test('コマは 500 ミリ秒ごとに 0 と 1 を繰り返す', () => {
-    expect([0, 499, 500, 999, 1000, 3_600_500].map((t) => personFrame(t))).toEqual([0, 0, 1, 1, 0, 1]);
+  const row0 = (cols: number[]) => cols.map((col) => ({ row: 0, col }));
+
+  test('止まっている間は、500 ミリ秒ごとに 0 列目と 1 列目を繰り返す。動きを省けば止まっている', () => {
+    const times = [0, 499, 500, 999, 1000, 3_600_500];
+    expect(times.map((t) => personFrame(t))).toEqual(row0([0, 0, 1, 1, 0, 1]));
+    expect(times.map((t) => personFrame(t, { kind: 'stand' }))).toEqual(row0([0, 0, 1, 1, 0, 1]));
   });
-  test('木づちをふるう間は、2（上げた）と 3（下ろした）を 220 ミリ秒ごとに繰り返す', () => {
-    expect([0, 219, 220, 439, 440, 880_220].map((t) => personFrame(t, true))).toEqual([2, 2, 3, 3, 2, 3]);
+  test('木づちをふるう間は、2 列目（上げた）と 3 列目（下ろした）を 220 ミリ秒ごとに繰り返す', () => {
+    expect([0, 219, 220, 439, 440, 880_220].map((t) => personFrame(t, { kind: 'hammer' }))).toEqual(row0([2, 2, 3, 3, 2, 3]));
+  });
+  test.each([['down', 1], ['up', 2], ['left', 3], ['right', 4]] as const)('%s へ歩く間は、%i 行目の 4 コマを 150 ミリ秒ごとに繰り返す', (dir, row) => {
+    expect([0, 149, 150, 300, 450, 599, 600].map((t) => personFrame(t, { kind: 'walk', dir })))
+      .toEqual([0, 0, 1, 2, 3, 3, 0].map((col) => ({ row, col })));
   });
 });
 

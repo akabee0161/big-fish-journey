@@ -456,7 +456,7 @@ export function createWalkScene(ctx: GameContext): Scene {
           drawPerson(p, s.area, px(r.x) - camX, px(r.y) - camY + TILE / 2, time * 1000);
         } else if (s.kind === 'carpenter') {
           const hammering = mending !== null && !mendAt(mending.t).fixed;
-          drawPerson(p, 'carpenter', px(mender!.x) - camX, px(mender!.y) - camY + TILE / 2, (hammering ? mending!.t + HAMMER_SHIFT : time) * 1000, hammering);
+          drawPerson(p, 'carpenter', px(mender!.x) - camX, px(mender!.y) - camY + TILE / 2, (hammering ? mending!.t + HAMMER_SHIFT : time) * 1000, { kind: hammering ? 'hammer' : 'stand' });
         } else {
           drawPlayer(
             p, ctx.save.look, px(pos.x) - camX, px(pos.y) - camY + TILE / 2, dir,
