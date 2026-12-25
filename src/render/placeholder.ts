@@ -6,6 +6,7 @@ import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
 import { RING_RADIUS, shadowPose } from './big-mark';
 import { personSheet } from './people-sprites';
+import type { PersonName } from '../game/journey';
 import { personFrame } from './person-frame';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
 import { placeholderFishSize } from './placeholder-fish';
@@ -295,19 +296,19 @@ export const AREA_COLORS: Record<AreaId, string> = {
   port: '#4a7fa8', offshore: '#2f6fa8', coral: '#3ab0a8', deep: '#3a4a8a',
 };
 
-/** 頼む人。x, y は足もとの中心。timeMs は止まる絵の時計。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */
+/** 頼む人と大工。x, y は足もとの中心。timeMs は止まる絵の時計。hammering は木づちをふるう間（大工だけ）。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */
 export function drawPerson(
-  ctx: CanvasRenderingContext2D, area: AreaId, x: number, y: number, timeMs: number,
+  ctx: CanvasRenderingContext2D, name: PersonName, x: number, y: number, timeMs: number, hammering = false,
 ): void {
-  const sheet = personSheet(area);
+  const sheet = personSheet(name);
   if (sheet) {
     const smoothing = ctx.imageSmoothingEnabled;
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(sheet, personFrame(timeMs) * FRAME, 0, FRAME, FRAME, Math.round(x - FOOT_X), Math.round(y - FOOT_Y), FRAME, FRAME);
+    ctx.drawImage(sheet, personFrame(timeMs, hammering) * FRAME, 0, FRAME, FRAME, Math.round(x - FOOT_X), Math.round(y - FOOT_Y), FRAME, FRAME);
     ctx.imageSmoothingEnabled = smoothing;
     return;
   }
-  ctx.fillStyle = AREA_COLORS[area];
+  ctx.fillStyle = name === 'carpenter' ? '#8a5a2e' : AREA_COLORS[name];
   ctx.fillRect(x - 4, y - 10, 8, 8);
   ctx.fillStyle = '#f2c9a0';
   ctx.fillRect(x - 3, y - 16, 6, 6);

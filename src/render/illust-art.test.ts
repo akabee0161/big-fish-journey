@@ -17,6 +17,7 @@ const FILES: Record<string, string> = {
   offshore: 'requester_offshore',
   coral: 'requester_coral',
   deep: 'requester_deep',
+  carpenter: 'carpenter',
   player_boy: 'player_boy',
   player_girl: 'player_girl',
 };

@@ -1,0 +1,65 @@
+{
+  "unit": "carpenter",
+  "compose": "compose/carpenter.json",
+  "body": "male",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_carpenter": {
+      "head": true
+    },
+    "beard_carpenter": {
+      "head": true
+    },
+    "helmet_carpenter": {
+      "head": true
+    },
+    "belt_carpenter": {
+      "fixed": true
+    },
+    "free_hand_carpenter": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "mallet_carpenter": {
+      "moves": true
+    },
+    "hold_hand_carpenter": {
+      "fist": true,
+      "grips": "mallet_carpenter",
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_carpenter",
+      "beard_carpenter",
+      "helmet_carpenter",
+      "belt_carpenter",
+      "free_hand_carpenter",
+      "mallet_carpenter",
+      "hold_hand_carpenter"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        10,
+        11
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true
+}

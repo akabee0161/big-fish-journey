@@ -4,8 +4,12 @@ import { AREAS } from '../data/areas';
 import { STAND_FRAME_MS } from './player-frame';
 import type { Stand } from './stand-art';
 
-/** 止まっている 2 コマのどちらを描くか（timeMs は止まる絵の時計） */
-export function personFrame(timeMs: number): 0 | 1 {
+/** 木づちを上げた・下ろした 1 コマの長さ（ミリ秒） */
+const HAMMER_FRAME_MS = 220;
+
+/** どのコマを描くか（timeMs は止まる絵の時計）。止まっている 2 コマか、hammering なら木づちをふるう 2 コマ（大工だけ） */
+export function personFrame(timeMs: number, hammering = false): 0 | 1 | 2 | 3 {
+  if (hammering) return Math.floor(timeMs / HAMMER_FRAME_MS) % 2 === 0 ? 2 : 3;
   return Math.floor(timeMs / STAND_FRAME_MS) % 2 === 0 ? 0 : 1;
 }
 

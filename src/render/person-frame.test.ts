@@ -6,7 +6,10 @@ import type { Stand } from './stand-art';
 
 describe('頼む人のコマ', () => {
   test('コマは 500 ミリ秒ごとに 0 と 1 を繰り返す', () => {
-    expect([0, 499, 500, 999, 1000, 3_600_500].map(personFrame)).toEqual([0, 0, 1, 1, 0, 1]);
+    expect([0, 499, 500, 999, 1000, 3_600_500].map((t) => personFrame(t))).toEqual([0, 0, 1, 1, 0, 1]);
+  });
+  test('木づちをふるう間は、2（上げた）と 3（下ろした）を 220 ミリ秒ごとに繰り返す', () => {
+    expect([0, 219, 220, 439, 440, 880_220].map((t) => personFrame(t, true))).toEqual([2, 2, 3, 3, 2, 3]);
   });
 });
 
