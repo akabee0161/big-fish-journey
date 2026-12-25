@@ -8,10 +8,6 @@ function isObj(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
-function isRange(v: unknown): v is [number, number] {
-  return Array.isArray(v) && v.length === 2 && v.every((n) => typeof n === 'number' && Number.isFinite(n)) && v[0] <= v[1];
-}
-
 /** 不正なら、どの魚のどの欄かを書いた Error を投げる */
 export function validateFish(input: unknown): Fish[] {
   if (!Array.isArray(input)) throw new Error('魚の表が配列ではない');
@@ -38,9 +34,6 @@ export function validateFish(input: unknown): Fish[] {
     const f = o.fight;
     if (!isObj(f)) return bad('fight');
     if (typeof f.strength !== 'number' || !(f.strength >= 0 && f.strength <= 1)) bad('fight.strength');
-    if (!isRange(f.interval)) bad('fight.interval');
-    if (!isRange(f.duration)) bad('fight.duration');
-    if (typeof f.reelSpeed !== 'number' || !(f.reelSpeed > 0)) bad('fight.reelSpeed');
     return {
       id: o.id as string,
       name: o.name as string,
@@ -48,7 +41,7 @@ export function validateFish(input: unknown): Fish[] {
       weights,
       big: o.big as boolean,
       rare: o.rare as boolean,
-      fight: f as unknown as Fight,
+      fight: { strength: f.strength as number },
       color: o.color as string,
       ...(scale === undefined ? {} : { caughtScale: scale as number }),
     };

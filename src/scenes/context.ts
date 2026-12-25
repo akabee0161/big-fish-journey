@@ -15,4 +15,6 @@ export type GameContext = {
   latestSave(): SaveData;
   go(to: SceneName, arg?: unknown): void;
   rng: Rng;
+  /** 続けて逃げられた回数。次の魚を弱くする。画面に出さず、セーブもしない */
+  escapes: number;
 };

@@ -93,20 +93,11 @@ describe('FISH（実在の魚、出どころは docs/fish-table.md）', () => {
     }
   });
 
-  test('暴れ方の値が範囲に収まっている', () => {
+  test('強さの値が範囲に収まっている', () => {
     for (const f of FISH) {
-      expect(f.fight.strength).toBeGreaterThanOrEqual(0);
-      expect(f.fight.strength).toBeLessThanOrEqual(1);
-      expect(f.fight.interval[0]).toBeLessThanOrEqual(f.fight.interval[1]);
-      expect(f.fight.duration[0]).toBeLessThanOrEqual(f.fight.duration[1]);
-      expect(f.fight.reelSpeed).toBeGreaterThan(0);
+      expect(f.fight.strength, f.id).toBeGreaterThanOrEqual(0);
+      expect(f.fight.strength, f.id).toBeLessThanOrEqual(1);
     }
-  });
-
-  test('reelSpeed は 0.8 以上（暴れていないとき、押し続けても張りが 1 に届く前に釣れる）', () => {
-    // 暴れていないとき、張りは毎秒 0.10 ずつ上がり、水底から上がるのに 1 / (0.14 × reelSpeed) 秒かかる。
-    // reelSpeed が 0.71 未満だと、押し続けるだけで糸が切れる
-    for (const f of FISH) expect(f.fight.reelSpeed, f.id).toBeGreaterThanOrEqual(0.8);
   });
 
   test('fishById は ID で引ける', () => {

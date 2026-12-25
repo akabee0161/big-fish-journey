@@ -59,7 +59,7 @@ function toLogical(e: PointerEvent) {
 function forward(kind: 'down' | 'move' | 'up' | 'cancel') {
   return (e: PointerEvent) => {
     const p = toLogical(e);
-    currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId });
+    currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId, isPrimary: e.isPrimary });
   };
 }
 // iPhone は指で触れた瞬間の処理では音を許さず、離したときの処理で許すことがあるため、両方で呼ぶ
@@ -117,6 +117,7 @@ const ctx: GameContext = {
     }
   },
   rng: Math.random,
+  escapes: 0,
 };
 // 魚・タイル・主人公・頼む人・背景の絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
 // 会話の立ち絵は大きいので、タイトルへ進んでから読み始める（ドット絵の読み込みを遅らせず、タイトルも待たせない）

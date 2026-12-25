@@ -5,7 +5,8 @@ import { FISH } from '../data/fish';
 import { SHORES } from '../data/shores';
 import { placeholderFishSize } from '../render/placeholder-fish';
 import {
-  BIG_HALF, CATCH_X, SMALL_HALF, bodyReach, cameraX, fishPos, floorY, pickShape, restY, shadowHalf, shapeCount, steepness, waterDepth,
+  BIG_HALF, CATCH_X, SMALL_HALF, bodyReach, cameraX, chaseX, dartPos, fishPos, floorY, pickShape, restY, shadowHalf, shapeCount,
+  steepness, waterDepth,
 } from './shore';
 
 type Combo = [AreaId, SpotKind];
@@ -263,4 +264,77 @@ test('影の高さの半分は、大物と高さ 24 の魚が大きい方。絵�
   expect(shadowHalf(true, 24)).toBe(BIG_HALF);
   expect(shadowHalf(true, null)).toBe(BIG_HALF);
   expect(shadowHalf(false, null)).toBe(SMALL_HALF);
+});
+
+describe('走る魚と画面の位置', () => {
+  /** 逃げるずれ（沖・下・上）と、その途中の大きさ。走っていないときは 0 */
+  const DARTS = [[0, 0], [40, 0], [8, 62], [8, -72]].flatMap(([x, y]) => [0.5, 1].map((k) => ({ x: x! * k, y: y! * k })));
+  const SWAYS = [-4, 0, 4];
+  /** 小さい魚・大物・大物と同じ幅で背の低い魚 */
+  const BODIES = [
+    { half: SMALL_HALF, head: 32, tail: 38, big: false },
+    { half: BIG_HALF, head: 48, tail: 48, big: true },
+    { half: SMALL_HALF, head: 48, tail: 48, big: true },
+  ];
+
+  type Case = { area: AreaId; spot: SpotKind; v: number; body: (typeof BODIES)[number]; base: { x: number; y: number }; p: { x: number; y: number }; label: string };
+  function failures(bad: (c: Case) => boolean): string[] {
+    const found = new Set<string>();
+    for (const [area, spot, v] of ALL) {
+      for (const body of BODIES) {
+        for (const d of DEPTHS) {
+          const base = fishPos(area, spot, d, body.half, v);
+          for (const dart of DARTS) {
+            for (const sway of SWAYS) {
+              const p = dartPos(area, spot, base, { x: dart.x + sway, y: dart.y }, body.half, body.tail, v);
+              const label = `${area} ${spot} ${v} half=${body.half} tail=${body.tail}`;
+              if (bad({ area, spot, v, body, base, p, label })) found.add(label);
+            }
+          }
+        }
+      }
+    }
+    return [...found];
+  }
+
+  test('走っても体が底にめり込まない', () => {
+    expect(failures(({ area, spot, v, body, p }) => {
+      for (let x = p.x - body.head; x <= p.x + body.tail; x += 2) {
+        const floor = floorY(area, spot, x, v);
+        // 体が入らないほど浅い所（釣れる直前の岸ぎわ）は除く
+        if (floor - SHORES[area].surfaceY < body.half * 2) continue;
+        // restY が底を見る範囲は体の形（half）で決まる
+        if (x < p.x - bodyReach(body.half).head || x > p.x + bodyReach(body.half).tail) continue;
+        if (p.y + body.half > floor + 0.001) return true;
+      }
+      return false;
+    })).toEqual([]);
+  });
+
+  test('走っても水の上へ出ない', () => {
+    expect(failures(({ area, spot, v, body, base, p }) => {
+      const { surfaceY } = SHORES[area];
+      if (floorY(area, spot, p.x, v) - surfaceY < body.half * 2) return false;
+      return p.y < surfaceY + body.half - 0.001 && p.y < base.y - 0.001;
+    })).toEqual([]);
+  });
+
+  test('走っても頭と尾が画面の中', () => {
+    expect(failures(({ area, body, base, p }) => {
+      const cam = chaseX(area, base.x, p.x, body.tail, body.big);
+      return cam % 2 !== 0 || p.x - body.head - cam < 0 || p.x + body.tail - cam > 270 || cam > SHORES[area].width - 270;
+    })).toEqual([]);
+  });
+
+  test('走らなければ今と同じ', () => {
+    for (const [area, spot, v] of ALL) {
+      for (const body of BODIES) {
+        for (const d of DEPTHS.filter((x) => x <= 1)) {
+          const base = fishPos(area, spot, d, body.half, v);
+          expect(dartPos(area, spot, base, { x: 0, y: 0 }, body.half, body.tail, v), `${area} ${spot} ${d}`).toEqual(base);
+          expect(chaseX(area, base.x, base.x, body.tail, body.big), `${area} ${spot} ${d}`).toBe(cameraX(area, base.x, body.big));
+        }
+      }
+    }
+  });
 });
