@@ -1,7 +1,9 @@
 import type { Fish, SpotKind } from '../core/types';
 import { SHORES } from '../data/shores';
-import { isThrashing, startReel, stepReel } from '../game/reel';
-import type { ReelState } from '../game/reel';
+import { readFlick } from '../game/flick';
+import type { Finger } from '../game/flick';
+import { flickReel, foeOf, rollLuck, startReel, stepReel } from '../game/reel';
+import type { ReelResult, ReelState } from '../game/reel';
 import { playSfx } from '../audio/sfx';
 import { preloadVoice } from '../audio/voice';
 import { fishSprite, fishScale } from '../render/fish-sprites';
@@ -17,16 +19,20 @@ import type { Scene } from './scene';
 /** 竿の先の x と、水面からの高さ */
 const TIP_X = 125;
 const TIP_UP = 85;
-/** 切れたあと歩く画面へ戻るまで（秒） */
-const SNAP_TIME = 1;
-/** 切れた魚が沖へ逃げる速さ（px / 秒） */
+/** 逃げられたあと歩く画面へ戻るまで（秒） */
+const LOST_TIME = 1.5;
+/** 逃げた魚が沖へ泳ぐ速さ（px / 秒） */
 const FLEE_SPEED = 220;
-/** 糸を巻く音の間隔（秒） */
-const REEL_SFX_GAP = 0.14;
 
 const LINE_WHITE = '#ffffff';
 const LINE_YELLOW = '#ffe14a';
 const LINE_RED = '#ff3b30';
+
+const LOST_TEXT: Partial<Record<ReelResult, string>> = {
+  snapped: 'いとが きれた…',
+  away: 'とおくへ にげた…',
+  slipped: 'はりが はずれた…',
+};
 
 export type ReelArg = { fish: Fish; spot: SpotKind };
 
@@ -44,65 +50,71 @@ function plot(p: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y
 
 export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scene {
   preloadVoice(fish.id);
-  let state: ReelState = startReel(fish.fight, ctx.rng);
+  // 運と強さは、かかったときに 1 度だけ決める
+  const foe = foeOf(fish, rollLuck(ctx.rng), ctx.escapes);
+  let state: ReelState = startReel(ctx.rng);
   // 底の形は投げるたびに選ぶ
   const shape = pickShape(fish.area, spot, ctx.rng);
-  const pressed = new Set<number>();
+  let finger: Finger | null = null;
   let time = 0;
   let intro = 0;
-  let sfxClock = 0;
-  let snapTimer = 0;
+  let lostTimer = 0;
   const { surfaceY } = SHORES[fish.area];
+  const inIntro = () => intro < INTRO_TIME - 1e-9;
+
+  /** 規則の新しい状態を受け取り、走り始めと終わりを 1 度だけ扱う */
+  function apply(next: ReelState): void {
+    const prev = state;
+    state = next;
+    if (!prev.run && next.run) playSfx('bite');
+    if (prev.result !== 'playing' || next.result === 'playing') return;
+    if (next.result === 'caught') {
+      ctx.escapes = 0;
+      // 別のタブで進んだ記録を消さないよう、保存済みの最新に足す
+      const latest = ctx.latestSave();
+      const before = latest.caught[fish.id] ?? 0;
+      ctx.persist({ ...latest, caught: { ...latest.caught, [fish.id]: before + 1 } });
+      playSfx('caught');
+      ctx.go('caught', { fish, firstTime: before === 0 });
+    } else {
+      ctx.escapes += 1;
+      playSfx('snap');
+    }
+  }
 
   return {
     update(dt) {
       time += dt;
-      if (state.result === 'snapped') {
-        snapTimer += dt;
-        if (snapTimer >= SNAP_TIME) ctx.go('walk');
+      if (state.result !== 'playing') {
+        if (state.result === 'caught') return;
+        lostTimer += dt;
+        if (lostTimer >= LOST_TIME) ctx.go('walk');
         return;
       }
-      if (state.result !== 'playing') return;
-      // 始まりの動きの間は釣りを進めない。押している指は覚えておく
-      if (intro < INTRO_TIME - 1e-9) {
+      // 始まりの動きの間は釣りを進めない
+      if (inIntro()) {
         intro += dt;
         return;
       }
-      const holding = pressed.size > 0;
-      state = stepReel(state, holding, dt, fish.fight, ctx.rng);
-      if (holding) {
-        sfxClock += dt;
-        if (sfxClock >= REEL_SFX_GAP) {
-          sfxClock = 0;
-          playSfx('reel');
-        }
-      }
-      if (state.result === 'caught') {
-        const before = ctx.save.caught[fish.id] ?? 0;
-        ctx.persist({ ...ctx.save, caught: { ...ctx.save.caught, [fish.id]: before + 1 } });
-        playSfx('caught');
-        ctx.go('caught', { fish, firstTime: before === 0 });
-      } else if (state.result === 'snapped') {
-        playSfx('snap');
-      }
+      apply(stepReel(state, dt, foe, ctx.rng));
     },
 
     draw(p, ui) {
-      const fled = state.result === 'snapped';
+      const lost = LOST_TEXT[state.result];
+      const fled = lost !== undefined;
       // 絵の読み込みが遅いと釣っている途中で仮の絵から替わるので、影の高さは描くたびに見る
       const sprite = fishSprite(fish.id);
       const half = shadowHalf(!!fish.big, sprite?.h ?? null);
       // 大物と同じ幅の絵の魚（リュウグウノツカイ）も、尾が画面の右に出ないように左へ寄せる
       const long = fish.big || (sprite?.w ?? 0) >= 48;
       const base = fishPos(fish.area, spot, state.depth, half, shape);
-      // 画面は揺れに付いて行かない。切れたら depth が変わらないので止まる
+      // 画面は揺れに付いて行かない。逃げられたら depth が変わらないので止まる
       const camX = introCamera(intro, cameraX(fish.area, base.x, long));
       drawReelBg(p, fish.area, spot, camX, time, shape);
 
-      // 魚: 釣れるまで黒い影。暴れている間は左右に大きく揺らし、底にめり込まないようにする
-      const thrash = isThrashing(state);
-      const sway = thrash ? Math.sin(time * 40) * 14 : Math.sin(time * 2) * 5;
-      const fishX = base.x + sway + (fled ? snapTimer * FLEE_SPEED : 0);
+      // 魚: 釣れるまで黒い影。走っている間は左右に大きく揺らし、底にめり込まないようにする
+      const sway = state.run ? Math.sin(time * 40) * 14 : Math.sin(time * 2) * 5;
+      const fishX = base.x + sway + (fled ? lostTimer * FLEE_SPEED : 0);
       const fishY = restY(fish.area, spot, fishX, base.y, half, shape);
       const scale = fishScale('reel', fish);
       drawFish(p, fish, Math.round(fishX - camX), Math.round(fishY), scale, true, time * 1000);
@@ -132,18 +144,27 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
         plot(p, bendX, bendY, headX, headY, color);
       }
 
-      if (fled) {
+      if (lost !== undefined) {
         ui.fillStyle = '#ffffff';
         ui.textAlign = 'center';
         ui.textBaseline = 'middle';
         ui.font = 'bold 28px sans-serif';
-        ui.fillText('きれた…', LOGICAL_W / 2, 90);
+        ui.fillText(lost, LOGICAL_W / 2, 90);
       }
     },
 
     onPointer(e) {
-      if (e.kind === 'down') pressed.add(e.id);
-      else if (e.kind === 'up' || e.kind === 'cancel') pressed.delete(e.id);
+      const read = readFlick(finger, e);
+      finger = read.finger;
+      // 始まりの間から押している指は、離すまで数えない
+      if (inIntro()) {
+        if (finger) finger = { ...finger, used: true };
+        return;
+      }
+      if (!read.dir || state.result !== 'playing') return;
+      const { state: next, hit } = flickReel(state, read.dir, foe, ctx.rng);
+      if (hit === 'good') playSfx('reel');
+      apply(next);
     },
   };
 }

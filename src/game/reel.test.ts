@@ -1,87 +1,166 @@
 import { describe, expect, test } from 'vitest';
-import type { Fight } from '../core/types';
-import { isThrashing, startReel, stepReel } from './reel';
-import type { ReelState } from './reel';
+import type { Fish } from '../core/types';
+import { fishById } from '../data/fish';
+import { flickReel, foeOf, rollLuck, startReel, stepReel, weaken } from './reel';
+import type { Foe, ReelState, Run } from './reel';
 
 const mid = () => 0.5;
-/** 試す時間内には暴れない魚 */
-const calm: Fight = { strength: 0.3, interval: [1000, 1000], duration: [1, 1], reelSpeed: 1 };
+const fishOf = (strength: number, kind: 'normal' | 'rare' | 'big' = 'normal'): Fish => ({
+  ...fishById('funa')!,
+  rare: kind === 'rare',
+  big: kind === 'big',
+  fight: { ...fishById('funa')!.fight, strength },
+});
+/** 引く力 1・針の外れない魚 */
+const foe: Foe = { pull: 1, slip: 0, interval: [2, 2], window: 1.5 };
+const base: ReelState = { depth: 0.5, tension: 0.5, run: null, nextRun: 5, cool: 0, result: 'playing' };
+const run: Run = { need: 'up', left: 1, total: 1.5 };
+const running: ReelState = { ...base, run };
 
-function run(s: ReelState, fight: Fight, hold: (s: ReelState, t: number) => boolean, maxSec = 60) {
-  let t = 0;
-  while (s.result === 'playing' && t < maxSec) {
-    s = stepReel(s, hold(s, t), 0.05, fight, mid);
-    t += 0.05;
-  }
-  return { s, t };
-}
+describe('魚の強さ', () => {
+  test('種類ごとの強さは表のとおり', () => {
+    const normal = foeOf(fishOf(0.2), 1, 0);
+    expect(normal.pull).toBeCloseTo(0.8 * 0.85, 10);
+    expect(normal.slip).toBeCloseTo(0.0108 * 0.85, 10);
+    expect(normal.interval).toEqual([1.6, 2.8]);
+    expect(normal.window).toBe(1.8);
+
+    const big = foeOf(fishOf(0.85, 'big'), 1, 0);
+    expect(big.pull).toBeCloseTo(1.35, 10);
+    expect(big.slip).toBeCloseTo(0.045, 10);
+    expect(big.interval).toEqual([1.1, 1.9]);
+    expect(big.window).toBe(1.3);
+
+    const rare = foeOf(fishOf(0.7, 'rare'), 1, 0);
+    expect(rare.pull).toBeCloseTo(1.15 * 1.15, 10);
+    expect(rare.slip).toBeCloseTo(0.0315 * 1.15, 10);
+    expect(rare.interval).toEqual([1.3, 2.3]);
+    expect(rare.window).toBe(1.5);
+  });
+
+  test('運と弱まりは、引く力にも針の外れやすさにも掛かる', () => {
+    const f = foeOf(fishOf(0.7), 1.2, 1);
+    expect(f.pull).toBeCloseTo(0.8 * 1.2 * 1.15 * 0.85, 10);
+    expect(f.slip).toBeCloseTo(0.0108 * 1.2 * 1.15 * 0.85, 10);
+  });
+
+  test('運は 0.75〜1.35', () => {
+    expect(rollLuck(() => 0)).toBeCloseTo(0.75, 10);
+    expect(rollLuck(mid)).toBeCloseTo(1.05, 10);
+  });
+
+  test('続けて逃げられるほど弱く、0.6 で止まる', () => {
+    expect(weaken(0)).toBe(1);
+    expect(weaken(1)).toBeCloseTo(0.85, 10);
+    expect(weaken(2)).toBeCloseTo(0.7225, 10);
+    expect(weaken(4)).toBe(0.6);
+    expect(weaken(20)).toBe(0.6);
+  });
+});
+
+describe('はじく', () => {
+  test('始まりは距離 1・張りなしで、1.2〜2.2 秒後に走る', () => {
+    expect(startReel(mid)).toEqual({ depth: 1, tension: 0, run: null, nextRun: 1.7, cool: 0, result: 'playing' });
+  });
+
+  test('落ち着いている間に左へはじくと寄る', () => {
+    const r = flickReel(startReel(mid), 'left', foe, mid);
+    expect(r.state.depth).toBeCloseTo(0.962, 10);
+    expect(r.state.tension).toBeCloseTo(0.05, 10);
+    expect(r.hit).toBe('calm');
+  });
+
+  test('落ち着いている間に上・下へはじいても変わらない', () => {
+    for (const dir of ['up', 'down'] as const) {
+      expect(flickReel(base, dir, foe, mid)).toEqual({ state: base, hit: null });
+    }
+  });
+
+  test('正しくはじくと大きく寄り、走るのをやめる', () => {
+    const r = flickReel(running, 'up', foe, mid);
+    expect(r.state.depth).toBeCloseTo(0.405, 10);
+    expect(r.state.tension).toBeCloseTo(0.38, 10);
+    expect(r.state.run).toBeNull();
+    expect(r.state.nextRun).toBe(2);
+    expect(r.hit).toBe('good');
+  });
+
+  test('違う向きは張るだけ', () => {
+    for (const dir of ['left', 'down'] as const) {
+      const r = flickReel(running, dir, { ...foe, pull: 1.35 }, mid);
+      expect(r.state.tension).toBeCloseTo(0.5 + 0.22 * 1.35, 10);
+      expect(r.state.depth).toBe(0.5);
+      expect(r.state.run).toEqual(run);
+      expect(r.hit).toBe('wrong');
+    }
+  });
+
+  test('はじいた後 0.22 秒は数えない', () => {
+    let s = flickReel(base, 'left', foe, mid).state;
+    expect(flickReel(s, 'left', foe, mid)).toEqual({ state: s, hit: null });
+    for (let i = 0; i < 5; i++) s = stepReel(s, 0.05, foe, mid);
+    expect(flickReel(s, 'left', foe, mid).hit).toBe('calm');
+  });
+});
 
 describe('stepReel', () => {
-  test('暴れない魚で押し続けると、およそ 1 / (0.14 × reelSpeed) 秒で caught', () => {
-    const { s, t } = run(startReel(calm, mid), calm, () => true);
-    expect(s.result).toBe('caught');
-    expect(t).toBeGreaterThan(1 / 0.14 - 0.2);
-    expect(t).toBeLessThan(1 / 0.14 + 0.2);
-    expect(s.tension).toBeLessThan(1);
+  test('落ち着いている間は、張りがゆるむだけ', () => {
+    const s = stepReel(base, 0.05, foe, mid);
+    expect(s.tension).toBeCloseTo(0.5 - 0.22 * 0.05, 10);
+    expect(s.depth).toBe(0.5);
+    expect(stepReel({ ...base, tension: 0.001 }, 0.05, foe, mid).tension).toBe(0);
   });
 
-  test('reelSpeed が大きいほど早く釣れる', () => {
-    const fast = { ...calm, reelSpeed: 2 };
-    const { t } = run(startReel(fast, mid), fast, () => true);
-    expect(t).toBeGreaterThan(1 / 0.28 - 0.2);
-    expect(t).toBeLessThan(1 / 0.28 + 0.2);
+  test('はじかずにいると張り、沖へ離れる', () => {
+    const s = stepReel(running, 0.05, { ...foe, pull: 1.35 }, mid);
+    expect(s.depth).toBeCloseTo(0.5 + 0.045 * 1.35 * 0.05, 10);
+    expect(s.tension).toBeCloseTo(0.5 + 0.3 * 1.35 * 0.05, 10);
   });
 
-  test('暴れている間に押し続けると snapped（strength 1 で 1.2 秒以内）', () => {
-    const wild: Fight = { strength: 1, interval: [0.05, 0.05], duration: [5, 5], reelSpeed: 1 };
-    const { s, t } = run(startReel(wild, mid), wild, () => true);
-    expect(s.result).toBe('snapped');
-    expect(t).toBeLessThanOrEqual(1.2);
+  test('時間が来ると走り始める。向きは左 36%・上 32%・下 32%', () => {
+    const need = (r: number) => stepReel({ ...base, nextRun: 0.01 }, 0.05, foe, () => r).run;
+    expect(need(0.35)).toEqual({ need: 'left', left: 1.5, total: 1.5 });
+    expect(need(0.36)!.need).toBe('up');
+    expect(need(0.67)!.need).toBe('up');
+    expect(need(0.68)!.need).toBe('down');
   });
 
-  test('暴れている間は離し、暴れ終わってから押すと、snapped にならずに caught まで行ける', () => {
-    const fish: Fight = { strength: 0.5, interval: [3, 3], duration: [1, 1], reelSpeed: 1.2 };
-    const { s } = run(startReel(fish, mid), fish, (st) => !isThrashing(st));
-    expect(s.result).toBe('caught');
+  test('張りが 1 で snapped、距離 1.25 で away、0 で caught', () => {
+    expect(stepReel({ ...running, tension: 0.99 }, 0.05, foe, mid).result).toBe('snapped');
+    expect(stepReel({ ...running, depth: 1.249 }, 0.05, foe, mid).result).toBe('away');
+    const caught = flickReel({ ...base, depth: 0.03 }, 'left', foe, mid).state;
+    expect(caught).toMatchObject({ result: 'caught', depth: 0 });
   });
 
-  test('離すと張りはゆるむ（暴れていなければ水底からの深さは変わらない）', () => {
-    let s = startReel(calm, mid);
-    for (let i = 0; i < 40; i++) s = stepReel(s, true, 0.05, calm, mid);
-    const before = s;
-    expect(before.tension).toBeGreaterThan(0.1);
-    for (let i = 0; i < 40; i++) s = stepReel(s, false, 0.05, calm, mid);
-    expect(s.tension).toBe(0);
-    expect(s.depth).toBe(before.depth);
+  test('正しくはじいて距離が 0 になったら、針が外れるかを決めずに釣れる', () => {
+    const r = flickReel({ ...running, depth: 0.09 }, 'up', { ...foe, slip: 1 }, mid);
+    expect(r.state).toMatchObject({ result: 'caught', depth: 0, run: null });
   });
 
-  test('暴れている間に離すと、魚は少し水底へ戻る', () => {
-    const wild: Fight = { strength: 1, interval: [0.05, 0.05], duration: [5, 5], reelSpeed: 1 };
-    const start: ReelState = { depth: 0.5, tension: 0, thrashLeft: 1, nextThrash: 5, result: 'playing' };
-    const s = stepReel(start, false, 0.05, wild, mid);
-    expect(isThrashing(s)).toBe(true);
-    expect(s.depth).toBeCloseTo(0.5 + 0.06 * 1 * 0.05, 10);
+  test('走り終えたとき、運で針が外れる', () => {
+    const slippery = { ...foe, slip: 1 };
+    const ending: ReelState = { ...base, run: { ...run, left: 0.01 } };
+    expect(flickReel(running, 'up', slippery, mid).state.result).toBe('slipped');
+    expect(stepReel(ending, 0.05, slippery, mid).result).toBe('slipped');
+    expect(flickReel(running, 'up', foe, mid).state.result).toBe('playing');
+    const after = stepReel(ending, 0.05, foe, mid);
+    expect(after).toMatchObject({ result: 'playing', run: null, nextRun: 2 });
   });
 
-  test('stepReel clamps large dt: 10 秒を渡しても 0.05 秒ぶんしか進まない', () => {
-    const a = stepReel(startReel(calm, mid), true, 10, calm, mid);
-    const b = stepReel(startReel(calm, mid), true, 0.05, calm, mid);
-    expect(a).toEqual(b);
-    expect(a.result).toBe('playing');
+  test('岸のすぐそば（0.05 以下）では外れない', () => {
+    const r = flickReel({ ...running, depth: 0.14 }, 'up', { ...foe, slip: 1 }, mid);
+    expect(r.state.result).toBe('playing');
   });
 
-  test('caught・snapped の後は状態が変わらない', () => {
-    const done = run(startReel(calm, mid), calm, () => true).s;
-    expect(done.result).toBe('caught');
-    expect(stepReel(done, true, 0.05, calm, mid)).toEqual(done);
-    expect(stepReel(done, false, 0.05, calm, mid)).toEqual(done);
-    const snapped: ReelState = { ...done, result: 'snapped', tension: 1.2 };
-    expect(stepReel(snapped, false, 0.05, calm, mid)).toEqual(snapped);
+  test('終わった後は、進めてもはじいても変わらない', () => {
+    for (const result of ['caught', 'snapped', 'away', 'slipped'] as const) {
+      const done: ReelState = { ...running, result };
+      expect(stepReel(done, 0.05, foe, mid)).toBe(done);
+      expect(flickReel(done, 'up', foe, mid)).toEqual({ state: done, hit: null });
+    }
   });
 
-  test('startReel は水底（depth 1）・張りなしから始まる', () => {
-    const s = startReel(calm, mid);
-    expect(s).toMatchObject({ depth: 1, tension: 0, thrashLeft: 0, result: 'playing' });
-    expect(isThrashing(s)).toBe(false);
+  test('大きな dt でも 0.05 秒ぶんしか進まない', () => {
+    expect(stepReel(running, 10, foe, mid)).toEqual(stepReel(running, 0.05, foe, mid));
   });
 });
