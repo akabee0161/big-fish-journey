@@ -52,6 +52,7 @@ describe('魚の絵のシート', () => {
       'kusafugu', 'masaba', 'sayori', 'akakamasu', 'gonzui', 'kouika', 'tatsunootoshigo', 'tachiuo',
       'madai', 'katsuo', 'shiira', 'tobiuo', 'bashoukajiki', 'akashumokuzame', 'manbou', 'kuromaguro',
       'kakurekumanomi', 'nanyouhagi', 'tsunodashi', 'hanaminokasago', 'harisenbon', 'kanmuribudai', 'chinanago', 'meganemochinouo',
+      'chouchinankou', 'mendako', 'ryuuguunotsukai', 'takaashigani', 'shiirakansu', 'kinmedai', 'demenigisu', 'daiouika',
     ];
     for (const id of twelve) expect(sheetLayout(...pngSize(`${id}.png`)).columns, id).toBe(12);
   });

@@ -84,6 +84,14 @@
     { "id": "harisenbon", "text": "ハリセンボン" },
     { "id": "kanmuribudai", "text": "カンムリブダイ" },
     { "id": "chinanago", "text": "チンアナゴ", "accent": 3 },
-    { "id": "meganemochinouo", "text": "メガネモチノウオ", "accent": 7 }
+    { "id": "meganemochinouo", "text": "メガネモチノウオ", "accent": 7 },
+    { "id": "chouchinankou", "text": "チョウチンアンコウ" },
+    { "id": "mendako", "text": "メンダコ" },
+    { "id": "ryuuguunotsukai", "text": "リュウグウノツカイ", "accent": 6 },
+    { "id": "takaashigani", "text": "タカアシガニ" },
+    { "id": "shiirakansu", "text": "シーラカンス" },
+    { "id": "kinmedai", "text": "キンメダイ" },
+    { "id": "demenigisu", "text": "デメニギス", "accent": 3 },
+    { "id": "daiouika", "text": "ダイオウイカ" }
   ]
 }

@@ -20,6 +20,7 @@ describe('行き先を選ぶ画面', () => {
     }
     for (let i = 1; i < all.length; i++) expect(all[i]!.y).toBeGreaterThanOrEqual(all[i - 1]!.y + all[i - 1]!.h);
     expect(cards[0]!.y).toBeGreaterThanOrEqual(48); // 見出しの場所
+    expect(cards[2]!.y + cards[2]!.h).toBeLessThan(CANCEL_BUTTON.y); // 3 枚目も「やめる」に触れない
   });
 
   test('開いた行き先を押すと go、まだの行き先は null、やめるは cancel', () => {

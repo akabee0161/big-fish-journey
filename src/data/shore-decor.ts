@@ -149,6 +149,7 @@ const OUTSIDE: Record<AreaId, Placed[]> = {
     ...floor('shell_a', 160, 394, 558),
     ...floor('shell_b', 256),
   ],
+  deep: [],
 };
 
 /** 始まりのまわり（始まりの x ± 135）の、位置の種類ごとの並び */
@@ -203,6 +204,7 @@ const AROUND_START: Record<AreaId, { shore: Placed[] } & Partial<Record<SpotKind
     ],
     deep: [...floor('coral_round', 806), ...floor('shell_a', 636), ...floor('shell_b', 752)],
   },
+  deep: { shore: [] },
 };
 
 export function decorFor(area: AreaId, spot: SpotKind): Placed[] {
@@ -215,10 +217,11 @@ type Ground = {
   top: string; body: string; land: string; color: string; landColor: string;
   /** 岸がまっすぐな壁のとき、水ぎわまでの陸の中身。無ければ底と同じ中身 */
   wall?: string;
-  hull?: undefined;
+  /** 船から投げる場所で、陸の代わりに置く船の横腹 */
+  hull?: string;
 };
 /** 底の無い海（shores.ts の bottomless）で、底と陸の代わりに置く船の横腹の PNG と、読めないときの色（横腹と甲板） */
-type Hull = { hull: string; color: string; landColor: string };
+type Hull = { top?: undefined; hull: string; color: string; landColor: string };
 export type Material = Ground | Hull;
 
 export const MATERIALS: Record<AreaId, Material> = {
@@ -231,10 +234,11 @@ export const MATERIALS: Record<AreaId, Material> = {
   port: { top: 'port_top', body: 'port_body', land: 'quay_land', color: '#837d6c', landColor: '#aeb1ac', wall: 'quay_wall' },
   offshore: { hull: 'ship_side', color: '#3d7fbb', landColor: '#c08b52' },
   coral: { top: 'coral_top', body: 'coral_body', land: 'sand_land', color: '#eadfbd', landColor: '#e8d9a0' },
+  deep: { top: 'reef_top', body: 'reef_body', land: 'reef_land', color: '#58565c', landColor: '#c08b52', hull: 'ship_side' },
 };
 
 /** 遠くの景色の PNG */
 export const FAR: Record<AreaId, string> = {
   pond: 'far_pond', brook: 'far_brook', stream: 'far_stream', beach: 'far_beach', tideflat: 'far_tideflat', rocky: 'far_rocky', port: 'far_port',
-  offshore: 'far_offshore', coral: 'far_coral',
+  offshore: 'far_offshore', coral: 'far_coral', deep: 'far_offshore',
 };

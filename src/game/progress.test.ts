@@ -15,10 +15,12 @@ describe('openedArea（釣った魚で新しく開く場所）', () => {
     expect(openedArea(bigFishOf('port'), true)).toBe('offshore');
     expect(bigFishOf('offshore').id).toBe('kuromaguro');
     expect(openedArea(bigFishOf('offshore'), true)).toBe('coral');
+    expect(bigFishOf('coral').id).toBe('meganemochinouo');
+    expect(openedArea(bigFishOf('coral'), true)).toBe('deep');
   });
   test('最後の場所の大物は、つぎが無いので null', () => {
-    expect(bigFishOf('coral').id).toBe('meganemochinouo');
-    expect(openedArea(bigFishOf('coral'), true)).toBeNull();
+    expect(bigFishOf('deep').id).toBe('daiouika');
+    expect(openedArea(bigFishOf('deep'), true)).toBeNull();
     expect(openedArea(big(AREA_ORDER.length - 1), true)).toBeNull();
   });
   test('同じ大物の 2 回目と、大物でない魚は null', () => {

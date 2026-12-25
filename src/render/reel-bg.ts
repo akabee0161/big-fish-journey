@@ -79,7 +79,7 @@ function drawFlow(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, c
   }
 }
 
-/** 船の横腹: 右の端が水ぎわ、上の端が甲板。船底の下は水のまま */
+/** 船の横腹（船から投げる場所だけ）: 右の端が水ぎわ、上の端が甲板。船底の下は水のまま */
 function drawHull(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, camX: number): void {
   const { hull, color, landColor } = MATERIALS[area];
   if (!hull) return;
@@ -97,17 +97,19 @@ function drawHull(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, c
   p.fillRect(right - SHORES[area].waterlineX, top, SHORES[area].waterlineX, 8);
 }
 
-/** 底と岸: 2px の列ごとに、中身を積み、地面の線に表面を貼る。崖の面も表面の絵で覆う */
+/** 底と岸（底の無い海では何も描かない）: 2px の列ごとに、中身を積み、地面の線に表面を貼る。崖の面も表面の絵で覆う */
 function drawFloor(p: CanvasRenderingContext2D, area: AreaId, floorAt: FloorAt, camX: number): void {
   const { surfaceY, waterlineX } = SHORES[area];
   const material = MATERIALS[area];
-  if (material.hull !== undefined) return;
+  if (material.top === undefined) return;
   const body = reelSprite(material.body);
   const top = reelSprite(material.top);
   const land = reelSprite(material.land);
   const wall = material.wall ? reelSprite(material.wall) : null;
   const wallBottom = material.wall ? even(floorAt(waterlineX + 2)) + WALL_FOOT : 0;
-  const heightAt = (sx: number) => even(floorAt(camX + sx));
+  // 船の下にも海の底が続く。甲板の高さは drawHull が使う
+  const from = material.hull === undefined ? -Infinity : waterlineX + 2;
+  const heightAt = (sx: number) => even(floorAt(Math.max(camX + sx, from)));
   for (let sx = 0; sx < LOGICAL_W; sx += 2) {
     const fy = heightAt(sx);
     const u = wrap((camX + sx) / 2, 16);
@@ -208,8 +210,8 @@ export function drawReelBg(
   drawWater(p, area);
   drawChannel(p, area, floorAt, camX);
   if (usedSpot(area, spot) === 'current') drawFlow(p, area, floorAt, camX, t);
-  if (SHORES[area].bottomless) drawHull(p, area, floorAt, camX);
-  else drawFloor(p, area, floorAt, camX);
+  drawFloor(p, area, floorAt, camX);
+  drawHull(p, area, floorAt, camX);
   for (const placed of decorFor(area, spot)) drawPart(p, area, spot, floorAt, placed, camX, t);
 
   // 水面のきらめき（水のある所だけ）

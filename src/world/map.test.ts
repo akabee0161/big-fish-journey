@@ -44,9 +44,10 @@ describe('loadWorld（小さなマップ）', () => {
     expect(() => loadWorld({ terrain: ['...'], areas: ['0x0'] })).toThrowError(/1 行.*2 列/s);
   });
 
-  test('場所の数字は 9（さんごのうみ）まで。知らない文字は Error', () => {
+  test('場所の文字は 1〜9 と a（しんかい）。知らない文字は Error', () => {
     expect(loadWorld({ terrain: ['~'], areas: ['9'] }).tile(0, 0)?.area).toBe('coral');
-    expect(() => loadWorld({ terrain: ['~'], areas: ['a'] })).toThrowError(/1 行.*1 列/s);
+    expect(loadWorld({ terrain: ['w'], areas: ['a'] }).tile(0, 0)?.area).toBe('deep');
+    expect(() => loadWorld({ terrain: ['~'], areas: ['b'] })).toThrowError(/1 行.*1 列/s);
   });
 
   test('場所の数字が無い門は Error', () => {
@@ -199,13 +200,14 @@ describe('本物の world.json', () => {
     }
   });
 
-  test('陸と、船で行く 2 か所は、どれも歩いてつながらず、ほかの所の水には 1 つも届かない', () => {
+  test('陸と、船で行く 3 か所は、どれも歩いてつながらず、ほかの所の水には 1 つも届かない', () => {
     const caught = bigsOf(AREA_ORDER.length);
-    const bySea = ['offshore', 'coral'] as const;
+    const bySea = ['offshore', 'coral', 'deep'] as const;
     const from = {
       land: reachable(world, START_POS, caught),
       offshore: reachable(world, AREAS.offshore.requester, caught),
       coral: reachable(world, AREAS.coral.requester, caught),
+      deep: reachable(world, AREAS.deep.requester, caught),
     };
     for (const [here, cells] of Object.entries(from)) {
       const castable = castableFrom(cells.keys());
@@ -223,6 +225,13 @@ describe('本物の world.json', () => {
     const count = { shore: 0, rock: 0, deep: 0 } as Record<SpotKind, number>;
     for (const c of waterOf('coral')) if (castable.has(keyOf(c))) count[(world.tile(c.x, c.y) as { spot: SpotKind }).spot]++;
     for (const spot of ['shore', 'rock', 'deep'] as const) expect(count[spot], spot).toBeGreaterThanOrEqual(20);
+  });
+
+  test('しんかい は、投げて届く水が、深い・岩 のどちらも 40 マス以上ある', () => {
+    const castable = castableFrom(reachable(world, AREAS.deep.requester, bigsOf(AREA_ORDER.length)).keys());
+    const count = { rock: 0, deep: 0 } as Record<SpotKind, number>;
+    for (const c of waterOf('deep')) if (castable.has(keyOf(c))) count[(world.tile(c.x, c.y) as { spot: SpotKind }).spot]++;
+    for (const spot of ['rock', 'deep'] as const) expect(count[spot], spot).toBeGreaterThanOrEqual(40);
   });
 
   test('場所の水には、その場所の魚が使わない種類の水が無い', () => {

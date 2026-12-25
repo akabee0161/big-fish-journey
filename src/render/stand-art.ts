@@ -1,7 +1,7 @@
 // マスからはみ出す物（木・葦・家・岩など）を、まわりのマスとマスの番号から選ぶ規則と、描く位置（純粋な関数）。
 // 絵の名前は pixel-asset-forge/assets/stand/<名前>.txt と同じ。
 import type { WorldMap } from '../world/map';
-import { SHIP_COLS, SHIP_ROWS, boatRect, hash, isCliffTop, isCoral, isSalt, isShipRect } from './field';
+import { SHIP_COLS, SHIP_ROWS, boatRect, hash, isCliffTop, isCoral, isSalt, isSeamount, isShipRect } from './field';
 
 export { SHIP_COLS, SHIP_ROWS };
 import { TILE } from './viewport';
@@ -63,7 +63,7 @@ export function standAt(map: WorldMap, x: number, y: number): Stand | null {
     case 'R': return stand(`rock_grass_${s % 2}`, x, y);
     case 'Y': return stand(`reeds_${s % 3}`, x, y);
     case 'r':
-      if (isCoral(map, x, y)) return null; // サンゴは tile-art.ts が水の上に敷く
+      if (isCoral(map, x, y) || isSeamount(map, x, y)) return null; // サンゴと岩山は tile-art.ts が水の上に敷く
       if (map.tile(x, y)?.area === 'port') return stand(`tetrapod_${s % 3}`, x, y);
       return stand(`water_rock_${isSalt(map, x, y) ? 'salt' : 'fresh'}_${s % 3}`, x, y);
     case 'H': {

@@ -15,6 +15,7 @@ export const SAIL_STOPS: SailStop[] = [
   { area: 'port', dock: { x: 69, y: 121 } },
   { area: 'offshore', dock: { x: 12, y: 152 } },
   { area: 'coral', dock: { x: 42, y: 162 } },
+  { area: 'deep', dock: { x: 72, y: 152 } },
 ];
 
 /** 大きな船の絵が、船べりのいちばん上の行（0）とその上の行に占める列（左端の船べりからの番号）。船首は地図の B より上へはみ出す */

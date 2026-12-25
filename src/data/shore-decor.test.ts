@@ -123,8 +123,13 @@ test('おき: 底の物は 1 つも置かず、水面の物だけ', () => {
   expect(decorFor('offshore', 'deep').map((d) => d.part)).not.toContain('drift_weed');
   expect(MATERIALS.offshore.hull).toBe('ship_side');
   expect(FAR.offshore).toBe('far_offshore');
-  // 底の無い海にだけ船の横腹があり、そこには底の絵が無い
-  for (const area of AREA_ORDER) expect(MATERIALS[area].hull !== undefined, area).toBe(SHORES[area].bottomless === true);
+});
+
+test('船の横腹は おき と しんかい。底の絵が無いのは、底の無い海（おき）だけ', () => {
+  for (const area of AREA_ORDER) {
+    expect(MATERIALS[area].hull !== undefined, area).toBe(area === 'offshore' || area === 'deep');
+    expect(MATERIALS[area].top === undefined, area).toBe(SHORES[area].bottomless === true);
+  }
 });
 
 test('さんごのうみ: 岩の位置はサンゴが増え、深い位置は砂が広い', () => {
