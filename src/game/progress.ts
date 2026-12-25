@@ -22,9 +22,14 @@ export function bigThreshold(area: AreaId): number {
   return Math.ceil(regularFishOf(area).length * 0.5);
 }
 
-export function isBigAvailable(area: AreaId, caught: Caught): boolean {
+/** 大物が出るまでに足りない、普通の魚の種類数。足りていれば 0 */
+export function bigsLeft(area: AreaId, caught: Caught): number {
   const n = regularFishOf(area).filter((f) => (caught[f.id] ?? 0) > 0).length;
-  return n >= bigThreshold(area);
+  return Math.max(0, bigThreshold(area) - n);
+}
+
+export function isBigAvailable(area: AreaId, caught: Caught): boolean {
+  return bigsLeft(area, caught) === 0;
 }
 
 /** 最初の場所は最初から、ほかは 1 つ前の場所の大物を釣ると開く */

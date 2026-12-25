@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { FISH } from '../data/fish';
 import {
-  areaCounts, bigFishOf, bigThreshold, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextCelebration, openedArea, regularFishOf,
+  areaCounts, bigFishOf, bigThreshold, bigsLeft, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextCelebration, openedArea, regularFishOf,
 } from './progress';
 
 describe('お祝い', () => {
@@ -64,6 +64,12 @@ describe('大物が出る条件', () => {
     const n = bigThreshold('pond');
     expect(isBigAvailable('pond', caughtOf(ids.slice(0, n - 1)))).toBe(false);
     expect(isBigAvailable('pond', caughtOf(ids.slice(0, n)))).toBe(true);
+  });
+
+  test('bigsLeft は、大物が出るまでに足りない種類数。足りていれば 0', () => {
+    const ids = regularIds('pond');
+    const n = bigThreshold('pond');
+    expect([0, 1, n - 1, n, n + 1].map((k) => bigsLeft('pond', caughtOf(ids.slice(0, k))))).toEqual([n, n - 1, 1, 0, 0]);
   });
 
   test('珍しい魚は普通の魚の数に入らない', () => {

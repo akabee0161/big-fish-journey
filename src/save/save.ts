@@ -1,16 +1,21 @@
 import type { AreaId, Vec2 } from '../core/types';
 import { AREA_ORDER } from '../data/areas';
 import { fishById } from '../data/fish';
+import { bigFishOf } from '../game/progress';
 
 export const SAVE_KEY = 'big-fish-journey:save:v1';
 
-/** 開いた場所は保存しない（釣った大物から毎回出す） */
 export type Look = 'boy' | 'girl';
 
+/** 開いた場所は保存しない（大物を見せた場所 shown から毎回出す） */
 export type SaveData = {
   version: 2;
   caught: Record<string, number>;
   requestsDone: AreaId[];
+  /** 大物を、大工か船長に見せた場所 */
+  shown: AreaId[];
+  /** 頼む人とはじめての話を済ませた場所 */
+  met: AreaId[];
   player: Vec2 | null;
   /** 6 か所のお祝いを見たか */
   clearSeen: boolean;
@@ -21,11 +26,17 @@ export type SaveData = {
 };
 
 export function emptySave(): SaveData {
-  return { version: 2, caught: {}, requestsDone: [], player: null, clearSeen: false, allClearSeen: false, look: null };
+  return { version: 2, caught: {}, requestsDone: [], shown: [], met: [], player: null, clearSeen: false, allClearSeen: false, look: null };
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+/** 場所の一覧。知らない場所と重なりは捨てる。配列でなければ、欄が無かったとみなして null */
+function readAreas(v: unknown): AreaId[] | null {
+  if (!Array.isArray(v)) return null;
+  return AREA_ORDER.filter((a) => v.includes(a)).sort((a, b) => v.indexOf(a) - v.indexOf(b));
 }
 
 /**
@@ -64,11 +75,10 @@ export function parseSave(raw: string | null): SaveData {
       }
     }
   }
-  if (Array.isArray(v.requestsDone)) {
-    for (const a of v.requestsDone) {
-      if (AREA_ORDER.includes(a as AreaId) && !out.requestsDone.includes(a as AreaId)) out.requestsDone.push(a as AreaId);
-    }
-  }
+  out.requestsDone = readAreas(v.requestsDone) ?? [];
+  // 欄の無いセーブは、釣った大物をすべて見せたことにする（開いていた場所が閉じて、開始位置へ戻されないように）
+  out.shown = readAreas(v.shown) ?? AREA_ORDER.filter((a) => (out.caught[bigFishOf(a).id] ?? 0) > 0);
+  out.met = readAreas(v.met) ?? [...out.requestsDone];
   if (isObj(v.player) && Number.isFinite(v.player.x) && Number.isFinite(v.player.y) && typeof v.player.x === 'number' && typeof v.player.y === 'number') {
     out.player = { x: v.player.x, y: v.player.y };
   }

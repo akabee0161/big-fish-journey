@@ -95,7 +95,7 @@ describe('writeSave / loadSave', () => {
 
   test('書いて読むと同じ中身に戻る', () => {
     const s = memory();
-    const data = { version: 2 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, clearSeen: true, allClearSeen: true, look: 'girl' as const };
+    const data = { version: 2 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, clearSeen: true, allClearSeen: true, look: 'girl' as const, shown: ['pond' as const], met: ['pond' as const, 'brook' as const] };
     writeSave(s, data);
     expect(loadSave(s)).toEqual(data);
   });
@@ -177,5 +177,32 @@ describe('latestSave（選ぶ操作が読み直す、保存済みの最新）', 
   test('直前の書き込みが失敗していたら、古い保存を読まずメモリの中の最新を返す', () => {
     const old = { ...emptySave(), caught: { koi: 5 } };
     expect(latestSave(store(JSON.stringify(old)), memory, true)).toBe(memory);
+  });
+});
+
+describe('shown（大物を見せた場所）と met（はじめての話を済ませた場所）', () => {
+  const read = (v: object) => parseSave(JSON.stringify({ version: 2, ...v }));
+
+  test('欄が無ければ、shown は大物の記録がある場所、met は頼みごとを済ませた場所', () => {
+    const s = read({ caught: { raigyo: 1, unagi: 2, medaka: 1 }, requestsDone: ['pond', 'stream'] });
+    expect(s.shown).toEqual(['pond', 'brook']);
+    expect(s.met).toEqual(['pond', 'stream']);
+    expect(s.version).toBe(2);
+  });
+
+  test('version 1 の旧い大物も、引き継いだ後に見せたことになる', () => {
+    expect(parseSave(JSON.stringify({ version: 1, caught: { koi: 1, sogyo: 1 } })).shown).toEqual(['pond', 'brook']);
+  });
+
+  test('知らない場所と重なりは捨てる。配列でなければ、欄が無いときと同じ', () => {
+    const s = read({ shown: ['pond', 'nowhere', 3, 'pond'], met: ['brook', null, 'brook'] });
+    expect([s.shown, s.met]).toEqual([['pond'], ['brook']]);
+    const odd = read({ caught: { raigyo: 1 }, requestsDone: ['pond'], shown: 'brook', met: { pond: true } });
+    expect([odd.shown, odd.met]).toEqual([['pond'], ['pond']]);
+  });
+
+  test('空の配列は、まだ見せていない・話していないのまま', () => {
+    const s = read({ caught: { raigyo: 1 }, requestsDone: ['pond'], shown: [], met: [] });
+    expect([s.shown, s.met]).toEqual([[], []]);
   });
 });
