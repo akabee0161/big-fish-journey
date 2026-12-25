@@ -4,7 +4,7 @@ import { AREA_ORDER, AREAS } from '../data/areas';
 import { fishById } from '../data/fish';
 import { emptySave, type SaveData } from '../save/save';
 import {
-  CARPENTER_SPOTS, applyTalk, nextStep, boatTalks, carpenterBridge, carpenterTalks, nextClosed, prevArea, readyToShow, requesterTalks,
+  CARPENTER_SPOTS, applyTalk, nextStep, boatTalks, carpenterBridge, carpenterTalks, leaveTalk, nextClosed, prevArea, readyToShow, requesterTalks,
   type Talk, type TalkStep,
 } from './journey';
 import { bigFishOf, bigThreshold, regularFishOf } from './progress';
@@ -135,9 +135,14 @@ describe('大工の会話', () => {
 
   test('直した後', () => {
     const save = saveOf({ caught: caughtOf(bigFishOf('pond')), shown: ['pond'] });
-    expect(carpenterTalks('brook', save)).toEqual([
-      { who: 'carpenter', steps: [other(['かわへ いけるよ', 'きを つけてね！'])], end: 'none', area: 'brook' },
-    ]);
+    expect(carpenterTalks('brook', save)).toEqual([leaveTalk('brook')]);
+  });
+
+  test('直した大工は、次の橋へ行くと言う。最後の橋では、全部直ったと言う', () => {
+    const says = (area: AreaId, lines: string[]) =>
+      expect(leaveTalk(area)).toEqual({ who: 'carpenter', steps: [other(lines)], end: 'none', area });
+    says('brook', ['つぎの はしを', 'なおしに いくよ！']);
+    says('port', ['これで はしは', 'ぜんぶ なおったよ！']);
   });
 });
 
@@ -165,7 +170,7 @@ describe('船の会話', () => {
 });
 
 test('せりふは、吹き出しに入る長さ（1 行に空白を除いて 12 文字、3 行まで。魚の絵があれば 2 行まで）', () => {
-  const talks: Talk[] = [];
+  const talks: Talk[] = (Object.keys(CARPENTER_SPOTS) as AreaId[]).map(leaveTalk);
   AREA_ORDER.forEach((area, i) => {
     const shown = AREA_ORDER.slice(0, i);
     const want = wantOf(area);
