@@ -10,9 +10,11 @@ import { fishSprite, fishScale } from '../render/fish-sprites';
 import { reelRodBase } from '../render/player-frame';
 import { drawFish, drawPlayerReel, fishHead } from '../render/placeholder';
 import { drawReelBg } from '../render/reel-bg';
-import { LOGICAL_W } from '../render/viewport';
-import { ANGLER_X, cameraX, fishPos, floorY, pickShape, restY, shadowHalf } from '../world/shore';
+import { drawBubbles, drawFinger, drawFlickArrow } from '../render/reel-hints';
+import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
+import { ANGLER_X, BIG_HALF, bodyReach, chaseX, dartPos, fishPos, floorY, pickShape, restY, shadowHalf } from '../world/shore';
 import type { GameContext } from './context';
+import { fingerPose, hitFeel, startFeel, stepFeel } from './reel-feel';
 import { INTRO_TIME, introCamera } from './reel-intro';
 import type { Scene } from './scene';
 
@@ -23,6 +25,14 @@ const TIP_UP = 85;
 const LOST_TIME = 1.5;
 /** 逃げた魚が沖へ泳ぐ速さ（px / 秒） */
 const FLEE_SPEED = 220;
+/** 落ち着いている魚の左右の揺れ（px） */
+const SWAY = 4;
+/** 走る魚・逃げる魚の、絵の動きの速さ */
+const RUN_ANIM = 2.4;
+
+/** はじく向きの矢印の位置 */
+const ARROW_X = 135;
+const ARROW_Y = 72;
 
 const LINE_WHITE = '#ffffff';
 const LINE_YELLOW = '#ffe14a';
@@ -59,6 +69,11 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
   let time = 0;
   let intro = 0;
   let lostTimer = 0;
+  let animTime = 0;
+  let feel = startFeel();
+  // まだ 1 匹も釣っていない間だけ、指の手本を出す
+  const tutorial = Object.keys(ctx.latestSave().caught).length === 0;
+  let fingerTime = 0;
   const { surfaceY } = SHORES[fish.area];
   const inIntro = () => intro < INTRO_TIME - 1e-9;
 
@@ -66,7 +81,12 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
   function apply(next: ReelState): void {
     const prev = state;
     state = next;
-    if (!prev.run && next.run) playSfx('bite');
+    if (!prev.run && next.run) {
+      playSfx('bite');
+      feel = hitFeel(feel, 'pull');
+    }
+    // 走る・走り終えるで矢印の向きが変わるので、手本の指は始めからやり直す
+    if (prev.run?.need !== next.run?.need) fingerTime = 0;
     if (prev.result !== 'playing' || next.result === 'playing') return;
     if (next.result === 'caught') {
       ctx.escapes = 0;
@@ -85,6 +105,9 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
   return {
     update(dt) {
       time += dt;
+      const fast = state.run !== null || LOST_TEXT[state.result] !== undefined;
+      animTime += dt * (fast ? RUN_ANIM : 1);
+      feel = stepFeel(feel, state, dt);
       if (state.result !== 'playing') {
         if (state.result === 'caught') return;
         lostTimer += dt;
@@ -96,28 +119,48 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
         intro += dt;
         return;
       }
+      fingerTime += dt;
       apply(stepReel(state, dt, foe, ctx.rng));
     },
 
     draw(p, ui) {
       const lost = LOST_TEXT[state.result];
       const fled = lost !== undefined;
-      // 絵の読み込みが遅いと釣っている途中で仮の絵から替わるので、影の高さは描くたびに見る
+      // 絵の読み込みが遅いと釣っている途中で仮の絵から替わるので、魚の大きさは描くたびに見る
       const sprite = fishSprite(fish.id);
       const half = shadowHalf(!!fish.big, sprite?.h ?? null);
       // 大物と同じ幅の絵の魚（リュウグウノツカイ）も、尾が画面の右に出ないように左へ寄せる
       const long = fish.big || (sprite?.w ?? 0) >= 48;
-      const base = fishPos(fish.area, spot, state.depth, half, shape);
-      // 画面は揺れに付いて行かない。逃げられたら depth が変わらないので止まる
-      const camX = introCamera(intro, cameraX(fish.area, base.x, long));
+      const tail = bodyReach(long ? BIG_HALF : half).tail;
+      const base = fishPos(fish.area, spot, feel.shown, half, shape);
+      const dart = { x: feel.dart.x + Math.sin(time * 2) * SWAY, y: feel.dart.y };
+      const at = dartPos(fish.area, spot, base, dart, half, tail, shape);
+      // 画面は左右の揺れに付いて行かない。逃げられたら depth が変わらないので止まる
+      const still = dartPos(fish.area, spot, base, feel.dart, half, tail, shape);
+      const camX = introCamera(intro, chaseX(fish.area, base.x, still.x + SWAY, tail, long));
+
+      // 画面の揺れは、ドット絵の層の中身だけ。端にすき間が出ないように、ずらす前の背景を下に敷く
+      const jolt = feel.shake > 0 ? Math.round(Math.sin(time * 70) * 3) : 0;
+      if (jolt !== 0) drawReelBg(p, fish.area, spot, camX, time, shape);
+      p.save();
+      p.translate(jolt, 0);
       drawReelBg(p, fish.area, spot, camX, time, shape);
 
-      // 魚: 釣れるまで黒い影。走っている間は左右に大きく揺らし、底にめり込まないようにする
-      const sway = state.run ? Math.sin(time * 40) * 14 : Math.sin(time * 2) * 5;
-      const fishX = base.x + sway + (fled ? lostTimer * FLEE_SPEED : 0);
-      const fishY = restY(fish.area, spot, fishX, base.y, half, shape);
+      const fishX = at.x + (fled ? lostTimer * FLEE_SPEED : 0);
+      const fishY = fled ? restY(fish.area, spot, fishX, at.y, half, shape) : at.y;
       const scale = fishScale('reel', fish);
-      drawFish(p, fish, Math.round(fishX - camX), Math.round(fishY), scale, true, time * 1000);
+      const x = Math.round(fishX - camX);
+      const y = Math.round(fishY);
+      drawFish(p, fish, x, y, scale, false, animTime * 1000);
+      if (state.run && state.result === 'playing') {
+        // 泡は水の中だけ
+        p.save();
+        p.beginPath();
+        p.rect(0, surfaceY, LOGICAL_W, LOGICAL_H - surfaceY);
+        p.clip();
+        drawBubbles(p, x, y, state.run.need, time);
+        p.restore();
+      }
 
       // 釣り人と竿: 張るほど竿がしなる
       const anglerX = ANGLER_X - camX;
@@ -137,18 +180,45 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
       if (!fled) {
         const color = lineColor(state.tension);
         const jitter = state.tension >= 0.8 ? Math.round(Math.sin(time * 60) * 2) : 0;
-        const { x: headX, y: headY } = fishHead(fish, Math.round(fishX - camX), Math.round(fishY), scale);
+        const { x: headX, y: headY } = fishHead(fish, x, y, scale);
         const bendX = Math.round((tipX + headX) / 2) + jitter;
         const bendY = Math.round((tipY + headY) / 2);
         plot(p, tipX, tipY, bendX, bendY, color);
         plot(p, bendX, bendY, headX, headY, color);
       }
+      p.restore();
 
+      if (feel.flash) {
+        const { good, left } = feel.flash;
+        p.fillStyle = good ? `rgba(255,240,170,${left * 1.4})` : `rgba(255,60,40,${left * 1.2})`;
+        p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+      }
+
+      // 矢印・指・文字は、線がなめらかに見えるように文字の層へ描く
+      if (state.result === 'playing' && !inIntro()) {
+        const { run } = state;
+        if (run) {
+          const pop = Math.min(1, (run.total - run.left) * 8);
+          const beat = 1 + Math.sin(time * 14) * 0.08;
+          drawFlickArrow(ui, ARROW_X, ARROW_Y, run.need, 34 * pop * beat, '#ff7a2f', '#ffffff');
+        } else {
+          const drift = (time * 26) % 18;
+          drawFlickArrow(ui, ARROW_X - drift, ARROW_Y, 'left', 17, 'rgba(255,255,255,0.8)', 'rgba(20,60,90,0.55)');
+        }
+        if (tutorial) {
+          const pose = fingerPose(fingerTime, run?.need ?? 'left');
+          drawFinger(ui, pose.x, pose.y, pose.down);
+        }
+      }
       if (lost !== undefined) {
-        ui.fillStyle = '#ffffff';
         ui.textAlign = 'center';
         ui.textBaseline = 'middle';
         ui.font = 'bold 28px sans-serif';
+        ui.lineJoin = 'round';
+        ui.lineWidth = 7;
+        ui.strokeStyle = 'rgba(6,30,48,0.85)';
+        ui.strokeText(lost, LOGICAL_W / 2, 90);
+        ui.fillStyle = '#ffffff';
         ui.fillText(lost, LOGICAL_W / 2, 90);
       }
     },
@@ -164,6 +234,7 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
       if (!read.dir || state.result !== 'playing') return;
       const { state: next, hit } = flickReel(state, read.dir, foe, ctx.rng);
       if (hit === 'good') playSfx('reel');
+      if (hit === 'good' || hit === 'wrong') feel = hitFeel(feel, hit);
       apply(next);
     },
   };
