@@ -2114,5 +2114,33 @@
   "seamount_shadow": {
     "hex": "#273050",
     "note": "海の底の岩山（暗）"
+  },
+  "abyssrock_hi": {
+    "hex": "#8794ae",
+    "note": "深海の岩（明）"
+  },
+  "abyssrock_base": {
+    "hex": "#5d6985",
+    "note": "深海の岩（中）"
+  },
+  "abyssrock_shadow": {
+    "hex": "#48536e",
+    "note": "深海の岩（暗）"
+  },
+  "glowteal_hi": {
+    "hex": "#a6f4e4",
+    "note": "深海の生き物の光（明）"
+  },
+  "glowteal_base": {
+    "hex": "#54cfca",
+    "note": "深海の生き物の光（中）"
+  },
+  "glowteal_shadow": {
+    "hex": "#3a8fa6",
+    "note": "深海の生き物の光（弱い光）"
+  },
+  "offsea_navy": {
+    "hex": "#2f4a7e",
+    "note": "遠くの、深い海の濃い紺"
   }
 }

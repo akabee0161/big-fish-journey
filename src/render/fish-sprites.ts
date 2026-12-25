@@ -8,6 +8,9 @@ export type FishView = 'caught' | 'zukan' | 'reel' | 'bubble' | 'clear';
 /** 影の色（placeholder.ts の仮の影と同じ） */
 export const SHADOW_COLOR = '#10202c';
 
+/** 影の中でも元の色で光る所の色（竿先の光など）。実物が自分で光る魚だけ。色は forge の palette/swatches/<ID>.json と同じ */
+export const GLOW_COLORS: Record<string, string[]> = { chouchinankou: ['#6fe3e0', '#e9fff4'] };
+
 /** 読み込みを待つ長さ（ミリ秒）。これを過ぎたら、読めた絵だけでタイトルへ進む */
 const LOAD_TIMEOUT_MS = 5000;
 
@@ -105,7 +108,7 @@ export function headPoint(rgba: Uint8ClampedArray, sheetW: number, sheetH: numbe
 export interface FishSprite {
   /** シート（4 列か 12 列 × 2 段） */
   image: CanvasImageSource;
-  /** 不透明な画素だけを影の色にしたシート */
+  /** 不透明な画素だけを影の色にしたシート。GLOW_COLORS の色の画素は元の色のまま */
   shadow: CanvasImageSource;
   /** 1 コマの幅・高さ */
   w: number;
@@ -133,17 +136,32 @@ function zukanSpriteUrls(): Record<string, string> {
   return import.meta.glob('/assets/fish-zukan/*.png', { eager: true, query: '?url', import: 'default' });
 }
 
+/** 光る色の画素だけを、元の色で描き直す */
+function drawGlow(c: CanvasRenderingContext2D, rgba: Uint8ClampedArray, colors: string[]): void {
+  const glow = new Set(colors.map((v) => parseInt(v.slice(1), 16)));
+  c.globalCompositeOperation = 'source-over';
+  for (let i = 0; i < rgba.length; i += 4) {
+    const rgb = (rgba[i]! << 16) | (rgba[i + 1]! << 8) | rgba[i + 2]!;
+    if (rgba[i + 3] !== 255 || !glow.has(rgb)) continue;
+    c.fillStyle = `#${rgb.toString(16).padStart(6, '0')}`;
+    c.fillRect((i / 4) % c.canvas.width, Math.floor(i / 4 / c.canvas.width), 1, 1);
+  }
+}
+
 /** 影のシートと、頭の先の画素 */
-function makeShadow(image: HTMLImageElement): { shadow: HTMLCanvasElement; head: FishSprite['head'] } {
+function makeShadow(name: string, image: HTMLImageElement): { shadow: HTMLCanvasElement; head: FishSprite['head'] } {
   const canvas = document.createElement('canvas');
   canvas.width = image.naturalWidth;
   canvas.height = image.naturalHeight;
   const c = canvas.getContext('2d')!;
   c.drawImage(image, 0, 0);
-  const head = headPoint(c.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
+  const { data } = c.getImageData(0, 0, canvas.width, canvas.height);
+  const head = headPoint(data, canvas.width, canvas.height);
   c.globalCompositeOperation = 'source-in'; // 絵の不透明な画素だけに色を塗る
   c.fillStyle = SHADOW_COLOR;
   c.fillRect(0, 0, canvas.width, canvas.height);
+  const glow = GLOW_COLORS[name];
+  if (glow) drawGlow(c, data, glow);
   return { shadow: canvas, head };
 }
 
@@ -152,7 +170,7 @@ function loadOne(into: Map<string, FishSprite>, name: string, url: string): Prom
     const image = new Image();
     image.onload = () => {
       try {
-        into.set(name, { image, ...makeShadow(image), ...sheetLayout(image.naturalWidth, image.naturalHeight) });
+        into.set(name, { image, ...makeShadow(name, image), ...sheetLayout(image.naturalWidth, image.naturalHeight) });
       } catch {
         // 影が作れない・シートの大きさが決まりに合わないなら、この魚は仮の絵で描く
       }

@@ -138,3 +138,15 @@ test('さんごのうみ: 岩の位置はサンゴが増え、深い位置は砂
   expect(MATERIALS.coral).toMatchObject({ top: 'coral_top', body: 'coral_body', land: 'sand_land' });
   expect(FAR.coral).toBe('far_coral');
 });
+
+test('しんかい: 岩の位置は岩山が増え、どの位置でも光る物が見える', () => {
+  expect(nearStart('deep', 'rock', 'rock')).toBeGreaterThanOrEqual(Math.max(3, nearStart('deep', 'deep', 'rock') * 2));
+  for (const spot of ['deep', 'rock'] as const) {
+    const glow = decorFor('deep', spot).filter((d) => d.part.startsWith('glow_')).map((d) => d.x);
+    expect(glow.length).toBeGreaterThanOrEqual(4);
+    // 1 画面（幅 270）に 3 つまで
+    for (const x of glow) expect(glow.filter((v) => v >= x && v < x + 270).length, `${spot} ${x}`).toBeLessThanOrEqual(3);
+  }
+  expect(MATERIALS.deep).toMatchObject({ top: 'abyss_top', body: 'abyss_body', hull: 'ship_side' });
+  expect(FAR.deep).toBe('far_deep');
+});

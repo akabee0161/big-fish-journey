@@ -66,6 +66,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - `scene` に、さんごのうみ の釣る画面の部品 9 点（`coral_*`・`anemone`・`palm_shore`・`far_coral`）と、用途の色 `scene_coral*`・`scene_palm_*`・`scene_outer_sea`・`scene_lagoon` を足し、`types/scene/SPEC.md` に糸の色と紛れない色の決まりを書いた。big-fish-journey（2026-12-24）
 - さんごのうみ の頼む人（島のダイバー `requester_coral`）の部品・組み方・検査の設定と、用途の色 `suit_*`・`mask_*`・`fin_yellow_*` を足した。big-fish-journey（2026-12-24）
 - 暗い海の水 5 点（`assets/tile/water_deep_abyss_*`）と、海の底の岩山 10 点（尾根 `assets/tile/seamount_*` と、暗いすそ `assets/tile/seabed_*`、色見本 `abysswater_*`・`seamount_*`、用途の色 `water_abyss_*`・`tile_seamount_*`）を足した。船で行く場所 しんかい のため（2026-12-25）
+- しんかい の釣る画面の部品 9 点（`assets/scene/{far_deep,abyss_top,abyss_body,seamount_a,seamount_b,seamount_c,sea_lily,glow_jelly,glow_dots}`、色見本 `abyssrock_*`・`glowteal_*`・`offsea_navy`）を足した（2026-12-25）
 
 ## ゲームの開発が終わったら
 
