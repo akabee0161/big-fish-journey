@@ -1,0 +1,55 @@
+{
+  "id": "ishidai",
+  "name": "イシダイ",
+  "note": "手本はイシダイ本種です。水槽で何匹かがゆっくり泳ぐ場面で、見るのは左上から中央へ来る 1 匹です。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Oplegnathus_fasciatus_2026_April_27.webm",
+      "title": "Oplegnathus fasciatus 2026 April 27.webm",
+      "author": "Nesnad",
+      "license": "CC BY 4.0",
+      "hash": "sha1:5a1b6cea10e536cd482731d1a89e12133a97e650",
+      "species": "Oplegnathus fasciatus（イシダイ、本種）",
+      "fps": 30,
+      "start": 0,
+      "frames": 283,
+      "seconds": 25.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "長く広げたまま進み、短くなって、また広がる。1 往復は約 3 秒。",
+      "loop": [104, 200, 4],
+      "box": [0, 0, 1248, 1080],
+      "stills": [
+        [104, "短い"],
+        [120, "広がる"],
+        [140, "いちばん長い"],
+        [168, "短くなる"],
+        [184, "いちばん短い"],
+        [216, "また広がる"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "尾が長い間は体に沿わせ、尾が縮み始める頃に下へ大きく広げる。",
+      "loop": [128, 176, 4],
+      "box": [0, 0, 1248, 1080],
+      "stills": [
+        [128, "体に沿わせる"],
+        [148, "開き始める"],
+        [160, "下へ広げる"],
+        [176, "後ろへたたむ"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

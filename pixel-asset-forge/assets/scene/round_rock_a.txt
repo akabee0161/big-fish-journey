@@ -1,0 +1,20 @@
+# type: scene
+# size: 24x15
+# light: upper-left
+# 丸い石（大）
+# map: a=scene_stone_base b=scene_stone_hi c=scene_stone_shadow
+........................
+........................
+........bbbbbbb.........
+.....bbbbbbbbbbbaa......
+...bbbbbbbbbbbaaaaaa....
+..bbbbbbbbbbaaaaaaaaa...
+.bbbbbbbbbaaaaaaaaaaaa..
+.bbbbbbbaaaaaaaaaaaaac..
+.bbbbbaaaaaaaaaaaaaccc..
+bbbbaaaaaaaaaaaaacccccc.
+.baaaaaaaaaaaaacccccbba.
+.aaaaaaaaaaaaccccccbbaaa
+.aaaaaaaaaacccccccbaaaac
+..aaaaaaaacccccccccaaacc
+...aaaaaccccccccccccccc.

@@ -1,0 +1,59 @@
+{
+  "id": "hoshigarei",
+  "name": "ホシガレイ",
+  "note": "手本はレモンソール（同じカレイ科）です。貝がらの上を右向きに這って進んでいます。",
+  "videos": {
+    "swim2": {
+      "page": "https://commons.wikimedia.org/wiki/File:Tongscharren_in_en_rond_wrak-4885752.webm",
+      "title": "Tongscharren in en rond wrak-4885752.webm",
+      "author": "Klaudie Bartelink",
+      "license": "CC BY-SA 3.0 nl",
+      "hash": "sha1:a196ea643261c87ebd4dcb6440f4b2a3552166c5",
+      "species": "Microstomus kitt",
+      "fps": 25,
+      "start": 129.0,
+      "frames": 275,
+      "seconds": 11.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim2",
+      "summary": "扇形の尾を、速くたたんで（約 0.6 秒）広げ直し、次はゆっくりたたむ（約 2 秒）。",
+      "loop": [76, 120, 2],
+      "box": [0, 0, 720, 576],
+      "stills": [
+        [76, "広い"],
+        [86, "たたむ"],
+        [96, "隠れる"],
+        [111, "広がる"],
+        [121, "また広い"],
+        [166, "ゆっくりたたむ"]
+      ]
+    },
+    {
+      "name": "ふちのひれ",
+      "video": "swim2",
+      "summary": "ふちのひれが波打ち、体のふちの張り出しが頭から尾へ移る。",
+      "loop": [126, 205, 3],
+      "box": [0, 0, 720, 576],
+      "stills": [
+        [126, "なめらか"],
+        [151, "下のふちが張り出す"],
+        [171, "後ろへ移る"],
+        [201, "また張り出す"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれ",
+      "reason": "体に沿わせたまま、動きを読み取れるコマが無い。絵では動かさない。"
+    },
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

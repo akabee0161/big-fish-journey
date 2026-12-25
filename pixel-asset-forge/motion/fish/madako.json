@@ -1,0 +1,82 @@
+{
+  "id": "madako",
+  "name": "マダコ",
+  "note": "泳ぎの手本はワモンダコ（同じマダコ属の別の種類）で、色は違います。ここで見るのは動きだけです。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Moving_Octopus_Vulgaris_2005-01-14.ogv",
+      "title": "Moving Octopus Vulgaris 2005-01-14.ogv",
+      "author": "不明",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:be6778b1fb66cdc02e5c7757742b9e1a02ba00c0",
+      "species": "Octopus vulgaris",
+      "fps": 25,
+      "start": 0,
+      "frames": 758
+    },
+    "swim2": {
+      "page": "https://commons.wikimedia.org/wiki/File:Octopus_Vulgaris_-_Poulpe_commun.webm",
+      "title": "Octopus Vulgaris - Poulpe commun.webm",
+      "author": "Ericsfr",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:da692effbec23b52f85bfc23bd8cb9591739f9fb",
+      "species": "Octopus vulgaris",
+      "fps": 25,
+      "start": 0,
+      "frames": 1577
+    },
+    "swim3": {
+      "page": "https://commons.wikimedia.org/wiki/File:Octopus.ogv",
+      "title": "Octopus.ogv",
+      "author": "prilfish (Silke Baron)",
+      "license": "CC BY 2.0",
+      "hash": "sha1:b439c00b617af03a572ab63e7605aa7e46bb0fb7",
+      "species": "Octopus cyanea",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 1278
+    }
+  },
+  "parts": [
+    {
+      "name": "腕",
+      "video": "swim3",
+      "summary": "胴を前にして泳ぐ。腕の先を開き、後ろへ束ねて水を押し、伸ばしたまま進む。1 回は約 40 コマ（1.7 秒）。",
+      "loop": [
+        1176,
+        1236,
+        2
+      ],
+      "box": [
+        0,
+        0,
+        960,
+        720
+      ],
+      "stills": [
+        [
+          1188,
+          "開き始める"
+        ],
+        [
+          1204,
+          "開いている"
+        ],
+        [
+          1224,
+          "束ねる"
+        ],
+        [
+          1234,
+          "伸ばして進む"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "口は腕の付け根の内側にあり、横からは見えない。"
+    }
+  ]
+}

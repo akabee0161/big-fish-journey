@@ -1,0 +1,55 @@
+{
+  "id": "kakurekumanomi",
+  "name": "カクレクマノミ",
+  "note": "手本は本種です。形と色は本種の写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-109181/",
+      "title": "clownfish, sea-anemone, fish, tropical-fish, marine-life, underwater, coral, coral-reef, swimming, ocean, blue-water, saltwater, aquatic, reef, symbiosis, wildlife, nature, close-up, orange, vibrant-color",
+      "author": "Eaktas06",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2022/03/01/109181-683572867_small.mp4",
+      "hash": "sha256:2b73d57ac5a3cebdc08399e33658294b101f8f7317b7d3730646563e609e74a8",
+      "species": "Amphiprion ocellaris",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 461
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "summary": "左右に振り、横からは広い → 細い → 広いと見える。約 0.4 秒で 1 往復。",
+      "loop": [114, 126, 1],
+      "box": [250, 0, 870, 460],
+      "stills": [
+        [114, "細く見える"],
+        [120, "広く見える"],
+        [126, "また細く見える"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "胸びれ",
+      "summary": "大きく広げて前へあおぎ、体の横へ戻す。約 0.6 秒で 1 回。",
+      "loop": [106, 124, 1],
+      "box": [250, 0, 870, 460],
+      "stills": [
+        [106, "広げる"],
+        [118, "体の横"],
+        [124, "また広げる"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "尾と胸びれのずれ",
+      "reason": "速さが違い、決まった組み合わせは読めない。絵では尾を 0.6 秒、胸びれを 0.9 秒にゆるめ、12 コマで両方つながるようにする。"
+    },
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}

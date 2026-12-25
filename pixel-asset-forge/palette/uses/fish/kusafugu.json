@@ -1,0 +1,32 @@
+{
+  "kusafugu_back": {
+    "swatch": "kusafugu_sw_back",
+    "kind": "creature",
+    "note": "クサフグの背（オリーブ色）"
+  },
+  "kusafugu_base": {
+    "swatch": "kusafugu_sw_base",
+    "kind": "creature",
+    "note": "クサフグの体の横"
+  },
+  "kusafugu_dot": {
+    "swatch": "kusafugu_sw_dot",
+    "kind": "creature",
+    "note": "クサフグの背の白い点"
+  },
+  "kusafugu_blotch": {
+    "swatch": "kusafugu_sw_blotch",
+    "kind": "creature",
+    "note": "クサフグの胸びれの後ろの黒い斑"
+  },
+  "kusafugu_belly": {
+    "swatch": "kusafugu_sw_belly",
+    "kind": "creature",
+    "note": "クサフグの腹"
+  },
+  "kusafugu_fin": {
+    "swatch": "kusafugu_sw_fin",
+    "kind": "creature",
+    "note": "クサフグの黄色いひれ（背びれ・尻びれ・胸びれ・尾）"
+  }
+}

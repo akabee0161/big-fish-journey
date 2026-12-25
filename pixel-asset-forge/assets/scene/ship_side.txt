@@ -1,0 +1,49 @@
+# type: scene
+# size: 41x42
+# light: upper-left
+# 釣り船の横腹（上の端が甲板、上から 22 画素が水面）
+# map: a=scene_foam b=scene_hull_blue_base c=scene_hull_blue_hi d=scene_hull_blue_shadow
+# map: e=scene_hull_grey f=scene_hull_red_hi g=scene_hull_red_shadow h=scene_hull_white
+# map: i=scene_tire j=scene_wood_base k=scene_wood_hi l=scene_wood_shadow
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkll
+jjjjjjjjjljjjjjjjjjjjljjjjjjjjjjjljjjjjll
+jjjjjjjjjljjjjjjjjjjjljjjjjjjjjjjljjjjjll
+lllllllllllllllllllllllllllllllllllllllll
+hhhhhhhhehhhhhhhhhhhhhhhhhhehhhhhhhhhhhee
+hhhhhhhhehhhhhhhhhhhhhhhhhhehhhhhhhhhhhee
+cccccccceccccccccccccccccccecccccccccccdd
+bbbbbbbbebbbbbbbbbbbbbbbbbbebbbbbbbbbbbdd
+bbbbbbbbebbbbbbbbbbbbbbbbbbebbbbbbbbbbbdd
+bbbbbbiiiiiibbbbbbbbbbbbbiiiiiibbbbbbbbdd
+bbbbbbiiiiiibbbbbbbbbbbbbiiiiiibbbbbbbbdd
+bbbbbiiiddiiibbbbbbbbbbbiiiddiiibbbbbbbdd
+dddddiiiddiiidddddddddddiiiddiiiddddddddd
+hhhhhiiiddiiihhhhhhhhhhhiiiddiiihhhhhhhee
+hhhhhhiiiiiihhhhhhhhhhhhhiiiiiihhhhhhhhee
+hhhhhhiiiiiihhhhhhhhhhhhhiiiiiihhhhhhhhee
+hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhee
+hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbdd
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ffffaaaffffffffffaaffffffffffaaaaffffffgg
+fffffffffffffffffffffffffffffffffffffffgg
+fffffffffffffffffffffffffffffffffffffffgg
+fffffffffffffffffffffffffffffffffffffffgg
+fffffffffffffffffffffffffffffffffffffffgg
+fffffffffffffffffffffffffffffffffffffgggg
+fffffffffffffffffffffffffffffffffffffgggg
+ffffffffffffffffffffffffffffffffffffgggg.
+ffffffffffffffffffffffffffffffffffffgggg.
+ggggggggggggggggggggggggggggggggggggggg..
+ggggggggggggggggggggggggggggggggggggggg..
+gggggggggggggggggggggggggggggggggggggg...
+ggggggggggggggggggggggggggggggggggggg....
+gggggggggggggggggggggggggggggggggggg.....
+gggggggggggggggggggggggggggggggggg.......
+gggggggggggggggggggggggggggggggg.........
+gggggggggggggggggggggggggggggg...........
+ggggggggggggggggggggggggggg..............
+gggggggggggggggggggggggg.................
+gggggggggggggg...........................

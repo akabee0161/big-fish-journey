@@ -1,0 +1,27 @@
+{
+  "nanyouhagi_back": {
+    "swatch": "nanyouhagi_sw_back",
+    "kind": "creature",
+    "note": "ナンヨウハギの背の青"
+  },
+  "nanyouhagi_base": {
+    "swatch": "nanyouhagi_sw_base",
+    "kind": "creature",
+    "note": "ナンヨウハギの体の青"
+  },
+  "nanyouhagi_belly": {
+    "swatch": "nanyouhagi_sw_belly",
+    "kind": "creature",
+    "note": "ナンヨウハギの腹の明るい青"
+  },
+  "nanyouhagi_band": {
+    "swatch": "nanyouhagi_sw_band",
+    "kind": "creature",
+    "note": "ナンヨウハギの黒い模様"
+  },
+  "nanyouhagi_tail": {
+    "swatch": "nanyouhagi_sw_tail",
+    "kind": "creature",
+    "note": "ナンヨウハギの黄色い尾と胸びれの先"
+  }
+}

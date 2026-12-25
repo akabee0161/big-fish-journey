@@ -1,0 +1,9 @@
+{
+  "speaker": 3,
+  "out": "../local/words",
+  "entries": [
+    { "id": "ringo", "text": "リンゴ" },
+    { "id": "hikouki", "text": "ヒコーキ" },
+    { "id": "tebukuro", "text": "テブクロ", "accent": 2, "pitch": "テ→ブ↑ク→ロ↓" }
+  ]
+}

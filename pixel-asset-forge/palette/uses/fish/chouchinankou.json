@@ -1,0 +1,52 @@
+{
+  "chouchinankou_back": {
+    "swatch": "chouchinankou_sw_back",
+    "kind": "creature",
+    "note": "チョウチンアンコウの背"
+  },
+  "chouchinankou_base": {
+    "swatch": "chouchinankou_sw_base",
+    "kind": "creature",
+    "note": "チョウチンアンコウの体の横"
+  },
+  "chouchinankou_belly": {
+    "swatch": "chouchinankou_sw_belly",
+    "kind": "creature",
+    "note": "チョウチンアンコウの腹とあご"
+  },
+  "chouchinankou_spot": {
+    "swatch": "chouchinankou_sw_spot",
+    "kind": "creature",
+    "note": "チョウチンアンコウのいぼと、さおのひれ"
+  },
+  "chouchinankou_fin": {
+    "swatch": "chouchinankou_sw_fin",
+    "kind": "creature",
+    "note": "チョウチンアンコウのひれ"
+  },
+  "chouchinankou_fin_ray": {
+    "swatch": "chouchinankou_sw_fin_ray",
+    "kind": "creature",
+    "note": "チョウチンアンコウのひれのすじ"
+  },
+  "chouchinankou_tooth": {
+    "swatch": "chouchinankou_sw_tooth",
+    "kind": "creature",
+    "note": "チョウチンアンコウの歯"
+  },
+  "chouchinankou_mouth": {
+    "swatch": "chouchinankou_sw_mouth",
+    "kind": "creature",
+    "note": "チョウチンアンコウの口の中"
+  },
+  "chouchinankou_light": {
+    "swatch": "chouchinankou_sw_light",
+    "kind": "creature",
+    "note": "チョウチンアンコウの光る先"
+  },
+  "chouchinankou_light_core": {
+    "swatch": "chouchinankou_sw_light_core",
+    "kind": "creature",
+    "note": "チョウチンアンコウの光の真ん中"
+  }
+}

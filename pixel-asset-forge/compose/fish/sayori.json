@@ -1,0 +1,19 @@
+{
+  "fish": "sayori",
+  "order": ["body", "dorsal", "anal", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_B"},
+    "2": {"tail": "tail_A"},
+    "3": {"tail": "tail_A"},
+    "4": {"tail": "tail_A"},
+    "5": {"tail": "tail_A"},
+    "6": {"tail": "tail_B"},
+    "7": {"tail": "tail_B"},
+    "8": {"tail": "tail_C"},
+    "9": {"tail": "tail_C"},
+    "10": {"tail": "tail_C"},
+    "11": {"tail": "tail_C"},
+    "12": {"tail": "tail_B"}
+  },
+  "mouth": null
+}

@@ -1,0 +1,18 @@
+{
+  "gonzui_sw_back": {
+    "hex": "#4a3524",
+    "note": "ゴンズイの体（暗い褐色）"
+  },
+  "gonzui_sw_stripe": {
+    "hex": "#f0cf4e",
+    "note": "ゴンズイの黄色い縦線"
+  },
+  "gonzui_sw_belly": {
+    "hex": "#ecdfc4",
+    "note": "ゴンズイの腹"
+  },
+  "gonzui_sw_fin": {
+    "hex": "#8a6238",
+    "note": "ゴンズイのひれ（背びれ・尻びれ・尾が 1 つにつながる）"
+  }
+}

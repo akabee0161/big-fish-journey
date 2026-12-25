@@ -1,0 +1,19 @@
+{
+  "fish": "madako",
+  "order": ["body", "dorsal", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_B"},
+    "2": {"tail": "tail_A"},
+    "3": {"tail": "tail_A"},
+    "4": {"tail": "tail_D"},
+    "5": {"tail": "tail_D"},
+    "6": {"tail": "tail_D"},
+    "7": {"tail": "tail_A"},
+    "8": {"tail": "tail_B"},
+    "9": {"tail": "tail_C"},
+    "10": {"tail": "tail_C"},
+    "11": {"tail": "tail_C"},
+    "12": {"tail": "tail_C"}
+  },
+  "mouth": null
+}

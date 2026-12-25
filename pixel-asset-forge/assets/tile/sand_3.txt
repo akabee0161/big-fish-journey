@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 砂浜
+# map: a=ground_sand_base b=ground_sand_hi c=ground_sand_shadow
+aaaaaaaaaaaaaaaa
+aaaabaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaabccaaaa
+aaaaaaaaaaaacaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaacaaaaa
+aaaaaaaaaaaaaaaa
+aaaccaaaaaaaaaaa
+aaaaacaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa

@@ -1,0 +1,11 @@
+# type: scene
+# size: 9x6
+# light: upper-left
+# 二枚貝の貝がら
+# map: a=scene_shell_base b=scene_shell_hi c=scene_shell_pink d=scene_shell_shadow
+.........
+..cbdac..
+.bcbdaca.
+.acadaca.
+aacadacaa
+ddcdddcdd

@@ -1,0 +1,55 @@
+{
+  "id": "hanaminokasago",
+  "name": "ハナミノカサゴ",
+  "note": "手本はミノカサゴ属の魚で、模様から本種と見ています。形と色は本種の写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-227893/",
+      "title": "lionfish, fish, underwater, aquarium, venomous, scorpionfish, butterfly cod, tropical fish, marine life, swimming, fin, spine, striped pattern, aquatic, close-up, aquarium tank, exotic, purple lighting, Australia, Cairns",
+      "author": "DavidClode",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2024/08/23/227893_small.mp4",
+      "hash": "sha256:69550904393a1c508c6d3e074184ab967d17d78bc1283e8a22e1e430e8d7e0d1",
+      "species": "Pterois volitans",
+      "fps": 25,
+      "start": 0,
+      "frames": 540
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "summary": "ゆっくり左右に振る。広い → 細い → 広い。約 1.6 秒で 1 往復。",
+      "loop": [285, 325, 1],
+      "box": [0, 0, 960, 540],
+      "stills": [
+        [285, "広く見える"],
+        [305, "細く見える"],
+        [325, "また広く見える"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "胸びれ",
+      "summary": "大きな扇を、ゆっくり前へ広げる。約 2 秒かかる。",
+      "loop": [340, 390, 1],
+      "box": [0, 0, 960, 540],
+      "stills": [
+        [340, "後ろへ寝かせる"],
+        [365, "途中"],
+        [390, "前へ広げる"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれが戻る速さ",
+      "reason": "広げる所だけが見え、戻る所は読めない。絵では 1.8 秒で広げて戻す。"
+    },
+    {
+      "name": "口",
+      "reason": "手本では開かない。1.8 秒に 1 回開くのは推測。"
+    }
+  ]
+}

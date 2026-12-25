@@ -1,0 +1,23 @@
+# type: stand
+# size: 16x17
+# light: upper-left
+# 崖の上の低い茂み。根元は 1x1 マス。横の真ん中が根元の真ん中、下から 5 行目が根元のマスの下の端
+# map: a=stand_broadleaf_ink b=stand_broadleaf_lit c=stand_leaf_hi d=stand_leaf_base
+# map: e=stand_broadleaf_dark f=stand_cliff_shadow
+.......aaaaaa...
+...a..abcccdca..
+..abaabbccddcca.
+aaccccccccddddda
+accccccdddddddda
+acdddccccddedda.
+acddddcdddeedea.
+adddddddeeeeeea.
+aaddeddeeeeeeaa.
+..aeaaaaaeeaa...
+.faafffffaaffff.
+.ffffffffffffff.
+................
+................
+................
+................
+................

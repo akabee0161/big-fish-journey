@@ -1,0 +1,549 @@
+{
+  "unit": "carpenter",
+  "frames": {
+    "down_base": {
+      "body": "assets/part/body/carpenter/core_down_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_down_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "down_idle2": {
+      "body": "assets/part/body/carpenter/core_down_idle2.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_down_idle2.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_down_idle2.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "down_atk_wind": {
+      "body": "assets/part/body/carpenter/core_down_atk_wind.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_down_atk_wind.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_down_atk_wind.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "down_atk_hit": {
+      "body": "assets/part/body/carpenter/core_down_atk_hit.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_down_atk_hit.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_down_atk_hit.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "down_walk_a": {
+      "body": "assets/part/body/carpenter/core_down_walk_a.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_down_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "down_walk_b": {
+      "body": "assets/part/body/carpenter/core_down_walk_b.txt",
+      "layers": [
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_down_base.txt",
+          "z": "front",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_down_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_down_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "up_base": {
+      "body": "assets/part/body/carpenter/core_up_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_up_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_up_base.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_up_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_up_base.txt",
+          "z": "front"
+        }
+      ]
+    },
+    "up_idle2": {
+      "body": "assets/part/body/carpenter/core_up_idle2.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_up_idle2.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_up_idle2.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_up_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_up_base.txt",
+          "z": "front"
+        }
+      ]
+    },
+    "up_walk_a": {
+      "body": "assets/part/body/carpenter/core_up_walk_a.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_up_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_up_base.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_up_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_up_base.txt",
+          "z": "front"
+        }
+      ]
+    },
+    "up_walk_b": {
+      "body": "assets/part/body/carpenter/core_up_walk_b.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_up_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_up_base.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_up_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_up_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_up_base.txt",
+          "z": "front"
+        }
+      ]
+    },
+    "left_base": {
+      "body": "assets/part/body/carpenter/core_left_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_left_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_left_base.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_left_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "left_walk_a": {
+      "body": "assets/part/body/carpenter/core_left_walk_a.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_left_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_left_base.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_left_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "left_walk_b": {
+      "body": "assets/part/body/carpenter/core_left_walk_b.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_left_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_left_base.txt",
+          "z": "back"
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_left_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_left_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "right_base": {
+      "body": "assets/part/body/carpenter/core_right_base.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_right_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "right_walk_a": {
+      "body": "assets/part/body/carpenter/core_right_walk_a.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_right_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    },
+    "right_walk_b": {
+      "body": "assets/part/body/carpenter/core_right_walk_b.txt",
+      "layers": [
+        {
+          "part": "assets/part/fist/carpenter/free_hand_carpenter_right_base.txt",
+          "z": "back",
+          "hand": true
+        },
+        {
+          "part": "assets/part/hair/carpenter/hair_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/hair/carpenter/beard_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/head/carpenter/helmet_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/belt_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/cloth/carpenter/mallet_carpenter_right_base.txt",
+          "z": "front"
+        },
+        {
+          "part": "assets/part/fist/carpenter/hold_hand_carpenter_right_base.txt",
+          "z": "front",
+          "hand": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kuromaguro_sw_back": {
+    "hex": "#213e74",
+    "note": "クロマグロの背の濃い紺"
+  },
+  "kuromaguro_sw_base": {
+    "hex": "#7d97b4",
+    "note": "クロマグロの体の横の銀色"
+  },
+  "kuromaguro_sw_line": {
+    "hex": "#a9bccb",
+    "note": "クロマグロの腹の淡い模様"
+  },
+  "kuromaguro_sw_belly": {
+    "hex": "#eef2f4",
+    "note": "クロマグロの腹"
+  },
+  "kuromaguro_sw_fin": {
+    "hex": "#44597c",
+    "note": "クロマグロの背びれ・胸びれ・尻びれ"
+  },
+  "kuromaguro_sw_tail": {
+    "hex": "#34466a",
+    "note": "クロマグロの三日月の尾"
+  },
+  "kuromaguro_sw_finlet": {
+    "hex": "#f2cb3e",
+    "note": "クロマグロの尾の手前の黄色い小さなひれ"
+  },
+  "kuromaguro_sw_mouth": {
+    "hex": "#b4444c",
+    "note": "クロマグロの口の中（口を開くコマだけ）"
+  }
+}

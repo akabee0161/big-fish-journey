@@ -1,0 +1,34 @@
+{
+  "id": "takaashigani",
+  "name": "タカアシガニ",
+  "note": "手本はタカアシガニ本種です。水槽で、ほとんどその場を動かずにいる場面です。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Japanese_giant_spider_crab_(Macrocheira_kaempferi).webm",
+      "title": "Japanese giant spider crab (Macrocheira kaempferi).webm",
+      "author": "The Nature Box",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:1bfb50cea502d1682177dd8ddacb6d80ce206379",
+      "species": "Macrocheira kaempferi",
+      "fps": 25,
+      "start": 0.0,
+      "frames": 1000,
+      "seconds": 40.0
+    }
+  },
+  "parts": [],
+  "unread": [
+    {
+      "name": "足",
+      "reason": "1 往復する場面が無い。1 本の長い足を約 4 秒かけてゆっくり前へ下ろし、その間ほかの足は止めているのは見えた（32〜37 秒）。絵では、後ろから 1 本ずつ 0.3 秒で上げて下ろす。速さは縮めた推測。"
+    },
+    {
+      "name": "はさみ",
+      "reason": "はさみを口元へ運んだまま小さく動かすのは見えた（17〜25 秒）。1 往復の速さは読めない。奥と手前を交互に 1 マス動かすのは、先のカニにならった推測。"
+    },
+    {
+      "name": "口",
+      "reason": "カニは口を動かさない（ほかのカニと同じ）。"
+    }
+  ]
+}

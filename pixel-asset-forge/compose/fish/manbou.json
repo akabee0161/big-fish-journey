@@ -1,0 +1,19 @@
+{
+  "fish": "manbou",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_open"},
+    "2": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_along"},
+    "3": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_along"},
+    "4": {"dorsal": "dorsal_A", "anal": "anal_A", "pectoral": "pectoral_along"},
+    "5": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_open"},
+    "6": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_open"},
+    "7": {"dorsal": "dorsal_C", "anal": "anal_C", "pectoral": "pectoral_open"},
+    "8": {"dorsal": "dorsal_C", "anal": "anal_C", "pectoral": "pectoral_along"},
+    "9": {"dorsal": "dorsal_C", "anal": "anal_C", "pectoral": "pectoral_along"},
+    "10": {"dorsal": "dorsal_C", "anal": "anal_C", "pectoral": "pectoral_along"},
+    "11": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_open"},
+    "12": {"dorsal": "dorsal_B", "anal": "anal_B", "pectoral": "pectoral_open"}
+  },
+  "mouth": null
+}

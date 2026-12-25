@@ -10,12 +10,12 @@ export default defineConfig({
   server: {
     watch: {
       // ゲームのソースと関係の無い大きなフォルダ（Python の仮想環境・生成物）を監視しない
-      ignored: ['**/.venv/**', '**/pixel-asset-forge/build/**', '**/out/**', '**/.claude/**', '**/.superpowers/**'],
+      ignored: ['**/.venv/**', '**/pixel-asset-forge/build/**', '**/voice-asset-forge/local/**', '**/out/**', '**/.claude/**', '**/.superpowers/**'],
     },
   },
   test: {
     globals: true,
     environment: 'node',
-    exclude: [...configDefaults.exclude, '.claude/**', '.superpowers/**', 'pixel-asset-forge/**'],
+    exclude: [...configDefaults.exclude, '.claude/**', '.superpowers/**', 'pixel-asset-forge/**', 'voice-asset-forge/**'],
   },
 });

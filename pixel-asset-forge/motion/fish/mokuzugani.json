@@ -1,0 +1,141 @@
+{
+  "id": "mokuzugani",
+  "name": "モクズガニ",
+  "note": "どちらの手本も別の科のカニです。足の運びは横歩きするスナガニの仲間、はさみと足の上げ方は、横から写った淡水のカニが浅瀬で藻を食べる場面から読みました。形と色は本種の写真に合わせ、長い目の柄と細い足は手本にしません。",
+  "videos": {
+    "legs": {
+      "page": "https://pixabay.com/videos/id-74154/",
+      "title": "crab, ghost crab, beach, sand, shoreline, tropical, palm tree, rock, coastal, wildlife, crustacean, animal, crawling, walking, low angle, close-up, nature, summer, white sand, habitat",
+      "author": "Irewolede",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2021/05/15/74154-549726952_small.mp4",
+      "hash": "sha256:1082842b41abf3e804a0f0e5c57d569a0205f15a7985eb2489c3a4019dcfa783",
+      "species": "スナガニの仲間（Ocypode）",
+      "fps": 25,
+      "start": 0,
+      "frames": 501
+    },
+    "side": {
+      "page": "https://pixabay.com/videos/id-47896/",
+      "title": "crab, freshwater-crab, crustacean, wildlife, nature, feeding, algae, stream, river, shallow-water, freshwater, aquatic, shoreline, rock, water, movement, close-up, natural-habitat, brown, green",
+      "author": "Matthias_Groeneveld",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2020/08/23/47896-452144075_small.mp4",
+      "hash": "sha256:206e5d5c6ea33687da1fc67e72318fc5d861907a4658afe4ae5e182cc3cdf304",
+      "species": "淡水のカニ（種は書かれていない）",
+      "fps": 30,
+      "start": 0,
+      "frames": 658
+    }
+  },
+  "parts": [
+    {
+      "name": "足",
+      "video": "legs",
+      "summary": "横歩き。体が足の間を滑り、足は 1 本ずつ上がって着く。隣り合う足は同時に上がらない。1 歩は約 1.4 秒。絵は横向きなので、この順番と速さだけを使った。",
+      "loop": [
+        265,
+        298,
+        3
+      ],
+      "box": [
+        370,
+        250,
+        700,
+        440
+      ],
+      "stills": [
+        [
+          265,
+          "右の奥の足を上げる"
+        ],
+        [
+          274,
+          "左の足が伸びて着く"
+        ],
+        [
+          283,
+          "右の奥の足が下りる"
+        ],
+        [
+          298,
+          "体が左へ寄り、次の足を上げる"
+        ]
+      ]
+    },
+    {
+      "name": "はさみ",
+      "video": "side",
+      "summary": "手前と奥のはさみを、交互に底から口へ運ぶ。1 往復は約 2.3 秒。体は動かない。",
+      "loop": [
+        531,
+        601,
+        5
+      ],
+      "box": [
+        180,
+        240,
+        500,
+        450
+      ],
+      "stills": [
+        [
+          531,
+          "手前のはさみを底に着ける"
+        ],
+        [
+          571,
+          "手前を口へ上げる"
+        ],
+        [
+          591,
+          "口に当てる"
+        ],
+        [
+          601,
+          "また底へ下ろす"
+        ]
+      ]
+    },
+    {
+      "name": "足の上げ方",
+      "video": "side",
+      "summary": "上げる足は、付け根を高くして先を体へたたみ、また伸ばして着く。ほかの足は着いたまま。食べながらなので約 6 秒とゆっくりで、速さは使わない。",
+      "loop": [
+        451,
+        641,
+        10
+      ],
+      "box": [
+        180,
+        240,
+        500,
+        450
+      ],
+      "stills": [
+        [
+          451,
+          "伸ばして着く"
+        ],
+        [
+          541,
+          "先をたたみ始める"
+        ],
+        [
+          591,
+          "いちばん高い"
+        ],
+        [
+          631,
+          "伸ばして下ろす"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "本種の歩き方",
+      "reason": "Commons の Eriocheir japonica・Eriocheir sinensis の分類と、Pixabay の crab walking を見たが、本種の歩きを横か正面から写した動画は無かった。"
+    }
+  ]
+}

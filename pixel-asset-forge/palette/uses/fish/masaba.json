@@ -1,0 +1,27 @@
+{
+  "masaba_back": {
+    "swatch": "masaba_sw_back",
+    "kind": "creature",
+    "note": "マサバの背（青緑）"
+  },
+  "masaba_stripe": {
+    "swatch": "masaba_sw_stripe",
+    "kind": "creature",
+    "note": "マサバの背の波の模様"
+  },
+  "masaba_base": {
+    "swatch": "masaba_sw_base",
+    "kind": "creature",
+    "note": "マサバの体の横の銀色"
+  },
+  "masaba_belly": {
+    "swatch": "masaba_sw_belly",
+    "kind": "creature",
+    "note": "マサバの腹"
+  },
+  "masaba_fin": {
+    "swatch": "masaba_sw_fin",
+    "kind": "creature",
+    "note": "マサバのひれと尾"
+  }
+}

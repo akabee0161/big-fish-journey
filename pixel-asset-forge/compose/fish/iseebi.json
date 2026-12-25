@@ -1,0 +1,19 @@
+{
+  "fish": "iseebi",
+  "order": ["body", "leg", "tail", "antenna", "eye"],
+  "frames": {
+    "1": {"antenna": "antenna_up", "leg": "leg_stand", "tail": "tail_A"},
+    "2": {"antenna": "antenna_up", "leg": "leg_stand", "tail": "tail_A"},
+    "3": {"antenna": "antenna_up", "leg": "leg_stand", "tail": "tail_A"},
+    "4": {"antenna": "antenna_up", "leg": "leg_stand", "tail": "tail_A"},
+    "5": {"antenna": "antenna_up", "leg": "leg_1", "tail": "tail_A"},
+    "6": {"antenna": "antenna_up", "leg": "leg_1", "tail": "tail_A"},
+    "7": {"antenna": "antenna_mid", "leg": "leg_2", "tail": "tail_A"},
+    "8": {"antenna": "antenna_mid", "leg": "leg_2", "tail": "tail_A"},
+    "9": {"antenna": "antenna_mid", "leg": "leg_3", "tail": "tail_A"},
+    "10": {"antenna": "antenna_mid", "leg": "leg_3", "tail": "tail_A"},
+    "11": {"antenna": "antenna_mid", "leg": "leg_4", "tail": "tail_A"},
+    "12": {"antenna": "antenna_mid", "leg": "leg_4", "tail": "tail_A"}
+  },
+  "mouth": null
+}

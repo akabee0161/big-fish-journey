@@ -1,0 +1,71 @@
+{
+  "id": "kuromaguro",
+  "name": "クロマグロ",
+  "note": "手本はクロマグロと同じサバ科の小さな魚の群れで、種は分かりません。形・色・黄色い小さなひれは本種の写真に合わせます。口と胸びれは、クロマグロにごく近いタイセイヨウクロマグロの動画（tuna）で確かめました。尾の速さは、同じ種に記録計を付けた研究（https://zenodo.org/records/4955791 ）の、1 秒に約 1 往復という実測に合わせています。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-260398/",
+      "title": "fish, mackerel, fish-school, aquarium, underwater, marine-life, ocean, sea, water, swimming, aquatic, wildlife, nature, blue, silver, fin, scale, close-up, movement, fish-tank",
+      "author": "_marioosh",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2025/02/23/260398_small.mp4",
+      "hash": "sha256:0b5a70e690fab031d3f230e7675e7cf7f112ce51155d4ab607dc5ec2370b0e9d",
+      "species": "Scombridae",
+      "fps": 59.94,
+      "start": 0,
+      "frames": 1139
+    },
+    "tuna": {
+      "page": "https://commons.wikimedia.org/wiki/File:Atlantic_bluefin_tuna_(Thunnus_thynnus).webm",
+      "title": "Atlantic bluefin tuna (Thunnus thynnus).webm",
+      "author": "Justin Pater",
+      "license": "CC BY 3.0",
+      "hash": "sha1:ccab8d6b9c976e5cb358a85e4a9ae5f0796a8997",
+      "species": "Thunnus thynnus",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 2092
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "summary": "体の前は動かさず、尾だけを左右に振る。横からは、尾の高さが広い → 細い → 広いと変わって見える。約 0.53 秒で 1 往復。絵では、体の大きい魚なので 0.9 秒に遅くした（推測）。",
+      "loop": [607, 639, 1],
+      "box": [206, 206, 960, 446],
+      "stills": [
+        [607, "広く見える"],
+        [625, "細く見える"],
+        [639, "また広く見える"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "胸びれ",
+      "summary": "体から大きく張り出した位置と、体に寄せた位置がある。張り出したまま 1 秒以上泳ぐこともある。絵では 1 周に 1 回張り出す。",
+      "loop": [540, 584, 2],
+      "box": [28, 367, 1500, 900],
+      "stills": [
+        [540, "張り出す"],
+        [560, "寄せ始める"],
+        [584, "体に寄せる"]
+      ],
+      "video": "tuna"
+    },
+    {
+      "name": "口",
+      "summary": "餌に向かって下あごを下げて大きく開き、すぐ閉じる。約 1.1 秒。絵では 0.75 秒に速めた。",
+      "loop": [1999, 2041, 2],
+      "box": [0, 300, 1400, 1080],
+      "stills": [
+        [1999, "閉じている"],
+        [2011, "開き始める"],
+        [2023, "大きく開く"],
+        [2035, "閉じかけ"],
+        [2041, "閉じる"]
+      ],
+      "video": "tuna"
+    }
+  ],
+  "unread": []
+}

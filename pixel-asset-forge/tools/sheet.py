@@ -20,6 +20,12 @@ An optional `# frames: idle=2 walk=4 attack=3` line declares how many frames
 each state has (copy them from the game's JSON). When it is there, a state
 that uses a different number of columns, or a definition whose width is not
 the largest count, fails - the game sizes the sheet from those counts.
+
+A unit that only stands (big-fish-journey's requesters) declares `idle`
+alone, e.g. `# frames: idle=2`, and then has exactly one row (down).
+A unit that also walks but never fights (its carpenter) declares `idle` and
+`walk`, e.g. `# frames: idle=4 walk=4`, and has five rows: idle (down only),
+then walk down, up, left, right.
 """
 from __future__ import annotations
 
@@ -46,7 +52,24 @@ OUTPUT_DIR = REPO_ROOT / "build" / "sheets"
 
 ROWS = 12
 STATES = ("idle", "walk", "attack")
+STANDING = "idle"  # `# frames:` がこれだけなら、正面の 1 行だけのシート
 DIRECTIONS = ("down", "up", "left", "right")
+
+# シートの形。行数 → (状態, その状態の向き) を上の行から。止まるだけの人は正面しか描かない
+LAYOUTS: dict[int, tuple[tuple[str, tuple[str, ...]], ...]] = {
+    ROWS: tuple((state, DIRECTIONS) for state in STATES),
+    1: ((STANDING, DIRECTIONS[:1]),),
+    1 + len(DIRECTIONS): ((STANDING, DIRECTIONS[:1]), ("walk", DIRECTIONS)),
+}
+
+
+def state_rows(rows: list[list[str | None]]) -> dict[str, list[tuple[str, list[str | None]]]]:
+    """状態 → (向き, 行) の並び。"""
+    blocks, top = {}, 0
+    for state, directions in LAYOUTS[len(rows)]:
+        blocks[state] = list(zip(directions, rows[top:top + len(directions)]))
+        top += len(directions)
+    return blocks
 
 # The feet sit FOOT_INSET rows above the bottom edge of the frame: y=30 in a
 # 32px frame (docs/2026-09-20-unit-sprite-sheet-spec.md section 3) and y=46
@@ -61,7 +84,12 @@ def foot_y(frame: int) -> int:
 
 def read_sheet(path: Path) -> list[list[str | None]]:
     rows = read_layout(path)
-    if len(rows) != ROWS:
+    declared = read_frames_declaration(path)
+    states = STATES if declared is None else tuple(declared)
+    expected = next(count for count, layout in LAYOUTS.items() if {state for state, _ in layout} == set(states))
+    if len(rows) != expected and expected != ROWS:
+        raise SystemExit(f"error: {path}: {len(rows)} rows, expected {expected} (only {', '.join(states)} is declared)")
+    if len(rows) != expected:
         raise SystemExit(
             f"error: {path}: {len(rows)} rows, expected {ROWS} "
             f"({len(STATES)} states x {len(DIRECTIONS)} directions)"
@@ -90,7 +118,7 @@ def read_frames_declaration(path: Path) -> dict[str, int] | None:
                 raise SystemExit(f"error: {path}: '# frames:' の {token!r} が読めない（例: idle=2 walk=4 attack=3）")
             declared[state] = int(count)
         missing = [s for s in STATES if s not in declared]
-        if missing:
+        if set(declared) not in [{state for state, _ in layout} for layout in LAYOUTS.values()]:
             raise SystemExit(f"error: {path}: '# frames:' に {', '.join(missing)} が無い")
         return declared
     return None
@@ -100,13 +128,14 @@ def check_columns(rows: list[list[str | None]], declared: dict[str, int]) -> lis
     """定義の列が宣言どおりか。ゲームは横幅を frame × 最大コマ数と決めている。"""
     problems = []
     used = columns_per_state(rows)
-    for index, state in enumerate(STATES):
+    for state, block in state_rows(rows).items():
+        if state not in declared:
+            continue
         if used[state] != declared[state]:
             problems.append(f"{state}: 宣言は {declared[state]} コマ、定義は {used[state]} 列を使っている")
             continue
-        # 一番右の列は4方向のどれかが使えば数えるので、向きごとの抜けも見る（抜けたコマはゲームで透明になる）
-        for d, direction in enumerate(DIRECTIONS):
-            row = rows[index * len(DIRECTIONS) + d]
+        # 一番右の列はどれかの向きが使えば数えるので、向きごとの抜けも見る（抜けたコマはゲームで透明になる）
+        for direction, row in block:
             missing = [x for x in range(min(declared[state], len(row))) if row[x] is None]
             if missing:
                 problems.append(f"{state} の {direction}: {', '.join(str(x) for x in missing)} 列目のコマが空いている")
@@ -170,9 +199,8 @@ def columns_per_state(rows: list[list[str | None]]) -> dict[str, int]:
     """How many columns each state actually uses, for eyeballing against the
     consumer's JSON. This tool deliberately does not read that JSON."""
     counts: dict[str, int] = {}
-    for index, state in enumerate(STATES):
-        block = rows[index * len(DIRECTIONS) : (index + 1) * len(DIRECTIONS)]
-        used = [x for x in range(len(rows[0])) if any(row[x] for row in block)]
+    for state, block in state_rows(rows).items():
+        used = [x for x in range(len(rows[0])) if any(row[x] for _, row in block)]
         counts[state] = max(used) + 1 if used else 0
     return counts
 

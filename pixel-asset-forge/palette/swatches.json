@@ -258,5 +258,1901 @@
   "pale_shadow": {
     "hex": "#d8a592",
     "note": "白い肌色の暗"
+  },
+  "fishgray_back": {
+    "hex": "#566a7e",
+    "note": "魚の型の灰色（背・暗）。実物の色の付き方に合わせ、背を暗く腹を明るくする"
+  },
+  "fishgray_base": {
+    "hex": "#8aa0b4",
+    "note": "魚の型の灰色（体・中）"
+  },
+  "fishgray_belly": {
+    "hex": "#d6e0e8",
+    "note": "魚の型の灰色（腹・明）"
+  },
+  "fishgray_fin": {
+    "hex": "#a4bcd4",
+    "note": "魚の型の灰色（ひれ。体の中と区別するため少し明るく青い）"
+  },
+  "koiolive_back": {
+    "hex": "#434b3a",
+    "note": "コイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "koiolive_base": {
+    "hex": "#777b66",
+    "note": "コイの体"
+  },
+  "koiolive_mesh": {
+    "hex": "#4c4a40",
+    "note": "コイの網目（うろこの斜めの線）。たたんだ胸びれ（koiolive_fin_belly #5c604e）と差 0.8 で見分けられなかった #5a5e4c を、暗い灰色みに替えた（2026-12-19 依頼者）"
+  },
+  "koiolive_belly": {
+    "hex": "#b3b7a3",
+    "note": "コイの腹"
+  },
+  "koiolive_fin_belly": {
+    "hex": "#5c604e",
+    "note": "コイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "koiolive_lip": {
+    "hex": "#b1b59f",
+    "note": "コイの口の筒"
+  },
+  "bassgreen_back": {
+    "hex": "#4a4f33",
+    "note": "ブラックバスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bassgreen_base": {
+    "hex": "#8c8a5c",
+    "note": "ブラックバスの体"
+  },
+  "bassgreen_band": {
+    "hex": "#5e5f40",
+    "note": "ブラックバスの体の横の暗いまだらの帯（コイの網目の代わり）"
+  },
+  "bassgreen_belly": {
+    "hex": "#d4cfae",
+    "note": "ブラックバスの腹"
+  },
+  "bassgreen_fin_belly": {
+    "hex": "#b09c66",
+    "note": "ブラックバスの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "bassgreen_mouth": {
+    "hex": "#7a3434",
+    "note": "ブラックバスの口の中（口を開くコマだけ。口の形は仮で、あとで依頼者と決め直す。2026-12-19）"
+  },
+  "gillolive_back": {
+    "hex": "#4a4e36",
+    "note": "ブルーギルの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "gillolive_base": {
+    "hex": "#8a7c56",
+    "note": "ブルーギルの体"
+  },
+  "gillolive_belly": {
+    "hex": "#c8964e",
+    "note": "ブルーギルの腹"
+  },
+  "gillolive_fin_belly": {
+    "hex": "#5e5a42",
+    "note": "ブルーギルの腹側のひれ（腹びれ・尻びれ・尾の下半分）"
+  },
+  "medakagray_back": {
+    "hex": "#66664c",
+    "note": "ミナミメダカの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "medakagray_base": {
+    "hex": "#aaa482",
+    "note": "ミナミメダカの体"
+  },
+  "medakagray_belly": {
+    "hex": "#d6d2bc",
+    "note": "ミナミメダカの腹"
+  },
+  "medakagray_fin_belly": {
+    "hex": "#86826a",
+    "note": "ミナミメダカの腹側のひれ（尻びれ・尾の下半分）"
+  },
+  "snakeolive_back": {
+    "hex": "#3c4636",
+    "note": "ライギョの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "snakeolive_base": {
+    "hex": "#7c8a6c",
+    "note": "ライギョの体"
+  },
+  "snakeolive_spot": {
+    "hex": "#2a3226",
+    "note": "ライギョの体の横の暗いまだら"
+  },
+  "snakeolive_belly": {
+    "hex": "#bcc0a8",
+    "note": "ライギョの腹"
+  },
+  "snakeolive_fin_belly": {
+    "hex": "#5e6a52",
+    "note": "ライギョの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "cruciantan_back": {
+    "hex": "#4a4630",
+    "note": "フナの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "cruciantan_base": {
+    "hex": "#9c9264",
+    "note": "フナの体"
+  },
+  "cruciantan_belly": {
+    "hex": "#d6cfae",
+    "note": "フナの腹"
+  },
+  "cruciantan_fin_belly": {
+    "hex": "#6e6850",
+    "note": "フナの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "crayred_back": {
+    "hex": "#6a2420",
+    "note": "ザリガニの背と、はさみの付け根の暗い所"
+  },
+  "crayred_base": {
+    "hex": "#a83c2c",
+    "note": "ザリガニの体とはさみ"
+  },
+  "crayred_belly": {
+    "hex": "#d88a64",
+    "note": "ザリガニの腹とはさみの下側"
+  },
+  "crayred_limb": {
+    "hex": "#843428",
+    "note": "ザリガニの足・触角・尾・はさみの先"
+  },
+  "fw_shore_hi": {
+    "hex": "#c4f0f4",
+    "note": "淡水の浅瀬の水（明）"
+  },
+  "fw_shore_base": {
+    "hex": "#7fcfe2",
+    "note": "淡水の浅瀬の水（中）"
+  },
+  "fw_shore_shadow": {
+    "hex": "#58b0cc",
+    "note": "淡水の浅瀬の水（暗）"
+  },
+  "fw_deep_hi": {
+    "hex": "#3a74ae",
+    "note": "淡水の深い水（明）"
+  },
+  "fw_deep_base": {
+    "hex": "#1f4f86",
+    "note": "淡水の深い水（中）"
+  },
+  "fw_deep_shadow": {
+    "hex": "#163a66",
+    "note": "淡水の深い水（暗）"
+  },
+  "fw_weed_base": {
+    "hex": "#3a9a8c",
+    "note": "淡水の水草の水（中）"
+  },
+  "fw_weed_shadow": {
+    "hex": "#2a7a70",
+    "note": "淡水の水草の水（暗）"
+  },
+  "weedblade_hi": {
+    "hex": "#9be06a",
+    "note": "水草の葉（明）"
+  },
+  "weedblade_base": {
+    "hex": "#4aa84e",
+    "note": "水草の葉（中）"
+  },
+  "weedblade_shadow": {
+    "hex": "#236f38",
+    "note": "水草の葉（暗）"
+  },
+  "fw_current_hi": {
+    "hex": "#e8f8ff",
+    "note": "淡水の流れの水（明。流れの筋）"
+  },
+  "fw_current_base": {
+    "hex": "#46b4ee",
+    "note": "淡水の流れの水（中）"
+  },
+  "fw_current_shadow": {
+    "hex": "#2c88c4",
+    "note": "淡水の流れの水（暗）"
+  },
+  "sw_shore_hi": {
+    "hex": "#dcfcf0",
+    "note": "海水の浅瀬の水（明。泡）"
+  },
+  "sw_shore_base": {
+    "hex": "#7ee0d2",
+    "note": "海水の浅瀬の水（中）"
+  },
+  "sw_shore_shadow": {
+    "hex": "#52c0b8",
+    "note": "海水の浅瀬の水（暗）"
+  },
+  "sw_deep_hi": {
+    "hex": "#2e5ea0",
+    "note": "海水の深い水（明）"
+  },
+  "sw_deep_base": {
+    "hex": "#14397a",
+    "note": "海水の深い水（中）"
+  },
+  "sw_deep_shadow": {
+    "hex": "#0d2958",
+    "note": "海水の深い水（暗）"
+  },
+  "sw_current_hi": {
+    "hex": "#a4dcf0",
+    "note": "海の潮の流れ（明）"
+  },
+  "sw_current_base": {
+    "hex": "#2c7cc6",
+    "note": "海の潮の流れ（中）"
+  },
+  "sw_current_shadow": {
+    "hex": "#1f5c9c",
+    "note": "海の潮の流れ（暗）"
+  },
+  "sw_weed_base": {
+    "hex": "#34907a",
+    "note": "海水の海藻の水（中）"
+  },
+  "sw_weed_shadow": {
+    "hex": "#246f60",
+    "note": "海水の海藻の水（暗）"
+  },
+  "kelp_hi": {
+    "hex": "#c8c060",
+    "note": "海藻の葉（明）"
+  },
+  "kelp_base": {
+    "hex": "#8c9440",
+    "note": "海藻の葉（中）"
+  },
+  "kelp_shadow": {
+    "hex": "#5a6428",
+    "note": "海藻の葉（暗）"
+  },
+  "sand_hi": {
+    "hex": "#f4eabc",
+    "note": "砂（明）"
+  },
+  "sand_base": {
+    "hex": "#e2d092",
+    "note": "砂（中）"
+  },
+  "sand_shadow": {
+    "hex": "#c4ac6a",
+    "note": "砂（暗）"
+  },
+  "sand_wet": {
+    "hex": "#a48e58",
+    "note": "砂の波打ち際（濡れた砂）"
+  },
+  "mud_hi": {
+    "hex": "#a09280",
+    "note": "干潟の泥（明）"
+  },
+  "mud_base": {
+    "hex": "#7e7060",
+    "note": "干潟の泥（中）"
+  },
+  "mud_shadow": {
+    "hex": "#5e5246",
+    "note": "干潟の泥（暗）"
+  },
+  "reef_hi": {
+    "hex": "#a8a4a0",
+    "note": "磯の岩場（明）"
+  },
+  "reef_base": {
+    "hex": "#7e7c7e",
+    "note": "磯の岩場（中）"
+  },
+  "reef_shadow": {
+    "hex": "#58565c",
+    "note": "磯の岩場（暗）"
+  },
+  "reed_hi": {
+    "hex": "#e0d078",
+    "note": "葦（明）"
+  },
+  "reed_base": {
+    "hex": "#b49c48",
+    "note": "葦（中）"
+  },
+  "reed_shadow": {
+    "hex": "#80692c",
+    "note": "葦（暗）"
+  },
+  "cliff_hi": {
+    "hex": "#948aa0",
+    "note": "崖（明）"
+  },
+  "cliff_base": {
+    "hex": "#6e6478",
+    "note": "崖（中）"
+  },
+  "cliff_shadow": {
+    "hex": "#51495c",
+    "note": "崖（暗）"
+  },
+  "cliff_dark": {
+    "hex": "#38323f",
+    "note": "崖（最暗）"
+  },
+  "mud_wet": {
+    "hex": "#352c24",
+    "note": "干潟の泥の水際（濡れた泥）"
+  },
+  "jet_hair_hi": {
+    "hex": "#6a6482",
+    "note": "黒髪の明（主人公）"
+  },
+  "jet_hair_base": {
+    "hex": "#484262",
+    "note": "黒髪の中（主人公）"
+  },
+  "jet_hair_shadow": {
+    "hex": "#302b48",
+    "note": "黒髪の暗（主人公）"
+  },
+  "straw_hi": {
+    "hex": "#f0dc98",
+    "note": "麦わらの明（男の子の帽子の山）"
+  },
+  "straw_base": {
+    "hex": "#d9b862",
+    "note": "麦わらの中"
+  },
+  "straw_shadow": {
+    "hex": "#b09450",
+    "note": "麦わらの暗"
+  },
+  "hatwhite_hi": {
+    "hex": "#ffffff",
+    "note": "白い帽子の山の明（女の子）"
+  },
+  "hatwhite_base": {
+    "hex": "#dae0ee",
+    "note": "白い服・白い帽子の中（女の子）"
+  },
+  "hatwhite_shadow": {
+    "hex": "#aeb8d0",
+    "note": "白い服・白い帽子の暗（女の子）"
+  },
+  "brim_hi": {
+    "hex": "#d9a870",
+    "note": "帽子のつばの明"
+  },
+  "brim_base": {
+    "hex": "#c08b52",
+    "note": "帽子のつばの中"
+  },
+  "brim_shadow": {
+    "hex": "#9a6a3a",
+    "note": "帽子のつばの暗"
+  },
+  "hatband_dark": {
+    "hex": "#3a3448",
+    "note": "女の子の帽子の帯"
+  },
+  "cream_hi": {
+    "hex": "#fffdf0",
+    "note": "生成りのシャツの明（男の子）"
+  },
+  "cream_base": {
+    "hex": "#eadfbd",
+    "note": "生成りのシャツの中"
+  },
+  "cream_shadow": {
+    "hex": "#c9b98f",
+    "note": "生成りのシャツの暗"
+  },
+  "tan_hi": {
+    "hex": "#dcb682",
+    "note": "ベージュのズボンの明（男の子）"
+  },
+  "tan_base": {
+    "hex": "#c49a5c",
+    "note": "ベージュのズボンの中"
+  },
+  "tan_shadow": {
+    "hex": "#9c7440",
+    "note": "ベージュのズボンの暗"
+  },
+  "navypack_hi": {
+    "hex": "#4f66a6",
+    "note": "紺のリュックの明（男の子）"
+  },
+  "navypack_base": {
+    "hex": "#33457a",
+    "note": "紺のリュックの中"
+  },
+  "navypack_shadow": {
+    "hex": "#232f58",
+    "note": "紺のリュックの暗"
+  },
+  "tealpack_hi": {
+    "hex": "#5fb5a8",
+    "note": "青緑のリュックの明（女の子）"
+  },
+  "tealpack_base": {
+    "hex": "#3f8f86",
+    "note": "青緑のリュックの中"
+  },
+  "tealpack_shadow": {
+    "hex": "#2a5f63",
+    "note": "青緑のリュックの暗"
+  },
+  "skirtred_hi": {
+    "hex": "#e8707a",
+    "note": "赤いスカートの明（女の子）"
+  },
+  "skirtred_base": {
+    "hex": "#cc4a58",
+    "note": "赤いスカートの中"
+  },
+  "skirtred_shadow": {
+    "hex": "#9e3444",
+    "note": "赤いスカートの暗"
+  },
+  "spats_base": {
+    "hex": "#4a4660",
+    "note": "スパッツの中（女の子）"
+  },
+  "spats_shadow": {
+    "hex": "#2a263e",
+    "note": "スパッツの暗"
+  },
+  "rodwood_hi": {
+    "hex": "#e0884a",
+    "note": "釣り竿の明"
+  },
+  "rodwood_base": {
+    "hex": "#b05a2e",
+    "note": "釣り竿の中"
+  },
+  "rodwood_shadow": {
+    "hex": "#7a3a1e",
+    "note": "釣り竿の暗（握り）"
+  },
+  "haze_green_hi": {
+    "hex": "#a6d0ae",
+    "note": "遠くの林・丘の明（空にかすむ緑）"
+  },
+  "haze_green_base": {
+    "hex": "#84b498",
+    "note": "遠くの林・丘の中"
+  },
+  "haze_green_shadow": {
+    "hex": "#689a88",
+    "note": "遠くの林・丘の暗"
+  },
+  "haze_blue_hi": {
+    "hex": "#abc8e0",
+    "note": "遠くの山・水平線の明"
+  },
+  "haze_blue_base": {
+    "hex": "#8aa8c8",
+    "note": "遠くの山・水平線の中"
+  },
+  "vestorange_hi": {
+    "hex": "#f6a85a",
+    "note": "だいだい色のベストの明（頼む人）"
+  },
+  "vestorange_base": {
+    "hex": "#e08a3a",
+    "note": "だいだい色のベストの中（頼む人）"
+  },
+  "vestorange_shadow": {
+    "hex": "#a85c26",
+    "note": "だいだい色のベストの暗（頼む人）"
+  },
+  "dressgreen_hi": {
+    "hex": "#b6e08c",
+    "note": "緑のワンピースの明（頼む人）"
+  },
+  "dressgreen_base": {
+    "hex": "#8ec870",
+    "note": "緑のワンピースの中（頼む人）"
+  },
+  "dressgreen_shadow": {
+    "hex": "#5e9450",
+    "note": "緑のワンピースの暗（頼む人）"
+  },
+  "jacketblue_hi": {
+    "hex": "#94c4ee",
+    "note": "青い上着の明（頼む人）"
+  },
+  "jacketblue_base": {
+    "hex": "#6aa0d8",
+    "note": "青い上着の中（頼む人）"
+  },
+  "jacketblue_shadow": {
+    "hex": "#44709c",
+    "note": "青い上着の暗（頼む人）"
+  },
+  "hoodie_hi": {
+    "hex": "#ffe060",
+    "note": "黄色いパーカーの明（頼む人）"
+  },
+  "hoodie_base": {
+    "hex": "#f0b828",
+    "note": "黄色いパーカーの中（頼む人）"
+  },
+  "hoodie_shadow": {
+    "hex": "#b87e18",
+    "note": "黄色いパーカーの暗（頼む人）"
+  },
+  "apronpurple_hi": {
+    "hex": "#c4a2de",
+    "note": "紫のかっぽう着の明（頼む人）"
+  },
+  "apronpurple_base": {
+    "hex": "#a07ac0",
+    "note": "紫のかっぽう着の中（頼む人）"
+  },
+  "apronpurple_shadow": {
+    "hex": "#70528e",
+    "note": "紫のかっぽう着の暗（頼む人）"
+  },
+  "waderred_hi": {
+    "hex": "#ee8e86",
+    "note": "赤い防水ズボンの明（頼む人）"
+  },
+  "waderred_base": {
+    "hex": "#d86a6a",
+    "note": "赤い防水ズボンの中（頼む人）"
+  },
+  "waderred_shadow": {
+    "hex": "#a04448",
+    "note": "赤い防水ズボンの暗（頼む人）"
+  },
+  "khaki_hi": {
+    "hex": "#cdbb8a",
+    "note": "山歩きの帽子の明（頼む人）"
+  },
+  "khaki_base": {
+    "hex": "#a89460",
+    "note": "山歩きの帽子の中（頼む人）"
+  },
+  "khaki_shadow": {
+    "hex": "#7c6a44",
+    "note": "山歩きの帽子の暗（頼む人）"
+  },
+  "sage_base": {
+    "hex": "#98b4a4",
+    "note": "薄い緑のズボンの中（頼む人）"
+  },
+  "sage_shadow": {
+    "hex": "#6e887c",
+    "note": "薄い緑のズボンの暗（頼む人）"
+  },
+  "daceblue_back": {
+    "hex": "#3f5450",
+    "note": "ウグイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "daceblue_base": {
+    "hex": "#93a8a4",
+    "note": "ウグイの体"
+  },
+  "daceblue_band": {
+    "hex": "#5c7470",
+    "note": "ウグイの体の横の細い帯"
+  },
+  "daceblue_belly": {
+    "hex": "#e2e8e4",
+    "note": "ウグイの腹"
+  },
+  "daceblue_fin_belly": {
+    "hex": "#d07a38",
+    "note": "ウグイの胸びれ・腹びれ・尻びれ（だいだい）"
+  },
+  "daceblue_tail": {
+    "hex": "#86966e",
+    "note": "ウグイの尾の下半分"
+  },
+  "minnowband_back": {
+    "hex": "#56523a",
+    "note": "アブラハヤの背と、背びれ"
+  },
+  "minnowband_base": {
+    "hex": "#b0a470",
+    "note": "アブラハヤの体"
+  },
+  "minnowband_band": {
+    "hex": "#34322e",
+    "note": "アブラハヤの体の横の黒い帯"
+  },
+  "minnowband_belly": {
+    "hex": "#ece6cc",
+    "note": "アブラハヤの腹"
+  },
+  "minnowband_fin_back": {
+    "hex": "#a05a28",
+    "note": "アブラハヤの尾の上半分"
+  },
+  "minnowband_fin_belly": {
+    "hex": "#d8963c",
+    "note": "アブラハヤの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "minnowtan_back": {
+    "hex": "#4e4226",
+    "note": "タカハヤの背と、背びれ"
+  },
+  "minnowtan_base": {
+    "hex": "#9c8a50",
+    "note": "タカハヤの体"
+  },
+  "minnowtan_spot": {
+    "hex": "#66562e",
+    "note": "タカハヤの体の細かい斑"
+  },
+  "minnowtan_belly": {
+    "hex": "#dac890",
+    "note": "タカハヤの腹"
+  },
+  "minnowtan_fin_back": {
+    "hex": "#8c4a20",
+    "note": "タカハヤの尾の上半分"
+  },
+  "minnowtan_fin_belly": {
+    "hex": "#c87a34",
+    "note": "タカハヤの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "gudgeonsand_back": {
+    "hex": "#80694a",
+    "note": "カマツカの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "gudgeonsand_base": {
+    "hex": "#b8a076",
+    "note": "カマツカの体"
+  },
+  "gudgeonsand_spot": {
+    "hex": "#4a3c2c",
+    "note": "カマツカの体とひれの暗い点"
+  },
+  "gudgeonsand_belly": {
+    "hex": "#eadfc0",
+    "note": "カマツカの腹とひげ"
+  },
+  "gudgeonsand_fin_belly": {
+    "hex": "#9a7e50",
+    "note": "カマツカの腹側のひれ（胸びれ・腹びれ・尾の下半分）"
+  },
+  "troutpink_back": {
+    "hex": "#56664e",
+    "note": "ニジマスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "troutpink_base": {
+    "hex": "#9aa69a",
+    "note": "ニジマスの体"
+  },
+  "troutpink_band": {
+    "hex": "#d4607a",
+    "note": "ニジマスの体の横と頬の桃色の帯"
+  },
+  "troutpink_spot": {
+    "hex": "#2c3830",
+    "note": "ニジマスの背と尾の黒い点"
+  },
+  "troutpink_belly": {
+    "hex": "#e4e8e0",
+    "note": "ニジマスの腹"
+  },
+  "troutpink_fin_belly": {
+    "hex": "#a86e5e",
+    "note": "ニジマスの胸びれ・腹びれ・尻びれ"
+  },
+  "troutpink_tail": {
+    "hex": "#7c8a70",
+    "note": "ニジマスの尾の下半分"
+  },
+  "charrolive_back": {
+    "hex": "#464628",
+    "note": "イワナの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "charrolive_base": {
+    "hex": "#847a42",
+    "note": "イワナの体"
+  },
+  "charrolive_spot": {
+    "hex": "#f09a48",
+    "note": "イワナの体の横のだいだいの点"
+  },
+  "charrolive_belly": {
+    "hex": "#dcae58",
+    "note": "イワナの腹"
+  },
+  "charrolive_fin_belly": {
+    "hex": "#b85a2c",
+    "note": "イワナの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "charrolive_fin_tip": {
+    "hex": "#f4ead0",
+    "note": "イワナの腹びれ・尻びれの前のふちの白"
+  },
+  "parrsilver_back": {
+    "hex": "#4c5a54",
+    "note": "アマゴの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "parrsilver_base": {
+    "hex": "#aebcba",
+    "note": "アマゴの体"
+  },
+  "parrsilver_parr": {
+    "hex": "#5c7a92",
+    "note": "アマゴの体の横の小判形の模様"
+  },
+  "parrsilver_spot": {
+    "hex": "#d83c30",
+    "note": "アマゴの体の横の赤い点"
+  },
+  "parrsilver_belly": {
+    "hex": "#eef0e8",
+    "note": "アマゴの腹"
+  },
+  "parrsilver_fin_belly": {
+    "hex": "#d08a50",
+    "note": "アマゴの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "giantbrown_back": {
+    "hex": "#7a4a36",
+    "note": "オオサンショウウオの背と尾の背側"
+  },
+  "giantbrown_base": {
+    "hex": "#a87058",
+    "note": "オオサンショウウオの体と足"
+  },
+  "giantbrown_spot": {
+    "hex": "#3e2822",
+    "note": "オオサンショウウオの黒い斑"
+  },
+  "giantbrown_belly": {
+    "hex": "#cc9c80",
+    "note": "オオサンショウウオの腹"
+  },
+  "chubteal_back": {
+    "hex": "#3f4a5c",
+    "note": "オイカワの背と頭と背びれのふち（婚姻色のオスの暗い色）"
+  },
+  "chubteal_base": {
+    "hex": "#3fb4bd",
+    "note": "オイカワの体の青緑（婚姻色のオス）"
+  },
+  "chubteal_stripe": {
+    "hex": "#f0898c",
+    "note": "オイカワの体の横のピンクのしま（婚姻色のオス）"
+  },
+  "chubteal_green": {
+    "hex": "#a9c650",
+    "note": "オイカワの尾の付け根の黄緑"
+  },
+  "chubteal_belly": {
+    "hex": "#fbdcd0",
+    "note": "オイカワの腹とほほ"
+  },
+  "chubteal_fin_red": {
+    "hex": "#dd4b32",
+    "note": "オイカワの背びれ・胸びれ・尻びれの赤（婚姻色のオス）"
+  },
+  "chubteal_tail": {
+    "hex": "#6d8468",
+    "note": "オイカワの尾"
+  },
+  "chubolive_back": {
+    "hex": "#5d5f38",
+    "note": "カワムツの背と、背中側のひれ（尾の上半分）"
+  },
+  "chubolive_base": {
+    "hex": "#b4bdb9",
+    "note": "カワムツの体の銀色"
+  },
+  "chubolive_band": {
+    "hex": "#59658f",
+    "note": "カワムツの体の横の青黒い帯"
+  },
+  "chubolive_belly": {
+    "hex": "#f3e4dc",
+    "note": "カワムツの腹"
+  },
+  "chubolive_throat": {
+    "hex": "#df6a45",
+    "note": "カワムツののどと背びれの前の赤"
+  },
+  "chubolive_fin_belly": {
+    "hex": "#dcb650",
+    "note": "カワムツの腹側のひれの黄色（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "ayuolive_back": {
+    "hex": "#56603f",
+    "note": "アユの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "ayuolive_base": {
+    "hex": "#a3b09c",
+    "note": "アユの体"
+  },
+  "ayuolive_belly": {
+    "hex": "#ecefdc",
+    "note": "アユの腹と口先"
+  },
+  "ayuolive_mark": {
+    "hex": "#f4d62e",
+    "note": "アユのえらの後ろの黄色い印"
+  },
+  "ayuolive_fin_belly": {
+    "hex": "#cfa93c",
+    "note": "アユの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "ayuolive_adipose": {
+    "hex": "#df7f35",
+    "note": "アユのあぶらびれ"
+  },
+  "steedsilver_back": {
+    "hex": "#5b6878",
+    "note": "ニゴイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "steedsilver_base": {
+    "hex": "#a5b1b9",
+    "note": "ニゴイの体"
+  },
+  "steedsilver_mesh": {
+    "hex": "#7f8c99",
+    "note": "ニゴイのうろこの点"
+  },
+  "steedsilver_belly": {
+    "hex": "#f0f1ec",
+    "note": "ニゴイの腹と口先"
+  },
+  "steedsilver_fin_belly": {
+    "hex": "#cf9f86",
+    "note": "ニゴイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "gudgeontan_back": {
+    "hex": "#7f6a42",
+    "note": "タモロコの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "gudgeontan_base": {
+    "hex": "#c9b184",
+    "note": "タモロコの体"
+  },
+  "gudgeontan_band": {
+    "hex": "#37395a",
+    "note": "タモロコの体の横の太い青黒い帯"
+  },
+  "gudgeontan_belly": {
+    "hex": "#f1ecdc",
+    "note": "タモロコの腹"
+  },
+  "gudgeontan_fin_belly": {
+    "hex": "#cdb06a",
+    "note": "タモロコの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "eelbrown_back": {
+    "hex": "#4a4a2b",
+    "note": "ニホンウナギの背"
+  },
+  "eelbrown_base": {
+    "hex": "#857a3c",
+    "note": "ニホンウナギの体"
+  },
+  "eelbrown_belly": {
+    "hex": "#e0cf86",
+    "note": "ニホンウナギの腹"
+  },
+  "eelbrown_fin": {
+    "hex": "#96503c",
+    "note": "ニホンウナギの背から尾の先、腹まで続くひれと胸びれ"
+  },
+  "eelbrown_mouth": {
+    "hex": "#d9827a",
+    "note": "ニホンウナギの口の中（口を開くコマだけ）"
+  },
+  "loachsand_back": {
+    "hex": "#9a7548",
+    "note": "ホトケドジョウの背"
+  },
+  "loachsand_base": {
+    "hex": "#cfa673",
+    "note": "ホトケドジョウの体"
+  },
+  "loachsand_spot": {
+    "hex": "#64502f",
+    "note": "ホトケドジョウの体とひれの細かい黒い点"
+  },
+  "loachsand_belly": {
+    "hex": "#f2d6c0",
+    "note": "ホトケドジョウの腹"
+  },
+  "loachsand_fin": {
+    "hex": "#ecd890",
+    "note": "ホトケドジョウのひれ（背びれ・胸びれ・尻びれ・尾）"
+  },
+  "opaleyeblue_back": {
+    "hex": "#2b4f68",
+    "note": "メジナの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "opaleyeblue_base": {
+    "hex": "#5a93ab",
+    "note": "メジナの体の青"
+  },
+  "opaleyeblue_scale": {
+    "hex": "#3f7390",
+    "note": "メジナのうろこの点"
+  },
+  "opaleyeblue_belly": {
+    "hex": "#c5d6da",
+    "note": "メジナの腹とほほ"
+  },
+  "opaleyeblue_fin_belly": {
+    "hex": "#7fa9b5",
+    "note": "メジナの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "rockfishred_back": {
+    "hex": "#8c3426",
+    "note": "カサゴの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "rockfishred_base": {
+    "hex": "#cc6243",
+    "note": "カサゴの体の赤"
+  },
+  "rockfishred_spot": {
+    "hex": "#f0c99e",
+    "note": "カサゴの体の横の白っぽいまだら"
+  },
+  "rockfishred_belly": {
+    "hex": "#f5e3d3",
+    "note": "カサゴの腹とあご"
+  },
+  "rockfishred_fin_belly": {
+    "hex": "#e39a63",
+    "note": "カサゴの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "rockfishred_mouth": {
+    "hex": "#b8506a",
+    "note": "カサゴの口の中（口を開くコマだけ）"
+  },
+  "morayyellow_back": {
+    "hex": "#5f3b20",
+    "note": "ウツボの背"
+  },
+  "morayyellow_base": {
+    "hex": "#9a6428",
+    "note": "ウツボの体"
+  },
+  "morayyellow_spot": {
+    "hex": "#edc048",
+    "note": "ウツボの体の黄色いまだら"
+  },
+  "morayyellow_belly": {
+    "hex": "#d9a955",
+    "note": "ウツボの腹とあご"
+  },
+  "morayyellow_fin": {
+    "hex": "#7d4a22",
+    "note": "ウツボの背から尾の先まで続くひれ"
+  },
+  "morayyellow_mouth": {
+    "hex": "#cf7f72",
+    "note": "ウツボの口の中（口を開くコマだけ）"
+  },
+  "rockfishbrown_back": {
+    "hex": "#4a3c2c",
+    "note": "メバルの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "rockfishbrown_base": {
+    "hex": "#b9935a",
+    "note": "メバルの体"
+  },
+  "rockfishbrown_spot": {
+    "hex": "#745a36",
+    "note": "メバルの体の横の暗いまだら"
+  },
+  "rockfishbrown_belly": {
+    "hex": "#ecdcb8",
+    "note": "メバルの腹"
+  },
+  "rockfishbrown_fin_belly": {
+    "hex": "#8d7552",
+    "note": "メバルの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "beakstripe_back": {
+    "hex": "#55566a",
+    "note": "イシダイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "beakstripe_base": {
+    "hex": "#c2c8d2",
+    "note": "イシダイの体の銀色"
+  },
+  "beakstripe_band": {
+    "hex": "#3d3a50",
+    "note": "イシダイの体の横の太いしまと、口先の黒"
+  },
+  "beakstripe_belly": {
+    "hex": "#eceef0",
+    "note": "イシダイの腹"
+  },
+  "beakstripe_fin_belly": {
+    "hex": "#7d8096",
+    "note": "イシダイの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "filefishpink_back": {
+    "hex": "#b0807a",
+    "note": "カワハギの背"
+  },
+  "filefishpink_base": {
+    "hex": "#e3bdb2",
+    "note": "カワハギの体の桃色"
+  },
+  "filefishpink_spot": {
+    "hex": "#7d463c",
+    "note": "カワハギの体の横のこげ茶のまだらと、頭のとげ"
+  },
+  "filefishpink_belly": {
+    "hex": "#f7e6de",
+    "note": "カワハギの腹"
+  },
+  "filefishpink_fin": {
+    "hex": "#dca53a",
+    "note": "カワハギのひれの黄色（後ろの背びれ・胸びれ・尻びれ・尾）"
+  },
+  "squidamber_back": {
+    "hex": "#a9743f",
+    "note": "アオリイカの胴の背の側と、上の腕"
+  },
+  "squidamber_base": {
+    "hex": "#dbbd85",
+    "note": "アオリイカの胴"
+  },
+  "squidamber_spot": {
+    "hex": "#7b4a2a",
+    "note": "アオリイカの胴の茶色い点"
+  },
+  "squidamber_belly": {
+    "hex": "#f3e8cc",
+    "note": "アオリイカの胴の腹の側"
+  },
+  "squidamber_fin": {
+    "hex": "#b7cdc9",
+    "note": "アオリイカの胴を囲む透けたひれ"
+  },
+  "squidamber_eye": {
+    "hex": "#2fa58c",
+    "note": "アオリイカの目のまわりの緑"
+  },
+  "grouperbrown_back": {
+    "hex": "#4b3a30",
+    "note": "クエの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "grouperbrown_base": {
+    "hex": "#8f7055",
+    "note": "クエの体"
+  },
+  "grouperbrown_band": {
+    "hex": "#695040",
+    "note": "クエの体の横のななめの暗い帯"
+  },
+  "grouperbrown_belly": {
+    "hex": "#c9ab8d",
+    "note": "クエの腹とあご"
+  },
+  "grouperbrown_fin_belly": {
+    "hex": "#a97e56",
+    "note": "クエの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "grouperbrown_mouth": {
+    "hex": "#7c3f44",
+    "note": "クエの口の中（口を開くコマだけ）"
+  },
+  "swellsharktan_back": {
+    "hex": "#75593f",
+    "note": "ナヌカザメの背と、背中側のひれ（背びれ・尾の上の葉）"
+  },
+  "swellsharktan_base": {
+    "hex": "#b8966c",
+    "note": "ナヌカザメの体"
+  },
+  "swellsharktan_spot": {
+    "hex": "#503a2a",
+    "note": "ナヌカザメの体の横の大きな暗いまだら"
+  },
+  "swellsharktan_belly": {
+    "hex": "#f0e2c8",
+    "note": "ナヌカザメの腹"
+  },
+  "swellsharktan_fin_belly": {
+    "hex": "#937350",
+    "note": "ナヌカザメの腹側のひれ（胸びれ・尻びれ・尾の下の葉）"
+  },
+  "gobysand_back": {
+    "hex": "#75603f",
+    "note": "マハゼの背と、尾の上半分"
+  },
+  "gobysand_base": {
+    "hex": "#bfa676",
+    "note": "マハゼの体（砂の色）"
+  },
+  "gobysand_spot": {
+    "hex": "#94764a",
+    "note": "マハゼの体の横の暗いまだら"
+  },
+  "gobysand_belly": {
+    "hex": "#f0e6c8",
+    "note": "マハゼの腹"
+  },
+  "gobysand_fin_belly": {
+    "hex": "#dba84a",
+    "note": "マハゼのひれ（黄色みのある透けた色）"
+  },
+  "mulletgray_back": {
+    "hex": "#56696e",
+    "note": "ボラの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "mulletgray_base": {
+    "hex": "#a9b9bc",
+    "note": "ボラの体の横（銀色）"
+  },
+  "mulletgray_spot": {
+    "hex": "#7b9095",
+    "note": "ボラの体の横を頭から尾へ走る細い線"
+  },
+  "mulletgray_belly": {
+    "hex": "#eef3f0",
+    "note": "ボラの腹"
+  },
+  "mulletgray_fin_belly": {
+    "hex": "#94907e",
+    "note": "ボラの腹側のひれと、尾の下半分"
+  },
+  "congerbrown_back": {
+    "hex": "#6b5038",
+    "note": "アナゴの背と尾の上側"
+  },
+  "congerbrown_base": {
+    "hex": "#a5835a",
+    "note": "アナゴの体の横"
+  },
+  "congerbrown_dot": {
+    "hex": "#f3e9c4",
+    "note": "アナゴの体の横に並ぶ白い点"
+  },
+  "congerbrown_belly": {
+    "hex": "#d8c49c",
+    "note": "アナゴの腹"
+  },
+  "congerbrown_fin_belly": {
+    "hex": "#c8a878",
+    "note": "アナゴの胸びれ"
+  },
+  "congerbrown_mouth": {
+    "hex": "#c0605c",
+    "note": "アナゴの開いた口の中"
+  },
+  "breamsilver_back": {
+    "hex": "#565c68",
+    "note": "クロダイの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "breamsilver_base": {
+    "hex": "#a0a8b0",
+    "note": "クロダイの体の横（銀色）"
+  },
+  "breamsilver_scale": {
+    "hex": "#7f8892",
+    "note": "クロダイのうろこの並び"
+  },
+  "breamsilver_belly": {
+    "hex": "#e8eaea",
+    "note": "クロダイの腹"
+  },
+  "breamsilver_fin_belly": {
+    "hex": "#6a7690",
+    "note": "クロダイの腹側のひれ（胸びれ・腹びれ・尻びれ）と、尾の下半分"
+  },
+  "raybrown_back": {
+    "hex": "#6a4c40",
+    "note": "アカエイの背の真ん中の筋と、尾"
+  },
+  "raybrown_base": {
+    "hex": "#a27860",
+    "note": "アカエイの体"
+  },
+  "raybrown_edge": {
+    "hex": "#e2a24c",
+    "note": "アカエイの体のふちの黄色"
+  },
+  "octopusred_back": {
+    "hex": "#9c4632",
+    "note": "マダコの胴と腕の上側"
+  },
+  "octopusred_base": {
+    "hex": "#cc7450",
+    "note": "マダコの胴と腕"
+  },
+  "octopusred_belly": {
+    "hex": "#f0c29e",
+    "note": "マダコの胴の下側と、吸盤のある腕の内側"
+  },
+  "octopusred_sucker": {
+    "hex": "#fdf0dc",
+    "note": "マダコの吸盤"
+  },
+  "bassilver_back": {
+    "hex": "#56645c",
+    "note": "スズキの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "bassilver_base": {
+    "hex": "#aab8b8",
+    "note": "スズキの体の横（銀色）"
+  },
+  "bassilver_spot": {
+    "hex": "#83948f",
+    "note": "スズキの体の横のうろこの並び"
+  },
+  "bassilver_belly": {
+    "hex": "#f0f3ee",
+    "note": "スズキの腹"
+  },
+  "bassilver_fin_belly": {
+    "hex": "#6f7a84",
+    "note": "スズキの腹側のひれと、尾の下半分"
+  },
+  "bassilver_mouth": {
+    "hex": "#c0605c",
+    "note": "スズキの開いた口の中"
+  },
+  "mudgray_back": {
+    "hex": "#6c6658",
+    "note": "トビハゼの背"
+  },
+  "mudgray_base": {
+    "hex": "#aca28c",
+    "note": "トビハゼの体（泥の色）"
+  },
+  "mudgray_spot": {
+    "hex": "#877a5e",
+    "note": "トビハゼの体の横の暗いまだら"
+  },
+  "mudgray_belly": {
+    "hex": "#e2dccb",
+    "note": "トビハゼの腹"
+  },
+  "mudgray_fin_belly": {
+    "hex": "#c29a62",
+    "note": "トビハゼのひれと尾"
+  },
+  "pearlsand_back": {
+    "hex": "#8c7a66",
+    "note": "シロギスの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "pearlsand_base": {
+    "hex": "#dcc4c0",
+    "note": "シロギスの体（うすい桃色）"
+  },
+  "pearlsand_belly": {
+    "hex": "#f6f2ea",
+    "note": "シロギスの腹"
+  },
+  "pearlsand_fin_belly": {
+    "hex": "#c2a878",
+    "note": "シロギスの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "stonebrown_back": {
+    "hex": "#4e3230",
+    "note": "イシガレイの体の下側の影"
+  },
+  "stonebrown_base": {
+    "hex": "#7a5046",
+    "note": "イシガレイの体（赤みのある茶）"
+  },
+  "stonebrown_spot": {
+    "hex": "#dcc49a",
+    "note": "イシガレイの体の石のような斑"
+  },
+  "stonebrown_fin": {
+    "hex": "#b08a58",
+    "note": "イシガレイのふちのひれと尾"
+  },
+  "flatheadsand_back": {
+    "hex": "#6a5034",
+    "note": "マゴチの背と、背中側のひれ（背びれ・尾の上半分）"
+  },
+  "flatheadsand_base": {
+    "hex": "#a08054",
+    "note": "マゴチの体"
+  },
+  "flatheadsand_spot": {
+    "hex": "#46341f",
+    "note": "マゴチの体の暗い斑"
+  },
+  "flatheadsand_belly": {
+    "hex": "#e6d8b8",
+    "note": "マゴチの腹と下あご"
+  },
+  "flatheadsand_fin_belly": {
+    "hex": "#c49c5c",
+    "note": "マゴチの腹側のひれ（胸びれ・尻びれ・尾の下半分）"
+  },
+  "jacksilver_back": {
+    "hex": "#4a6670",
+    "note": "マアジの背と背びれ"
+  },
+  "jacksilver_base": {
+    "hex": "#a9bfc6",
+    "note": "マアジの体"
+  },
+  "jacksilver_mark": {
+    "hex": "#d6cfa6",
+    "note": "マアジの体の横のぜいご（とげのあるうろこ）"
+  },
+  "jacksilver_spot": {
+    "hex": "#24343c",
+    "note": "マアジのえらの上の黒い点"
+  },
+  "jacksilver_belly": {
+    "hex": "#eef2ee",
+    "note": "マアジの腹"
+  },
+  "jacksilver_fin_belly": {
+    "hex": "#b89a48",
+    "note": "マアジの黄色いひれ（尾・胸びれ・腹びれ・尻びれ）"
+  },
+  "sardineblue_back": {
+    "hex": "#1f5a94",
+    "note": "イワシの背（青）と背びれ・尾の上半分"
+  },
+  "sardineblue_base": {
+    "hex": "#a6c2d8",
+    "note": "イワシの体"
+  },
+  "sardineblue_spot": {
+    "hex": "#2a4058",
+    "note": "イワシの体の横に並ぶ黒い点"
+  },
+  "sardineblue_belly": {
+    "hex": "#f0f4f4",
+    "note": "イワシの腹"
+  },
+  "sardineblue_fin_belly": {
+    "hex": "#7690a0",
+    "note": "イワシの腹側のひれ（胸びれ・腹びれ・尻びれ・尾の下半分）"
+  },
+  "flounderolive_back": {
+    "hex": "#443e2a",
+    "note": "ヒラメの体の暗いまだら"
+  },
+  "flounderolive_base": {
+    "hex": "#746a46",
+    "note": "ヒラメの体"
+  },
+  "flounderolive_spot": {
+    "hex": "#dcd6b4",
+    "note": "ヒラメの体の白い点"
+  },
+  "flounderolive_fin": {
+    "hex": "#a08e5c",
+    "note": "ヒラメのふちのひれ・尾・胸びれ"
+  },
+  "starumber_back": {
+    "hex": "#3e3626",
+    "note": "ホシガレイの体の下側の影"
+  },
+  "starumber_base": {
+    "hex": "#6c5c42",
+    "note": "ホシガレイの体"
+  },
+  "starumber_light": {
+    "hex": "#988862",
+    "note": "ホシガレイの体の細かい明るい点"
+  },
+  "starumber_spot": {
+    "hex": "#33222c",
+    "note": "ホシガレイのふちのひれと尾の黒い丸い斑（星）"
+  },
+  "starumber_fin": {
+    "hex": "#d08c34",
+    "note": "ホシガレイのだいだいのふちのひれと尾"
+  },
+  "catfishmud_back": {
+    "hex": "#47442f",
+    "note": "ナマズの背と、背中側のひれ（尾の上半分）"
+  },
+  "catfishmud_base": {
+    "hex": "#7d7750",
+    "note": "ナマズの体"
+  },
+  "catfishmud_spot": {
+    "hex": "#5f5a3c",
+    "note": "ナマズの体の横の暗いまだら"
+  },
+  "catfishmud_belly": {
+    "hex": "#dcd6b8",
+    "note": "ナマズの腹"
+  },
+  "catfishmud_fin_belly": {
+    "hex": "#a3986a",
+    "note": "ナマズの腹側のひれ（胸びれ・長い尻びれ・尾の下半分）"
+  },
+  "catfishmud_mouth": {
+    "hex": "#a8574c",
+    "note": "ナマズの口の中（口を開くコマだけ）"
+  },
+  "loachbrown_back": {
+    "hex": "#5a4a2e",
+    "note": "ドジョウの背"
+  },
+  "loachbrown_base": {
+    "hex": "#a68c58",
+    "note": "ドジョウの体"
+  },
+  "loachbrown_spot": {
+    "hex": "#75603a",
+    "note": "ドジョウの体の横の斑点と、尾の付け根の上の暗い点"
+  },
+  "loachbrown_belly": {
+    "hex": "#e6dcc0",
+    "note": "ドジョウの腹"
+  },
+  "loachbrown_fin": {
+    "hex": "#c4a86c",
+    "note": "ドジョウのひれ（背びれ・胸びれ・尻びれ・尾）とひげ"
+  },
+  "prawnbrown_back": {
+    "hex": "#5c4a2c",
+    "note": "テナガエビの背と、はさみの先"
+  },
+  "prawnbrown_base": {
+    "hex": "#9c8350",
+    "note": "テナガエビの体"
+  },
+  "prawnbrown_belly": {
+    "hex": "#d8c898",
+    "note": "テナガエビの腹側の明るい所"
+  },
+  "prawnbrown_limb": {
+    "hex": "#b48a4a",
+    "note": "テナガエビの足・触角・はさみの腕・尾"
+  },
+  "broadleaf_ink": {
+    "hex": "#0f3024",
+    "note": "広葉樹の葉の縁"
+  },
+  "broadleaf_dark": {
+    "hex": "#17493a",
+    "note": "広葉樹の葉（陰）"
+  },
+  "broadleaf_lit": {
+    "hex": "#58a85c",
+    "note": "広葉樹の葉（日の当たる所）"
+  },
+  "conifer_ink": {
+    "hex": "#10292e",
+    "note": "針葉樹の葉の縁"
+  },
+  "conifer_shadow": {
+    "hex": "#173f42",
+    "note": "針葉樹の葉（陰）"
+  },
+  "conifer_base": {
+    "hex": "#21584f",
+    "note": "針葉樹の葉（中）"
+  },
+  "conifer_hi": {
+    "hex": "#357a60",
+    "note": "針葉樹の葉（明）"
+  },
+  "conifer_lit": {
+    "hex": "#6cab74",
+    "note": "針葉樹の葉（日の当たる所）"
+  },
+  "reedgreen_shadow": {
+    "hex": "#1d5a30",
+    "note": "葦の葉（奥）"
+  },
+  "reedgreen_base": {
+    "hex": "#2f7a38",
+    "note": "葦の葉（中）"
+  },
+  "reedgreen_hi": {
+    "hex": "#4f9f43",
+    "note": "葦の葉（手前）"
+  },
+  "reedgreen_lit": {
+    "hex": "#92cc5c",
+    "note": "葦の葉の先"
+  },
+  "cattail_base": {
+    "hex": "#a4662f",
+    "note": "葦の穂"
+  },
+  "grasslt_base": {
+    "hex": "#569539",
+    "note": "明るい草"
+  },
+  "grasslt_hi": {
+    "hex": "#67a544",
+    "note": "草の葉（明）"
+  },
+  "grasslt_shadow": {
+    "hex": "#427a30",
+    "note": "明るい草の葉（陰）"
+  },
+  "moss_base": {
+    "hex": "#57764a",
+    "note": "崖の上の苔"
+  },
+  "moss_hi": {
+    "hex": "#6d8d54",
+    "note": "苔（明）"
+  },
+  "moss_shadow": {
+    "hex": "#465f42",
+    "note": "苔（陰）"
+  },
+  "mixdeep_fresh": {
+    "hex": "#2b7488",
+    "note": "淡水の深い所のさかい目"
+  },
+  "mixdeep_salt": {
+    "hex": "#2a7a9a",
+    "note": "海の深い所のさかい目"
+  },
+  "mixweed_fresh": {
+    "hex": "#5ab6b8",
+    "note": "淡水の草のさかい目"
+  },
+  "mixweed_salt": {
+    "hex": "#58b8a6",
+    "note": "海の草のさかい目"
+  },
+  "mixcurrent": {
+    "hex": "#62c2e8",
+    "note": "流れのさかい目"
+  },
+  "mudlt_base": {
+    "hex": "#6d6256",
+    "note": "濡れて暗い泥"
+  },
+  "reeflt_base": {
+    "hex": "#8f8c8c",
+    "note": "一段高い磯の岩"
+  },
+  "sandlt_base": {
+    "hex": "#ead99e",
+    "note": "乾いて明るい砂"
+  },
+  "clifftop_base": {
+    "hex": "#837990",
+    "note": "崖の上の面"
+  },
+  "clifftop_lit": {
+    "hex": "#aaa1b4",
+    "note": "崖のふちの光"
+  },
+  "blossom_pink": {
+    "hex": "#e8a0b8",
+    "note": "桃色の花"
+  },
+  "housewall_ink": {
+    "hex": "#4a3a38",
+    "note": "家の壁の縁"
+  },
+  "housewall_hi": {
+    "hex": "#f6eedb",
+    "note": "家の壁（明）"
+  },
+  "housewall_base": {
+    "hex": "#e6dabe",
+    "note": "家の壁（中）"
+  },
+  "housewall_shadow": {
+    "hex": "#cbbc9c",
+    "note": "家の壁（陰）"
+  },
+  "housewall_deep": {
+    "hex": "#a89a7e",
+    "note": "軒の影"
+  },
+  "housewall_sill": {
+    "hex": "#b3a589",
+    "note": "窓台"
+  },
+  "concrete_hi": {
+    "hex": "#b4bac2",
+    "note": "基礎のコンクリート（明）"
+  },
+  "concrete_base": {
+    "hex": "#8a919c",
+    "note": "基礎のコンクリート（中）"
+  },
+  "concrete_shadow": {
+    "hex": "#5a606c",
+    "note": "基礎のコンクリート（陰）"
+  },
+  "frontdoor_hi": {
+    "hex": "#a06c3c",
+    "note": "玄関の戸（明）"
+  },
+  "frontdoor_base": {
+    "hex": "#7c4f29",
+    "note": "玄関の戸（中）"
+  },
+  "frontdoor_shadow": {
+    "hex": "#5e3a1e",
+    "note": "玄関の戸（陰）"
+  },
+  "housepane_hi": {
+    "hex": "#d8f2f8",
+    "note": "窓ガラス（光）"
+  },
+  "housepane_base": {
+    "hex": "#8fcbe0",
+    "note": "窓ガラス（中）"
+  },
+  "housepane_shadow": {
+    "hex": "#5a9cba",
+    "note": "窓ガラス（陰）"
+  },
+  "housepane_door": {
+    "hex": "#a8dcea",
+    "note": "戸のガラス"
+  },
+  "appliance_white": {
+    "hex": "#f4f6fa",
+    "note": "室外機・うきわの白"
+  },
+  "bucketblue_base": {
+    "hex": "#3a86c8",
+    "note": "青いバケツ"
+  },
+  "bucketblue_hi": {
+    "hex": "#8fc8ec",
+    "note": "青いバケツ（光）"
+  },
+  "roofred_ink": {
+    "hex": "#5e2420",
+    "note": "赤の瓦屋根（縁）"
+  },
+  "roofred_shadow": {
+    "hex": "#8c3428",
+    "note": "赤の瓦屋根（陰）"
+  },
+  "roofred_base": {
+    "hex": "#b54632",
+    "note": "赤の瓦屋根（中）"
+  },
+  "roofred_hi": {
+    "hex": "#d0634a",
+    "note": "赤の瓦屋根（明）"
+  },
+  "roofred_lit": {
+    "hex": "#e88f70",
+    "note": "赤の瓦屋根（光）"
+  },
+  "roofgray_ink": {
+    "hex": "#333c4c",
+    "note": "灰色の瓦屋根（縁）"
+  },
+  "roofgray_shadow": {
+    "hex": "#4b586c",
+    "note": "灰色の瓦屋根（陰）"
+  },
+  "roofgray_base": {
+    "hex": "#667790",
+    "note": "灰色の瓦屋根（中）"
+  },
+  "roofgray_hi": {
+    "hex": "#8596ac",
+    "note": "灰色の瓦屋根（明）"
+  },
+  "roofgray_lit": {
+    "hex": "#b0becd",
+    "note": "灰色の瓦屋根（光）"
+  },
+  "roofbrown_ink": {
+    "hex": "#3a271e",
+    "note": "茶色の瓦屋根（縁）"
+  },
+  "roofbrown_shadow": {
+    "hex": "#59402f",
+    "note": "茶色の瓦屋根（陰）"
+  },
+  "roofbrown_base": {
+    "hex": "#775640",
+    "note": "茶色の瓦屋根（中）"
+  },
+  "roofbrown_hi": {
+    "hex": "#967156",
+    "note": "茶色の瓦屋根（明）"
+  },
+  "roofbrown_lit": {
+    "hex": "#bb9879",
+    "note": "茶色の瓦屋根（光）"
+  },
+  "roofblue_ink": {
+    "hex": "#1d3b63",
+    "note": "青の瓦屋根（縁）"
+  },
+  "roofblue_shadow": {
+    "hex": "#2b5c92",
+    "note": "青の瓦屋根（陰）"
+  },
+  "roofblue_base": {
+    "hex": "#3d7fbb",
+    "note": "青の瓦屋根（中）"
+  },
+  "roofblue_hi": {
+    "hex": "#62a2d6",
+    "note": "青の瓦屋根（明）"
+  },
+  "roofblue_lit": {
+    "hex": "#9acbec",
+    "note": "青の瓦屋根（光）"
+  },
+  "rooforange_ink": {
+    "hex": "#553016",
+    "note": "橙の瓦屋根（縁）"
+  },
+  "rooforange_shadow": {
+    "hex": "#824c22",
+    "note": "橙の瓦屋根（陰）"
+  },
+  "rooforange_base": {
+    "hex": "#a96a30",
+    "note": "橙の瓦屋根（中）"
+  },
+  "rooforange_hi": {
+    "hex": "#c98a4a",
+    "note": "橙の瓦屋根（明）"
+  },
+  "rooforange_lit": {
+    "hex": "#e6b47a",
+    "note": "橙の瓦屋根（光）"
+  },
+  "quay_base": {
+    "hex": "#aeb1ac",
+    "note": "岸壁のコンクリート（中）"
+  },
+  "quay_hi": {
+    "hex": "#d2d4ce",
+    "note": "岸壁のコンクリート（明）"
+  },
+  "quay_shadow": {
+    "hex": "#8d918f",
+    "note": "岸壁のコンクリート（陰）"
+  },
+  "quaylt_base": {
+    "hex": "#b8bbb6",
+    "note": "乾いて明るい岸壁"
+  },
+  "quay_joint": {
+    "hex": "#979b97",
+    "note": "岸壁の継ぎ目"
+  },
+  "rubber_base": {
+    "hex": "#2b2f39",
+    "note": "岸壁と船の黒いゴム"
+  },
+  "roofteal_ink": {
+    "hex": "#17443f",
+    "note": "青緑の瓦屋根（縁）"
+  },
+  "roofteal_shadow": {
+    "hex": "#256660",
+    "note": "青緑の瓦屋根（陰）"
+  },
+  "roofteal_base": {
+    "hex": "#3a8c82",
+    "note": "青緑の瓦屋根（中）"
+  },
+  "roofteal_hi": {
+    "hex": "#5fb3a4",
+    "note": "青緑の瓦屋根（明）"
+  },
+  "roofteal_lit": {
+    "hex": "#97d8c8",
+    "note": "青緑の瓦屋根（光）"
+  },
+  "silt_hi": {
+    "hex": "#a9a590",
+    "note": "港の砂泥（明）"
+  },
+  "silt_base": {
+    "hex": "#837d6c",
+    "note": "港の砂泥（中）"
+  },
+  "silt_shadow": {
+    "hex": "#666153",
+    "note": "港の砂泥（暗）"
+  },
+  "suntan_hi": {
+    "hex": "#dca67c",
+    "note": "日に焼けた肌（明）"
+  },
+  "suntan_base": {
+    "hex": "#c28a62",
+    "note": "日に焼けた肌（中）"
+  },
+  "suntan_shadow": {
+    "hex": "#96633f",
+    "note": "日に焼けた肌（暗）"
+  },
+  "coralpink_hi": {
+    "hex": "#f6bccb",
+    "note": "サンゴの桃（明）"
+  },
+  "coralpink_shadow": {
+    "hex": "#b9799a",
+    "note": "サンゴの桃（暗）"
+  },
+  "abysswater_hi": {
+    "hex": "#33457e",
+    "note": "深海の水（明）"
+  },
+  "abysswater_base": {
+    "hex": "#1a2450",
+    "note": "深海の水（中）"
+  },
+  "abysswater_shadow": {
+    "hex": "#101738",
+    "note": "深海の水（暗）"
+  },
+  "seamount_hi": {
+    "hex": "#566585",
+    "note": "海の底の岩山（明）"
+  },
+  "seamount_base": {
+    "hex": "#3a4768",
+    "note": "海の底の岩山（中）"
+  },
+  "seamount_shadow": {
+    "hex": "#273050",
+    "note": "海の底の岩山（暗）"
+  },
+  "abyssrock_hi": {
+    "hex": "#8794ae",
+    "note": "深海の岩（明）"
+  },
+  "abyssrock_base": {
+    "hex": "#5d6985",
+    "note": "深海の岩（中）"
+  },
+  "abyssrock_shadow": {
+    "hex": "#48536e",
+    "note": "深海の岩（暗）"
+  },
+  "glowteal_hi": {
+    "hex": "#a6f4e4",
+    "note": "深海の生き物の光（明）"
+  },
+  "glowteal_base": {
+    "hex": "#54cfca",
+    "note": "深海の生き物の光（中）"
+  },
+  "glowteal_shadow": {
+    "hex": "#3a8fa6",
+    "note": "深海の生き物の光（弱い光）"
+  },
+  "offsea_navy": {
+    "hex": "#2f4a7e",
+    "note": "遠くの、深い海の濃い紺"
+  },
+  "chestnut_hi": {
+    "hex": "#cf9478",
+    "note": "栗色の髪（明）"
+  },
+  "chestnut_base": {
+    "hex": "#a5674f",
+    "note": "栗色の髪（中）"
+  },
+  "chestnut_shadow": {
+    "hex": "#784434",
+    "note": "栗色の髪（暗）"
   }
 }

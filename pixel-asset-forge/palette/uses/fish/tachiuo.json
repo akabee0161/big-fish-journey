@@ -1,0 +1,32 @@
+{
+  "tachiuo_back": {
+    "swatch": "tachiuo_sw_back",
+    "kind": "creature",
+    "note": "タチウオの背の暗い銀色"
+  },
+  "tachiuo_base": {
+    "swatch": "tachiuo_sw_base",
+    "kind": "creature",
+    "note": "タチウオの体の銀色"
+  },
+  "tachiuo_line": {
+    "swatch": "tachiuo_sw_line",
+    "kind": "creature",
+    "note": "タチウオの体の横の筋"
+  },
+  "tachiuo_belly": {
+    "swatch": "tachiuo_sw_belly",
+    "kind": "creature",
+    "note": "タチウオの腹の明るい銀色"
+  },
+  "tachiuo_fin": {
+    "swatch": "tachiuo_sw_fin",
+    "kind": "creature",
+    "note": "タチウオの長い背びれ"
+  },
+  "tachiuo_mouth": {
+    "swatch": "tachiuo_sw_mouth",
+    "kind": "creature",
+    "note": "タチウオの口の中（口を開くコマだけ）"
+  }
+}

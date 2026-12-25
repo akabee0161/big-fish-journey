@@ -1,0 +1,103 @@
+{
+  "id": "kinmedai",
+  "name": "キンメダイ",
+  "note": "手本は、同じ大きな目と二股の尾を持つアカマツカサの仲間で、本種ではありません。その場にとどまってゆっくり泳ぐ場面です。背びれの形と体の色は手本にせず、本種の写真に合わせています。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Myripristis_chryseres,_yellowfin_soldierfish.webm",
+      "title": "Myripristis chryseres, yellowfin soldierfish.webm",
+      "author": "Bruce Carlson",
+      "license": "CC BY 3.0",
+      "hash": "sha1:1deb175f9da06e871c477838c95a01b3d8638478",
+      "species": "Myripristis chryseres（アカマツカサの仲間。本種ではない）",
+      "fps": 29.97,
+      "start": 0.0,
+      "frames": 1199,
+      "seconds": 40.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "video": "swim",
+      "summary": "二股を広げた形から、下の葉がねじれて細くなり、また広がる。約 1.9 秒で 1 往復。",
+      "loop": [
+        382,
+        436,
+        3
+      ],
+      "box": [
+        430,
+        250,
+        640,
+        430
+      ],
+      "stills": [
+        [
+          382,
+          "広い"
+        ],
+        [
+          394,
+          "細くなり始める"
+        ],
+        [
+          409,
+          "下の葉が細い"
+        ],
+        [
+          418,
+          "細いまま"
+        ],
+        [
+          430,
+          "広がり始める"
+        ],
+        [
+          439,
+          "また広い"
+        ]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "体から離して後ろへ伸ばし、また体に付ける。約 0.9 秒で 1 回。",
+      "loop": [
+        271,
+        297,
+        2
+      ],
+      "box": [
+        200,
+        150,
+        420,
+        330
+      ],
+      "stills": [
+        [
+          271,
+          "下げている"
+        ],
+        [
+          279,
+          "体に付く"
+        ],
+        [
+          291,
+          "後ろへ伸ばす"
+        ],
+        [
+          299,
+          "また下げる"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚なので付けない。"
+    }
+  ]
+}

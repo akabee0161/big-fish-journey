@@ -1,0 +1,52 @@
+{
+  "unit": "requester_rocky",
+  "compose": "compose/requester_rocky.json",
+  "body": "male",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_requester_rocky": {
+      "head": true
+    },
+    "band_requester_rocky": {
+      "head": true
+    },
+    "free_hand_requester_rocky": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hold_hand_requester_rocky": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_requester_rocky",
+      "band_requester_rocky",
+      "free_hand_requester_rocky",
+      "hold_hand_requester_rocky"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        10,
+        11
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true
+}

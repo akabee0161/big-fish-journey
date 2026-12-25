@@ -1,0 +1,14 @@
+# type: scene
+# size: 16x8
+# light: upper-left
+# 岸の草地。下は土
+# map: a=scene_dirt_base b=scene_dirt_shadow c=scene_grass_base d=scene_grass_hi
+# map: e=scene_grass_shadow
+ddcccddcdcddcccd
+ccccdcccccccdccc
+cccdcccccccdcccc
+cccccccdcccccccc
+eecceeeeecceeeee
+aaeeaaaaaeeaaaaa
+aabbaabbaabbaaaa
+aaaaaaaaaaaaaaaa

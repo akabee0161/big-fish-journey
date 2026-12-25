@@ -1,7 +1,7 @@
 import type { Viewport } from '../render/viewport';
 
-/** x・y は論理座標 */
-export type PointerInput = { kind: 'down' | 'up' | 'cancel'; x: number; y: number; id: number };
+/** x・y は論理座標。isPrimary は、ほかに触れている指が無いときに押した指 */
+export type PointerInput = { kind: 'down' | 'move' | 'up' | 'cancel'; x: number; y: number; id: number; isPrimary?: boolean };
 
 export type Scene = {
   update(dt: number): void;

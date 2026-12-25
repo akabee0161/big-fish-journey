@@ -1,0 +1,21 @@
+# type: scene
+# size: 16x16
+# light: upper-left
+# 岩の底の中身
+# map: a=scene_cliff_base b=scene_cliff_hi c=scene_cliff_shadow
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaabcaaaaaaaaaa
+aabbccccaaaaaaaa
+accaacaaaaaaaaaa
+aaaaaacaaaaaaaaa
+aaaaaacaaaaaaaaa
+aaaaaacaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaabcaa
+aaaaaaaaaabbccaa
+aaaaaaaaaccaaaca
+aaaaaaaaaaaaaaca
+aaaaaaaaaaaaaaca
+aaaaaaaaaaaaaaaa

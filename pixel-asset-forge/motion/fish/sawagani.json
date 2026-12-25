@@ -1,0 +1,90 @@
+{
+  "id": "sawagani",
+  "name": "サワガニ",
+  "note": "本種の動画です。正面から写っているので、はさみの運びと足の順だけを使い、姿は左向きの写真に合わせました。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Freshwater_crab_(Geothelphusa_dehaani).webm",
+      "title": "Freshwater crab (Geothelphusa dehaani).webm",
+      "author": "The Nature Box",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:63550b5a2319646ac8124aab327dec1eb4c10a2b",
+      "species": "Geothelphusa dehaani",
+      "fps": 25,
+      "start": 0,
+      "frames": 1102
+    }
+  },
+  "parts": [
+    {
+      "name": "はさみ",
+      "video": "swim",
+      "summary": "片方のはさみを底から口へ運び、口に当ててから戻す。約 2 秒で 1 往復。もう片方のはさみと足は動かない。",
+      "loop": [
+        356,
+        406,
+        5
+      ],
+      "box": [
+        85,
+        128,
+        1109,
+        597
+      ],
+      "stills": [
+        [
+          351,
+          "底に下ろしている"
+        ],
+        [
+          370,
+          "口へ運ぶ"
+        ],
+        [
+          385,
+          "口に当てる"
+        ],
+        [
+          410,
+          "下ろす"
+        ]
+      ]
+    },
+    {
+      "name": "足",
+      "video": "swim",
+      "summary": "底に着けた足を残して体が動き、足を 1 本ずつ着け直す。ゆっくりで、1 歩の周期は読めない。",
+      "loop": [
+        780,
+        899,
+        7
+      ],
+      "box": [
+        171,
+        171,
+        1109,
+        704
+      ],
+      "stills": [
+        [
+          780,
+          "着いている"
+        ],
+        [
+          808,
+          "奥の足を伸ばす"
+        ],
+        [
+          878,
+          "寄せて着き直す"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "横から見た歩き",
+      "reason": "手本は正面と上からだけなので、横向きの足の形は推測。"
+    }
+  ]
+}

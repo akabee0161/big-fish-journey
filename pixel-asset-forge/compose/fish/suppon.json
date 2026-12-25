@@ -1,0 +1,19 @@
+{
+  "fish": "suppon",
+  "order": ["body", "leg_rear", "leg_front", "eye"],
+  "frames": {
+    "1": {"leg_front": "leg_front_fwd", "leg_rear": "leg_rear_mid"},
+    "2": {"leg_front": "leg_front_fwd", "leg_rear": "leg_rear_out"},
+    "3": {"leg_front": "leg_front_fwd", "leg_rear": "leg_rear_out"},
+    "4": {"leg_front": "leg_front_fwd", "leg_rear": "leg_rear_out"},
+    "5": {"leg_front": "leg_front_fwd", "leg_rear": "leg_rear_mid"},
+    "6": {"leg_front": "leg_front_down", "leg_rear": "leg_rear_tuck"},
+    "7": {"leg_front": "leg_front_down", "leg_rear": "leg_rear_tuck"},
+    "8": {"leg_front": "leg_front_back", "leg_rear": "leg_rear_tuck"},
+    "9": {"leg_front": "leg_front_back", "leg_rear": "leg_rear_mid"},
+    "10": {"leg_front": "leg_front_back", "leg_rear": "leg_rear_out"},
+    "11": {"leg_front": "leg_front_down", "leg_rear": "leg_rear_out"},
+    "12": {"leg_front": "leg_front_fwd", "leg_rear": "leg_rear_mid"}
+  },
+  "mouth": null
+}

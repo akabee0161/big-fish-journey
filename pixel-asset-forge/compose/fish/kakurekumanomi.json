@@ -1,0 +1,19 @@
+{
+  "fish": "kakurekumanomi",
+  "order": ["body", "dorsal", "anal", "tail", "pectoral", "eye"],
+  "frames": {
+    "1": {"tail": "tail_C", "pectoral": "pectoral_mid"},
+    "2": {"tail": "tail_B", "pectoral": "pectoral_open"},
+    "3": {"tail": "tail_A", "pectoral": "pectoral_open"},
+    "4": {"tail": "tail_B", "pectoral": "pectoral_mid"},
+    "5": {"tail": "tail_C", "pectoral": "pectoral_along"},
+    "6": {"tail": "tail_B", "pectoral": "pectoral_along"},
+    "7": {"tail": "tail_A", "pectoral": "pectoral_mid"},
+    "8": {"tail": "tail_B", "pectoral": "pectoral_open"},
+    "9": {"tail": "tail_C", "pectoral": "pectoral_open"},
+    "10": {"tail": "tail_B", "pectoral": "pectoral_mid"},
+    "11": {"tail": "tail_A", "pectoral": "pectoral_along"},
+    "12": {"tail": "tail_B", "pectoral": "pectoral_along"}
+  },
+  "mouth": null
+}

@@ -26,6 +26,7 @@
   ```
   色を足した後も `tools/check_colors.py` は通すこと。ただし**目視の代替にはならない**
   （実測で、目視が見つけた11件のうちこのチェックが拾えたものは0件）。
+- **マスからはみ出す木・家などは `stand` 型**（`types/stand/SPEC.md`。big-fish-journey の歩く画面だけで使う）。
 - **`tile` 型は1枚の目視では終わらない。`tools/tilemap.py` で3通り見る。**
   どれも `validate.py` と `check_colors.py` を通過する欠陥で、機械チェックは無い。
   1. `--repeat` で継ぎ目（川の初版は境界に暗い帯が出た）
@@ -71,6 +72,7 @@
 .venv/bin/python tools/unit_picker.py PICKER.json --out build/picker/roran.html  # unit の部品の案を組み合わせて選ぶページ（CP1 で必須。設定の形は tools/unit_picker.py の docstring）
 .venv/bin/python tools/sets.py                # 16px の部品を組んで物を出す（build/sets/）
 .venv/bin/python tools/contact_sheet.py       # build/contact_sheet.png
+.venv/bin/python tools/fish_motion.py --help  # 魚の動画から動きの資料を作る（手順は types/fish/MOTION.md）
 .venv/bin/python tools/export.py MAP DEST     # 対応表どおりにゲームへ書き出す（README 2.10）
 .venv/bin/python tools/face_down.py IMG N OUT_PREFIX  # 拡大されたドット絵の顔を N 升に戻す
 .venv/bin/python tools/present.py OUT.png A.txt B.txt --ref face.png  # 案を並べて見せる画像
@@ -96,7 +98,7 @@
 （size で宣言した行数ぶん続く）
 ```
 
-- `map` の値は `palette/uses/<型>.json` か `common.json` の用途の色の名前。色は必ずここ経由で参照する（用途の色が色見本 `palette/swatches.json` と種類 `palette/kinds.json` を指す。README 2.1）。
+- `map` の値は `palette/uses/<型>.json` か `common.json` の用途の色の名前。色は必ずここ経由で参照する（用途の色が色見本 `palette/swatches.json` と種類 `palette/kinds.json` を指す。README 2.1）。足す魚の色は、魚ごとのファイル（`palette/swatches/<ID>.json`・`palette/uses/fish/<ID>.json`）に置く。
 - 用途の色を足すときは、種類と説明を書く。武器の部品は輪郭と刃・武器の種類（盾の部品は輪郭と盾の種類）だけで塗り、それ以外の部品は刃・武器・盾の種類を使わない（`validate.py` が落とす）。
 - `.` は背景。`bg` は `transparent` / `#rrggbb` / `gradient:#rrggbb->#rrggbb`。
 - `# max_colors: N` を書くと使用色数の上限が検査される（任意）。

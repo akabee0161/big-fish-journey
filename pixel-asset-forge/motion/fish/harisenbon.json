@@ -1,0 +1,66 @@
+{
+  "id": "harisenbon",
+  "name": "ハリセンボン",
+  "note": "手本は本種です。ふだんは針を寝かせて泳ぐ姿、口を開く周だけ、ふくらんで針を立てる姿にします。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Diodon_holocanthus.ogv",
+      "title": "Diodon holocanthus.ogv",
+      "author": "User:Anonymous101",
+      "license": "CC0",
+      "hash": "sha1:ee31d8d25491fbc8d19803898b9abd4e2f681236",
+      "species": "Diodon holocanthus",
+      "fps": 30,
+      "start": 0,
+      "frames": 322,
+      "seconds": 30.0
+    }
+  },
+  "parts": [
+    {
+      "name": "胸びれ",
+      "summary": "体の横で速くあおぐ。約 0.4 秒で 1 回。",
+      "loop": [213, 224, 1],
+      "box": [60, 0, 320, 140],
+      "stills": [
+        [213, "たたむ"],
+        [217, "広げる"],
+        [224, "またたたむ"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "背びれと尻びれ",
+      "summary": "体の後ろの 2 枚を、胸びれと同じくらいの速さで左右に振る。",
+      "loop": [213, 224, 1],
+      "box": [60, 0, 320, 140],
+      "stills": [
+        [213, "始め"],
+        [218, "途中"],
+        [224, "終わり"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "尾と体",
+      "summary": "後ろへ伸ばしたまま、ほとんど動かさない。",
+      "loop": [213, 224, 1],
+      "box": [60, 0, 320, 140],
+      "stills": [
+        [213, "まっすぐ"],
+        [224, "まっすぐ"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "ひれどうしのずれ",
+      "reason": "動画が 320x240 と小さく、どのひれが先かは読めない。絵では 3 組とも 0.45 秒で同時に動かす。"
+    },
+    {
+      "name": "ふくらんで針を立てる動き",
+      "reason": "手本には写っていない。口を開いて水を吸い、ふくらんで針を立て、しぼむ順と速さは推測。"
+    }
+  ]
+}

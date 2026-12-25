@@ -1,0 +1,19 @@
+{
+  "fish": "oniokoze",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_open", "tail": "tail_A"},
+    "2": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_open", "tail": "tail_A"},
+    "3": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_open", "tail": "tail_A"},
+    "4": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_open", "tail": "tail_A"},
+    "5": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_open", "tail": "tail_A"},
+    "6": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_open", "tail": "tail_A"},
+    "7": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_mid", "tail": "tail_B"},
+    "8": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_along", "tail": "tail_C"},
+    "9": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_along", "tail": "tail_A"},
+    "10": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_along", "tail": "tail_C"},
+    "11": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_along", "tail": "tail_A"},
+    "12": {"dorsal": "dorsal", "anal": "anal", "pectoral": "pectoral_mid", "tail": "tail_B"}
+  },
+  "mouth": {"4": "body_small", "5": "body_max", "6": "body_max", "7": "body_small"}
+}

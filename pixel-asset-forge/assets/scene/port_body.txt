@@ -1,0 +1,21 @@
+# type: scene
+# size: 16x16
+# light: upper-left
+# 港の砂泥の底の中身
+# map: a=scene_silt_base b=scene_silt_hi c=scene_silt_shadow
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaccccaaaaaaaaa
+aaaaccaaaaaaaaaa
+aaaaaaaaaaaaabaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaabbbaaa
+aaaaaaaaaaccccaa
+aaaacaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa

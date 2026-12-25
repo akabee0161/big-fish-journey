@@ -1,0 +1,19 @@
+{
+  "fish": "sawagani",
+  "order": ["body", "leg", "claw", "eye"],
+  "frames": {
+    "1": {"leg": "leg_stand", "claw": "claw_rest"},
+    "2": {"leg": "leg_stand", "claw": "claw_rest"},
+    "3": {"leg": "leg_stand", "claw": "claw_rest"},
+    "4": {"leg": "leg_stand", "claw": "claw_rest"},
+    "5": {"leg": "leg_stand", "claw": "claw_mid"},
+    "6": {"leg": "leg_stand", "claw": "claw_mouth"},
+    "7": {"leg": "leg_stand", "claw": "claw_mouth"},
+    "8": {"leg": "leg_back", "claw": "claw_mouth"},
+    "9": {"leg": "leg_back", "claw": "claw_mid"},
+    "10": {"leg": "leg_odd_up", "claw": "claw_rest"},
+    "11": {"leg": "leg_even_up", "claw": "claw_rest"},
+    "12": {"leg": "leg_stand", "claw": "claw_rest"}
+  },
+  "mouth": null
+}

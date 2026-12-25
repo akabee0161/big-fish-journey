@@ -1,0 +1,19 @@
+{
+  "fish": "blackbass",
+  "order": ["body", "dorsal", "anal", "pectoral", "tail", "eye"],
+  "frames": {
+    "1": {"tail": "tail_E", "pectoral": "pectoral_mid"},
+    "2": {"tail": "tail_F", "pectoral": "pectoral_along"},
+    "3": {"tail": "tail_A", "pectoral": "pectoral_along"},
+    "4": {"tail": "tail_B", "pectoral": "pectoral_along"},
+    "5": {"tail": "tail_C", "pectoral": "pectoral_along"},
+    "6": {"tail": "tail_D", "pectoral": "pectoral_along"},
+    "7": {"tail": "tail_E", "pectoral": "pectoral_along"},
+    "8": {"tail": "tail_F", "pectoral": "pectoral_along"},
+    "9": {"tail": "tail_A", "pectoral": "pectoral_along"},
+    "10": {"tail": "tail_B", "pectoral": "pectoral_mid"},
+    "11": {"tail": "tail_C", "pectoral": "pectoral_open"},
+    "12": {"tail": "tail_D", "pectoral": "pectoral_open"}
+  },
+  "mouth": {"6": "body_small", "7": "body_max", "8": "body_max", "9": "body_throat", "10": "body_closing"}
+}

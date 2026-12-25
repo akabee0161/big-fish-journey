@@ -1,0 +1,55 @@
+{
+  "id": "kanmuribudai",
+  "name": "カンムリブダイ",
+  "note": "手本は本種です。形と色は本種の写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Extraordinary-Aggressive-Behavior-from-the-Giant-Coral-Reef-Fish-Bolbometopon-muricatum-in-a-Remote-pone.0038120.s001.ogv",
+      "title": "Extraordinary-Aggressive-Behavior-from-the-Giant-Coral-Reef-Fish-Bolbometopon-muricatum-in-a-Remote-pone.0038120.s001.ogv",
+      "author": "Muñoz R, Zgliczynski B, Laughlin J, Teer B",
+      "license": "CC BY 2.5",
+      "hash": "sha1:5966038f559cf24ac25036a639c69875b22ff0b2",
+      "species": "Bolbometopon muricatum",
+      "fps": 30,
+      "start": 0,
+      "frames": 1200,
+      "seconds": 40.0
+    }
+  },
+  "parts": [
+    {
+      "name": "胸びれ",
+      "summary": "1 回大きくかいて（約 0.7 秒）、体に付けたまま滑る。約 1.8 秒に 1 回。",
+      "loop": [63, 117, 1],
+      "box": [140, 100, 420, 260],
+      "stills": [
+        [63, "かき始め"],
+        [72, "かく"],
+        [95, "体に付けて滑る"],
+        [117, "次のかき始め"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "尾と体",
+      "summary": "ほとんど動かさない。",
+      "loop": [81, 114, 1],
+      "box": [140, 100, 420, 260],
+      "stills": [
+        [81, "まっすぐ"],
+        [114, "まっすぐ"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "尾",
+      "reason": "手本ではほとんど動かない。絵では 1.8 秒に 1 回だけ小さく振る。推測。"
+    },
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}

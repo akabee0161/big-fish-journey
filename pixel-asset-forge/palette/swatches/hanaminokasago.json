@@ -1,0 +1,22 @@
+{
+  "hanaminokasago_sw_stripe": {
+    "hex": "#a83a30",
+    "note": "ハナミノカサゴの赤茶の縞"
+  },
+  "hanaminokasago_sw_base": {
+    "hex": "#ecc8a8",
+    "note": "ハナミノカサゴの体の白い縞"
+  },
+  "hanaminokasago_sw_belly": {
+    "hex": "#fff0e2",
+    "note": "ハナミノカサゴの腹とのど"
+  },
+  "hanaminokasago_sw_fin": {
+    "hex": "#dc7a62",
+    "note": "ハナミノカサゴのひれの薄い赤"
+  },
+  "hanaminokasago_sw_mouth": {
+    "hex": "#7a2430",
+    "note": "ハナミノカサゴの口の中（口を開くコマだけ）"
+  }
+}

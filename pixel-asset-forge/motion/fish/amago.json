@@ -1,0 +1,45 @@
+{
+  "id": "amago",
+  "name": "アマゴ",
+  "note": "手本はアマゴと同じサケの仲間のトラウトで、本種ではありません。色と模様は違います。流れの中でほとんど止まっている場面で、動きがとても遅いため、絵では速くしています。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-188285/",
+      "title": "trout, brown trout, fish, freshwater, river, stream, autumn, leaf, maple leaf, foliage, riverbed, swim, swimming, aquatic, wildlife, nature, clear water, spotted, orange, yellow",
+      "author": "NickyPe",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2023/11/07/188285-882219613_small.mp4",
+      "hash": "sha256:20238429c791bee1764899249b32a33e647f51f1a93590e447bbc0315a0d978a",
+      "species": "trout（アマゴと同じサケの仲間。種類は書かれていない）",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 760
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "広がった尾が、ゆっくり細くなり、また広がる。細いときは高さも低くなる。",
+      "loop": [291, 426, 5],
+      "box": [680, 150, 900, 310],
+      "stills": [
+        [291, "広い"],
+        [331, "細くなる"],
+        [366, "いちばん細い"],
+        [396, "広がり始める"],
+        [426, "また広い"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "胸びれ",
+      "reason": "動画では落ち葉と重なって読めない。絵の開く動きは、同じサケの仲間のニジマスの動画を手本にした。"
+    },
+    {
+      "name": "口",
+      "reason": "横から写っている間、口が開いたと分かるコマが無い。絵の口は、同じサケの仲間のニジマスの動画を手本にした。"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "sawagani_back": {
+    "swatch": "sawagani_sw_back",
+    "kind": "creature",
+    "note": "サワガニの甲羅の上のふちと影"
+  },
+  "sawagani_base": {
+    "swatch": "sawagani_sw_base",
+    "kind": "creature",
+    "note": "サワガニの甲羅"
+  },
+  "sawagani_light": {
+    "swatch": "sawagani_sw_light",
+    "kind": "creature",
+    "note": "サワガニの甲羅の光の当たる所"
+  },
+  "sawagani_limb": {
+    "swatch": "sawagani_sw_limb",
+    "kind": "creature",
+    "note": "サワガニの足とはさみ"
+  },
+  "sawagani_limb_dark": {
+    "swatch": "sawagani_sw_limb_dark",
+    "kind": "creature",
+    "note": "サワガニの足の先とはさみの影"
+  },
+  "sawagani_tip": {
+    "swatch": "sawagani_sw_tip",
+    "kind": "creature",
+    "note": "サワガニのはさみの先"
+  }
+}

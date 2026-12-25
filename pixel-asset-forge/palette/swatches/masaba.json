@@ -1,0 +1,22 @@
+{
+  "masaba_sw_back": {
+    "hex": "#2f7f92",
+    "note": "マサバの背（青緑）"
+  },
+  "masaba_sw_stripe": {
+    "hex": "#153642",
+    "note": "マサバの背の波の模様"
+  },
+  "masaba_sw_base": {
+    "hex": "#a9c3cc",
+    "note": "マサバの体の横の銀色"
+  },
+  "masaba_sw_belly": {
+    "hex": "#f3f6f2",
+    "note": "マサバの腹"
+  },
+  "masaba_sw_fin": {
+    "hex": "#6b7a72",
+    "note": "マサバのひれと尾"
+  }
+}

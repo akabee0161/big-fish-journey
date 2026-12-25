@@ -1,0 +1,15 @@
+name: 頼む人（おきの船のコック）
+subject: [1boy, solo, mature male]
+appearance: [short hair, brown hair, mustache, plump]
+outfit: [tall white chef hat, white chef jacket, long sleeves, red neckerchief, black pants, rubber boots]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    erase: [[[180, 1111], [660, 1111], [660, 1216], [180, 1216]], [[582, 1080], [700, 1080], [700, 1216], [582, 1216]], [[354, 1092], [458, 1092], [458, 1216], [354, 1216]]]
+    outputs:
+      - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [180, 64, 648, 1114], width: 401}

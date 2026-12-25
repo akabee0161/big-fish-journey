@@ -1,0 +1,22 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 水の上に重ねる岸壁のふち（立ち上がりと黒いゴム）
+# map: a=ground_quay_base b=ground_quay_hi c=ground_quay_shadow d=field_rubber_base
+# map: e=field_concrete_base f=water_salt_shore_hi g=field_concrete_shadow
+abcddee.fedddcba
+bccddee..edddccb
+ccdddee..edddecc
+eeddde...fdddeeg
+eedddf....fddeeg
+eeddf......fdeeg
+eedf........feeg
+f...............
+................
+................
+................
+................
+..............ff
+ggf...........gg
+bgdf.........ggb
+abdf.........gba

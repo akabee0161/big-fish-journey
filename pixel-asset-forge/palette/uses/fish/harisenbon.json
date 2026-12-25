@@ -1,0 +1,32 @@
+{
+  "harisenbon_back": {
+    "swatch": "harisenbon_sw_back",
+    "kind": "creature",
+    "note": "ハリセンボンの背の茶色"
+  },
+  "harisenbon_base": {
+    "swatch": "harisenbon_sw_base",
+    "kind": "creature",
+    "note": "ハリセンボンの体の横"
+  },
+  "harisenbon_belly": {
+    "swatch": "harisenbon_sw_belly",
+    "kind": "creature",
+    "note": "ハリセンボンの白い腹"
+  },
+  "harisenbon_blotch": {
+    "swatch": "harisenbon_sw_blotch",
+    "kind": "creature",
+    "note": "ハリセンボンの目の下と背の茶色い斑"
+  },
+  "harisenbon_spine": {
+    "swatch": "harisenbon_sw_spine",
+    "kind": "creature",
+    "note": "ハリセンボンの白い針"
+  },
+  "harisenbon_fin": {
+    "swatch": "harisenbon_sw_fin",
+    "kind": "creature",
+    "note": "ハリセンボンの黄色いひれ"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "bashoukajiki_back": {
+    "swatch": "bashoukajiki_sw_back",
+    "kind": "creature",
+    "note": "バショウカジキの背の濃い青"
+  },
+  "bashoukajiki_base": {
+    "swatch": "bashoukajiki_sw_base",
+    "kind": "creature",
+    "note": "バショウカジキの体の横の銀色"
+  },
+  "bashoukajiki_belly": {
+    "swatch": "bashoukajiki_sw_belly",
+    "kind": "creature",
+    "note": "バショウカジキの腹"
+  },
+  "bashoukajiki_sail": {
+    "swatch": "bashoukajiki_sw_sail",
+    "kind": "creature",
+    "note": "バショウカジキの帆のような背びれの青紫"
+  },
+  "bashoukajiki_spot": {
+    "swatch": "bashoukajiki_sw_spot",
+    "kind": "creature",
+    "note": "バショウカジキの帆の黒っぽい点"
+  },
+  "bashoukajiki_fin": {
+    "swatch": "bashoukajiki_sw_fin",
+    "kind": "creature",
+    "note": "バショウカジキの尾と尻びれ"
+  }
+}

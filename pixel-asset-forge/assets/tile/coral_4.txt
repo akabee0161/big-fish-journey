@@ -1,0 +1,23 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# サンゴ礁。砂の多い所
+# map: a=coral_bed_shadow b=coral_mustard_base c=coral_mustard_hi d=coral_mustard_shadow
+# map: e=coral_pink_base f=coral_pink_hi g=coral_pink_shadow h=water_salt_shore_hi
+# map: i=water_salt_shore_shadow
+................
+...........i....
+.........iiiii..
+....h...iffeeiii
+...h...iifeegai.
+........ieeegaii
+........ieeggaii
+....i..iiaaaaai.
+..ii.ii.iiiiii.i
+.iiicciii..ih.i.
+iiccbbai.h......
+.ibbbdcbiih.....
+iibdbdbbaii.....
+iiaaaaaaaii..h..
+.iiiiiiiii......
+....i..i........

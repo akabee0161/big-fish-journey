@@ -1,0 +1,26 @@
+# shiira.json のコマ o8 を fish_compose.py で組んだ（手で直さない）
+# type: fish
+# size: 32x16
+# light: upper-left
+# bg: transparent
+# map: o=contour b=shiira_back m=shiira_base s=shiira_spot h=shiira_belly e=shiira_fin_belly k=shiira_mouth
+# map: f=shiira_fin_back
+# map: c=shiira_pectoral
+# map: t=shiira_tail
+# map: w=fish_eye_white p=fish_eye_pupil
+................................
+................................
+.....oooooooo...................
+....offffffffoooo............oo.
+...ooffffffffffffoooo.......oto.
+..obbbbbbffffffffffffo.....otto.
+..obbbbbbbbbbbfffffffo....otto..
+..obwpbbbbbbbbbbbbbfffooootto...
+..ommmmmmmsmmmsmmmsmmmmmmtto....
+.oommmmmccmmsmmmsmmmmmmmmtto....
+..okkkhhhcchhhhhhhhhooooootto...
+..okkhhhhccchhheeeeeo.....otto..
+.ohhhhheeeoooooeeeoo.......otto.
+..oooooooo.....ooo..........oto.
+.............................oo.
+................................

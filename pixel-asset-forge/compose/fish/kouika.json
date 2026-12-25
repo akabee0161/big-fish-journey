@@ -1,0 +1,19 @@
+{
+  "fish": "kouika",
+  "order": ["body", "fin", "eye"],
+  "frames": {
+    "1": {"fin": "fin_F"},
+    "2": {"fin": "fin_F"},
+    "3": {"fin": "fin_A"},
+    "4": {"fin": "fin_A"},
+    "5": {"fin": "fin_B"},
+    "6": {"fin": "fin_B"},
+    "7": {"fin": "fin_C"},
+    "8": {"fin": "fin_C"},
+    "9": {"fin": "fin_D"},
+    "10": {"fin": "fin_D"},
+    "11": {"fin": "fin_E"},
+    "12": {"fin": "fin_E"}
+  },
+  "mouth": null
+}

@@ -1,0 +1,66 @@
+{
+  "id": "gazami",
+  "name": "ガザミ",
+  "note": "手本は浅い海のカニで、本種かどうかは書かれていません。小さく写っているので、足の速さだけを使いました。形と色は本種の写真に合わせています。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-7239/",
+      "title": "crab, crustacean, marine-life, wildlife, animal, shallow-water, clear-water, seawater, seabed, sand, sandy-bottom, beach, shoreline, coastal, water-ripple, sunlight-reflection, top-view, walking, movement, natural-habitat",
+      "author": "Espace-Aventures",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2017/01/12/7239-199190956_small.mp4",
+      "hash": "sha256:d9df36e8b248770f9797b19b62b80eb3f1481de9b9bc7037f60cd00a40bf2895",
+      "species": "浅い海を動くカニ（種は書かれていない）",
+      "fps": 25,
+      "start": 0,
+      "frames": 217,
+      "seconds": 10.0
+    }
+  },
+  "parts": [
+    {
+      "name": "足",
+      "video": "swim",
+      "summary": "体を少し浮かせて横へ速く進む。足をそろえて寄せ、また広げる。約 10 コマ、0.4 秒で 1 回。",
+      "loop": [
+        170,
+        178,
+        2
+      ],
+      "box": [
+        128,
+        304,
+        544,
+        416
+      ],
+      "stills": [
+        [
+          170,
+          "足を広げる"
+        ],
+        [
+          175,
+          "寄せる"
+        ],
+        [
+          180,
+          "広げる"
+        ],
+        [
+          190,
+          "また広げる"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "いちばん後ろの平たい足",
+      "reason": "手本が小さく、読めない。泳ぐときにこの足をあおぐ種類なので、上下に振る推測にした。"
+    },
+    {
+      "name": "はさみ",
+      "reason": "進む間は動いて見えない。前へ出したまま、交互に 1 マス上げる推測にした。"
+    }
+  ]
+}

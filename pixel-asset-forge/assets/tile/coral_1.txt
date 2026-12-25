@@ -1,0 +1,23 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# サンゴ礁。テーブルのサンゴ
+# map: a=coral_bed_shadow b=coral_mustard_base c=coral_mustard_hi d=coral_mustard_shadow
+# map: e=coral_purple_base f=coral_purple_hi g=coral_purple_shadow h=water_salt_shore_hi
+# map: i=water_salt_shore_shadow
+................
+................
+....ii..i..i..h.
+...ii.iiiiii.i..
+..iicccccccdii..
+.iicbbbbbcbbdii.
+iiccbbbbbbbbbdi.
+.icbbbbbbbcbbdai
+iidbcbbbbbbbbdai
+iiadbbbbbbbcdaai
+.iaaddddddddaaai
+iiiaaaaaaaaffai.
+..iiaaaaafeeefei
+..h.ii.iieeegeea
+...i..iiiaaaaaaa
+........iiiiiiii

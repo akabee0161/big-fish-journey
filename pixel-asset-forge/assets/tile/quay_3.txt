@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 岸壁のコンクリート
+# map: a=ground_quay_base b=field_quay_joint c=ground_quay_hi
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaabaaaaaaaaaa
+aaaaaabbaaaaaaaa
+aaaaaaaabaaaaaaa
+aaaaaaaabaaaaaaa
+aaaaaaaaabaaaaaa
+aaaaaaaaaaaccaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa

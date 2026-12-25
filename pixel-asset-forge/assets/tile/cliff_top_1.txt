@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 崖の上の面
+# map: a=field_clifftop_base b=cliffface_shadow c=cliffface_hi
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaabaaaaaaaaaaa
+aaaacbbaaaabaaaa
+aaaaaccbaabcaaaa
+aaaaaaabbacaaaaa
+aaaaaaacbaaaaaaa
+aaaaaaaacbaaaaaa
+aaaaaaaaacaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa

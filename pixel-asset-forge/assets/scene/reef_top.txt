@@ -1,0 +1,13 @@
+# type: scene
+# size: 16x8
+# light: upper-left
+# 岩の底の表面
+# map: a=scene_reef_base b=scene_reef_hi c=scene_reef_shadow
+bbbbaaaaaaabbbaa
+bbaaaccbbbcbaaaa
+aaaaccbbaaaaaacc
+aaacccbaaacacccc
+acccccaacccccccc
+ccccaaaccccccccc
+cccaaaaccccccccc
+ccccaccccccccccc

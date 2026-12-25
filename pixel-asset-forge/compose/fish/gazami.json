@@ -1,0 +1,19 @@
+{
+  "fish": "gazami",
+  "order": ["body", "paddle", "leg", "claw", "eye"],
+  "frames": {
+    "1": {"paddle": "paddle_down", "leg": "leg_stand", "claw": "claw_rest"},
+    "2": {"paddle": "paddle_mid", "leg": "leg_stand", "claw": "claw_rest"},
+    "3": {"paddle": "paddle_up", "leg": "leg_stand", "claw": "claw_rest"},
+    "4": {"paddle": "paddle_up", "leg": "leg_back", "claw": "claw_far_up"},
+    "5": {"paddle": "paddle_mid", "leg": "leg_odd_up", "claw": "claw_far_up"},
+    "6": {"paddle": "paddle_down", "leg": "leg_even_up", "claw": "claw_far_up"},
+    "7": {"paddle": "paddle_down", "leg": "leg_stand", "claw": "claw_rest"},
+    "8": {"paddle": "paddle_mid", "leg": "leg_stand", "claw": "claw_rest"},
+    "9": {"paddle": "paddle_up", "leg": "leg_stand", "claw": "claw_rest"},
+    "10": {"paddle": "paddle_up", "leg": "leg_back", "claw": "claw_near_up"},
+    "11": {"paddle": "paddle_mid", "leg": "leg_odd_up", "claw": "claw_near_up"},
+    "12": {"paddle": "paddle_down", "leg": "leg_even_up", "claw": "claw_near_up"}
+  },
+  "mouth": null
+}

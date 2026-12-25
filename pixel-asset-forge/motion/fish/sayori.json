@@ -1,0 +1,43 @@
+{
+  "id": "sayori",
+  "name": "サヨリ",
+  "note": "手本は同じダツ目の別の種（ダツの仲間）です。長い下あごと色は本種の写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Tylosurus_choram._Hornhecht._Needlefish._Красноморский_тилозур_DSCF6459.webm",
+      "title": "Tylosurus choram. Hornhecht. Needlefish. Красноморский тилозур DSCF6459.webm",
+      "author": "Kora27",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:7a0683986a0b1e137d3e25170f75342d24b12917",
+      "species": "Tylosurus choram",
+      "fps": 59.94,
+      "start": 0,
+      "frames": 1799,
+      "seconds": 30.0
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "summary": "細長い体は固いまま、尾だけを小さく振る。約 1.3 秒で 1 往復。",
+      "loop": [1221, 1301, 2],
+      "box": [309, 137, 789, 514],
+      "stills": [
+        [1221, "広く見える"],
+        [1261, "細く見える"],
+        [1301, "また広く見える"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "背びれ・尻びれ",
+      "reason": "体が細く、ひれの動きは読めない。絵では動かさない。"
+    },
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}

@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import fish_sheet  # noqa: E402
 import render  # noqa: E402
 import sets  # noqa: E402
 import sheet  # noqa: E402
@@ -110,7 +111,7 @@ def export(mapping_path: Path, dest_dir: Path, build_dir: Path | None = None) ->
 
 
 def build() -> int:
-    """Render every asset, assemble every set and every sheet into a fresh build/.
+    """Render every asset, assemble every set and every sheet (and every fish sheet) into a fresh build/.
 
     build/ is emptied first: a PNG left over from a grid that has since been
     renamed or deleted would otherwise pass for current output.
@@ -126,6 +127,9 @@ def build() -> int:
         lambda: render.main([str(REPO_ROOT / "assets")]),
         lambda: sets.main([]),
         *(lambda p=p: sheet.main([str(p)]) for p in sorted(SHEET_DIR.glob("*.txt"))),
+        lambda: fish_sheet.main(["--out", str(BUILD_DIR / "fish")]),
+        # 図鑑だけに使う魚の絵（名簿の魚と同じ ID を持たないので assets/fish には置けない）
+        lambda: fish_sheet.main(["--out", str(BUILD_DIR / "fish_zukan"), str(REPO_ROOT / "assets" / "fish_zukan")]),
     )
     for step in steps:
         code = step()

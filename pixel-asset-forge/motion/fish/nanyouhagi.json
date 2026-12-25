@@ -1,0 +1,55 @@
+{
+  "id": "nanyouhagi",
+  "name": "ナンヨウハギ",
+  "note": "手本は本種です。形と色は本種の写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Paracanthurus_-_August_14_2021.webm",
+      "title": "Paracanthurus - August 14 2021.webm",
+      "author": "Nesnad",
+      "license": "CC BY 4.0",
+      "hash": "sha1:2bf083583b591f0559cbb999b4fcefeb5d030470",
+      "species": "Paracanthurus hepatus",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 316,
+      "seconds": 30.0
+    }
+  },
+  "parts": [
+    {
+      "name": "胸びれ",
+      "summary": "上下に大きく羽ばたいて進む。約 0.73 秒で 1 回。",
+      "loop": [188, 210, 1],
+      "box": [400, 130, 1400, 640],
+      "stills": [
+        [188, "下"],
+        [198, "上"],
+        [210, "また下"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "尾",
+      "summary": "小さく左右に振る。広い → 細い → 広い。約 0.6 秒で 1 往復。",
+      "loop": [190, 208, 1],
+      "box": [400, 130, 1400, 640],
+      "stills": [
+        [190, "広く見える"],
+        [202, "細く見える"],
+        [208, "また広く見える"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "尾と胸びれのずれ",
+      "reason": "速さが違い、決まった組み合わせは読めない。絵では尾 0.6 秒、胸びれ 0.9 秒にする。"
+    },
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}

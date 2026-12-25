@@ -1,0 +1,27 @@
+{
+  "tsunodashi_white": {
+    "swatch": "tsunodashi_sw_white",
+    "kind": "creature",
+    "note": "ツノダシの白い帯と長い背びれ"
+  },
+  "tsunodashi_yellow": {
+    "swatch": "tsunodashi_sw_yellow",
+    "kind": "creature",
+    "note": "ツノダシの体の黄色"
+  },
+  "tsunodashi_band": {
+    "swatch": "tsunodashi_sw_band",
+    "kind": "creature",
+    "note": "ツノダシの黒い帯"
+  },
+  "tsunodashi_shade": {
+    "swatch": "tsunodashi_sw_shade",
+    "kind": "creature",
+    "note": "ツノダシの腹の側の白"
+  },
+  "tsunodashi_snout": {
+    "swatch": "tsunodashi_sw_snout",
+    "kind": "creature",
+    "note": "ツノダシの口先の橙"
+  }
+}

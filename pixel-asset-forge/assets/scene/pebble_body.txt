@@ -1,0 +1,22 @@
+# type: scene
+# size: 16x16
+# light: upper-left
+# 砂利の底の中身
+# map: a=scene_dirt_base b=scene_dirt_shadow c=scene_stone_base d=scene_stone_hi
+# map: e=scene_stone_shadow
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeddceeeeeeeeeee
+eccccceeeeeeeeee
+eeccceeeeeeeeeee
+eeeeeeeeeeaabeee
+eeeeeeeeebbbbbee
+eeeeeeeeeebbbeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeeeeeeeeeeeeee
+eeeebaabbeeeeeee
+eeeebbbbbeeeedde
+eeeebbbbbeeeeccc
+eeeeeeeeeeeeeece
+eeeeeeeeeeeeeeee

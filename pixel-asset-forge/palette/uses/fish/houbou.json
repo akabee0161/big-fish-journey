@@ -1,0 +1,47 @@
+{
+  "houbou_back": {
+    "swatch": "houbou_sw_back",
+    "kind": "creature",
+    "note": "ホウボウの背と背びれ"
+  },
+  "houbou_base": {
+    "swatch": "houbou_sw_base",
+    "kind": "creature",
+    "note": "ホウボウの体"
+  },
+  "houbou_spot": {
+    "swatch": "houbou_sw_spot",
+    "kind": "creature",
+    "note": "ホウボウの体のまだら"
+  },
+  "houbou_belly": {
+    "swatch": "houbou_sw_belly",
+    "kind": "creature",
+    "note": "ホウボウの腹"
+  },
+  "houbou_fin_belly": {
+    "swatch": "houbou_sw_fin_belly",
+    "kind": "creature",
+    "note": "ホウボウの尾の下半分"
+  },
+  "houbou_wing": {
+    "swatch": "houbou_sw_wing",
+    "kind": "creature",
+    "note": "ホウボウの胸びれの内側"
+  },
+  "houbou_wing_hi": {
+    "swatch": "houbou_sw_wing_hi",
+    "kind": "creature",
+    "note": "ホウボウの胸びれの点"
+  },
+  "houbou_rim": {
+    "swatch": "houbou_sw_rim",
+    "kind": "creature",
+    "note": "ホウボウの胸びれの青いふち"
+  },
+  "houbou_finger": {
+    "swatch": "houbou_sw_finger",
+    "kind": "creature",
+    "note": "ホウボウの胸の下の指のような足"
+  }
+}

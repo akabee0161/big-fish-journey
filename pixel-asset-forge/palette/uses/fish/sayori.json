@@ -1,0 +1,32 @@
+{
+  "sayori_back": {
+    "swatch": "sayori_sw_back",
+    "kind": "creature",
+    "note": "サヨリの背（青緑）"
+  },
+  "sayori_base": {
+    "swatch": "sayori_sw_base",
+    "kind": "creature",
+    "note": "サヨリの体の横の銀色"
+  },
+  "sayori_belly": {
+    "swatch": "sayori_sw_belly",
+    "kind": "creature",
+    "note": "サヨリの腹"
+  },
+  "sayori_beak": {
+    "swatch": "sayori_sw_beak",
+    "kind": "creature",
+    "note": "サヨリの長い下あご"
+  },
+  "sayori_tip": {
+    "swatch": "sayori_sw_tip",
+    "kind": "creature",
+    "note": "サヨリの下あごの先の赤"
+  },
+  "sayori_fin": {
+    "swatch": "sayori_sw_fin",
+    "kind": "creature",
+    "note": "サヨリのひれと尾"
+  }
+}

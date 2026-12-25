@@ -1,0 +1,42 @@
+{
+  "meganemochinouo_back": {
+    "swatch": "meganemochinouo_sw_back",
+    "kind": "creature",
+    "note": "メガネモチノウオの背とこぶの青緑"
+  },
+  "meganemochinouo_base": {
+    "swatch": "meganemochinouo_sw_base",
+    "kind": "creature",
+    "note": "メガネモチノウオの体の青緑"
+  },
+  "meganemochinouo_scale": {
+    "swatch": "meganemochinouo_sw_scale",
+    "kind": "creature",
+    "note": "メガネモチノウオのうろこの縦の筋"
+  },
+  "meganemochinouo_belly": {
+    "swatch": "meganemochinouo_sw_belly",
+    "kind": "creature",
+    "note": "メガネモチノウオの腹の明るい緑"
+  },
+  "meganemochinouo_lip": {
+    "swatch": "meganemochinouo_sw_lip",
+    "kind": "creature",
+    "note": "メガネモチノウオの厚いくちびると顔の模様"
+  },
+  "meganemochinouo_fin": {
+    "swatch": "meganemochinouo_sw_fin",
+    "kind": "creature",
+    "note": "メガネモチノウオの腹側のひれ"
+  },
+  "meganemochinouo_edge": {
+    "swatch": "meganemochinouo_sw_edge",
+    "kind": "creature",
+    "note": "メガネモチノウオの尾の黄色いふち"
+  },
+  "meganemochinouo_mouth": {
+    "swatch": "meganemochinouo_sw_mouth",
+    "kind": "creature",
+    "note": "メガネモチノウオの口の中（口を開くコマだけ）"
+  }
+}

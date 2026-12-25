@@ -1,0 +1,19 @@
+{
+  "fish": "mendako",
+  "order": ["body", "ear", "skirt", "eye"],
+  "frames": {
+    "1": {"skirt": "skirt_B", "ear": "ear_B"},
+    "2": {"skirt": "skirt_B", "ear": "ear_A"},
+    "3": {"skirt": "skirt_C", "ear": "ear_A"},
+    "4": {"skirt": "skirt_C", "ear": "ear_A"},
+    "5": {"skirt": "skirt_D", "ear": "ear_B"},
+    "6": {"skirt": "skirt_D", "ear": "ear_C"},
+    "7": {"skirt": "skirt_E", "ear": "ear_C"},
+    "8": {"skirt": "skirt_E", "ear": "ear_B"},
+    "9": {"skirt": "skirt_F", "ear": "ear_A"},
+    "10": {"skirt": "skirt_F", "ear": "ear_A"},
+    "11": {"skirt": "skirt_A", "ear": "ear_B"},
+    "12": {"skirt": "skirt_A", "ear": "ear_C"}
+  },
+  "mouth": null
+}

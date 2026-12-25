@@ -102,10 +102,10 @@ def animation(
     if state not in sheet.STATES:
         raise GridError(f"unknown state {state!r}")
     frame = sheet.frame_size(frames)
-    count = sheet.columns_per_state(rows)[state]
+    count = sheet.columns_per_state(rows).get(state, 0)
     if count == 0:
         raise GridError(f"state {state!r} has no frames in the definition")
-    block = rows[sheet.STATES.index(state) * 4 : sheet.STATES.index(state) * 4 + 4]
+    block = [row for _, row in sheet.state_rows(rows)[state]]
     cell = frame * scale
     width = PAD + 4 * (cell + PAD)
     height = PAD + cell + PAD + frame + PAD
@@ -161,7 +161,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"FAIL {exc}", file=sys.stderr)
         return 1
 
-    states = sheet.STATES if args.state == "all" else (args.state,)
+    every = tuple(sheet.state_rows(rows))  # 歩かない人・戦わない人のシートには、無い状態がある
+    states = every if args.state == "all" else (args.state,)
     args.outdir.mkdir(parents=True, exist_ok=True)
     for state in states:
         try:

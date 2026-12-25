@@ -1,0 +1,22 @@
+{
+  "mendako_sw_shade": {
+    "hex": "#b5453f",
+    "note": "メンダコの体の影と、膜の下のうで"
+  },
+  "mendako_sw_base": {
+    "hex": "#e0705c",
+    "note": "メンダコの体"
+  },
+  "mendako_sw_light": {
+    "hex": "#f2947b",
+    "note": "メンダコの体の光の当たる所"
+  },
+  "mendako_sw_rim": {
+    "hex": "#fbc4b0",
+    "note": "メンダコの膜のふち"
+  },
+  "mendako_sw_ear": {
+    "hex": "#ffb8a0",
+    "note": "メンダコの耳のようなひれ"
+  }
+}

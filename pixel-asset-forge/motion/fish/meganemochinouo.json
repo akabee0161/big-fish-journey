@@ -1,0 +1,56 @@
+{
+  "id": "meganemochinouo",
+  "name": "メガネモチノウオ",
+  "note": "手本は本種です。形と色は本種の写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-149293/",
+      "title": "fish, humphead wrasse, reef fish, coral reef, coral, underwater, ocean, sea, marine life, tropical, wildlife, nature, swimming, gliding, gray, fin, aquatic, close-up, wild animal, reef habitat",
+      "author": "giusti596",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2023/02/04/149293-795929694_small.mp4",
+      "hash": "sha256:687f580315d81d9c4d87b76c900df12c43ca1fd75463db22bf3a8fbaf7507f47",
+      "species": "Cheilinus undulatus",
+      "fps": 25,
+      "start": 0,
+      "frames": 451
+    }
+  },
+  "parts": [
+    {
+      "name": "胸びれ",
+      "summary": "体に沿わせた所から前へ大きく広げ、後ろへ戻して進む。約 1.2 秒で 1 回。",
+      "loop": [296, 326, 1],
+      "box": [0, 0, 960, 540],
+      "stills": [
+        [296, "縁が見える"],
+        [302, "体に沿う"],
+        [308, "下へ出す"],
+        [320, "前へ広げる"],
+        [326, "また縁が見える"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "尾と体",
+      "summary": "ほとんど動かさない。",
+      "loop": [296, 326, 1],
+      "box": [0, 0, 960, 540],
+      "stills": [
+        [296, "まっすぐ"],
+        [326, "まっすぐ"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "尾",
+      "reason": "手本ではほとんど動かない。絵では 1.8 秒に 1 回だけ小さく振る。推測。"
+    },
+    {
+      "name": "口",
+      "reason": "手本では開かない。1.8 秒に 1 回開くのは推測。"
+    }
+  ]
+}

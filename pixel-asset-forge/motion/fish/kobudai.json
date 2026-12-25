@@ -1,0 +1,92 @@
+{
+  "id": "kobudai",
+  "name": "コブダイ",
+  "note": "手本はメガネモチノウオで、本種と同じ科です。体と尾をほとんど動かさず、胸びれであおいで進みます。",
+  "videos": {
+    "reef": {
+      "page": "https://pixabay.com/videos/id-149293/",
+      "title": "fish, humphead wrasse, reef fish, coral reef, coral, underwater, ocean, sea, marine life, tropical, wildlife, nature, swimming, gliding, gray, fin, aquatic, close-up, wild animal, reef habitat",
+      "author": "giusti596",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2023/02/04/149293-795929694_small.mp4",
+      "hash": "sha256:687f580315d81d9c4d87b76c900df12c43ca1fd75463db22bf3a8fbaf7507f47",
+      "species": "Cheilinus undulatus（メガネモチノウオ）",
+      "fps": 25,
+      "start": 0,
+      "frames": 450,
+      "seconds": 18.0
+    }
+  },
+  "parts": [
+    {
+      "name": "胸びれ",
+      "video": "reef",
+      "summary": "前下へ大きく広げ、体の横へたたむ。約 28 コマ、1.1 秒で 1 回。",
+      "loop": [
+        96,
+        120,
+        4
+      ],
+      "box": [
+        256,
+        48,
+        768,
+        464
+      ],
+      "stills": [
+        [
+          96,
+          "前下へ広げる"
+        ],
+        [
+          110,
+          "体の横へたたむ"
+        ],
+        [
+          124,
+          "また広げる"
+        ],
+        [
+          138,
+          "たたむ"
+        ]
+      ]
+    },
+    {
+      "name": "尾",
+      "video": "reef",
+      "summary": "まっすぐ伸ばしたまま、わずかに曲がるだけ。",
+      "loop": [
+        110,
+        166,
+        7
+      ],
+      "box": [
+        480,
+        128,
+        960,
+        480
+      ],
+      "stills": [
+        [
+          110,
+          "伸びている"
+        ],
+        [
+          138,
+          "少し曲がる"
+        ],
+        [
+          166,
+          "伸びている"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "手本は口を閉じている。歯を見せて下あごを下げる形を、本種の写真から推測にした。"
+    }
+  ]
+}

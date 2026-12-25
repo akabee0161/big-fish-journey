@@ -1,0 +1,37 @@
+{
+  "tobiuo_back": {
+    "swatch": "tobiuo_sw_back",
+    "kind": "creature",
+    "note": "トビウオの背の青"
+  },
+  "tobiuo_base": {
+    "swatch": "tobiuo_sw_base",
+    "kind": "creature",
+    "note": "トビウオの体の横の銀色"
+  },
+  "tobiuo_belly": {
+    "swatch": "tobiuo_sw_belly",
+    "kind": "creature",
+    "note": "トビウオの腹"
+  },
+  "tobiuo_wing": {
+    "swatch": "tobiuo_sw_wing",
+    "kind": "creature",
+    "note": "トビウオの翼のような胸びれ"
+  },
+  "tobiuo_ray": {
+    "swatch": "tobiuo_sw_ray",
+    "kind": "creature",
+    "note": "トビウオの胸びれの筋"
+  },
+  "tobiuo_fin": {
+    "swatch": "tobiuo_sw_fin",
+    "kind": "creature",
+    "note": "トビウオの背びれと尾"
+  },
+  "tobiuo_fin_belly": {
+    "swatch": "tobiuo_sw_fin_belly",
+    "kind": "creature",
+    "note": "トビウオの腹びれと尻びれ"
+  }
+}

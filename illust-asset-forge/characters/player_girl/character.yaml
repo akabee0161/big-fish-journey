@@ -1,0 +1,15 @@
+name: 主人公（女の子）
+subject: [1girl, solo, female child]
+appearance: [medium hair, black hair, black eyes]
+outfit: [straw hat, long sleeves, shirt, miniskirt, backpack, "(knee-length leggings:1.3)", black leggings under skirt, bare knees]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    erase: [[[380, 1110], [447, 1112], [452, 1128], [465, 1141], [485, 1153], [515, 1153], [534, 1148], [550, 1154], [570, 1157], [588, 1148], [596, 1128], [598, 1112], [760, 1110], [760, 1215], [380, 1215]]]
+    outputs:
+      - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [203, 38, 672, 1157], width: 377}

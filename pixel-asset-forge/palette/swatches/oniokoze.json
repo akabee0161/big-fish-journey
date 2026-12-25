@@ -1,0 +1,26 @@
+{
+  "oniokoze_sw_back": {
+    "hex": "#58382f",
+    "note": "オニオコゼの背と背びれ"
+  },
+  "oniokoze_sw_base": {
+    "hex": "#a5714f",
+    "note": "オニオコゼの体"
+  },
+  "oniokoze_sw_spot": {
+    "hex": "#7d5341",
+    "note": "オニオコゼの体のまだら"
+  },
+  "oniokoze_sw_belly": {
+    "hex": "#d9b48a",
+    "note": "オニオコゼの腹とあご"
+  },
+  "oniokoze_sw_fin_belly": {
+    "hex": "#bd8757",
+    "note": "オニオコゼの腹側のひれ"
+  },
+  "oniokoze_sw_mouth": {
+    "hex": "#b8505c",
+    "note": "オニオコゼの口の中"
+  }
+}

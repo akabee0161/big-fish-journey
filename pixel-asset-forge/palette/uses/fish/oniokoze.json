@@ -1,0 +1,32 @@
+{
+  "oniokoze_back": {
+    "swatch": "oniokoze_sw_back",
+    "kind": "creature",
+    "note": "オニオコゼの背と背びれ"
+  },
+  "oniokoze_base": {
+    "swatch": "oniokoze_sw_base",
+    "kind": "creature",
+    "note": "オニオコゼの体"
+  },
+  "oniokoze_spot": {
+    "swatch": "oniokoze_sw_spot",
+    "kind": "creature",
+    "note": "オニオコゼの体のまだら"
+  },
+  "oniokoze_belly": {
+    "swatch": "oniokoze_sw_belly",
+    "kind": "creature",
+    "note": "オニオコゼの腹とあご"
+  },
+  "oniokoze_fin_belly": {
+    "swatch": "oniokoze_sw_fin_belly",
+    "kind": "creature",
+    "note": "オニオコゼの腹側のひれ"
+  },
+  "oniokoze_mouth": {
+    "swatch": "oniokoze_sw_mouth",
+    "kind": "creature",
+    "note": "オニオコゼの口の中"
+  }
+}

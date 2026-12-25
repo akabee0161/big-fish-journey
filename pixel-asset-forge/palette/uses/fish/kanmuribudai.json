@@ -1,0 +1,37 @@
+{
+  "kanmuribudai_back": {
+    "swatch": "kanmuribudai_sw_back",
+    "kind": "creature",
+    "note": "カンムリブダイの背の青緑"
+  },
+  "kanmuribudai_base": {
+    "swatch": "kanmuribudai_sw_base",
+    "kind": "creature",
+    "note": "カンムリブダイの体の青緑"
+  },
+  "kanmuribudai_scale": {
+    "swatch": "kanmuribudai_sw_scale",
+    "kind": "creature",
+    "note": "カンムリブダイのうろこ"
+  },
+  "kanmuribudai_belly": {
+    "swatch": "kanmuribudai_sw_belly",
+    "kind": "creature",
+    "note": "カンムリブダイの腹"
+  },
+  "kanmuribudai_hump": {
+    "swatch": "kanmuribudai_sw_hump",
+    "kind": "creature",
+    "note": "カンムリブダイの頭のこぶと顔の明るい所"
+  },
+  "kanmuribudai_beak": {
+    "swatch": "kanmuribudai_sw_beak",
+    "kind": "creature",
+    "note": "カンムリブダイの歯"
+  },
+  "kanmuribudai_fin_belly": {
+    "swatch": "kanmuribudai_sw_fin_belly",
+    "kind": "creature",
+    "note": "カンムリブダイの腹側のひれ"
+  }
+}

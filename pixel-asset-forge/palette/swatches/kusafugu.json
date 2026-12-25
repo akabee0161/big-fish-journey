@@ -1,0 +1,26 @@
+{
+  "kusafugu_sw_back": {
+    "hex": "#56633a",
+    "note": "クサフグの背（オリーブ色）"
+  },
+  "kusafugu_sw_base": {
+    "hex": "#9aa468",
+    "note": "クサフグの体の横"
+  },
+  "kusafugu_sw_dot": {
+    "hex": "#e2e8bc",
+    "note": "クサフグの背の白い点"
+  },
+  "kusafugu_sw_blotch": {
+    "hex": "#28301f",
+    "note": "クサフグの胸びれの後ろの黒い斑"
+  },
+  "kusafugu_sw_belly": {
+    "hex": "#f6f3e6",
+    "note": "クサフグの腹"
+  },
+  "kusafugu_sw_fin": {
+    "hex": "#e0b23c",
+    "note": "クサフグの黄色いひれ（背びれ・尻びれ・胸びれ・尾）"
+  }
+}

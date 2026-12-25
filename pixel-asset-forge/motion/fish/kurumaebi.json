@@ -1,0 +1,65 @@
+{
+  "id": "kurumaebi",
+  "name": "クルマエビ",
+  "note": "手本はスジエビで、別の科です（テナガエビと同じ動画）。足の運びだけを使い、形と色は本種の写真に合わせました。",
+  "videos": {
+    "walk": {
+      "page": "https://commons.wikimedia.org/wiki/File:Freshwater_shrimp_(Palaemon_paucidens)_and_Japanese_rice_fish_(Oryzias_latipes).webm",
+      "title": "Freshwater shrimp (Palaemon paucidens) and Japanese rice fish (Oryzias latipes).webm",
+      "author": "The Nature Box",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:b8a403001a2da4542127faf35a87b5652fb70bea",
+      "species": "Palaemon paucidens（スジエビ）",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 600,
+      "seconds": 25.0
+    }
+  },
+  "parts": [
+    {
+      "name": "足",
+      "video": "walk",
+      "summary": "前の足を伸ばして着き、約 0.5 秒で体を前へ運ぶ。そのあとは立ち止まる。足は 1 本ずつ、ずれて動く。",
+      "loop": [
+        1,
+        57,
+        2
+      ],
+      "box": [
+        704,
+        576,
+        1408,
+        960
+      ],
+      "stills": [
+        [
+          1,
+          "足が後ろに残る"
+        ],
+        [
+          7,
+          "前の足を伸ばす"
+        ],
+        [
+          13,
+          "前に着く"
+        ],
+        [
+          28,
+          "立ち止まる"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "腹の足",
+      "reason": "手本では前から後ろへ波のように動くのが見えるが、本種の速さは分からない。0.6 秒で 1 回あおぐ推測にした。"
+    },
+    {
+      "name": "触角",
+      "reason": "本種の長い触角の動きは手本に無い。1 マス前後に動かす推測にした。"
+    }
+  ]
+}

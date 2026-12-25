@@ -1,0 +1,15 @@
+name: 頼む人（すなはまのお姉さん）
+subject: [1girl, solo, adult female]
+appearance: [medium hair, light brown hair]
+outfit: [sunglasses on head, yellow hoodie, long sleeves, blue long pants, sandals]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    erase: [[[230, 1130], [322, 1145], [329, 1149], [326, 1162], [328, 1180], [345, 1197], [365, 1201], [380, 1197], [401, 1183], [416, 1166], [433, 1157], [436, 1130], [538, 1130], [539, 1150], [544, 1167], [548, 1187], [565, 1200], [595, 1201], [615, 1193], [620, 1170], [620, 1152], [622, 1145], [720, 1130], [720, 1215], [230, 1215]]]
+    outputs:
+      - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [200, 23, 620, 1201], width: 321}

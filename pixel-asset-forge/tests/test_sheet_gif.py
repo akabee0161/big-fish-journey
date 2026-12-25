@@ -169,6 +169,29 @@ class MainTest(unittest.TestCase):
             self.assertEqual(sheet_gif.main([str(path), "--state", "walk", "--unitdir", str(FIXTURES), "-o", out]), 0)
             self.assertEqual(sorted(p.name for p in Path(out).iterdir()), [f"{path.stem}_walk.gif"])
 
+    def test_standing_sheet_writes_only_idle_by_default(self):
+        with tempfile.TemporaryDirectory() as out:
+            path = definition(["# frames: idle=2", "sheet_dot sheet_block"], self)
+            self.assertEqual(sheet_gif.main([str(path), "--unitdir", str(FIXTURES), "-o", out]), 0)
+            self.assertEqual(sorted(p.name for p in Path(out).iterdir()), [f"{path.stem}_idle.gif"])
+
+    def test_walking_sheet_writes_idle_and_walk(self):
+        """正面の止まる 1 行と歩き 4 行のシート。歩きのコマは 2 行目から読む。"""
+        with tempfile.TemporaryDirectory() as out:
+            path = definition(["# frames: idle=2 walk=1", "sheet_dot sheet_dot", *["sheet_block ."] * 4], self)
+            self.assertEqual(sheet_gif.main([str(path), "--unitdir", str(FIXTURES), "-o", out]), 0)
+            self.assertEqual(sorted(p.name for p in Path(out).iterdir()), [f"{path.stem}_idle.gif", f"{path.stem}_walk.gif"])
+        rows = sheet.read_sheet(path)
+        frames = sheet.load_frames(rows, load_palette(), FIXTURES)
+        (walk,) = sheet_gif.animation(rows, frames, "walk", 1)
+        block = [sheet_gif.animation([["sheet_block"]] * 12, frames, "walk", 1)[0]]
+        self.assertEqual(walk.tobytes(), block[0].tobytes())
+
+    def test_a_state_the_sheet_does_not_have_is_reported(self):
+        with tempfile.TemporaryDirectory() as out:
+            path = definition(["# frames: idle=2", "sheet_dot sheet_block"], self)
+            self.assertEqual(sheet_gif.main([str(path), "--state", "walk", "--unitdir", str(FIXTURES), "-o", out]), 1)
+
     def test_bad_scale_is_rejected(self):
         with self.assertRaises(SystemExit):
             sheet_gif.main([str(definition(ROWS, self)), "--scale", "0", "--unitdir", str(FIXTURES)])

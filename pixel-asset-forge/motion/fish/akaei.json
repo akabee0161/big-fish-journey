@@ -1,0 +1,102 @@
+{
+  "id": "akaei",
+  "name": "アカエイ",
+  "note": "泳ぎの手本は水族館のエイ（種類は書かれていない）、上から見た形の手本はアカエイ属の Dasyatis pastinaca です。",
+  "videos": {
+    "swim2": {
+      "page": "https://pixabay.com/videos/id-13833/",
+      "title": "stingray, ray, aquarium, underwater, fish, marine life, aquatic animal, swimming, gliding, tail, pectoral fin, underside, aquarium tank, blue water, water surface, marine animal, wildlife, close-up, graceful, movement, captivity",
+      "author": "susiesmithuk",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2018/01/19/13833-251868078_small.mp4",
+      "hash": "sha256:ac6648203d97c48d7b757cd345f91acfd5ba08da7239d5cdf6fe1438ecf1995d",
+      "species": "stingray（種類は書かれていない）",
+      "fps": 30,
+      "start": 0,
+      "frames": 239
+    },
+    "swim": {
+      "page": "https://commons.wikimedia.org/wiki/File:Stingray_fly.webm",
+      "title": "Stingray fly.webm",
+      "author": "Francesco Canu",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:49f112ea3aa99644a314ef5bfae5fc1cebb44853",
+      "species": "Dasyatis pastinaca",
+      "fps": 60,
+      "start": 0,
+      "frames": 873
+    }
+  },
+  "parts": [
+    {
+      "name": "体のふち（胸びれ）",
+      "video": "swim2",
+      "summary": "体のふちの張り出しが、前から真ん中、後ろへと流れる。1 往復は 82〜109 コマの約 0.9 秒。",
+      "loop": [
+        82,
+        109,
+        1
+      ],
+      "box": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "stills": [
+        [
+          82,
+          "前が張り出す"
+        ],
+        [
+          91,
+          "真ん中へ"
+        ],
+        [
+          100,
+          "後ろへ"
+        ],
+        [
+          109,
+          "また前へ"
+        ]
+      ]
+    },
+    {
+      "name": "尾",
+      "video": "swim",
+      "summary": "細い尾は、後ろへ引かれるだけでほとんど動かない。",
+      "loop": [
+        340,
+        420,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "stills": [
+        [
+          340,
+          "始め"
+        ],
+        [
+          380,
+          "途中"
+        ],
+        [
+          420,
+          "終わり"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "口は体の裏側にあり、上から見た絵には入らない。"
+    }
+  ]
+}

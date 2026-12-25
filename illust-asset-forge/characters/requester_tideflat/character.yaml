@@ -1,0 +1,15 @@
+name: 頼む人（ひがたのおばあさん）
+subject: [1girl, solo, old woman]
+appearance: [grey hair, wrinkles]
+outfit: [white headscarf, purple kappougi, long sleeves, dark pants, rubber boots, holding basket, seashells in basket]
+negative: [nsfw]
+default_expression: normal
+expressions:
+  normal: [smile, closed mouth]
+cutouts:
+  fullbody:
+    background: matte
+    erase: [[[150, 1100], [297, 1118], [300, 1115], [305, 1140], [304, 1155], [310, 1164], [320, 1173], [335, 1183], [365, 1186], [395, 1182], [409, 1175], [411, 1152], [402, 1140], [381, 1127], [373, 1110], [425, 1110], [427, 1118], [430, 1142], [437, 1153], [452, 1159], [480, 1166], [510, 1168], [535, 1166], [547, 1158], [550, 1140], [550, 1126], [565, 1120], [670, 1120], [670, 1215], [150, 1215]]]
+    outputs:
+      - {suffix: "", box: null, width: null}
+      - {suffix: "-talk", box: [225, 50, 611, 1184], width: 306}

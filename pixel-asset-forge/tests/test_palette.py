@@ -134,6 +134,55 @@ class PaletteLoadTest(unittest.TestCase):
         _write(self.root, "uses/foo.json", {})
         self.assertRejects("foo.json")
 
+    def test_loads_swatches_and_uses_split_per_fish(self) -> None:
+        _write(self.root, "swatches/suppon.json", {"suppon_sw_olive": {"hex": "#6f7a52", "note": "甲"}})
+        _write(self.root, "uses/fish.json", {})
+        _write(self.root, "uses/fish/suppon.json", {"suppon_shell": self.use("suppon_sw_olive")})
+        p = load(self.root)
+        self.assertEqual(p.rgb("suppon_shell"), (0x6F, 0x7A, 0x52))
+        self.assertEqual(p.uses["suppon_shell"].type, "fish")
+        self.assertIn("suppon_shell", p.allowed("fish"))
+
+    def test_rejects_swatch_duplicated_between_main_file_and_split_file(self) -> None:
+        _write(self.root, "swatches/a.json", {"ink": {"hex": "#000000", "note": "n"}})
+        _write(self.root, "uses/unit.json", {})
+        self.assertRejects("swatches.json", "swatches/a.json", "ink")
+
+    def test_rejects_swatch_duplicated_between_split_files(self) -> None:
+        for name in ("a", "b"):
+            _write(self.root, f"swatches/{name}.json", {"x": {"hex": "#000000", "note": "n"}})
+        _write(self.root, "uses/unit.json", {})
+        self.assertRejects("swatches/a.json", "swatches/b.json", "'x'")
+
+    def test_rejects_use_duplicated_between_type_file_and_split_file(self) -> None:
+        _write(self.root, "uses/fish.json", {"dup": self.use()})
+        _write(self.root, "uses/fish/a.json", {"dup": self.use()})
+        self.assertRejects("uses/fish.json", "uses/fish/a.json", "dup")
+
+    def test_rejects_unknown_type_folder(self) -> None:
+        _write(self.root, "uses/unit.json", {})
+        _write(self.root, "uses/foo/a.json", {})
+        self.assertRejects("uses/foo")
+
+    def test_errors_in_split_files_name_the_folder(self) -> None:
+        # 色見本と用途の色のファイルは同じ名前（<ID>.json）なので、フォルダまで出さないと区別できない
+        _write(self.root, "uses/unit.json", {})
+        _write(self.root, "swatches/a.json", {"x": {"hex": "#000000"}})
+        self.assertRejects("swatches/a.json", "'x'", "note")
+        _write(self.root, "swatches/a.json", {})
+        _write(self.root, "uses/fish/a.json", {"x": {"swatch": "ink", "note": "n"}})
+        self.assertRejects("uses/fish/a.json", "'x'", "kind")
+        _write(self.root, "uses/fish/a.json", [])
+        self.assertRejects("uses/fish/a.json", "オブジェクト")
+        (self.root / "uses/fish/a.json").write_text("{", encoding="utf-8")
+        self.assertRejects("uses/fish/a.json", "JSON")
+
+    def test_loads_scene_uses(self) -> None:
+        _write(self.root, "uses/scene.json", {"scene_reed": self.use()})
+        p = load(self.root)
+        self.assertIn("scene_reed", p.allowed("scene"))
+        self.assertNotIn("scene_reed", p.allowed("tile"))
+
 
 if __name__ == "__main__":
     unittest.main()

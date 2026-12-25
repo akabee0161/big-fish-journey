@@ -1,0 +1,26 @@
+{
+  "shiirakansu_sw_back": {
+    "hex": "#364872",
+    "note": "シーラカンスの背"
+  },
+  "shiirakansu_sw_base": {
+    "hex": "#51699c",
+    "note": "シーラカンスの体の横"
+  },
+  "shiirakansu_sw_belly": {
+    "hex": "#8296bd",
+    "note": "シーラカンスの腹"
+  },
+  "shiirakansu_sw_spot": {
+    "hex": "#dbe3ee",
+    "note": "シーラカンスの白いまだら"
+  },
+  "shiirakansu_sw_fin": {
+    "hex": "#5c76ae",
+    "note": "シーラカンスの背中側のひれ"
+  },
+  "shiirakansu_sw_fin_belly": {
+    "hex": "#a6b7d8",
+    "note": "シーラカンスの腹側のひれ"
+  }
+}

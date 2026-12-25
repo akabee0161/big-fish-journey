@@ -1,0 +1,166 @@
+{
+  "cutouts": {
+    "fullbody": {
+      "background": "matte",
+      "clear_colors": [],
+      "erase": [
+        [
+          [
+            185,
+            1100
+          ],
+          [
+            255,
+            1125
+          ],
+          [
+            259,
+            1134
+          ],
+          [
+            257,
+            1155
+          ],
+          [
+            262,
+            1171
+          ],
+          [
+            277,
+            1180
+          ],
+          [
+            302,
+            1182
+          ],
+          [
+            330,
+            1177
+          ],
+          [
+            352,
+            1167
+          ],
+          [
+            376,
+            1161
+          ],
+          [
+            378,
+            1140
+          ],
+          [
+            378,
+            1100
+          ],
+          [
+            452,
+            1100
+          ],
+          [
+            452,
+            1137
+          ],
+          [
+            457,
+            1155
+          ],
+          [
+            477,
+            1161
+          ],
+          [
+            502,
+            1163
+          ],
+          [
+            522,
+            1170
+          ],
+          [
+            552,
+            1170
+          ],
+          [
+            580,
+            1167
+          ],
+          [
+            593,
+            1161
+          ],
+          [
+            597,
+            1145
+          ],
+          [
+            598,
+            1128
+          ],
+          [
+            600,
+            1122
+          ],
+          [
+            660,
+            1100
+          ],
+          [
+            660,
+            1215
+          ],
+          [
+            185,
+            1215
+          ]
+        ]
+      ],
+      "matte_sha256": {
+        "fullbody.png": "b721e5cff90e8c0c9c71135a7297146f330805aae0a56f2f047d1c568bf796cf"
+      },
+      "outputs": [
+        {
+          "box": null,
+          "suffix": "",
+          "width": null
+        },
+        {
+          "box": [
+            183,
+            48,
+            653,
+            1182
+          ],
+          "suffix": "-talk",
+          "width": 373
+        }
+      ],
+      "source_sha256": {
+        "fullbody.png": "1c0c2f1ffd1cbb230628f9a21e2143bf9ee473087b25bfbb9760fd5902e398f2"
+      }
+    }
+  },
+  "fullbody.png": {
+    "character": "requester_pond",
+    "commit": "dc0ca16+dirty",
+    "diffusers": "0.42.1",
+    "expression": "normal",
+    "flipped": false,
+    "gpu": "Tesla T4",
+    "guidance_scale": 5,
+    "height": 1216,
+    "model": "cagliostrolab/animagine-xl-4.0",
+    "negative_prompt": "monochrome, greyscale, sketch, lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, 3d, realistic, messy hair, shiny hair, multicolored hair, streaked hair, detailed hair, colorful, vivid colors, saturated, close-up, portrait, cropped legs, out of frame, nsfw",
+    "num_inference_steps": 28,
+    "overrides": {},
+    "prompt": "1boy, solo, old man, white hair, short hair, white beard, mustache, orange vest, long sleeves, white shirt, brown pants, rubber boots, full body, standing, front view, looking at viewer, simple background, white background, smile, closed mouth, thick outlines, flat color, limited palette, bold lineart, simple shading, masterpiece, high score, great score, absurdres",
+    "run_id": "20261222_011540",
+    "sampler": "Euler a",
+    "seed": 718841580,
+    "style": "thick-line-flat",
+    "template": "fullbody",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.2",
+    "width": 832
+  }
+}

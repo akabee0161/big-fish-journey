@@ -94,9 +94,10 @@ cat assets/item/chest.txt
 
 | ファイル | 持つもの |
 |---|---|
-| `swatches.json` | 色見本。色の値（`#rrggbb`）と説明だけ。値を持つのはここだけ |
+| `swatches.json` | 色見本。色の値（`#rrggbb`）と説明だけ。値を持つのは色見本のファイルだけ |
 | `kinds.json` | 種類の一覧と説明（輪郭・肌・髪・被り物・装飾品・刃・武器・盾・地形など）。道具が種類で物を見分ける |
 | `uses/common.json` `unit.json` `tile.json` `face.json` `item.json` | 用途の色。絵の `map` に書く名前で、色見本の名前・種類・説明を持つ。型ごとに1つで、その型のアセットが共有する。`common.json` は全部の型が使う輪郭（`contour`） |
+| `swatches/<ID>.json` `uses/<型>/<ID>.json` | 上の色見本・用途の色を、アセットごとに分けたファイル（形は同じ。無くてよい）。何人かが別々の絵を同時に描くとき、同じファイルを書き換えずに済む。今は、足す魚の色に使う（`types/fish/SPEC.md`「色の置き場」）。同じ名前が 2 つのファイルにあれば読み込みが落ちる |
 
 絵の `map` の右側には**用途の色**を書く。同じ色見本でも用途が違えば別の項目にする
 （宝箱の木 `chest_wood_hi` と家の木 `building_wood_hi` は、どちらも色見本 `wood_hi` だが別の項目）。
@@ -346,9 +347,9 @@ probe_colors.py ──── 描く前に色の候補を測る
 README.md                  この手引き（人間向け）
 CLAUDE.md                  Claude が守る作業規約（AI 向け）
 ISSUES.md                  見つかっていて直していない課題
-palette/swatches.json      色見本 -> RGB（値を持つのはここだけ）
+palette/swatches.json      色見本 -> RGB（値を持つのは色見本のファイルだけ。アセットごとに分けるなら palette/swatches/<ID>.json）
 palette/kinds.json         種類の一覧と説明（道具が種類で物を見分ける）
-palette/uses/<型>.json     用途の色 -> 色見本・種類・説明。絵の map はここの名前を書く（common.json は全型の輪郭）
+palette/uses/<型>.json     用途の色 -> 色見本・種類・説明。絵の map はここの名前を書く（common.json は全型の輪郭。アセットごとに分けるなら palette/uses/<型>/<ID>.json）
 types/<type>/SPEC.md       型ごとの機械的な規約（寸法・構成・並び方）
 types/<type>/reference/    合格済みのお手本。絵柄はここで揃える（`unit` は `assets/unit/roran/` が手本）
 types/unit/base/           unit の素体（男性・女性の各4方向）。新しい unit を複製して作る土台
@@ -417,7 +418,7 @@ unit 型で、敵の兵士を1体。ロランと同じ規約・同じシート�
 依頼すると、Claude はおおむね次の順で進める（`CLAUDE.md` に書いてある手順）。
 
 1. `types/<type>/SPEC.md` と `reference/` を読む（`unit` は `assets/unit/roran/` と `types/unit/base/`）
-2. 新しい色見本が要るなら、`probe_colors.py` で隣り合う色と測ってから `swatches.json` に足す。用途の色は `palette/uses/<型>.json` に種類と説明を書いて足す
+2. 新しい色見本が要るなら、`probe_colors.py` で隣り合う色と測ってから `swatches.json` に足す。用途の色は `palette/uses/<型>.json` に種類と説明を書いて足す（足す魚の色は、魚ごとのファイルに置く。`types/fish/SPEC.md`「色の置き場」）
 3. `assets/<type>/<name>.txt` を書く
 4. `validate.py` → `render.py` → `_x8.png` を自分で目視して直す
 5. 型ごとの追加確認

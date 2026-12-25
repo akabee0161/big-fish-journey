@@ -1,0 +1,49 @@
+{
+  "id": "kouika",
+  "name": "コウイカ",
+  "note": "手本はコウイカの仲間で、種は分かりません。形・色・白い斑点は本種の写真に合わせます。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-381013/",
+      "title": "cuttlefish, cephalopod, underwater, marine-life, ocean, seabed, rocky-reef, algae, camouflage, swimming, wildlife, aquatic-animal, marine-biology, nature, ocean-floor, tentacle, mollusk, ocean-bottom, natural-habitat, underwater-life",
+      "author": "Seaderen",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2026/10/06/381013_small.mp4",
+      "hash": "sha256:0c8ed138281ff81a7cd7c057471ad13ea0f2420e755b6abca015ef4e543207e8",
+      "species": "Sepia",
+      "fps": 60,
+      "start": 0,
+      "frames": 600
+    }
+  },
+  "parts": [
+    {
+      "name": "胴のふちのひれ",
+      "summary": "ふちの薄いひれがゆっくり波打ち、ふくらみが胴の後ろへ寄っていく。1 回が約 3 秒かそれより遅い。",
+      "loop": [101, 296, 5],
+      "box": [183, 69, 846, 434],
+      "stills": [
+        [101, "ふくらみが前寄り"],
+        [296, "後ろ寄り"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "腕",
+      "summary": "束ねて前へ伸ばしたまま、ほとんど動かさない。",
+      "loop": [101, 296, 5],
+      "box": [183, 69, 846, 434],
+      "stills": [
+        [101, "前へ伸ばす"],
+        [296, "前へ伸ばす"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}

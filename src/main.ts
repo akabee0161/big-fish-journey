@@ -1,6 +1,25 @@
 import { LOGICAL_H, LOGICAL_W, computeViewport, fitCanvas, screenToLogical } from './render/viewport';
 import { currentScene, setScene } from './scenes/scene';
+import worldJson from './data/world.json';
+import type { GameContext } from './scenes/context';
+import { unlockAudio } from './audio/context';
+import { loadFishSprites } from './render/fish-sprites';
+import { loadIllustSprites } from './render/illust-sprites';
+import { loadPeopleSprites } from './render/people-sprites';
+import { loadPlayerSprites } from './render/player-sprites';
+import { loadReelSprites } from './render/reel-sprites';
+import { loadTileSprites } from './render/tile-sprites';
+import type { Fish } from './core/types';
+import { createCaughtScene } from './scenes/caught';
+import { createClearScene } from './scenes/clear';
+import { createChooseScene } from './scenes/choose';
+import { createReelScene, type ReelArg } from './scenes/reel';
+import { createZukanScene } from './scenes/zukan';
 import { createTitleScene } from './scenes/title';
+import { createWalkScene } from './scenes/walk';
+import { latestSave, loadSave, safeStorage, writeSave } from './save/save';
+import type { Celebration } from './game/progress';
+import { loadWorld } from './world/map';
 
 /** 1 フレームの最大の時間（秒）。別のアプリから戻ったときに一気に進まないため */
 const MAX_DT = 0.05;
@@ -37,21 +56,73 @@ function toLogical(e: PointerEvent) {
   return screenToLogical(computeViewport(canvas.width, canvas.height), sx, sy);
 }
 
-function forward(kind: 'down' | 'up' | 'cancel') {
+function forward(kind: 'down' | 'move' | 'up' | 'cancel') {
   return (e: PointerEvent) => {
     const p = toLogical(e);
-    currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId });
+    currentScene()?.onPointer({ kind, x: p.x, y: p.y, id: e.pointerId, isPrimary: e.isPrimary });
   };
 }
+// iPhone は指で触れた瞬間の処理では音を許さず、離したときの処理で許すことがあるため、両方で呼ぶ
+canvas.addEventListener('pointerdown', () => unlockAudio());
+canvas.addEventListener('pointerup', () => unlockAudio());
 canvas.addEventListener('pointerdown', forward('down'));
+canvas.addEventListener('pointermove', (e) => { if (e.buttons & 1 || e.pointerType === 'touch') forward('move')(e); });
 canvas.addEventListener('pointerup', forward('up'));
 canvas.addEventListener('pointercancel', forward('cancel'));
 // 指が画面の外へ出たら離したことにする
 canvas.addEventListener('pointerleave', forward('up'));
 
-setScene(createTitleScene(() => {
-  // 歩く画面は Task 9 で足す
-}));
+const storage = safeStorage(() => localStorage);
+
+/** 直前の書き込みが失敗したか（失敗したら、保存より memory の方が新しい） */
+let lastWriteFailed = false;
+
+const ctx: GameContext = {
+  map: loadWorld(worldJson),
+  save: loadSave(storage),
+  persist(save) {
+    ctx.save = save;
+    lastWriteFailed = !writeSave(storage, save);
+  },
+  latestSave: () => latestSave(storage, ctx.save, lastWriteFailed),
+  go(to, arg) {
+    switch (to) {
+      case 'reel':
+        setScene(createReelScene(ctx, arg as ReelArg));
+        return;
+      case 'zukan':
+        setScene(createZukanScene(ctx));
+        return;
+      case 'clear':
+        setScene(createClearScene(ctx, arg as Celebration));
+        return;
+      case 'caught': {
+        const a = arg as { fish: Fish; firstTime: boolean };
+        setScene(createCaughtScene(ctx, a.fish, a.firstTime));
+        return;
+      }
+      case 'choose':
+        setScene(createChooseScene(ctx));
+        return;
+      case 'title':
+        setScene(createTitleScene(ctx));
+        return;
+      case 'walk':
+        setScene(createWalkScene(ctx));
+        return;
+    }
+    const never: never = to; // 場面の名前を足して case を忘れると、型の検査で落ちる
+    return never;
+  },
+  rng: Math.random,
+  escapes: 0,
+};
+// 魚・タイル・主人公・頼む人・背景の絵を読み込んでからタイトルへ。読めなくても（例外は出ない）仮の絵でタイトルへ進む
+// 会話の立ち絵は大きいので、タイトルへ進んでから読み始める（ドット絵の読み込みを遅らせず、タイトルも待たせない）
+void Promise.all([loadFishSprites(), loadTileSprites(), loadPlayerSprites(), loadPeopleSprites(), loadReelSprites()]).then(() => {
+  ctx.go('title');
+  loadIllustSprites();
+});
 
 let last = performance.now();
 function frame(now: number): void {

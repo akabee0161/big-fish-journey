@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 種類の違う水のさかい目。水の上に重ねる
+# map: a=field_mixweed_fresh b=water_fresh_weed_base
+................
+a.......a.....a.
+aa...a.aaa...aaa
+aaa.aaabaaa.aaab
+babaaabbbaaababb
+bbbbabbbbbabbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbbabbbbbbbabbbb
+bbaaababbbaaabbb
+baaa.aaaba.aaaba
+a.a...aaa...a.aa
+.......a.......a
+................

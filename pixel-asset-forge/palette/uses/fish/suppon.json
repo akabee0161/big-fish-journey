@@ -1,0 +1,37 @@
+{
+  "suppon_back": {
+    "swatch": "suppon_sw_back",
+    "kind": "creature",
+    "note": "スッポンの甲羅の上のふちと影"
+  },
+  "suppon_base": {
+    "swatch": "suppon_sw_base",
+    "kind": "creature",
+    "note": "スッポンの甲羅"
+  },
+  "suppon_spot": {
+    "swatch": "suppon_sw_spot",
+    "kind": "creature",
+    "note": "スッポンの甲羅の光の当たる所"
+  },
+  "suppon_rim": {
+    "swatch": "suppon_sw_rim",
+    "kind": "creature",
+    "note": "スッポンの甲羅のやわらかいふち"
+  },
+  "suppon_skin": {
+    "swatch": "suppon_sw_skin",
+    "kind": "creature",
+    "note": "スッポンの頭と首と足"
+  },
+  "suppon_web": {
+    "swatch": "suppon_sw_web",
+    "kind": "creature",
+    "note": "スッポンの足の水かき"
+  },
+  "suppon_belly": {
+    "swatch": "suppon_sw_belly",
+    "kind": "creature",
+    "note": "スッポンののどと腹"
+  }
+}

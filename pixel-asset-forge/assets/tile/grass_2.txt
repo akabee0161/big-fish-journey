@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 草地
+# map: a=ground_grass_base b=field_grasslt_hi c=ground_grass_shadow
+aaaaaaaaaaaaaaaa
+aaaaaaaaaabaaaba
+aaaaaaaaaaababaa
+aaaaaaaaaaaaccaa
+aaaaaaaaaaaaccaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+baaabaaaaaaaaaaa
+ababaaaaaaaaaaaa
+aaccaaaaaaaaaaaa
+aaccaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa

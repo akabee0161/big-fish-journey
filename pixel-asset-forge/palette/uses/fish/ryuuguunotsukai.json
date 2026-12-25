@@ -1,0 +1,27 @@
+{
+  "ryuuguunotsukai_body": {
+    "swatch": "ryuuguunotsukai_sw_body",
+    "kind": "creature",
+    "note": "リュウグウノツカイの銀色の体"
+  },
+  "ryuuguunotsukai_belly": {
+    "swatch": "ryuuguunotsukai_sw_belly",
+    "kind": "creature",
+    "note": "リュウグウノツカイの腹"
+  },
+  "ryuuguunotsukai_mark": {
+    "swatch": "ryuuguunotsukai_sw_mark",
+    "kind": "creature",
+    "note": "リュウグウノツカイの暗いすじ"
+  },
+  "ryuuguunotsukai_fin": {
+    "swatch": "ryuuguunotsukai_sw_fin",
+    "kind": "creature",
+    "note": "リュウグウノツカイの赤いひれ"
+  },
+  "ryuuguunotsukai_fin_tip": {
+    "swatch": "ryuuguunotsukai_sw_fin_tip",
+    "kind": "creature",
+    "note": "リュウグウノツカイのひれの先"
+  }
+}

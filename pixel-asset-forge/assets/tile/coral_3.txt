@@ -1,0 +1,23 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# サンゴ礁。小さな群れ
+# map: a=coral_bed_shadow b=coral_mustard_base c=coral_mustard_hi d=coral_mustard_shadow
+# map: e=coral_pink_base f=coral_pink_hi g=coral_pink_shadow h=coral_purple_base
+# map: i=coral_purple_hi j=coral_purple_shadow k=water_salt_shore_hi l=water_salt_shore_shadow
+......l.........
+....lllll.......
+...lliil........
+..liihhall..k...
+.llhhhjiilll....
+..lhjhjhhal.....
+..laiiahjall....
+.l.lhhaaaall..l.
+..llhjallll.ll..
+..llaaalllccbbll
+.k.llllllcbbbbbl
+...l.ll.lbbdbbda
+....lfellabbddaa
+...leegellaaaaal
+..llaegaalllllll
+....laaal..l..l.

@@ -1,0 +1,23 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# サンゴ礁。丸いサンゴ
+# map: a=coral_bed_shadow b=coral_green_base c=coral_green_hi d=coral_green_shadow
+# map: e=coral_purple_base f=coral_purple_hi g=coral_purple_shadow h=water_salt_shore_hi
+# map: i=water_salt_shore_shadow
+................
+........ii..i...
+.......ii.iiiii.
+.....iiccccbbi..
+..hhiicccbbbdbii
+....iiccbbbbbbai
+.....ibdbbbbbbai
+....iibbbbdbddai
+...iiibbbbbdddai
+.iiiiiabbddddaai
+iiffeeiaaaaaaaii
+iffeeeei.iiiiii.
+ieegeggaii..i...
+iaeeggaai....h..
+iiaaaaai.i......
+.ii.iiiii.......

@@ -1,0 +1,42 @@
+{
+  "mokuzugani_back": {
+    "swatch": "mokuzugani_sw_back",
+    "kind": "creature",
+    "note": "モクズガニの甲羅の上のふちと影"
+  },
+  "mokuzugani_base": {
+    "swatch": "mokuzugani_sw_base",
+    "kind": "creature",
+    "note": "モクズガニの甲羅"
+  },
+  "mokuzugani_light": {
+    "swatch": "mokuzugani_sw_light",
+    "kind": "creature",
+    "note": "モクズガニの甲羅の光の当たる所"
+  },
+  "mokuzugani_limb": {
+    "swatch": "mokuzugani_sw_limb",
+    "kind": "creature",
+    "note": "モクズガニの足とはさみの腕"
+  },
+  "mokuzugani_limb_dark": {
+    "swatch": "mokuzugani_sw_limb_dark",
+    "kind": "creature",
+    "note": "モクズガニの足の先のほう"
+  },
+  "mokuzugani_fur": {
+    "swatch": "mokuzugani_sw_fur",
+    "kind": "creature",
+    "note": "モクズガニのはさみの毛の影"
+  },
+  "mokuzugani_fur_hi": {
+    "swatch": "mokuzugani_sw_fur_hi",
+    "kind": "creature",
+    "note": "モクズガニのはさみの毛"
+  },
+  "mokuzugani_tip": {
+    "swatch": "mokuzugani_sw_tip",
+    "kind": "creature",
+    "note": "モクズガニのはさみの先"
+  }
+}

@@ -4,6 +4,8 @@
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
@@ -18,11 +20,13 @@ from check_colors import (  # noqa: E402
     delta_e,
     has_lightness_edge,
     inspect,
+    load_touch_ok,
+    main,
     rgb_to_lab,
     swatch_view,
 )
 import palette as palette_mod  # noqa: E402
-from gridfile import parse  # noqa: E402
+from gridfile import GridError, parse  # noqa: E402
 
 
 def live_swatches():
@@ -133,6 +137,72 @@ class InspectTest(unittest.TestCase):
     def test_a_lightness_edge_overrides_a_small_chroma_difference(self):
         palette = {"outline": (10, 10, 10), "dark": (20, 20, 20), "light": (200, 200, 200)}
         self.assertEqual(inspect(grid_of(["dl", "dl"], "d=dark l=light"), palette), ([], []))
+
+
+class TouchOkTest(unittest.TestCase):
+    """見分けなくてよい色の組の表（checks/colour_touch_ok.json）。2026-12-19 依頼者:
+    コイの口の筒はあごから伸びるので、腹とつながって見えてよい。"""
+
+    def write_table(self, text: str) -> Path:
+        handle = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+        handle.write(text)
+        handle.close()
+        return Path(handle.name)
+
+    def test_a_listed_pair_is_not_reported(self):
+        swatches = {"outline": (26, 18, 40), "belly": (179, 183, 163), "lip": (177, 181, 159)}
+        swatch_of = {"contour": "outline", "fish_belly": "belly", "fish_lip": "lip"}
+        grid = grid_of(["bl", "bl"], "b=fish_belly l=fish_lip")
+        hard, _ = inspect(grid, swatches, swatch_of)
+        self.assertEqual(len(hard), 1)
+        ok = {frozenset(("fish_belly", "fish_lip"))}
+        self.assertEqual(inspect(grid, swatches, swatch_of, ok), ([], []))
+
+    def test_other_pairs_in_the_same_grid_are_still_reported(self):
+        swatches = {"outline": (26, 18, 40), "belly": (179, 183, 163), "lip": (177, 181, 159),
+                    "mesh": (90, 94, 76), "fin": (92, 96, 78)}
+        swatch_of = {"fish_belly": "belly", "fish_lip": "lip", "fish_mesh": "mesh", "fish_fin": "fin"}
+        grid = grid_of(["blmf", "blmf"], "b=fish_belly l=fish_lip m=fish_mesh f=fish_fin")
+        hard, _ = inspect(grid, swatches, swatch_of, {frozenset(("fish_belly", "fish_lip"))})
+        self.assertEqual(len(hard), 1)
+        self.assertIn("fin / mesh", hard[0])
+
+    def test_load_reads_pairs_of_use_names(self):
+        path = self.write_table('{"koi_belly+koi_lip": "口の筒はあごから伸びる"}')
+        self.assertEqual(load_touch_ok(path, {"koi_belly", "koi_lip"}), {frozenset(("koi_belly", "koi_lip"))})
+
+    def test_a_missing_table_allows_nothing(self):
+        self.assertEqual(load_touch_ok(REPO_ROOT / "checks" / "no_such_table.json", {"a"}), set())
+
+    def test_load_refuses_a_broken_table(self):
+        uses = {"koi_belly", "koi_lip"}
+        for text in (
+            '{"koi_belly+no_such_use": "理由"}',      # 無い用途の色
+            '{"koi_belly": "理由"}',                  # 2 色の組でない
+            '{"koi_belly+koi_lip+koi_belly": "理由"}',
+            '{"koi_belly+koi_lip": ""}',              # 理由が空
+            '["koi_belly+koi_lip"]',                  # 名前をキーにしたオブジェクトでない
+            '{"koi_belly+koi_lip": ',                 # JSON として読めない
+        ):
+            with self.subTest(text):
+                with self.assertRaises(GridError):
+                    load_touch_ok(self.write_table(text), uses)
+
+    def test_main_passes_a_listed_pair_and_fails_without_the_table(self):
+        grid = write("# type: fish\n# size: 2x2\n# map: b=koi_belly l=koi_lip\nbl\nbl\n")
+        table = self.write_table('{"koi_belly+koi_lip": "口の筒はあごから伸びる"}')
+        empty = self.write_table("{}")
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(main([str(grid), "--touch-ok", str(table)]), 0)
+            self.assertEqual(main([str(grid), "--touch-ok", str(empty)]), 1)
+
+    def test_main_stops_on_a_broken_table(self):
+        grid = write("# type: fish\n# size: 2x2\n# map: b=koi_belly l=koi_lip\nbl\nbl\n")
+        broken = self.write_table('{"koi_belly+no_such_use": "理由"}')
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            self.assertEqual(main([str(grid), "--touch-ok", str(broken)]), 2)
+        self.assertIn("no_such_use", err.getvalue())
 
 
 class RepositoryTest(unittest.TestCase):

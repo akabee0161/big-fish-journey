@@ -1,0 +1,55 @@
+{
+  "id": "funa",
+  "name": "フナ",
+  "note": "手本はフナの仲間の金魚です。色とひれの長さは違います。暗い水槽を斜め下向きの姿勢で、ゆっくり進む場面で、動画は約 2 秒しかありません。魚が少しずつ動くので、再生のつなぎ目で位置が少し戻ります。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-2951/",
+      "title": "goldfish, fish, aquarium, swimming, ornamental, freshwater, aquatic, pet, orange, golden, fin, tail, dark-background, close-up, underwater, solitary, water, animal, black-background, graceful",
+      "author": "Luiz-Jorge-Artista",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2016/05/02/2951-164969511_small.mp4",
+      "hash": "sha256:d35c46039bb26e213c59d542ad178a605a8e363f4b071075e188a799e7cd02bf",
+      "species": "Carassius auratus",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 54
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "約 24 コマ（1 秒）で、細くなって広がる。2 回目に広がったあとは、広げたまま進む。",
+      "loop": [5, 28, 1],
+      "box": [480, 240, 760, 420],
+      "stills": [
+        [5, "いちばん細い"],
+        [13, "広がり始める"],
+        [19, "広い"],
+        [27, "細くなる"],
+        [41, "また広い"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "swim",
+      "summary": "奥側のひれが、腹の下へ一度開いて戻る。約 0.3 秒。手前のひれは体に沿わせたまま。",
+      "loop": [23, 30, 1],
+      "box": [180, 130, 560, 420],
+      "stills": [
+        [21, "体に沿う"],
+        [24, "開き始める"],
+        [26, "開いて下へ"],
+        [28, "細くなる"],
+        [31, "戻った"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "bluegill",
+  "name": "ブルーギル",
+  "note": "手本は、えらの後ろの黒い印とほおの青い線から、ブルーギルと同じサンフィッシュの仲間と見た魚で、種類は確かめていません。模様や色は違います。湖の底の近くを横切って泳ぐ場面で、獲物を食べる場面は写っていません。魚が画面を横切るので、再生のつなぎ目で魚の位置が戻ります。見るのは尾の長さの変わり方だけです。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-208068/",
+      "title": "fish, freshwater fish, cichlid, underwater, swimming, rocky bottom, aquatic life, wildlife, murky water, lakebed, natural habitat, aquatic, blue water, speckled, orange belly, dark spot, close-up, side view, submerged rock, freshwater habitat",
+      "author": "FishHuntFloridaOutdoors",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2024/04/15/208068_small.mp4",
+      "hash": "sha256:502ce19d24c4b1526b03526e75049050e1b131a31cac63e864ef0e000fe19919",
+      "species": "Lepomis sp.",
+      "fps": 23.98,
+      "start": 0,
+      "frames": 202
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "swim",
+      "summary": "約 5 コマ（0.2 秒）ごとに短くなり、すぐに広がる。高さはあまり変わらず、前後の長さが変わる。3 回ほど続けて振ったあとは、小さく揺れるだけで進む。",
+      "loop": [
+        52,
+        56,
+        1
+      ],
+      "box": [
+        100,
+        180,
+        900,
+        640
+      ],
+      "stills": [
+        [
+          52,
+          "いちばん短い"
+        ],
+        [
+          53,
+          "広がり始める"
+        ],
+        [
+          54,
+          "いちばん長い"
+        ],
+        [
+          56,
+          "短くなり始める"
+        ],
+        [
+          57,
+          "また短い"
+        ]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "口を開くコマが無い。口の動きには別の動画が要る。"
+    },
+    {
+      "name": "胸びれ",
+      "reason": "体に付けたまま泳いでいて、動きが見えない。"
+    }
+  ]
+}

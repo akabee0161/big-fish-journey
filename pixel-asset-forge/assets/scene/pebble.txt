@@ -1,0 +1,11 @@
+# type: scene
+# size: 14x6
+# light: upper-left
+# 小石
+# map: a=scene_stone_base b=scene_stone_dark c=scene_stone_shadow
+..............
+...aaa........
+.aaaaccc......
+.aaccccb..aac.
+.ccccbbb.acccb
+.ccbbbbb.ccbbb

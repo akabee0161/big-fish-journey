@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 干潟の泥
+# map: a=field_mudlt_base
+................
+................
+...a.a.....a.a..
+..a.a.a...aaa.a.
+.a.aaa.a.aaaaa.a
+aaaaa.aaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+.aaaaaaaaa.aaaaa
+aaaaaaa.a.a.aaa.
+.a.aaa...a.aaa..
+..a.a.....a.a...
+................
+................

@@ -1,0 +1,59 @@
+{
+  "id": "chinanago",
+  "name": "チンアナゴ",
+  "note": "手本は本種です。体を縦にするのは砂の穴に入っているときだけなので、絵では横になって、ウナギやアナゴのように泳がせます。泳ぎの手本は motion/fish/anago.json のアメリカウナギです。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-120389/",
+      "title": "garden eel, spotted pattern, eel, fish, aquarium, underwater, marine life, sandy seabed, sand, burrow, emerging, swaying, peeking, close-up, aquatic habitat, coral, blue light, purple, marine animal, aquarium tank",
+      "author": "aj_needs_images",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2022/06/15/120389-720880490_small.mp4",
+      "hash": "sha256:272f5ad41473267f9f710416b8d7e8fdacd19d57b0c4c4a38c6d37f272ac87e9",
+      "species": "Heteroconger hassi",
+      "fps": 30,
+      "start": 0,
+      "frames": 1160
+    }
+  },
+  "parts": [
+    {
+      "name": "頭と上半身",
+      "summary": "頭を同じ向きに保ち、上半身をゆっくり揺らす。1 回に数秒かかる。",
+      "loop": [603, 657, 1],
+      "box": [330, 30, 700, 300],
+      "stills": [
+        [603, "始め"],
+        [630, "途中"],
+        [657, "終わり"]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "体の伸び縮み",
+      "summary": "砂から体を伸ばしたり、縮めたりする。",
+      "loop": [391, 571, 3],
+      "box": [330, 30, 700, 300],
+      "stills": [
+        [391, "少し出ている"],
+        [480, "縮む"],
+        [571, "伸びる"]
+      ],
+      "video": "swim"
+    }
+  ],
+  "unread": [
+    {
+      "name": "穴を出て泳ぐ動き",
+      "reason": "この動画には写っていない。ウナギの泳ぎに合わせ、頭を動かさず、後ろほど大きい波を尾へ送る。"
+    },
+    {
+      "name": "穴での揺れと伸び縮み",
+      "reason": "泳ぐ姿を描くので使わない。"
+    },
+    {
+      "name": "口",
+      "reason": "名簿で口を動かさない魚（mouth が false）。"
+    }
+  ]
+}

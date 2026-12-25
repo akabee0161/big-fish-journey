@@ -1,0 +1,37 @@
+# 組織の画面（Organization UI）の設定を引き継ぎ、ここではレビューから外すパスだけを足す。
+# inheritance が無いと、このファイルだけが使われ、画面の設定（日本語など）が効かなくなる。
+inheritance: true
+reviews:
+  path_filters:
+    # pixel-asset-forge/ の絵のテキストと色の定義はレビューしない（魚の絵の PR #5 で 100 ファイルの上限を超えた）
+    - "!pixel-asset-forge/assets/**"
+    - "!pixel-asset-forge/types/**/*.txt"
+    - "!pixel-asset-forge/types/**/*.png"
+    - "!pixel-asset-forge/palette/**"
+    - "!pixel-asset-forge/tests/fixtures/**"
+    # 書き出した魚の絵（画像）
+    - "!assets/fish/**"
+    # 書き出したタイルの絵（画像）
+    - "!assets/tile/**"
+    # 書き出した頼む人の絵（画像）
+    - "!assets/people/**"
+    # 作成時点の作業ログ（後から更新しない）
+    - "!pixel-asset-forge/docs/**"
+    - "!docs/superpowers/**"
+    # illust-asset-forge/ は別リポジトリの写し。見本のイラスト・作業ログ・生成の道具のコードはレビューしない（主人公の絵の PR で 100 ファイルの上限を超えた）
+    - "!illust-asset-forge/characters/**"
+    - "!illust-asset-forge/docs/**"
+    - "!illust-asset-forge/src/**"
+    # 書き出した魚の名前の声（音声ファイル）と、その生成の記録
+    - "!public/voice/**"
+    - "!voice-sets/fish.manifest.json"
+    # voice-asset-forge/ は別リポジトリの写し。レビューしない
+    - "!voice-asset-forge/**"
+  path_instructions:
+    - path: "src/**"
+      instructions: |
+        版の違うゲームの間での、セーブデータの互換性には対応しない方針（CLAUDE.md「セーブ」）。
+        次のような指摘はしない:
+        - 魚・場所・頼まれごとを足した新しい版のセーブを、開いたままの古い版や、前の版に戻したゲームが読んで保存すると、知らない ID の記録が消える
+        - 上のために、セーブの version を上げる、移行の処理を足す、知らない ID を残す
+        壊れたデータで起動しなくなる、同じ版のタブどうしで記録が消える、といった不具合は、今までどおり指摘する。

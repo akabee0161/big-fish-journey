@@ -1,0 +1,1324 @@
+[
+ {
+  "id": "funa",
+  "name": "フナ",
+  "area": "pond",
+  "weights": {
+   "shore": 2,
+   "weed": 3,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#a8a58a"
+ },
+ {
+  "id": "namazu",
+  "name": "ナマズ",
+  "area": "pond",
+  "weights": {
+   "deep": 3,
+   "weed": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#5d5a4a"
+ },
+ {
+  "id": "dojo",
+  "name": "ドジョウ",
+  "area": "pond",
+  "weights": {
+   "weed": 3,
+   "shore": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#8a7b5a"
+ },
+ {
+  "id": "raigyo",
+  "name": "ライギョ",
+  "area": "pond",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#6a6a50"
+ },
+ {
+  "id": "bluegill",
+  "name": "ブルーギル",
+  "area": "pond",
+  "weights": {
+   "weed": 3,
+   "shore": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#8aa070"
+ },
+ {
+  "id": "blackbass",
+  "name": "ブラックバス",
+  "area": "pond",
+  "weights": {
+   "weed": 2,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#6a7a4a"
+ },
+ {
+  "id": "tenagaebi",
+  "name": "テナガエビ",
+  "area": "pond",
+  "weights": {
+   "shore": 3,
+   "weed": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#b09070"
+ },
+ {
+  "id": "zarigani",
+  "name": "ザリガニ",
+  "area": "pond",
+  "weights": {
+   "shore": 3,
+   "weed": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#c0503a"
+ },
+ {
+  "id": "koi",
+  "name": "コイ",
+  "area": "pond",
+  "weights": {
+   "shore": 2,
+   "weed": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#e0793b"
+ },
+ {
+  "id": "medaka",
+  "name": "ミナミメダカ",
+  "area": "pond",
+  "weights": {
+   "shore": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.3
+  },
+  "color": "#c9d6a3"
+ },
+ {
+  "id": "suppon",
+  "name": "スッポン",
+  "area": "pond",
+  "weights": {
+   "weed": 2,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#6f7a52"
+ },
+ {
+  "id": "oikawa",
+  "name": "オイカワ",
+  "area": "brook",
+  "weights": {
+   "shore": 3,
+   "current": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#9fc3d6"
+ },
+ {
+  "id": "kawamutsu",
+  "name": "カワムツ",
+  "area": "brook",
+  "weights": {
+   "shore": 2,
+   "weed": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.25
+  },
+  "color": "#a08f6a"
+ },
+ {
+  "id": "ayu",
+  "name": "アユ",
+  "area": "brook",
+  "weights": {
+   "current": 3,
+   "shore": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#a8c890"
+ },
+ {
+  "id": "nigoi",
+  "name": "ニゴイ",
+  "area": "brook",
+  "weights": {
+   "current": 2,
+   "shore": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#8a8a70"
+ },
+ {
+  "id": "tamoroko",
+  "name": "タモロコ",
+  "area": "brook",
+  "weights": {
+   "shore": 2,
+   "weed": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#b0a070"
+ },
+ {
+  "id": "unagi",
+  "name": "ニホンウナギ",
+  "area": "brook",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#4a4a3a"
+ },
+ {
+  "id": "hotokedojo",
+  "name": "ホトケドジョウ",
+  "area": "brook",
+  "weights": {
+   "weed": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.3
+  },
+  "color": "#9a8a60"
+ },
+ {
+  "id": "mokuzugani",
+  "name": "モクズガニ",
+  "area": "brook",
+  "weights": {
+   "shore": 1,
+   "weed": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#6a5a3a"
+ },
+ {
+  "id": "gigi",
+  "name": "ギギ",
+  "area": "brook",
+  "weights": {
+   "current": 2,
+   "weed": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#7a7040"
+ },
+ {
+  "id": "ugui",
+  "name": "ウグイ",
+  "area": "stream",
+  "weights": {
+   "current": 3,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#b5a37a"
+ },
+ {
+  "id": "aburahaya",
+  "name": "アブラハヤ",
+  "area": "stream",
+  "weights": {
+   "current": 2,
+   "rock": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#8a8a78"
+ },
+ {
+  "id": "takahaya",
+  "name": "タカハヤ",
+  "area": "stream",
+  "weights": {
+   "rock": 2,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#7a7a68"
+ },
+ {
+  "id": "kamatsuka",
+  "name": "カマツカ",
+  "area": "stream",
+  "weights": {
+   "current": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#c0b090"
+ },
+ {
+  "id": "nijimasu",
+  "name": "ニジマス",
+  "area": "stream",
+  "weights": {
+   "current": 3,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#d98aa0"
+ },
+ {
+  "id": "iwana",
+  "name": "イワナ",
+  "area": "stream",
+  "weights": {
+   "rock": 3,
+   "current": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#7a8a5a"
+ },
+ {
+  "id": "osansho",
+  "name": "オオサンショウウオ",
+  "area": "stream",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#5a4a3a"
+ },
+ {
+  "id": "amago",
+  "name": "アマゴ",
+  "area": "stream",
+  "weights": {
+   "deep": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#8fb0c8"
+ },
+ {
+  "id": "sawagani",
+  "name": "サワガニ",
+  "area": "stream",
+  "weights": {
+   "rock": 3
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#c0603a"
+ },
+ {
+  "id": "shirogisu",
+  "name": "シロギス",
+  "area": "beach",
+  "weights": {
+   "shore": 3,
+   "current": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#f0e2b5"
+ },
+ {
+  "id": "ishigarei",
+  "name": "イシガレイ",
+  "area": "beach",
+  "weights": {
+   "current": 2,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#8f7a5a"
+ },
+ {
+  "id": "magochi",
+  "name": "マゴチ",
+  "area": "beach",
+  "weights": {
+   "shore": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#a09070"
+ },
+ {
+  "id": "maaji",
+  "name": "マアジ",
+  "area": "beach",
+  "weights": {
+   "current": 2,
+   "deep": 2,
+   "shore": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#8fa8b8"
+ },
+ {
+  "id": "iwashi",
+  "name": "イワシ",
+  "area": "beach",
+  "weights": {
+   "shore": 2,
+   "current": 3
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#a8b8c8"
+ },
+ {
+  "id": "hirame",
+  "name": "ヒラメ",
+  "area": "beach",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#a89070"
+ },
+ {
+  "id": "hoshigarei",
+  "name": "ホシガレイ",
+  "area": "beach",
+  "weights": {
+   "deep": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#a8947a"
+ },
+ {
+  "id": "houbou",
+  "name": "ホウボウ",
+  "area": "beach",
+  "weights": {
+   "deep": 2,
+   "current": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#c8503a"
+ },
+ {
+  "id": "kurumaebi",
+  "name": "クルマエビ",
+  "area": "beach",
+  "weights": {
+   "shore": 1,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#d8a878"
+ },
+ {
+  "id": "mahaze",
+  "name": "マハゼ",
+  "area": "tideflat",
+  "weights": {
+   "shore": 3,
+   "weed": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#b8a070"
+ },
+ {
+  "id": "bora",
+  "name": "ボラ",
+  "area": "tideflat",
+  "weights": {
+   "shore": 2,
+   "current": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#9aa0a8"
+ },
+ {
+  "id": "anago",
+  "name": "アナゴ",
+  "area": "tideflat",
+  "weights": {
+   "weed": 3,
+   "current": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#7a6a52"
+ },
+ {
+  "id": "kurodai",
+  "name": "クロダイ",
+  "area": "tideflat",
+  "weights": {
+   "current": 2,
+   "weed": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#55606a"
+ },
+ {
+  "id": "akaei",
+  "name": "アカエイ",
+  "area": "tideflat",
+  "weights": {
+   "shore": 2,
+   "current": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#9a8a78"
+ },
+ {
+  "id": "madako",
+  "name": "マダコ",
+  "area": "tideflat",
+  "weights": {
+   "shore": 2,
+   "weed": 2,
+   "current": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#c0705a"
+ },
+ {
+  "id": "suzuki",
+  "name": "スズキ",
+  "area": "tideflat",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#b0c0c8"
+ },
+ {
+  "id": "tobihaze",
+  "name": "トビハゼ",
+  "area": "tideflat",
+  "weights": {
+   "shore": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.3
+  },
+  "color": "#6a8a7a"
+ },
+ {
+  "id": "gazami",
+  "name": "ガザミ",
+  "area": "tideflat",
+  "weights": {
+   "shore": 1,
+   "weed": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#5a7a6a"
+ },
+ {
+  "id": "mejina",
+  "name": "メジナ",
+  "area": "rocky",
+  "weights": {
+   "rock": 2,
+   "weed": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#4a5a6a"
+ },
+ {
+  "id": "kasago",
+  "name": "カサゴ",
+  "area": "rocky",
+  "weights": {
+   "rock": 3,
+   "weed": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#c85a3a"
+ },
+ {
+  "id": "utsubo",
+  "name": "ウツボ",
+  "area": "rocky",
+  "weights": {
+   "rock": 2,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#7a6a3a"
+ },
+ {
+  "id": "mebaru",
+  "name": "メバル",
+  "area": "rocky",
+  "weights": {
+   "weed": 3,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#7a7a8a"
+ },
+ {
+  "id": "ishidai",
+  "name": "イシダイ",
+  "area": "rocky",
+  "weights": {
+   "rock": 2,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#6a6a78"
+ },
+ {
+  "id": "kawahagi",
+  "name": "カワハギ",
+  "area": "rocky",
+  "weights": {
+   "weed": 2,
+   "rock": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#a8a070"
+ },
+ {
+  "id": "aoriika",
+  "name": "アオリイカ",
+  "area": "rocky",
+  "weights": {
+   "weed": 3,
+   "rock": 1,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#e0d0d8"
+ },
+ {
+  "id": "kue",
+  "name": "クエ",
+  "area": "rocky",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#6a5a4a"
+ },
+ {
+  "id": "nanukazame",
+  "name": "ナヌカザメ",
+  "area": "rocky",
+  "weights": {
+   "deep": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#a08060"
+ },
+ {
+  "id": "iseebi",
+  "name": "イセエビ",
+  "area": "rocky",
+  "weights": {
+   "rock": 3
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#a83a2a"
+ },
+ {
+  "id": "oniokoze",
+  "name": "オニオコゼ",
+  "area": "rocky",
+  "weights": {
+   "rock": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#8a5a4a"
+ },
+ {
+  "id": "kobudai",
+  "name": "コブダイ",
+  "area": "rocky",
+  "weights": {
+   "rock": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#b0605a"
+ },
+ {
+  "id": "kusafugu",
+  "name": "クサフグ",
+  "area": "port",
+  "weights": {
+   "shore": 3,
+   "rock": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#8a9060",
+  "caughtScale": 3
+ },
+ {
+  "id": "masaba",
+  "name": "マサバ",
+  "area": "port",
+  "weights": {
+   "deep": 3
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#4a80a0"
+ },
+ {
+  "id": "sayori",
+  "name": "サヨリ",
+  "area": "port",
+  "weights": {
+   "shore": 2,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#a8d0d0"
+ },
+ {
+  "id": "akakamasu",
+  "name": "アカカマス",
+  "area": "port",
+  "weights": {
+   "deep": 2,
+   "shore": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#b09060"
+ },
+ {
+  "id": "gonzui",
+  "name": "ゴンズイ",
+  "area": "port",
+  "weights": {
+   "rock": 2,
+   "shore": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#5a4a3a"
+ },
+ {
+  "id": "kouika",
+  "name": "コウイカ",
+  "area": "port",
+  "weights": {
+   "shore": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#b08a70"
+ },
+ {
+  "id": "tatsunootoshigo",
+  "name": "タツノオトシゴ",
+  "area": "port",
+  "weights": {
+   "rock": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#c8a050",
+  "caughtScale": 3
+ },
+ {
+  "id": "tachiuo",
+  "name": "タチウオ",
+  "area": "port",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#c8d4e0"
+ },
+ {
+  "id": "madai",
+  "name": "マダイ",
+  "area": "offshore",
+  "weights": {
+   "deep": 3
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#e07a70"
+ },
+ {
+  "id": "katsuo",
+  "name": "カツオ",
+  "area": "offshore",
+  "weights": {
+   "current": 3
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#3a5a90"
+ },
+ {
+  "id": "shiira",
+  "name": "シイラ",
+  "area": "offshore",
+  "weights": {
+   "current": 2,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#6ab050"
+ },
+ {
+  "id": "tobiuo",
+  "name": "トビウオ",
+  "area": "offshore",
+  "weights": {
+   "current": 2,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#5a90c0"
+ },
+ {
+  "id": "bashoukajiki",
+  "name": "バショウカジキ",
+  "area": "offshore",
+  "weights": {
+   "current": 1,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.7
+  },
+  "color": "#3a4a8a"
+ },
+ {
+  "id": "akashumokuzame",
+  "name": "アカシュモクザメ",
+  "area": "offshore",
+  "weights": {
+   "deep": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.7
+  },
+  "color": "#8a8a80"
+ },
+ {
+  "id": "manbou",
+  "name": "マンボウ",
+  "area": "offshore",
+  "weights": {
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#9aa8b0"
+ },
+ {
+  "id": "kuromaguro",
+  "name": "クロマグロ",
+  "area": "offshore",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#2a4a78"
+ },
+ {
+  "id": "kakurekumanomi",
+  "name": "カクレクマノミ",
+  "area": "coral",
+  "weights": {
+   "rock": 2,
+   "shore": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#f08030",
+  "caughtScale": 3
+ },
+ {
+  "id": "nanyouhagi",
+  "name": "ナンヨウハギ",
+  "area": "coral",
+  "weights": {
+   "rock": 2,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#2a60d0"
+ },
+ {
+  "id": "tsunodashi",
+  "name": "ツノダシ",
+  "area": "coral",
+  "weights": {
+   "rock": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#f0d050"
+ },
+ {
+  "id": "hanaminokasago",
+  "name": "ハナミノカサゴ",
+  "area": "coral",
+  "weights": {
+   "rock": 1,
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#c05040"
+ },
+ {
+  "id": "harisenbon",
+  "name": "ハリセンボン",
+  "area": "coral",
+  "weights": {
+   "shore": 2,
+   "rock": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.35
+  },
+  "color": "#d0b880"
+ },
+ {
+  "id": "kanmuribudai",
+  "name": "カンムリブダイ",
+  "area": "coral",
+  "weights": {
+   "deep": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.7
+  },
+  "color": "#4a8a80"
+ },
+ {
+  "id": "chinanago",
+  "name": "チンアナゴ",
+  "area": "coral",
+  "weights": {
+   "deep": 2,
+   "shore": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#f0f0e0"
+ },
+ {
+  "id": "meganemochinouo",
+  "name": "メガネモチノウオ",
+  "area": "coral",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#3a9a9a"
+ },
+ {
+  "id": "chouchinankou",
+  "name": "チョウチンアンコウ",
+  "area": "deep",
+  "weights": {
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#4a3a4a"
+ },
+ {
+  "id": "mendako",
+  "name": "メンダコ",
+  "area": "deep",
+  "weights": {
+   "rock": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#e07060",
+  "caughtScale": 3
+ },
+ {
+  "id": "ryuuguunotsukai",
+  "name": "リュウグウノツカイ",
+  "area": "deep",
+  "weights": {
+   "deep": 1
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#d0d8e8"
+ },
+ {
+  "id": "takaashigani",
+  "name": "タカアシガニ",
+  "area": "deep",
+  "weights": {
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.6
+  },
+  "color": "#e08050"
+ },
+ {
+  "id": "shiirakansu",
+  "name": "シーラカンス",
+  "area": "deep",
+  "weights": {
+   "rock": 0.3
+  },
+  "big": false,
+  "rare": true,
+  "fight": {
+   "strength": 0.7
+  },
+  "color": "#3a4a70"
+ },
+ {
+  "id": "kinmedai",
+  "name": "キンメダイ",
+  "area": "deep",
+  "weights": {
+   "rock": 1,
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.5
+  },
+  "color": "#d83a30"
+ },
+ {
+  "id": "demenigisu",
+  "name": "デメニギス",
+  "area": "deep",
+  "weights": {
+   "deep": 2
+  },
+  "big": false,
+  "rare": false,
+  "fight": {
+   "strength": 0.2
+  },
+  "color": "#5a6a5a"
+ },
+ {
+  "id": "daiouika",
+  "name": "ダイオウイカ",
+  "area": "deep",
+  "weights": {},
+  "big": true,
+  "rare": false,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#b04a3a"
+ }
+]

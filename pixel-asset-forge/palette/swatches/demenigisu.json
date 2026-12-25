@@ -1,0 +1,38 @@
+{
+  "demenigisu_sw_back": {
+    "hex": "#352b26",
+    "note": "デメニギスの背"
+  },
+  "demenigisu_sw_base": {
+    "hex": "#7a674c",
+    "note": "デメニギスの体の横"
+  },
+  "demenigisu_sw_scale": {
+    "hex": "#56452f",
+    "note": "デメニギスの大きなうろこの境"
+  },
+  "demenigisu_sw_belly": {
+    "hex": "#a99b7e",
+    "note": "デメニギスの腹と口先"
+  },
+  "demenigisu_sw_dome": {
+    "hex": "#b4dbe6",
+    "note": "デメニギスの透明な頭"
+  },
+  "demenigisu_sw_nostril": {
+    "hex": "#2e2a30",
+    "note": "デメニギスの鼻のあな（目に見えるところ）"
+  },
+  "demenigisu_sw_fin": {
+    "hex": "#d0d6cc",
+    "note": "デメニギスのすけたひれ"
+  },
+  "demenigisu_sw_eye": {
+    "hex": "#46d983",
+    "note": "デメニギスの緑の目"
+  },
+  "demenigisu_sw_eye_dark": {
+    "hex": "#1d8757",
+    "note": "デメニギスの緑の目の影"
+  }
+}

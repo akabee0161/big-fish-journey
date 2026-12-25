@@ -1,0 +1,27 @@
+{
+  "kakurekumanomi_back": {
+    "swatch": "kakurekumanomi_sw_back",
+    "kind": "creature",
+    "note": "カクレクマノミの背の濃い橙"
+  },
+  "kakurekumanomi_base": {
+    "swatch": "kakurekumanomi_sw_base",
+    "kind": "creature",
+    "note": "カクレクマノミの体の橙"
+  },
+  "kakurekumanomi_belly": {
+    "swatch": "kakurekumanomi_sw_belly",
+    "kind": "creature",
+    "note": "カクレクマノミの腹の明るい橙"
+  },
+  "kakurekumanomi_band": {
+    "swatch": "kakurekumanomi_sw_band",
+    "kind": "creature",
+    "note": "カクレクマノミの白い帯"
+  },
+  "kakurekumanomi_fin": {
+    "swatch": "kakurekumanomi_sw_fin",
+    "kind": "creature",
+    "note": "カクレクマノミのひれの橙"
+  }
+}

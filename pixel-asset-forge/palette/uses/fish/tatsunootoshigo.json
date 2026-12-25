@@ -1,0 +1,27 @@
+{
+  "tatsunootoshigo_back": {
+    "swatch": "tatsunootoshigo_sw_back",
+    "kind": "creature",
+    "note": "タツノオトシゴの背と冠"
+  },
+  "tatsunootoshigo_base": {
+    "swatch": "tatsunootoshigo_sw_base",
+    "kind": "creature",
+    "note": "タツノオトシゴの体と尾"
+  },
+  "tatsunootoshigo_ring": {
+    "swatch": "tatsunootoshigo_sw_ring",
+    "kind": "creature",
+    "note": "タツノオトシゴの体の輪の節"
+  },
+  "tatsunootoshigo_belly": {
+    "swatch": "tatsunootoshigo_sw_belly",
+    "kind": "creature",
+    "note": "タツノオトシゴの腹と口先の明るい所"
+  },
+  "tatsunootoshigo_fin": {
+    "swatch": "tatsunootoshigo_sw_fin",
+    "kind": "creature",
+    "note": "タツノオトシゴの背びれ（透ける明るい色）"
+  }
+}

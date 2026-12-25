@@ -1,0 +1,27 @@
+{
+  "hanaminokasago_stripe": {
+    "swatch": "hanaminokasago_sw_stripe",
+    "kind": "creature",
+    "note": "ハナミノカサゴの赤茶の縞"
+  },
+  "hanaminokasago_base": {
+    "swatch": "hanaminokasago_sw_base",
+    "kind": "creature",
+    "note": "ハナミノカサゴの体の白い縞"
+  },
+  "hanaminokasago_belly": {
+    "swatch": "hanaminokasago_sw_belly",
+    "kind": "creature",
+    "note": "ハナミノカサゴの腹とのど"
+  },
+  "hanaminokasago_fin": {
+    "swatch": "hanaminokasago_sw_fin",
+    "kind": "creature",
+    "note": "ハナミノカサゴのひれの薄い赤"
+  },
+  "hanaminokasago_mouth": {
+    "swatch": "hanaminokasago_sw_mouth",
+    "kind": "creature",
+    "note": "ハナミノカサゴの口の中（口を開くコマだけ）"
+  }
+}

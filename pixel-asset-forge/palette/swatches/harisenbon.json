@@ -1,0 +1,26 @@
+{
+  "harisenbon_sw_back": {
+    "hex": "#a07a3c",
+    "note": "ハリセンボンの背の茶色"
+  },
+  "harisenbon_sw_base": {
+    "hex": "#d8b878",
+    "note": "ハリセンボンの体の横"
+  },
+  "harisenbon_sw_belly": {
+    "hex": "#f0e2c4",
+    "note": "ハリセンボンの白い腹"
+  },
+  "harisenbon_sw_blotch": {
+    "hex": "#5a4020",
+    "note": "ハリセンボンの目の下と背の茶色い斑"
+  },
+  "harisenbon_sw_spine": {
+    "hex": "#ffffff",
+    "note": "ハリセンボンの白い針"
+  },
+  "harisenbon_sw_fin": {
+    "hex": "#e8c860",
+    "note": "ハリセンボンの黄色いひれ"
+  }
+}

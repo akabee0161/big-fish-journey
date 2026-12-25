@@ -1,0 +1,37 @@
+# type: scene
+# size: 16x32
+# light: upper-left
+# 岸壁の中身（型枠の継ぎ目）
+# map: a=scene_quay_base b=scene_quay_hi c=scene_quay_shadow
+bbbbbbbbbbbbbbbc
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaacaaaaaacaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaabbbaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaccaaaac
+baaaaaaaaaaaaaac
+baacaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaacaaaaaacaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+baaaaaaaaaaaaaac
+aaaaaaaaaaaaaaac
+cccccccccccccccc

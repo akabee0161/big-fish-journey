@@ -1,0 +1,32 @@
+{
+  "shiirakansu_back": {
+    "swatch": "shiirakansu_sw_back",
+    "kind": "creature",
+    "note": "シーラカンスの背"
+  },
+  "shiirakansu_base": {
+    "swatch": "shiirakansu_sw_base",
+    "kind": "creature",
+    "note": "シーラカンスの体の横"
+  },
+  "shiirakansu_belly": {
+    "swatch": "shiirakansu_sw_belly",
+    "kind": "creature",
+    "note": "シーラカンスの腹"
+  },
+  "shiirakansu_spot": {
+    "swatch": "shiirakansu_sw_spot",
+    "kind": "creature",
+    "note": "シーラカンスの白いまだら"
+  },
+  "shiirakansu_fin": {
+    "swatch": "shiirakansu_sw_fin",
+    "kind": "creature",
+    "note": "シーラカンスの背中側のひれ"
+  },
+  "shiirakansu_fin_belly": {
+    "swatch": "shiirakansu_sw_fin_belly",
+    "kind": "creature",
+    "note": "シーラカンスの腹側のひれ"
+  }
+}

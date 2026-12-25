@@ -1,0 +1,56 @@
+{
+  "unit": "requester_pond",
+  "compose": "compose/requester_pond.json",
+  "body": "male",
+  "head_chars": "",
+  "items": "",
+  "parts": {
+    "hair_requester_pond": {
+      "head": true
+    },
+    "beard_requester_pond": {
+      "head": true
+    },
+    "glasses_requester_pond": {
+      "head": true
+    },
+    "free_hand_requester_pond": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ]
+    },
+    "hold_hand_requester_pond": {
+      "fist": true,
+      "fist_sizes": [
+        "3x2"
+      ],
+      "moves": true
+    }
+  },
+  "orders": {
+    "down": [
+      "CORE",
+      "hair_requester_pond",
+      "beard_requester_pond",
+      "glasses_requester_pond",
+      "free_hand_requester_pond",
+      "hold_hand_requester_pond"
+    ]
+  },
+  "eyes": {
+    "down": {
+      "x": [
+        14,
+        17
+      ],
+      "y": [
+        11,
+        12
+      ]
+    }
+  },
+  "weapon_check": null,
+  "exceptions": [],
+  "front_only": true
+}

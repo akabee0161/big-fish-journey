@@ -1,0 +1,22 @@
+{
+  "takaashigani_sw_back": {
+    "hex": "#a8442c",
+    "note": "タカアシガニの甲羅の影ととげ"
+  },
+  "takaashigani_sw_base": {
+    "hex": "#d9693f",
+    "note": "タカアシガニの甲羅と足"
+  },
+  "takaashigani_sw_light": {
+    "hex": "#f2985f",
+    "note": "タカアシガニの甲羅の光の当たる所"
+  },
+  "takaashigani_sw_belly": {
+    "hex": "#f6d3a8",
+    "note": "タカアシガニの甲羅の白い所"
+  },
+  "takaashigani_sw_claw": {
+    "hex": "#fbe9cf",
+    "note": "タカアシガニの足の白い帯とはさみの先"
+  }
+}

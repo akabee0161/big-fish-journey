@@ -1,0 +1,52 @@
+{
+  "id": "mejina",
+  "name": "メジナ",
+  "note": "手本は体の形が近いタイの仲間のヨーロッパヘダイで、本種ではありません。磯の浅い所を横切る場面です。魚が進むので、再生のつなぎ目で位置が戻ります。",
+  "videos": {
+    "bream": {
+      "page": "https://commons.wikimedia.org/wiki/File:Sparus_aurata.ogv",
+      "title": "Sparus aurata.ogv",
+      "author": "EsMynt (Cambrils Club Natació)",
+      "license": "CC BY-SA 4.0",
+      "hash": "sha1:a2c90c6ed9555c4c9e3dba9c074c80fe76b0201c",
+      "species": "Sparus aurata",
+      "fps": 29.97,
+      "start": 0,
+      "frames": 559
+    }
+  },
+  "parts": [
+    {
+      "name": "尾びれ",
+      "video": "bream",
+      "summary": "短く続けてあおいだあと、広げたまま滑る。あおぐのは約 0.3 秒に 1 回。",
+      "loop": [141, 172, 1],
+      "box": [2110, 1190, 3650, 2160],
+      "stills": [
+        [141, "短い"],
+        [145, "長い"],
+        [149, "また短い"],
+        [153, "長い"],
+        [165, "広げたまま滑る"]
+      ]
+    },
+    {
+      "name": "胸びれ",
+      "video": "bream",
+      "summary": "あおぐ間は体に沿わせ、滑る間に下へ開く。",
+      "loop": [160, 175, 1],
+      "box": [2110, 1190, 3650, 2160],
+      "stills": [
+        [160, "体に沿わせる"],
+        [172, "下へ出る"],
+        [175, "開く"]
+      ]
+    }
+  ],
+  "unread": [
+    {
+      "name": "口",
+      "reason": "一部の肉食魚のほかは口の動きを付けない（2026-12-23 依頼者）。"
+    }
+  ]
+}
