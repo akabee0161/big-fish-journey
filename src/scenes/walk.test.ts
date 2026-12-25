@@ -214,6 +214,23 @@ describe('直した大工が、つぎの橋へ歩く', () => {
     expect(Math.abs(at.x - 25) + Math.abs(at.y - 103)).toBeCloseTo(4, 0);
   });
 
+  test('ほかの人と話している間は止まり、終わると続きを歩く', () => {
+    const beside = { x: 34, y: 112 };
+    const g = mended('rocky', beside);
+    g.talk(1);
+    const { x, y } = AREAS.tideflat.requester;
+    g.tap(beside, { x, y });
+    g.wait(1.5);
+    expect(g.texts().length).toBeGreaterThan(0); // 頼む人と話している
+    const at = g.carpenterAt(beside);
+    expect(at).not.toBeNull();
+    g.wait(2);
+    expect(g.carpenterAt(beside)).toEqual(at);
+    g.talk(2);
+    g.wait(0.5);
+    expect(g.carpenterAt(beside)).not.toEqual(at);
+  });
+
   test('遠い けいりゅう の橋には、主人公が止まったままでも、両方が画面の外に出たら着く。着くまで矢印は出ない', () => {
     const at = CARPENTER_SPOTS.brook!;
     const beside = { x: at.x, y: at.y + 1 };
