@@ -14,7 +14,7 @@ import { RING_RADIUS } from '../render/big-mark';
 import { portrait, portraitSize } from '../render/illust-sprites';
 import { BUBBLE_TOP, playerPortrait, portraitRect } from '../render/portrait-layout';
 import {
-  drawBigRing, drawBigShadow, drawFish, drawFloat, drawPerson, drawPlayer, drawStand, groundPainter,
+  drawBigRing, drawBigShadow, drawFish, drawFloat, drawMiss, drawPerson, drawPlayer, drawStand, groundPainter,
 } from '../render/placeholder';
 import { standingOrder, type PersonAct } from '../render/person-frame';
 import { STAND_MARGIN, mossAt, standsIn, type Stand } from '../render/stand-art';
@@ -26,13 +26,14 @@ import { findCastSpot } from '../world/cast';
 import { isWalkable } from '../world/map';
 import { findPath, nearestWalkable } from '../world/path';
 import { REGIONS, regionAt, regionMap } from '../world/regions';
-import { SAIL_STOPS, destinations, sailStopAt, type SailStop } from '../world/sail';
+import { SAIL_STOPS, destinations, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
 import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panBannerTop, showSpot, spriteOnScreen } from './journey-view';
 import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
+import { MISS_TIME, cellTarget, missMark, tapTarget, type TapTarget } from './walk-tap';
 
 /** 主人公と大工の歩く速さ（マス / 秒） */
 const WALK_SPEED = 4;
@@ -81,6 +82,8 @@ export function createWalkScene(ctx: GameContext): Scene {
   /** 大物の場所を映している間。t は始まりからの秒 */
   let pan: { to: Vec2; t: number } | null = null;
   let banner: { text: string; left: number } | null = null;
+  /** 押した水に届かない「×」。left は残りの秒 */
+  let miss: { cell: Vec2; left: number } | null = null;
   /** 船の行き先を選ぶ画面 */
   let menu: { cards: Card[]; openedAt: number } | null = null;
   /** 船で移る間の暗転。t は出発からの秒 */
@@ -326,44 +329,53 @@ export function createWalkScene(ctx: GameContext): Scene {
     return true;
   }
 
+  /** 船・大工・頼む人へ歩き始める。そこへ行けないか、相手でなければ false */
+  function approach(target: TapTarget): boolean {
+    switch (target?.kind) {
+      case 'board':
+        return walkTo(target.stop.dock, { kind: 'board', stop: target.stop, ship: target.ship });
+      case 'carpenter': {
+        const at = CARPENTER_SPOTS[mender.bridge]!;
+        return walkTo(at, { kind: 'carpenter', bridge: mender.bridge, at }, true);
+      }
+      case 'talk': {
+        const { x, y } = AREAS[target.area].requester;
+        return walkTo({ x, y }, { kind: 'talk', area: target.area }, true);
+      }
+      default:
+        return false;
+    }
+  }
+
   function handleTap(lx: number, ly: number): void {
     if (casting?.sinkLeft != null) return;
     const cam = camera();
-    const cx = Math.floor((lx + cam.x) / TILE);
-    const cy = Math.floor((ly + cam.y) / TILE);
-    const tile = map.tile(cx, cy);
-    if (!tile) return;
+    const tap = { x: lx + cam.x, y: ly + cam.y };
+    const bridge = menderAt();
+    const target = tapTarget(map, tap, {
+      carpenter: (bridge && CARPENTER_SPOTS[bridge]) ?? null,
+      open: AREA_ORDER.filter((id) => isAreaOpen(id, shown())),
+      marked: showSpot(ctx.save, cellOf(pos), bridge),
+    });
+    if (approach(target)) return;
+    const place = cellTarget(map, tap); // 相手の所へ行けないときも、押したマスとして扱う
+    if (!place) return;
+    const { cell } = place;
     const from = path[0] ?? cellOf(pos);
 
-    const stop = sailStopAt(map, cx, cy);
-    if (stop && walkTo(stop.dock, { kind: 'board', stop, ship: { x: cx, y: cy } })) return;
-
-    if (tile.kind !== 'water') {
-      // 大工。直した後は、橋の前の道をふさがないよう、大工のマスだけ
-      const bridge = menderAt();
-      const at = bridge && CARPENTER_SPOTS[bridge];
-      if (bridge && at && Math.max(Math.abs(cx - at.x), Math.abs(cy - at.y)) <= (isAreaOpen(bridge, shown()) ? 0 : 1)) {
-        if (walkTo(at, { kind: 'carpenter', bridge, at }, true)) return;
-      }
-      // 頼む人（その場所が開いていて、近くを押したとき）
-      for (const id of AREA_ORDER) {
-        const req = AREAS[id].requester;
-        if (isAreaOpen(id, shown()) && Math.abs(cx - req.x) <= 1 && Math.abs(cy - req.y) <= 1) {
-          if (walkTo({ x: req.x, y: req.y }, { kind: 'talk', area: id }, true)) return;
-        }
-      }
-      if (walkTo({ x: cx, y: cy }, { kind: 'none' })) return;
-      const near = nearestWalkable(map, from, { x: cx, y: cy }, shown());
+    if (place.kind === 'ground') {
+      if (walkTo(cell, { kind: 'none' })) return;
+      const near = nearestWalkable(map, from, cell, shown());
       if (near) walkTo(near, { kind: 'none' });
       return;
     }
 
     // 待っている間に、いまのウキのあたりを押しても、待ちをやり直さない
-    if (casting && isSameCast(casting.target, { x: cx, y: cy })) return;
-    const plan = findCastSpot(map, from, { x: cx, y: cy }, shown());
-    if (!plan) return;
-    if (plan.kind === 'cast') walkTo(plan.stand, { kind: 'cast', target: plan.target });
-    else walkTo(plan.to, { kind: 'none' });
+    if (casting && isSameCast(casting.target, cell)) return;
+    const plan = findCastSpot(map, from, cell, shown());
+    if (missMark(plan)) miss = { cell, left: MISS_TIME };
+    if (plan?.kind === 'cast') walkTo(plan.stand, { kind: 'cast', target: plan.target });
+    else if (plan) walkTo(plan.to, { kind: 'none' });
   }
 
   /** 直している橋の、木くず（直る前）と光（直った後） */
@@ -438,6 +450,7 @@ export function createWalkScene(ctx: GameContext): Scene {
         tickSailing(dt);
         return;
       }
+      if (miss && (miss.left -= dt) <= 0) miss = null;
       const talking = chat !== null && !pan && !mending;
       if (banner && !talking && (banner.left -= dt) <= 0) banner = null; // 会話で隠れている間は、時間を進めない
       if (pan || mending) {
@@ -502,6 +515,7 @@ export function createWalkScene(ctx: GameContext): Scene {
         drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
       }
 
+      if (miss) drawMiss(p, px(miss.cell.x) - camX, px(miss.cell.y) - camY);
       if (free()) drawGoal(p, ui, camX, camY);
 
       // 図鑑の枠（本の絵）

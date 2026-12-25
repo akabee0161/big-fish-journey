@@ -6,6 +6,7 @@ import { CARPENTER_SPOTS } from '../game/journey';
 import { bigFishOf, bigThreshold, regularFishOf } from '../game/progress';
 import { emptySave, type SaveData } from '../save/save';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
+import { findCastSpot } from '../world/cast';
 import { isWalkable, loadWorld } from '../world/map';
 import { SAIL_STOPS } from '../world/sail';
 import type { GameContext } from './context';
@@ -79,6 +80,8 @@ function play(start: Partial<SaveData> & { player: Vec2 }) {
     talk: (times: number) => { for (let i = 0; i < times; i++) tapAt(LOGICAL_W / 2, LOGICAL_H - 60); },
     /** いま画面に出ている文字 */
     texts: () => draw().said,
+    /** 届かない水の「×」が出ているか */
+    miss: () => draw().dots.some((d) => d.startsWith('#e03030,')),
     /** 画面の端に、つぎの相手への矢印が出ているか */
     arrow: () => draw().arrows.includes('translate'),
     /** 主人公が from に立っているとき（画面のまん中）の、大工のいる所（マスの単位）。仮の絵の体の四角で見つける */
@@ -268,6 +271,63 @@ describe('直した大工が、つぎの橋へ歩く', () => {
     expect(g.go).toHaveBeenCalledTimes(1);
     g.zukan();
     expect(g.go).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('押した所へ動く', () => {
+  test('頼む人のとなりのマスを押すと、話さずにそのマスへ歩く。本人を押すと話す', () => {
+    const { x, y } = AREAS.pond.requester;
+    const from = { x, y: y + 2 };
+    const next = { x, y: y + 1 };
+    const g = play({ player: from });
+    g.tap(from, next);
+    g.wait(1);
+    expect(g.texts()).toEqual([]);
+    g.tap(next, { x, y });
+    expect(g.texts()).toEqual(['ナマズが', 'みたいなあ']);
+    g.talk(2);
+    g.zukan();
+    expect(g.tab.stored.player).toEqual(next);
+  });
+
+  /** from から見える水のうち、投げられる・投げられないもの */
+  const water = (from: Vec2, reach: boolean): Vec2 => {
+    const map = loadWorld(worldJson);
+    for (let dy = -12; dy <= 12; dy++) {
+      for (let dx = -7; dx <= 7; dx++) {
+        const cell = { x: from.x + dx, y: from.y + dy };
+        const plan = findCastSpot(map, from, cell, []);
+        if (map.tile(cell.x, cell.y)?.kind === 'water' && (plan?.kind === 'cast') === reach) return cell;
+      }
+    }
+    throw new Error(`${from.x},${from.y} から見える水が無い`);
+  };
+  const shore = { x: 20, y: 73 };
+
+  test('届かない水を押すと「×」が 0.8 秒出る', () => {
+    const g = play({ player: shore });
+    g.tap(shore, water(shore, false));
+    expect(g.miss()).toBe(true);
+    g.wait(0.7);
+    expect(g.miss()).toBe(true);
+    g.wait(0.15);
+    expect(g.miss()).toBe(false);
+  });
+
+  test('届く水では「×」は出ない', () => {
+    const g = play({ player: shore });
+    g.tap(shore, water(shore, true));
+    expect(g.miss()).toBe(false);
+  });
+
+  test('「×」が出ている間も、別の所を押せば歩き、話せる', () => {
+    const carpenter = CARPENTER_SPOTS.brook!;
+    const g = play({ player: shore });
+    g.tap(shore, water(shore, false));
+    g.tap(shore, carpenter);
+    expect(g.miss()).toBe(true);
+    g.wait(0.6); // 歩きかけたマスから、大工のとなりへ
+    expect(g.texts()[0]).toBe('ぼくは だいく！');
   });
 });
 

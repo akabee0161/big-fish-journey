@@ -386,6 +386,16 @@ export function drawFloat(ctx: CanvasRenderingContext2D, x: number, y: number, s
   }
 }
 
+/** 届かない水の「×」（赤、12 ドット、白いふち）。x, y は押したマスの中心 */
+export function drawMiss(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+  for (const [edge, color] of [[1, '#ffffff'], [0, '#e03030']] as const) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < 10; i++) {
+      for (const dx of [i - 6, 3 - i]) ctx.fillRect(x + dx - edge, y - 6 + i - edge, 3 + edge * 2, 3 + edge * 2);
+    }
+  }
+}
+
 /** 大物の範囲を囲む黄色い点の輪（頼みごとのお礼で教わる）。x, y は輪の中心、t は秒 */
 export function drawBigRing(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
   const DOTS = 28;
