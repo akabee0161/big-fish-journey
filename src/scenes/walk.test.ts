@@ -110,7 +110,7 @@ describe('大工に大物を見せる', () => {
     expect(g.tab.stored.shown).toEqual([]); // まだ話の途中
     g.talk(1);
     expect(g.tab.stored.shown).toEqual(['pond']);
-    g.wait(3.1);
+    g.wait(3.1 + MIN_SHOW_TIME);
     expect(g.texts()).toEqual(['つぎの はしを', 'なおしに いくよ！']);
     g.talk(1);
     g.tap(beside, across);
@@ -130,11 +130,23 @@ describe('大工に大物を見せる', () => {
     g.wait(1.5);
     g.zukan();
     expect(g.go).not.toHaveBeenCalled();
-    g.wait(1);
+    g.wait(1 + MIN_SHOW_TIME);
     g.talk(1);
     g.zukan();
     expect(g.go).toHaveBeenCalledTimes(1);
     expect(g.tab.stored.player).toEqual(beside);
+  });
+
+  test('直している間から押し続けても、つぎの橋へ行くせりふは、すぐには閉じない', () => {
+    const g = play(holding);
+    g.tap(beside, carpenter);
+    g.talk(2);
+    g.wait(3.1);
+    g.talk(1);
+    expect(g.texts()).toEqual(['つぎの はしを', 'なおしに いくよ！']);
+    g.wait(MIN_SHOW_TIME);
+    g.talk(1);
+    expect(g.texts()).toEqual(['かわへ いけるよ！']);
   });
 
   test('会話の間に別のタブで釣った分が残る', () => {
@@ -184,7 +196,7 @@ describe('直した大工が、つぎの橋へ歩く', () => {
     const g = play({ shown: before(prev), caught, player: beside });
     g.tap(beside, CARPENTER_SPOTS[area]!);
     g.talk(2);
-    g.wait(3.1);
+    g.wait(3.1 + MIN_SHOW_TIME);
     return g;
   }
 
@@ -389,6 +401,9 @@ describe('船長に大物を見せる', () => {
     expect(g.texts()).toEqual(['この あたりだよ！']);
     g.wait(2.4);
     expect(g.texts()[0]).toMatch(/^あと \d しゅるい$/);
+    g.talk(1); // 出た直後の押しは無視される
+    expect(g.texts()[0]).toMatch(/^あと \d しゅるい$/);
+    g.wait(MIN_SHOW_TIME);
     g.talk(1);
     expect(g.texts()).toEqual(['それから これも みて！']);
     g.talk(1);

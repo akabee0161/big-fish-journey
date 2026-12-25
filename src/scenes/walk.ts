@@ -55,8 +55,11 @@ type After =
   | { kind: 'carpenter'; bridge: AreaId; at: Vec2 }
   | { kind: 'board'; stop: SailStop; ship: Vec2 };
 
-/** 会話。talks の先頭を話している。stop は、船を押して始まったときの停まる所（終わると行き先の画面へ） */
-type Conversation = { talks: Talk[]; index: number; stop: SailStop | null };
+/**
+ * 会話。talks の先頭を話している。stop は、船を押して始まったときの停まる所（終わると行き先の画面へ）。
+ * resumedAt は、映す・直す動きの後に続きが出た時刻（出た直後の押しを無視するため。押して始めた会話は null）
+ */
+type Conversation = { talks: Talk[]; index: number; stop: SailStop | null; resumedAt: number | null };
 
 const inRect = (r: { x: number; y: number; w: number; h: number }, x: number, y: number) =>
   x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
@@ -162,7 +165,7 @@ export function createWalkScene(ctx: GameContext): Scene {
 
   /** 会話を始める。話すことが無ければ、船なら行き先の画面へ */
   function startChat(talks: Talk[], stop: SailStop | null = null): void {
-    chat = { talks, index: 0, stop };
+    chat = { talks, index: 0, stop, resumedAt: null };
     if (talks.length === 0) endChat();
   }
 
@@ -180,6 +183,12 @@ export function createWalkScene(ctx: GameContext): Scene {
     chat.talks = chat.talks.slice(1);
     chat.index = 0;
     if (chat.talks.length === 0) endChat();
+  }
+
+  /** 映す・直す動きが終わったので、会話の続きを出す */
+  function resumeChat(): void {
+    if (chat) chat.resumedAt = time;
+    nextTalk();
   }
 
   /** 会話が 1 つ終わった。保存済みの最新に結果を足してから、起きることを見せる */
@@ -216,7 +225,7 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (now.label && !before) playSfx('bite');
       if (now.done) {
         pan = null;
-        nextTalk();
+        resumeChat();
       }
     } else if (mending) {
       const before = mendAt(mending.t);
@@ -227,7 +236,7 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (now.done) {
         if (chat) chat.talks.splice(1, 0, leaveTalk(mending.area));
         mending = null;
-        nextTalk();
+        resumeChat();
       }
     }
   }
@@ -575,6 +584,7 @@ export function createWalkScene(ctx: GameContext): Scene {
       }
       if (chat) {
         // 会話中は、どこを押しても会話が 1 つ進む（または終わる）だけ
+        if (chat.resumedAt !== null && !canDismiss(time - chat.resumedAt)) return; // 動きの間から押し続けた指で、読む前に閉じない
         const talk = chat.talks[0]!;
         const next = nextStep(talk.steps, chat.index);
         if (next === null) finishTalk(talk);
