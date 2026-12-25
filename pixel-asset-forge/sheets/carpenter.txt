@@ -1,4 +1,9 @@
-# 橋の大工のシート定義。正面だけ。止まる 2 コマと、木づちを上げた・下ろした 2 コマ
-# frames: idle=4
+# 橋の大工のシート定義。1 行目は正面の、止まる 2 コマと、木づちを上げた・下ろした 2 コマ。
+# 2〜5 行目は歩き（下・上・左・右）。up_idle2 は、待機の拳の位置を down とそろえて見る道具のためのコマで、シートには入れない
+# frames: idle=4 walk=4
 
-down_base  down_idle2  down_atk_wind  down_atk_hit
+down_base   down_idle2    down_atk_wind  down_atk_hit
+down_base   down_walk_a   down_base      down_walk_b
+up_base     up_walk_a     up_base        up_walk_b
+left_base   left_walk_a   left_base      left_walk_b
+right_base  right_walk_a  right_base     right_walk_b

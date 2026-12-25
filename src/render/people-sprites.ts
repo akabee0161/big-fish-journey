@@ -1,4 +1,4 @@
-// 頼む人と大工の絵（assets/people/<場所の ID か carpenter>.png。32×32 のコマを横に 2 つ。大工は木づちをふるう 2 つを足して 4 つ）の読み込み。
+// 頼む人と大工の絵（assets/people/<場所の ID か carpenter>.png。32×32 のコマを横に 2 つ。大工だけ 4 列 × 5 行で、1 行目が止まる 2 つと木づちをふるう 2 つ、2〜5 行目が下・上・左・右へ歩く 4 つ）の読み込み。
 // 絵は pixel-asset-forge の unit 型から書き出す（README「頼む人の絵」）。PNG が読めなければ無かった扱いで、仮の絵で描く。
 import type { PersonName } from '../game/journey';
 import { spriteNameFromUrl } from './fish-sprites';

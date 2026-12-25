@@ -6,6 +6,7 @@ import { CARPENTER_SPOTS } from '../game/journey';
 import { bigFishOf, bigThreshold, regularFishOf } from '../game/progress';
 import { emptySave, type SaveData } from '../save/save';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
+import { findCastSpot } from '../world/cast';
 import { isWalkable, loadWorld } from '../world/map';
 import { SAIL_STOPS } from '../world/sail';
 import type { GameContext } from './context';
@@ -41,9 +42,13 @@ test('船で着いた位置の保存で、別のタブで進んだ釣果を消�
 
 afterEach(() => vi.unstubAllGlobals());
 
-/** 何を呼ばれても何もしない描画先。fillText の文字だけ said に集める */
-function fakeCanvas(said: string[] = []): CanvasRenderingContext2D {
-  const target: Record<string, unknown> = { fillText: (t: string) => { said.push(t); } };
+/** 何を呼ばれても何もしない描画先。fillText の文字を said に、四角と、画面の端の矢印（translate）を drawn に集める */
+function fakeCanvas(said: string[] = [], drawn: string[] = []): CanvasRenderingContext2D {
+  const target: Record<string, unknown> = {
+    fillText: (t: string) => { said.push(t); },
+    fillRect: (x: number, y: number, w: number, h: number) => { drawn.push([target.fillStyle, x, y, w, h].join()); },
+    translate: () => { drawn.push('translate'); },
+  };
   return new Proxy(target, { get: (o, k) => o[k as string] ?? (() => {}) }) as unknown as CanvasRenderingContext2D;
 }
 
@@ -62,17 +67,30 @@ function play(start: Partial<SaveData> & { player: Vec2 }) {
   } as unknown as GameContext;
   const scene = createWalkScene(ctx);
   const tapAt = (x: number, y: number) => scene.onPointer({ kind: 'down', x, y, id: 1 });
+  const draw = () => {
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => fakeCanvas() }) });
+    const [said, dots, arrows]: [string[], string[], string[]] = [[], [], []];
+    scene.draw(fakeCanvas([], dots), fakeCanvas(said, arrows), { scale: 1, offsetX: 0, offsetY: 0 });
+    return { said, dots, arrows };
+  };
   return {
     tab, go, map,
     /** 主人公が from に立っているとき（画面のまん中）に、マス cell を押す */
     tap: (from: Vec2, cell: Vec2) => tapAt(LOGICAL_W / 2 + (cell.x - from.x) * TILE, LOGICAL_H / 2 + (cell.y - from.y) * TILE),
     talk: (times: number) => { for (let i = 0; i < times; i++) tapAt(LOGICAL_W / 2, LOGICAL_H - 60); },
     /** いま画面に出ている文字 */
-    texts: () => {
-      vi.stubGlobal('document', { createElement: () => ({ getContext: () => fakeCanvas() }) });
-      const said: string[] = [];
-      scene.draw(fakeCanvas(), fakeCanvas(said), { scale: 1, offsetX: 0, offsetY: 0 });
-      return said;
+    texts: () => draw().said,
+    /** 届かない水の「×」が出ているか */
+    miss: () => draw().dots.some((d) => d.startsWith('#e03030,')),
+    /** 画面の端に、つぎの相手への矢印が出ているか */
+    arrow: () => draw().arrows.includes('translate'),
+    /** 主人公が from に立っているとき（画面のまん中）の、大工のいる所（マスの単位）。仮の絵の体の四角で見つける */
+    carpenterAt: (from: Vec2): Vec2 | null => {
+      const body = draw().dots.find((d) => d.startsWith('#8a5a2e,') && d.endsWith(',8,8'));
+      if (!body) return null;
+      const [x, y] = body.split(',').slice(1, 3).map(Number) as [number, number];
+      const round = (v: number) => Math.round(v * 10) / 10;
+      return { x: round(from.x + (x + 4 - LOGICAL_W / 2) / TILE), y: round(from.y + (y + 10 - TILE / 2 - LOGICAL_H / 2) / TILE) };
     },
     zukan: () => tapAt(ZUKAN_BUTTON.x + 5, ZUKAN_BUTTON.y + 5),
     wait: (seconds: number) => { for (let i = 0; i < Math.round(seconds / 0.05); i++) scene.update(0.05); },
@@ -92,7 +110,9 @@ describe('大工に大物を見せる', () => {
     expect(g.tab.stored.shown).toEqual([]); // まだ話の途中
     g.talk(1);
     expect(g.tab.stored.shown).toEqual(['pond']);
-    g.wait(3.1);
+    g.wait(3.1 + MIN_SHOW_TIME);
+    expect(g.texts()).toEqual(['つぎの はしを', 'なおしに いくよ！']);
+    g.talk(1);
     g.tap(beside, across);
     g.wait(3);
     g.zukan();
@@ -110,10 +130,23 @@ describe('大工に大物を見せる', () => {
     g.wait(1.5);
     g.zukan();
     expect(g.go).not.toHaveBeenCalled();
-    g.wait(1);
+    g.wait(1 + MIN_SHOW_TIME);
+    g.talk(1);
     g.zukan();
     expect(g.go).toHaveBeenCalledTimes(1);
     expect(g.tab.stored.player).toEqual(beside);
+  });
+
+  test('直している間から押し続けても、つぎの橋へ行くせりふは、すぐには閉じない', () => {
+    const g = play(holding);
+    g.tap(beside, carpenter);
+    g.talk(2);
+    g.wait(3.1);
+    g.talk(1);
+    expect(g.texts()).toEqual(['つぎの はしを', 'なおしに いくよ！']);
+    g.wait(MIN_SHOW_TIME);
+    g.talk(1);
+    expect(g.texts()).toEqual(['かわへ いけるよ！']);
   });
 
   test('会話の間に別のタブで釣った分が残る', () => {
@@ -131,6 +164,9 @@ describe('大工に大物を見せる', () => {
     g.tab.stored = emptySave();
     g.talk(2);
     expect(g.tab.stored.shown).toEqual([]);
+    g.wait(3);
+    expect(g.texts()).toEqual([]);
+    expect(g.carpenterAt(beside)).toEqual(carpenter); // 歩き出さない
     g.tap(beside, across);
     g.wait(3);
     g.zukan();
@@ -138,22 +174,189 @@ describe('大工に大物を見せる', () => {
     expect(g.tab.stored.player!.x).toBeLessThan(carpenter.x + 2); // 橋の手前
   });
 
-  test('直した後の橋の前では、大工の隣のマスを押すと歩き、大工のマスを押すと話す', () => {
+  test('「いけるよ！」の帯は、大工の会話の間は時間が進まず、閉じた後にも見える', () => {
     const g = play(holding);
     g.tap(beside, carpenter);
     g.talk(2);
     g.wait(3.1);
-    const next = { x: carpenter.x + 1, y: carpenter.y };
+    g.wait(5);
+    g.talk(1);
+    expect(g.texts()).toEqual(['かわへ いけるよ！']);
+    g.wait(3);
+    expect(g.texts()).toEqual([]);
+  });
+});
+
+describe('直した大工が、つぎの橋へ歩く', () => {
+  const before = (area: AreaId): AreaId[] => AREA_ORDER.slice(0, AREA_ORDER.indexOf(area));
+  /** area の橋の大工のとなりで、橋を直してもらい、大工の会話を閉じた所。more は、ほかに釣った魚 */
+  function mended(area: AreaId, beside: Vec2, more: string[] = []) {
+    const prev = AREA_ORDER[AREA_ORDER.indexOf(area) - 1]!;
+    const caught = Object.fromEntries([bigFishOf(prev).id, ...more].map((id) => [id, 1]));
+    const g = play({ shown: before(prev), caught, player: beside });
+    g.tap(beside, CARPENTER_SPOTS[area]!);
+    g.talk(2);
+    g.wait(3.1 + MIN_SHOW_TIME);
+    return g;
+  }
+
+  test('主人公が止まっていても、すなはま から ひがた の橋まで歩いて着く。着けば話せる', () => {
+    const beside = { x: 25, y: 102 };
+    const g = mended('beach', beside);
+    expect(g.carpenterAt(beside)).toEqual(CARPENTER_SPOTS.beach); // 会話の間は止まっている
+    g.talk(1);
+    g.wait(1);
+    const walking = g.carpenterAt(beside)!;
+    expect(walking).not.toEqual(CARPENTER_SPOTS.beach);
+    expect(walking).not.toEqual(CARPENTER_SPOTS.tideflat);
+    g.wait(4);
+    expect(g.carpenterAt(beside)).toEqual(CARPENTER_SPOTS.tideflat);
+    g.tap(beside, CARPENTER_SPOTS.tideflat!);
+    g.wait(5);
+    expect(g.texts()[0]).toBe('ぼくは だいく！');
+  });
+
+  test('ウキを待つ間も歩く', () => {
+    const beside = { x: 25, y: 102 };
+    const g = mended('beach', beside);
+    g.talk(1);
+    g.tap(beside, { x: 23, y: 102 }); // 川。その場から届く
+    g.wait(1);
+    const at = g.carpenterAt(beside)!;
+    expect(Math.abs(at.x - 25) + Math.abs(at.y - 103)).toBeCloseTo(4, 0);
+  });
+
+  test('ほかの人と話している間は止まり、終わると続きを歩く', () => {
+    const beside = { x: 34, y: 112 };
+    const g = mended('rocky', beside);
+    g.talk(1);
+    const { x, y } = AREAS.tideflat.requester;
+    g.tap(beside, { x, y });
+    g.wait(1.5);
+    expect(g.texts().length).toBeGreaterThan(0); // 頼む人と話している
+    const at = g.carpenterAt(beside);
+    expect(at).not.toBeNull();
+    g.wait(2);
+    expect(g.carpenterAt(beside)).toEqual(at);
+    g.talk(2);
+    g.wait(0.5);
+    expect(g.carpenterAt(beside)).not.toEqual(at);
+  });
+
+  test('遠い けいりゅう の橋には、主人公が止まったままでも、両方が画面の外に出たら着く。着くまで矢印は出ない', () => {
+    const at = CARPENTER_SPOTS.brook!;
+    const beside = { x: at.x, y: at.y + 1 };
+    const g = mended('brook', beside, [bigFishOf('brook').id]);
+    g.talk(1);
+    g.wait(1);
+    expect(g.carpenterAt(beside)).not.toBeNull();
+    expect(g.arrow()).toBe(false);
+    g.wait(9);
+    expect(g.arrow()).toBe(true);
+  });
+
+  test('歩いている途中で図鑑へ移っても、開き直すと けいりゅう の橋に着いている', () => {
+    const at = CARPENTER_SPOTS.brook!;
+    const g = mended('brook', { x: at.x, y: at.y + 1 });
+    g.talk(1);
+    g.wait(1);
+    g.zukan();
+    expect(g.go).toHaveBeenCalledWith('zukan');
+    const next = CARPENTER_SPOTS.stream!;
+    const beside = { x: next.x, y: next.y + 1 };
+    const again = play({ ...g.tab.stored, player: beside });
+    expect(again.carpenterAt(beside)).toEqual(next);
+    again.tap(beside, next);
+    expect(again.texts()[0]).toBe('ぼくは だいく！');
+  });
+
+  test('みなと の橋を直した大工は、全部直ったと言って、その場に残る。開き直しても残り、話すと同じせりふ', () => {
+    const at = CARPENTER_SPOTS.port!;
+    const beside = { x: at.x, y: at.y + 1 };
+    const done = ['これで はしは', 'ぜんぶ なおったよ！'];
+    const g = mended('port', beside);
+    expect(g.texts()).toEqual(done);
+    g.talk(1);
+    g.wait(5);
+    expect(g.carpenterAt(beside)).toEqual(at);
+    const again = play({ ...g.tab.stored, player: beside });
+    expect(again.carpenterAt(beside)).toEqual(at);
+    again.tap(beside, at);
+    expect(again.texts()).toEqual(done);
+  });
+
+  test('みなと に残った大工の隣のマスを押すと歩き、大工のマスを押すと話す', () => {
+    const at = CARPENTER_SPOTS.port!;
+    const beside = { x: at.x, y: at.y + 1 };
+    const next = { x: at.x + 1, y: at.y };
+    const g = play({ shown: before('port'), player: beside });
     g.tap(beside, next);
     g.wait(1);
     g.zukan();
     expect(g.go).toHaveBeenCalledTimes(1);
     expect(g.tab.stored.player).toEqual(next);
-    g.tap(next, carpenter);
+    g.tap(next, at);
     g.zukan(); // 会話を閉じるだけ
     expect(g.go).toHaveBeenCalledTimes(1);
     g.zukan();
     expect(g.go).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('押した所へ動く', () => {
+  test('頼む人のとなりのマスを押すと、話さずにそのマスへ歩く。本人を押すと話す', () => {
+    const { x, y } = AREAS.pond.requester;
+    const from = { x, y: y + 2 };
+    const next = { x, y: y + 1 };
+    const g = play({ player: from });
+    g.tap(from, next);
+    g.wait(1);
+    expect(g.texts()).toEqual([]);
+    g.tap(next, { x, y });
+    expect(g.texts()).toEqual(['ナマズが', 'みたいなあ']);
+    g.talk(2);
+    g.zukan();
+    expect(g.tab.stored.player).toEqual(next);
+  });
+
+  /** from から見える水のうち、投げられる・投げられないもの */
+  const water = (from: Vec2, reach: boolean): Vec2 => {
+    const map = loadWorld(worldJson);
+    for (let dy = -12; dy <= 12; dy++) {
+      for (let dx = -7; dx <= 7; dx++) {
+        const cell = { x: from.x + dx, y: from.y + dy };
+        const plan = findCastSpot(map, from, cell, []);
+        if (map.tile(cell.x, cell.y)?.kind === 'water' && (plan?.kind === 'cast') === reach) return cell;
+      }
+    }
+    throw new Error(`${from.x},${from.y} から見える水が無い`);
+  };
+  const shore = { x: 20, y: 73 };
+
+  test('届かない水を押すと「×」が 0.8 秒出る', () => {
+    const g = play({ player: shore });
+    g.tap(shore, water(shore, false));
+    expect(g.miss()).toBe(true);
+    g.wait(0.7);
+    expect(g.miss()).toBe(true);
+    g.wait(0.15);
+    expect(g.miss()).toBe(false);
+  });
+
+  test('届く水では「×」は出ない', () => {
+    const g = play({ player: shore });
+    g.tap(shore, water(shore, true));
+    expect(g.miss()).toBe(false);
+  });
+
+  test('「×」が出ている間も、別の所を押せば歩き、話せる', () => {
+    const carpenter = CARPENTER_SPOTS.brook!;
+    const g = play({ player: shore });
+    g.tap(shore, water(shore, false));
+    g.tap(shore, carpenter);
+    expect(g.miss()).toBe(true);
+    g.wait(0.6); // 歩きかけたマスから、大工のとなりへ
+    expect(g.texts()[0]).toBe('ぼくは だいく！');
   });
 });
 
@@ -198,6 +401,9 @@ describe('船長に大物を見せる', () => {
     expect(g.texts()).toEqual(['この あたりだよ！']);
     g.wait(2.4);
     expect(g.texts()[0]).toMatch(/^あと \d しゅるい$/);
+    g.talk(1); // 出た直後の押しは無視される
+    expect(g.texts()[0]).toMatch(/^あと \d しゅるい$/);
+    g.wait(MIN_SHOW_TIME);
     g.talk(1);
     expect(g.texts()).toEqual(['それから これも みて！']);
     g.talk(1);

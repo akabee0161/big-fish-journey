@@ -106,12 +106,18 @@ export function requesterTalks(area: AreaId, save: SaveData): Talk[] {
   return [{ who: area, steps, end: 'none', area }];
 }
 
+/** 橋を直した大工の言葉。bridge は、直した橋の先の場所。みなと が最後の橋 */
+export function leaveTalk(bridge: AreaId): Talk {
+  const lines = bridge === 'port' ? ['これで はしは', 'ぜんぶ なおったよ！'] : ['つぎの はしを', 'なおしに いくよ！'];
+  return { who: 'carpenter', steps: [other(lines)], end: 'none', area: bridge };
+}
+
 /** 大工に話しかけたとき。bridge は、大工のいる橋の先の場所 */
 export function carpenterTalks(bridge: AreaId, save: SaveData): Talk[] {
   const prev = prevArea(bridge);
   if (!prev) throw new Error(`場所 ${bridge} の前には橋が無い`);
   const talk = (steps: TalkStep[], end: Talk['end']): Talk[] => [{ who: 'carpenter', steps, end, area: bridge }];
-  if (save.shown.includes(prev)) return talk([other([`${AREAS[bridge].name}へ いけるよ`, 'きを つけてね！'])], 'none');
+  if (save.shown.includes(prev)) return [leaveTalk(bridge)];
   if (has(save.caught, bigFishOf(prev))) {
     return talk([
       player(['みて！ おおものだよ！'], bigFishOf(prev)),

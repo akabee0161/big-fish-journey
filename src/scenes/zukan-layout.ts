@@ -66,6 +66,15 @@ export function progressAt(x: number, y: number, areaCount: number): number | nu
   return null;
 }
 
+/** 一覧の、押した所の魚。x・y は画面の座標。マスの間と、一覧の見える範囲の外は null */
+export function cellAt(sections: ZukanSection[], x: number, y: number, scroll: number): Fish | null {
+  if (y < VIEW.y || y >= VIEW.y + VIEW.h) return null;
+  const cy = y - VIEW.y + scroll;
+  const cell = sections.flatMap((s) => s.cells)
+    .find((c) => x >= c.x && x < c.x + CELL_W && cy >= c.y && cy < c.y + CELL_H);
+  return cell?.fish ?? null;
+}
+
 export function clampScroll(scroll: number, contentH: number, viewH: number): number {
   return Math.min(Math.max(scroll, 0), Math.max(0, contentH - viewH));
 }

@@ -45,6 +45,35 @@
       "free_hand_carpenter",
       "mallet_carpenter",
       "hold_hand_carpenter"
+    ],
+    "up": [
+      "free_hand_carpenter",
+      "mallet_carpenter",
+      "hold_hand_carpenter",
+      "CORE",
+      "hair_carpenter",
+      "helmet_carpenter",
+      "belt_carpenter"
+    ],
+    "left": [
+      "mallet_carpenter",
+      "hold_hand_carpenter",
+      "CORE",
+      "hair_carpenter",
+      "beard_carpenter",
+      "helmet_carpenter",
+      "belt_carpenter",
+      "free_hand_carpenter"
+    ],
+    "right": [
+      "free_hand_carpenter",
+      "CORE",
+      "hair_carpenter",
+      "beard_carpenter",
+      "helmet_carpenter",
+      "belt_carpenter",
+      "mallet_carpenter",
+      "hold_hand_carpenter"
     ]
   },
   "eyes": {
@@ -57,9 +86,27 @@
         10,
         11
       ]
+    },
+    "up": null,
+    "left": {
+      "x": [
+        12
+      ],
+      "y": [
+        10,
+        11
+      ]
+    },
+    "right": {
+      "x": [
+        19
+      ],
+      "y": [
+        10,
+        11
+      ]
     }
   },
   "weapon_check": null,
-  "exceptions": [],
-  "front_only": true
+  "exceptions": []
 }

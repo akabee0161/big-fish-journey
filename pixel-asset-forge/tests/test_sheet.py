@@ -69,7 +69,7 @@ class FramesDeclarationTest(unittest.TestCase):
 
     def test_declaration_needs_every_state(self):
         with self.assertRaises(SystemExit):
-            sheet.read_frames_declaration(definition(["# frames: idle=2 walk=4"] + WITH_ALL_STATES))
+            sheet.read_frames_declaration(definition(["# frames: idle=2 attack=3"] + WITH_ALL_STATES))
 
     def test_declaration_needs_positive_numbers(self):
         with self.assertRaises(SystemExit):
@@ -153,6 +153,62 @@ class StandingSheetTest(unittest.TestCase):
         rows = [["sheet_dot", None]]
         problems = sheet.check_columns(rows, {"idle": 2})
         self.assertTrue(problems)
+
+
+class WalkingSheetTest(unittest.TestCase):
+    """`# frames:` に idle と walk だけを書いた定義は、正面の止まる 1 行と、歩き 4 行のシート（戦わない人）。"""
+
+    HEADER = "# frames: idle=4 walk=4"
+    ROWS = ["a b c d", "a e a f", "g h g i", "j k j l", "m n m o"]
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+
+    def definition(self, rows: list[str], header: str = HEADER) -> Path:
+        path = self.tmp / "walking.txt"
+        path.write_text("".join(f"{row}\n" for row in [header, *rows]), encoding="utf-8")
+        return path
+
+    def problems(self, rows: list[str], header: str = HEADER) -> list[str]:
+        path = self.definition(rows, header)
+        return sheet.check_columns(sheet.read_sheet(path), sheet.read_frames_declaration(path))
+
+    def test_five_rows_are_accepted(self):
+        self.assertEqual(len(sheet.read_sheet(self.definition(self.ROWS))), 5)
+        self.assertEqual(self.problems(self.ROWS), [])
+
+    def test_other_row_counts_are_rejected(self):
+        for rows in (self.ROWS[:4], self.ROWS + ["a b c d"], self.ROWS[:1], ["a b c d"] * 12):
+            with self.subTest(rows=len(rows)), self.assertRaises(SystemExit) as stopped:
+                sheet.read_sheet(self.definition(rows))
+            self.assertIn("expected 5", str(stopped.exception))
+
+    def test_a_missing_walk_cell_names_the_state_and_the_direction(self):
+        for index, direction in enumerate(("down", "up", "left", "right"), start=1):
+            rows = list(self.ROWS)
+            rows[index] = "a . b c"
+            with self.subTest(direction=direction):
+                (problem,) = self.problems(rows)
+                self.assertIn("walk", problem)
+                self.assertIn(direction, problem)
+
+    def test_a_missing_idle_cell_is_reported(self):
+        (problem,) = self.problems(["a . c d", *self.ROWS[1:]])
+        self.assertIn("idle", problem)
+
+    def test_a_wrong_walk_count_is_reported(self):
+        (problem,) = self.problems(self.ROWS, "# frames: idle=4 walk=3")
+        self.assertIn("walk", problem)
+
+    def test_main_writes_a_four_by_five_sheet(self):
+        out = self.tmp / "out"
+        path = self.definition(["sheet_dot sheet_block sheet_dot sheet_block"] * 5)
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = sheet.main([str(path), "--unitdir", str(FIXTURES), "-o", str(out), "--scale", "1"])
+        self.assertEqual(code, 0)
+        self.assertEqual(Image.open(out / "walking.png").size, (4 * 4, 5 * 4))
 
 
 class ComposeTest(unittest.TestCase):

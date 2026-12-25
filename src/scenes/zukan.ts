@@ -13,6 +13,7 @@ import {
   CELL_W,
   SECTION_HEAD_H,
   VIEW,
+  cellAt,
   clampScroll,
   isTap,
   layoutZukan,
@@ -177,17 +178,11 @@ export function createZukanScene(ctx: GameContext): Scene {
         }
       } else if (drag && drag.id === e.id) {
         if (e.kind === 'up' && isTap(drag.startX, drag.startY, e.x, e.y)) {
-          const cy = e.y - VIEW.y + scroll;
-          for (const s of sections) {
-            for (const cell of s.cells) {
-              if (e.x >= cell.x && e.x < cell.x + CELL_W && cy >= cell.y && cy < cell.y + CELL_H) {
-                if ((caught[cell.fish.id] ?? 0) > 0) {
-                  detail = cell.fish;
-                  preloadVoice(cell.fish.id);
-                  detailTime = 0;
-                }
-              }
-            }
+          const fish = cellAt(sections, e.x, e.y, scroll);
+          if (fish && (caught[fish.id] ?? 0) > 0) {
+            detail = fish;
+            preloadVoice(fish.id);
+            detailTime = 0;
           }
         }
         drag = null;

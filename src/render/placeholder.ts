@@ -7,7 +7,7 @@ import type { Tile, WorldMap } from '../world/map';
 import { RING_RADIUS, shadowPose } from './big-mark';
 import { personSheet } from './people-sprites';
 import type { PersonName } from '../game/journey';
-import { personFrame } from './person-frame';
+import { personFrame, type PersonAct } from './person-frame';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
 import { placeholderFishSize } from './placeholder-fish';
 import { FOOT_X, FOOT_Y, FRAME, playerFrame, reelHandLevel, type Pose } from './player-frame';
@@ -296,15 +296,16 @@ export const AREA_COLORS: Record<AreaId, string> = {
   port: '#4a7fa8', offshore: '#2f6fa8', coral: '#3ab0a8', deep: '#3a4a8a',
 };
 
-/** 頼む人と大工。x, y は足もとの中心。timeMs は止まる絵の時計。hammering は木づちをふるう間（大工だけ）。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */
+/** 頼む人と大工。x, y は足もとの中心。timeMs は動きの時計。act は動き（省けば止まっている）。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */
 export function drawPerson(
-  ctx: CanvasRenderingContext2D, name: PersonName, x: number, y: number, timeMs: number, hammering = false,
+  ctx: CanvasRenderingContext2D, name: PersonName, x: number, y: number, timeMs: number, act?: PersonAct,
 ): void {
   const sheet = personSheet(name);
   if (sheet) {
     const smoothing = ctx.imageSmoothingEnabled;
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(sheet, personFrame(timeMs, hammering) * FRAME, 0, FRAME, FRAME, Math.round(x - FOOT_X), Math.round(y - FOOT_Y), FRAME, FRAME);
+    const { row, col } = personFrame(timeMs, act);
+    ctx.drawImage(sheet, col * FRAME, row * FRAME, FRAME, FRAME, Math.round(x - FOOT_X), Math.round(y - FOOT_Y), FRAME, FRAME);
     ctx.imageSmoothingEnabled = smoothing;
     return;
   }
@@ -382,6 +383,16 @@ export function drawFloat(ctx: CanvasRenderingContext2D, x: number, y: number, s
   if (sinking) {
     ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
     ctx.fillRect(x - 5, y + 2, 11, 1);
+  }
+}
+
+/** 届かない水の「×」（赤、12 ドット、白いふち）。x, y は押したマスの中心 */
+export function drawMiss(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+  for (const [edge, color] of [[1, '#ffffff'], [0, '#e03030']] as const) {
+    ctx.fillStyle = color;
+    for (let i = 0; i < 10; i++) {
+      for (const dx of [i - 6, 3 - i]) ctx.fillRect(x + dx - edge, y - 6 + i - edge, 3 + edge * 2, 3 + edge * 2);
+    }
   }
 }
 

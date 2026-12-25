@@ -1,10 +1,10 @@
 // 旅の進み方の見せ方のうち、数で決まる所（純粋な関数）。描画と操作は walk.ts。
 import type { AreaId, Vec2 } from '../core/types';
 import { AREAS } from '../data/areas';
-import { CARPENTER_SPOTS, carpenterBridge, readyToShow } from '../game/journey';
-import { isAreaOpen } from '../game/progress';
+import { CARPENTER_SPOTS, readyToShow } from '../game/journey';
 import { RING_RADIUS } from '../render/big-mark';
-import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
+import { FOOT_X, FOOT_Y, FRAME } from '../render/player-frame';
+import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
 import type { SaveData } from '../save/save';
 import { regionAt } from '../world/regions';
 import { SAIL_STOPS } from '../world/sail';
@@ -39,14 +39,11 @@ export function mendAt(t: number): { hits: number; fixed: boolean; done: boolean
   return { hits, fixed: t >= 2.1, done: t >= 3 };
 }
 
-/** 直した大工が、つぎの橋へ移るまでに離れる長さ（マス） */
-const LEAVE_RANGE = 20;
-
-/** 大工のいる橋。bridge は今いる橋、at は主人公の位置。直した後は、主人公が離れるまでそこにいて、つぎの橋へ移る */
-export function workingBridge(bridge: AreaId | null, shown: readonly AreaId[], at: Vec2): AreaId | null {
-  const spot = bridge && isAreaOpen(bridge, shown) ? CARPENTER_SPOTS[bridge] : null;
-  const stays = spot && Math.hypot(at.x - spot.x, at.y - spot.y) < LEAVE_RANGE;
-  return stays ? bridge : carpenterBridge(shown);
+/** マス cell に立つ人の絵（32×32、足もとはマスの下端の中央）が、画面に 1 画素でも映るか。cam は画面の左上の、地図の画素 */
+export function spriteOnScreen(cell: Vec2, cam: Vec2): boolean {
+  const x = Math.round((cell.x + 0.5) * TILE - Math.round(cam.x) - FOOT_X);
+  const y = Math.round((cell.y + 1) * TILE - Math.round(cam.y) - FOOT_Y);
+  return x + FRAME > 0 && x < LOGICAL_W && y + FRAME > 0 && y < LOGICAL_H;
 }
 
 /** 相手のマスの中心から、頭の上の「!」の上端まで */
@@ -74,7 +71,7 @@ const SHIP_SPOTS: Partial<Record<AreaId, Vec2>> = {
   deep: { x: 72, y: 150 },
 };
 
-/** 見せる相手のいるマス。大工・船長本人・いまいる区画の船。bridge は大工が今いる橋。見せる大物が無いか、大工がまだその橋にいなければ null */
+/** 見せる相手のいるマス。大工・船長本人・いまいる区画の船。bridge は大工が着いている橋（歩いていれば null）。見せる大物が無いか、大工がまだその橋にいなければ null */
 export function showSpot(save: Pick<SaveData, 'caught' | 'shown'>, at: Vec2, bridge: AreaId | null): Vec2 | null {
   const area = readyToShow(save);
   if (!area) return null;
