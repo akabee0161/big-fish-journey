@@ -8,6 +8,7 @@ import {
   PROGRESS_H,
   PROGRESS_W,
   VIEW,
+  cellAt,
   clampScroll,
   isTap,
   layoutZukan,
@@ -125,6 +126,39 @@ describe('progressAt', () => {
     expect(progressAt(-1, 0, 10)).toBeNull();
     expect(progressAt(PROGRESS_W * 5, 0, 10)).toBeNull();
     expect(progressAt(10, PROGRESS_H * 2, 10)).toBeNull();
+  });
+});
+
+describe('cellAt', () => {
+  const { sections, contentH } = layoutZukan();
+  const cells = sections.flatMap((s) => s.cells);
+  const first = cells[0]!;
+  const last = cells[cells.length - 1]!;
+  /** スクロールが scroll のとき、マスの左上から dx・dy の所を押す */
+  const at = (cell: typeof first, scroll: number, dx = CELL_W / 2, dy = CELL_H / 2) =>
+    cellAt(sections, cell.x + dx, VIEW.y + cell.y - scroll + dy, scroll);
+
+  test('1 匹目', () => expect(at(first, 0)).toBe(first.fish));
+  test('いちばん下までスクロールした、最後の魚', () => {
+    expect(at(last, clampScroll(contentH, contentH, VIEW.h))).toBe(last.fish);
+  });
+  test('途中までスクロールした魚。同じ所を押しても、スクロールで別の魚になる', () => {
+    const cell = cells[20]!;
+    expect(at(cell, cell.y - 100)).toBe(cell.fish);
+    expect(cellAt(sections, cell.x + 5, VIEW.y + 105, 0)).not.toBe(cell.fish);
+  });
+  test('マスの端はそのマス、マスとマスの間は null', () => {
+    expect(at(first, 0, 0, 0)).toBe(first.fish);
+    expect(at(first, 0, CELL_W - 1, CELL_H - 1)).toBe(first.fish);
+    expect(at(first, 0, CELL_W, 5)).toBeNull();
+    expect(at(first, 0, 5, CELL_H)).toBeNull();
+  });
+  test('一覧の見える範囲の外（上の進み具合・下の「もどる」）は、下に魚があっても null', () => {
+    const cell = cells[20]!;
+    expect(at(cell, cell.y + 30, 5, 29)).toBeNull(); // 上の端の 1 ドット上
+    expect(at(cell, cell.y + 30, 5, 30)).toBe(cell.fish);
+    expect(at(cell, cell.y + 30 - VIEW.h, 5, 29)).toBe(cell.fish); // 下の端
+    expect(at(cell, cell.y + 30 - VIEW.h, 5, 30)).toBeNull();
   });
 });
 

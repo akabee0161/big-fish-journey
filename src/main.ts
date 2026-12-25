@@ -110,11 +110,9 @@ const ctx: GameContext = {
       case 'walk':
         setScene(createWalkScene(ctx));
         return;
-      default:
-        // 釣り上げる画面・図鑑などは、この後の Task で足す
-        console.warn(`場面 ${to} はまだ無い`);
-        ctx.go('walk');
     }
+    const never: never = to; // 場面の名前を足して case を忘れると、型の検査で落ちる
+    return never;
   },
   rng: Math.random,
   escapes: 0,
