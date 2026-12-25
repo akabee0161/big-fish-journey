@@ -334,7 +334,7 @@ export function createWalkScene(ctx: GameContext): Scene {
 
   /** 大物を見せる相手の目印。画面の中なら頭の上の「!」、外なら画面の端の矢印 */
   function drawGoal(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, camX: number, camY: number): void {
-    const goal = showSpot(ctx.save, cellOf(pos));
+    const goal = showSpot(ctx.save, cellOf(pos), bridge);
     if (!goal) return;
     const x = px(goal.x) - camX;
     const y = px(goal.y) - camY;

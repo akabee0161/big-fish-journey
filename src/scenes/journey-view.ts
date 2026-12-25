@@ -74,12 +74,12 @@ const SHIP_SPOTS: Partial<Record<AreaId, Vec2>> = {
   deep: { x: 72, y: 150 },
 };
 
-/** 見せる相手のいるマス。大工・船長本人・いまいる区画の船。見せる大物が無ければ null */
-export function showSpot(save: Pick<SaveData, 'caught' | 'shown'>, at: Vec2): Vec2 | null {
+/** 見せる相手のいるマス。大工・船長本人・いまいる区画の船。bridge は大工が今いる橋。見せる大物が無いか、大工がまだその橋にいなければ null */
+export function showSpot(save: Pick<SaveData, 'caught' | 'shown'>, at: Vec2, bridge: AreaId | null): Vec2 | null {
   const area = readyToShow(save);
   if (!area) return null;
-  const bridge = CARPENTER_SPOTS[area];
-  if (bridge) return bridge;
+  const spot = CARPENTER_SPOTS[area];
+  if (spot) return bridge === area ? spot : null;
   if (area === 'offshore') return { x: AREAS.port.requester.x, y: AREAS.port.requester.y };
   const here = regionAt(at.x, at.y);
   const stop = SAIL_STOPS.find((s) => regionAt(s.dock.x, s.dock.y) === here);

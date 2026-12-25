@@ -81,20 +81,24 @@ describe('見せる相手のいるマス', () => {
   const land = { x: 8, y: 84 };
 
   test('見せる大物が無ければ null', () => {
-    expect(showSpot({ caught: {}, shown: [] }, land)).toBeNull();
-    expect(showSpot({ caught: { [bigFishOf('deep').id]: 1 }, shown: before('deep') }, land)).toBeNull();
+    expect(showSpot({ caught: {}, shown: [] }, land, 'brook')).toBeNull();
+    expect(showSpot({ caught: { [bigFishOf('deep').id]: 1 }, shown: before('deep') }, land, null)).toBeNull();
   });
   test('橋の場所は大工、みなと の大物は船長', () => {
-    expect(showSpot(holding('pond'), land)).toEqual({ x: 20, y: 72 });
-    expect(showSpot(holding('rocky'), land)).toEqual({ x: 56, y: 112 });
+    expect(showSpot(holding('pond'), land, 'brook')).toEqual({ x: 20, y: 72 });
+    expect(showSpot(holding('rocky'), land, 'port')).toEqual({ x: 56, y: 112 });
     const { x, y } = AREAS.port.requester;
-    expect(showSpot(holding('port'), land)).toEqual({ x, y });
+    expect(showSpot(holding('port'), land, null)).toEqual({ x, y });
+  });
+  test('大工がまだ前の橋にいる間は、つぎの橋に印を出さない（会話の間に、別のタブでつぎの大物を釣ったとき）', () => {
+    expect(showSpot(holding('tideflat'), CARPENTER_SPOTS.tideflat!, 'tideflat')).toBeNull();
+    expect(showSpot(holding('tideflat'), CARPENTER_SPOTS.tideflat!, 'rocky')).toEqual(CARPENTER_SPOTS.rocky);
   });
   test('おき・さんごのうみ の大物は、いまいる区画の船。そのマスを押すと船に乗る', () => {
     for (const area of ['offshore', 'coral'] as const) {
       for (const stop of SAIL_STOPS) {
         const at = stop.area === 'port' ? land : stop.dock;
-        const spot = showSpot(holding(area), at)!;
+        const spot = showSpot(holding(area), at, null)!;
         expect(sailStopAt(world, spot.x, spot.y)?.area, `${area} を ${stop.area} で`).toBe(stop.area);
       }
     }
