@@ -12,7 +12,7 @@ import { drawFish, drawPlayerReel, fishHead } from '../render/placeholder';
 import { drawReelBg } from '../render/reel-bg';
 import { drawBubbles, drawFinger, drawFlickArrow } from '../render/reel-hints';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
-import { ANGLER_X, BIG_HALF, bodyReach, chaseX, dartPos, fishPos, floorY, pickShape, restY, shadowHalf } from '../world/shore';
+import { ANGLER_X, BIG_HALF, SMALL_HALF, bodyReach, chaseX, dartPos, fishPos, floorY, pickShape, restY, shadowHalf } from '../world/shore';
 import type { GameContext } from './context';
 import { fingerPose, hitFeel, startFeel, stepFeel } from './reel-feel';
 import { INTRO_TIME, introCamera } from './reel-intro';
@@ -158,7 +158,9 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
         p.beginPath();
         p.rect(0, surfaceY, LOGICAL_W, LOGICAL_H - surfaceY);
         p.clip();
-        drawBubbles(p, x, y, state.run.need, time);
+        // 長い魚は、沖へ走るときの泡が体に重ならないように、体の分だけ後ろへ出す
+        const back = long && state.run.need === 'left' ? bodyReach(BIG_HALF).head - bodyReach(SMALL_HALF).head : 0;
+        drawBubbles(p, x - back, y, state.run.need, time);
         p.restore();
       }
 
