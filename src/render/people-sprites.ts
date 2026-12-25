@@ -1,6 +1,6 @@
-// 頼む人の絵（assets/people/<場所の ID>.png。32×32 のコマを横に 2 つ）の読み込み。
+// 頼む人と大工の絵（assets/people/<場所の ID か carpenter>.png。32×32 のコマを横に 2 つ。大工は木づちをふるう 2 つを足して 4 つ）の読み込み。
 // 絵は pixel-asset-forge の unit 型から書き出す（README「頼む人の絵」）。PNG が読めなければ無かった扱いで、仮の絵で描く。
-import type { AreaId } from '../core/types';
+import type { PersonName } from '../game/journey';
 import { spriteNameFromUrl } from './fish-sprites';
 
 /** 読み込みを待つ長さ（ミリ秒）。これを過ぎたら、読めた絵だけで進む */
@@ -8,8 +8,8 @@ const LOAD_TIMEOUT_MS = 5000;
 
 const sprites = new Map<string, CanvasImageSource>();
 
-export function personSheet(area: AreaId): CanvasImageSource | null {
-  return sprites.get(area) ?? null;
+export function personSheet(name: PersonName): CanvasImageSource | null {
+  return sprites.get(name) ?? null;
 }
 
 function spriteUrls(): Record<string, string> {

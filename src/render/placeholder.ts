@@ -4,7 +4,9 @@ import type { AreaId, Fish } from '../core/types';
 import type { Look } from '../save/save';
 import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
+import { RING_RADIUS, shadowPose } from './big-mark';
 import { personSheet } from './people-sprites';
+import type { PersonName } from '../game/journey';
 import { personFrame } from './person-frame';
 import { STILL_FRAME, fishFrame, fishSprite, sheetRect } from './fish-sprites';
 import { placeholderFishSize } from './placeholder-fish';
@@ -294,19 +296,19 @@ export const AREA_COLORS: Record<AreaId, string> = {
   port: '#4a7fa8', offshore: '#2f6fa8', coral: '#3ab0a8', deep: '#3a4a8a',
 };
 
-/** 頼む人。x, y は足もとの中心。timeMs は止まる絵の時計。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */
+/** 頼む人と大工。x, y は足もとの中心。timeMs は止まる絵の時計。hammering は木づちをふるう間（大工だけ）。本番の絵（assets/people のシート）があれば等倍で描き、無ければ仮の絵 */
 export function drawPerson(
-  ctx: CanvasRenderingContext2D, area: AreaId, x: number, y: number, timeMs: number,
+  ctx: CanvasRenderingContext2D, name: PersonName, x: number, y: number, timeMs: number, hammering = false,
 ): void {
-  const sheet = personSheet(area);
+  const sheet = personSheet(name);
   if (sheet) {
     const smoothing = ctx.imageSmoothingEnabled;
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(sheet, personFrame(timeMs) * FRAME, 0, FRAME, FRAME, Math.round(x - FOOT_X), Math.round(y - FOOT_Y), FRAME, FRAME);
+    ctx.drawImage(sheet, personFrame(timeMs, hammering) * FRAME, 0, FRAME, FRAME, Math.round(x - FOOT_X), Math.round(y - FOOT_Y), FRAME, FRAME);
     ctx.imageSmoothingEnabled = smoothing;
     return;
   }
-  ctx.fillStyle = AREA_COLORS[area];
+  ctx.fillStyle = name === 'carpenter' ? '#8a5a2e' : AREA_COLORS[name];
   ctx.fillRect(x - 4, y - 10, 8, 8);
   ctx.fillStyle = '#f2c9a0';
   ctx.fillRect(x - 3, y - 16, 6, 6);
@@ -383,23 +385,36 @@ export function drawFloat(ctx: CanvasRenderingContext2D, x: number, y: number, s
   }
 }
 
-/** 大物の位置の印（頼まれごとのヒント） */
-export function drawHintMark(ctx: CanvasRenderingContext2D, x: number, y: number, t = 0): void {
-  const bob = Math.round(Math.sin(t * 5) * 2);
-  ctx.fillStyle = '#ffd54a';
-  ctx.fillRect(x - 1, y - 14 + bob, 3, 7);
-  ctx.fillRect(x - 1, y - 5 + bob, 3, 3);
-  ctx.fillStyle = '#7a4f00';
-  ctx.fillRect(x - 2, y - 15 + bob, 1, 9);
-  ctx.fillRect(x + 2, y - 15 + bob, 1, 9);
+/** 大物の範囲を囲む黄色い点の輪（頼みごとのお礼で教わる）。x, y は輪の中心、t は秒 */
+export function drawBigRing(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
+  const DOTS = 28;
+  const r = RING_RADIUS - 2 + Math.sin(t * 3) * 1.5;
+  for (let i = 0; i < DOTS; i++) {
+    if (i % 4 === 3) continue; // 3 つずつの切れ目で、回っているのが分かる
+    const a = (i / DOTS) * Math.PI * 2 + t * 0.25;
+    const dx = Math.round(x + Math.cos(a) * r) - 3;
+    const dy = Math.round(y + Math.sin(a) * r) - 2;
+    ctx.fillStyle = 'rgba(60, 40, 0, 0.55)';
+    ctx.fillRect(dx, dy + 2, 6, 4);
+    ctx.fillStyle = '#ffd54a';
+    ctx.fillRect(dx, dy, 6, 4);
+  }
 }
 
-/** 水面の小さな波紋（大物が出るようになった印） */
-export function drawRipple(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
-  const phase = (t * 0.8) % 1;
-  const r = 2 + Math.floor(phase * 6);
-  ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - phase) * 0.9})`;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(x - r + 0.5, y - r / 2 + 0.5, r * 2, r);
+/** 輪の中を泳ぐ大物の影（大物が出るようになった印）。x, y は輪の中心、t は秒、seed は場所ごとの動きの違い */
+export function drawBigShadow(
+  ctx: CanvasRenderingContext2D, fish: Fish, x: number, y: number, t: number, seed: number,
+): void {
+  const pose = shadowPose(t, seed);
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  ctx.translate(Math.round(x + pose.x), Math.round(y + pose.y));
+  if (pose.flip) ctx.scale(-1, 1); // 魚の絵は左向き
+  // しんかい の暗い水や、いその岩の上でも形が分かるように、まわりをうすく光らせる
+  ctx.shadowColor = '#bfe6f5';
+  ctx.shadowBlur = 4;
+  drawFish(ctx, fish, 0, 0, 1, true, t * 1000);
+  ctx.shadowColor = 'transparent'; // 光は体の下にも入るので、体だけもう一度重ねて濃くする
+  drawFish(ctx, fish, 0, 0, 1, true, t * 1000);
+  ctx.restore();
 }
-

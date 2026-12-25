@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { AREA_ORDER } from '../data/areas';
 import worldJson from '../data/world.json';
-import { bigFishOf } from '../game/progress';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
 import { cameraFor } from './camera';
 import { loadWorld } from './map';
@@ -37,7 +36,7 @@ describe('本物の地図の区画', () => {
   });
 
   test('行けるどのマスに立っても、画面の中に別の区画のマスが入らない', () => {
-    const cells = reachableBySea(world, Object.fromEntries(AREA_ORDER.map((id) => [bigFishOf(id).id, 1])));
+    const cells = reachableBySea(world, AREA_ORDER);
     const seen = new Set<Region>();
     for (const k of cells) {
       const x = k % world.width;

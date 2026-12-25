@@ -863,5 +863,45 @@
     "swatch": "hatwhite_shadow",
     "kind": "cloth",
     "note": "記録の板の紙の字"
+  },
+  "helmet_yellow_hi": {
+    "swatch": "hoodie_hi",
+    "kind": "headgear",
+    "note": "黄色いヘルメット（明。橋の大工）"
+  },
+  "helmet_yellow_base": {
+    "swatch": "hoodie_base",
+    "kind": "headgear",
+    "note": "黄色いヘルメット（中）"
+  },
+  "helmet_yellow_shadow": {
+    "swatch": "hoodie_shadow",
+    "kind": "headgear",
+    "note": "黄色いヘルメット（暗）"
+  },
+  "toolbag_hi": {
+    "swatch": "wood_hi",
+    "kind": "ornament",
+    "note": "腰の道具袋（明。橋の大工）"
+  },
+  "toolbag_base": {
+    "swatch": "wood_base",
+    "kind": "ornament",
+    "note": "腰の道具袋（中）"
+  },
+  "toolbag_shadow": {
+    "swatch": "wood_shadow",
+    "kind": "ornament",
+    "note": "腰の道具袋とベルト（暗）"
+  },
+  "belt_buckle": {
+    "swatch": "gold_hi",
+    "kind": "ornament",
+    "note": "ベルトの留め具（橋の大工）"
+  },
+  "gear_wood_shadow": {
+    "swatch": "wood_shadow",
+    "kind": "ornament",
+    "note": "木づちの木の暗い面（橋の大工。武器ではない）"
   }
 }

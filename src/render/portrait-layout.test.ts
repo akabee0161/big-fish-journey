@@ -6,7 +6,7 @@ import { BUBBLE_TOP, playerPortrait, portraitHeight, portraitRect, type Portrait
 import { LOGICAL_W } from './viewport';
 
 const HEIGHTS = {
-  pond: 280, brook: 225, stream: 280, beach: 270, tideflat: 240, rocky: 285, port: 275, offshore: 285, coral: 285, deep: 280, player_boy: 230, player_girl: 230,
+  pond: 280, brook: 225, stream: 280, beach: 270, tideflat: 240, rocky: 285, port: 275, offshore: 285, coral: 285, deep: 280, carpenter: 285, player_boy: 230, player_girl: 230,
 } as const;
 /** 書き出した立ち絵の実際の大きさ（IHDR の幅と高さ）。書き出し直して広くなっても、重なりを見逃さない */
 function imageSize(name: PortraitName): [number, number] {
@@ -39,7 +39,7 @@ describe('立ち絵の位置', () => {
   });
 
   test('どの組でも 2 人が重ならず、画面の上にはみ出さない', () => {
-    for (const who of AREA_ORDER) {
+    for (const who of [...AREA_ORDER, 'carpenter'] as const) {
       for (const player of ['player_boy', 'player_girl'] as const) {
         const l = portraitRect(who, 'left', ...imageSize(who));
         const r = portraitRect(player, 'right', ...imageSize(player));

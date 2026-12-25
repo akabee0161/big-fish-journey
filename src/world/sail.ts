@@ -5,8 +5,6 @@ import { boatRect, isShipRect } from '../render/field';
 import { START_POS, type WorldMap } from './map';
 import { reachable } from './path';
 
-type Caught = Record<string, number>;
-
 /** dock は、船にさわるとき・船で着いたときに立つマス */
 export type SailStop = { area: AreaId; dock: Vec2 };
 
@@ -44,21 +42,21 @@ export function sailStopAt(map: WorldMap, x: number, y: number, stops: SailStop[
 
 /** from から選べる行き先（from を除く）。open は開いているか */
 export function destinations(
-  from: AreaId, caught: Caught, stops: SailStop[] = SAIL_STOPS,
+  from: AreaId, shown: readonly AreaId[], stops: SailStop[] = SAIL_STOPS,
 ): { area: AreaId; open: boolean }[] {
-  return stops.filter((s) => s.area !== from).map((s) => ({ area: s.area, open: isAreaOpen(s.area, caught) }));
+  return stops.filter((s) => s.area !== from).map((s) => ({ area: s.area, open: isAreaOpen(s.area, shown) }));
 }
 
 /**
  * 開始位置から、歩きと船で行けるマス（キーは y * map.width + x）。
  * 歩いて着ける停まる所があれば、そこから船で、開いている停まる所の先へも行ける
  */
-export function reachableBySea(map: WorldMap, caught: Caught, stops: SailStop[] = SAIL_STOPS): Set<number> {
-  const cells = new Set(reachable(map, START_POS, caught).keys());
+export function reachableBySea(map: WorldMap, shown: readonly AreaId[], stops: SailStop[] = SAIL_STOPS): Set<number> {
+  const cells = new Set(reachable(map, START_POS, shown).keys());
   if (!stops.some((s) => cells.has(s.dock.y * map.width + s.dock.x))) return cells;
   for (const s of stops) {
-    if (!isAreaOpen(s.area, caught) || cells.has(s.dock.y * map.width + s.dock.x)) continue;
-    for (const k of reachable(map, s.dock, caught).keys()) cells.add(k);
+    if (!isAreaOpen(s.area, shown) || cells.has(s.dock.y * map.width + s.dock.x)) continue;
+    for (const k of reachable(map, s.dock, shown).keys()) cells.add(k);
   }
   return cells;
 }

@@ -68,6 +68,7 @@ forge 本体も並行して開発が続く。forge の改善をこちらへ取�
 - 暗い海の水 5 点（`assets/tile/water_deep_abyss_*`）と、海の底の岩山 10 点（尾根 `assets/tile/seamount_*` と、暗いすそ `assets/tile/seabed_*`、色見本 `abysswater_*`・`seamount_*`、用途の色 `water_abyss_*`・`tile_seamount_*`）を足した。船で行く場所 しんかい のため（2026-12-25）
 - しんかい の釣る画面の部品 9 点（`assets/scene/{far_deep,abyss_top,abyss_body,seamount_a,seamount_b,seamount_c,sea_lily,glow_jelly,glow_dots}`、色見本 `abyssrock_*`・`glowteal_*`・`offsea_navy`）を足した（2026-12-25）
 - しんかい の頼む人（博士 `requester_deep`）の部品・組み方・検査の設定と、色（色見本 `chestnut_*`、用途の色 `hair_chestnut_*`・`labcoat_*`・`shirt_blue_*`・`shoe_ink_*`・`board_*`）を足した。big-fish-journey（2026-12-25）
+- 大工（`carpenter`、橋をかける人。正面の 4 コマ）の部品・組み方と、用途の色 `helmet_yellow_*`・`toolbag_*`・`belt_buckle`・`gear_wood_shadow`（色見本は既存）を足し、`types/unit/SPEC.md` に道具を使う人のコマを足した。大物を見せて進む流れのため（2026-12-25）
 
 ## ゲームの開発が終わったら
 

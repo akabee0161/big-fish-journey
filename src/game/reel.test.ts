@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { Fish } from '../core/types';
 import { fishById } from '../data/fish';
-import { flickReel, foeOf, rollLuck, startReel, stepReel, weaken } from './reel';
+import { flickReel, foeOf, nextGap, rollLuck, runLength, startReel, stepReel, weaken } from './reel';
 import type { Foe, ReelState, Run } from './reel';
 
 const mid = () => 0.5;
@@ -49,18 +49,49 @@ describe('魚の強さ', () => {
     expect(rollLuck(mid)).toBeCloseTo(1.05, 10);
   });
 
-  test('続けて逃げられるほど弱く、0.6 で止まる', () => {
+  test('続けて逃げられるほど弱く、0.5 で止まる', () => {
     expect(weaken(0)).toBe(1);
     expect(weaken(1)).toBeCloseTo(0.85, 10);
     expect(weaken(2)).toBeCloseTo(0.7225, 10);
-    expect(weaken(4)).toBe(0.6);
-    expect(weaken(20)).toBe(0.6);
+    expect(weaken(4)).toBeCloseTo(0.85 ** 4, 10);
+    expect(weaken(5)).toBe(0.5);
+    expect(weaken(20)).toBe(0.5);
+  });
+});
+
+describe('走る間合い', () => {
+  /** 並べた数を順に返す */
+  const seq = (...values: number[]) => () => values.shift()!;
+  const normal: Foe = { pull: 1, slip: 0, interval: [1.6, 2.8], window: 1.8 };
+
+  test.each([
+    ['続けざまの短い端', [0, 0], 0.2],
+    ['続けざまの長い端', [0.29, 1], 0.45],
+    ['ふつうの短い端', [0.3, 0], 0.7],
+    ['ふつうの長い端', [0.79, 1], 1.35],
+    ['長い休みの短い端', [0.8, 0], 1.5],
+    ['長い休みの長い端', [0.99, 1], 2.3],
+  ])('%s は平均 2.2 秒の決まった倍', (_, values, times) => {
+    expect(nextGap(normal, seq(...values))).toBeCloseTo(2.2 * times, 10);
+  });
+
+  test('走る長さは、その魚の長さの 0.8〜1.3 倍', () => {
+    expect(runLength(normal, () => 0)).toBeCloseTo(1.44, 10);
+    expect(runLength(normal, () => 1)).toBeCloseTo(2.34, 10);
+  });
+
+  test('走り始めるとき、決まった長さだけ走る（乱数は 向き・長さ の順）', () => {
+    const started = stepReel({ ...base, nextRun: 0.01 }, 0.05, normal, seq(0.5, 1)).run!;
+    expect(started.need).toBe('up');
+    expect(started.left).toBeCloseTo(2.34, 10);
+    expect(started.total).toBe(started.left);
   });
 });
 
 describe('はじく', () => {
-  test('始まりは距離 1・張りなしで、1.2〜2.2 秒後に走る', () => {
-    expect(startReel(mid)).toEqual({ depth: 1, tension: 0, run: null, nextRun: 1.7, cool: 0, result: 'playing' });
+  test('始まりは距離 1・張りなしで、0.6〜2.8 秒後に走る', () => {
+    expect(startReel(() => 0)).toEqual({ depth: 1, tension: 0, run: null, nextRun: 0.6, cool: 0, result: 'playing' });
+    expect(startReel(() => 1).nextRun).toBeCloseTo(2.8, 10);
   });
 
   test('落ち着いている間に左へはじくと寄る', () => {
@@ -81,7 +112,7 @@ describe('はじく', () => {
     expect(r.state.depth).toBeCloseTo(0.405, 10);
     expect(r.state.tension).toBeCloseTo(0.38, 10);
     expect(r.state.run).toBeNull();
-    expect(r.state.nextRun).toBe(2);
+    expect(r.state.nextRun).toBeCloseTo(nextGap(foe, mid), 10);
     expect(r.hit).toBe('good');
   });
 
@@ -119,7 +150,7 @@ describe('stepReel', () => {
 
   test('時間が来ると走り始める。向きは左 36%・上 32%・下 32%', () => {
     const need = (r: number) => stepReel({ ...base, nextRun: 0.01 }, 0.05, foe, () => r).run;
-    expect(need(0.35)).toEqual({ need: 'left', left: 1.5, total: 1.5 });
+    expect(need(0.35)!.need).toBe('left');
     expect(need(0.36)!.need).toBe('up');
     expect(need(0.67)!.need).toBe('up');
     expect(need(0.68)!.need).toBe('down');
@@ -144,7 +175,7 @@ describe('stepReel', () => {
     expect(stepReel(ending, 0.05, slippery, mid).result).toBe('slipped');
     expect(flickReel(running, 'up', foe, mid).state.result).toBe('playing');
     const after = stepReel(ending, 0.05, foe, mid);
-    expect(after).toMatchObject({ result: 'playing', run: null, nextRun: 2 });
+    expect(after).toMatchObject({ result: 'playing', run: null, nextRun: nextGap(foe, mid) });
   });
 
   test('走り終わりと同じコマで切れる・離れすぎるときは、針の判定をしない', () => {

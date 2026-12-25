@@ -1,0 +1,4 @@
+# 橋の大工のシート定義。正面だけ。止まる 2 コマと、木づちを上げた・下ろした 2 コマ
+# frames: idle=4
+
+down_base  down_idle2  down_atk_wind  down_atk_hit

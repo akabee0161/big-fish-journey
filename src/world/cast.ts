@@ -1,4 +1,4 @@
-import type { Vec2 } from '../core/types';
+import type { AreaId, Vec2 } from '../core/types';
 import { reachable, nearestWalkable } from './path';
 import type { WorldMap } from './map';
 
@@ -13,10 +13,10 @@ export type CastPlan = { kind: 'cast'; stand: Vec2; target: Vec2 } | { kind: 'wa
  * 届かなければ、いちばん近い歩けるマスまで歩くだけ。行ける所が今の場所しかなければ null
  */
 export function findCastSpot(
-  map: WorldMap, from: Vec2, target: Vec2, caught: Record<string, number>,
+  map: WorldMap, from: Vec2, target: Vec2, shown: readonly AreaId[],
 ): CastPlan | null {
   if (map.tile(target.x, target.y)?.kind !== 'water') return null;
-  const dist = reachable(map, from, caught);
+  const dist = reachable(map, from, shown);
   if (dist.size === 0) return null;
 
   let stand: Vec2 | null = null;
@@ -36,6 +36,6 @@ export function findCastSpot(
   if (stand) return { kind: 'cast', stand, target: { x: target.x, y: target.y } };
 
   if (dist.size === 1) return null;
-  const to = nearestWalkable(map, from, target, caught);
+  const to = nearestWalkable(map, from, target, shown);
   return to ? { kind: 'walk', to } : null;
 }
