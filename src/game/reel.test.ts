@@ -147,6 +147,13 @@ describe('stepReel', () => {
     expect(after).toMatchObject({ result: 'playing', run: null, nextRun: 2 });
   });
 
+  test('走り終わりと同じコマで切れる・離れすぎるときは、針の判定をしない', () => {
+    const slippery = { ...foe, slip: 1 };
+    const ending: ReelState = { ...base, run: { ...run, left: 0.01 } };
+    expect(stepReel({ ...ending, tension: 0.99 }, 0.05, slippery, mid).result).toBe('snapped');
+    expect(stepReel({ ...ending, depth: 1.249 }, 0.05, slippery, mid).result).toBe('away');
+  });
+
   test('岸のすぐそば（0.05 以下）では外れない', () => {
     const r = flickReel({ ...running, depth: 0.14 }, 'up', { ...foe, slip: 1 }, mid);
     expect(r.state.result).toBe('playing');

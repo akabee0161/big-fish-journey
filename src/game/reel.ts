@@ -118,7 +118,9 @@ export function stepReel(s: ReelState, dt: number, foe: Foe, rng: Rng): ReelStat
     }
   }
   const next: ReelState = { depth, tension, run, nextRun, cool, result: 'playing' };
-  return judge(run && run.left <= 0 ? endRun(next, foe, rng) : next);
+  // 切れる・逃げ切られるが先。針が外れるかは、まだ引き合っているときだけ決める
+  const judged = judge(next);
+  return judged.result === 'playing' && run && run.left <= 0 ? endRun(judged, foe, rng) : judged;
 }
 
 /** hit: 'good' 正しい向き、'wrong' 違う向き、'calm' 落ち着いている間に寄せた、null 数えなかった */
