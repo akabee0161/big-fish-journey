@@ -3,7 +3,7 @@
 import type { AreaId } from '../core/types';
 import type { WorldMap } from '../world/map';
 import {
-  WATER_RANK, cliffPart, groundAt, hash, isCliff, isSalt, isShipDeck, isWater, waterKind, type Ground, type WaterKind,
+  WATER_RANK, cliffPart, groundAt, hash, isCliff, isCoral, isSalt, isShipDeck, isWater, waterKind, type Ground, type WaterKind,
 } from './field';
 
 /** 8×8 の 4 つの位置 */
@@ -64,8 +64,9 @@ function waterLayers(map: WorldMap, x: number, y: number): Layer[] {
     const edge = kind === 'current' ? 'edge_current' : `edge_${kind}_${salt ? 'salt' : 'fresh'}`;
     out.push({ art: `${edge}_${shape}`, quarter });
   });
-  // 岸: 隣の陸の種類に合わせる
-  eachEdge(x, y, (cx, cy) => !isWater(map, cx, cy), (quarter, shape, cells) => {
+  // 岸: 隣の陸の種類に合わせる。地図の外（区画の外）には岸を描かず、海が続いて見えるようにする
+  const isLand: CellTest = (cx, cy) => map.glyph(cx, cy) !== '' && !isWater(map, cx, cy);
+  eachEdge(x, y, isLand, (quarter, shape, cells) => {
     const [cx, cy] = cells[0]!;
     const land = isCliff(map, cx, cy) ? 'cliff' : groundAt(map, cx, cy) ?? 'grass';
     const name = land === 'grass' ? 'shore_grass' : `shore_${land === 'reef' ? 'rock' : land}_${salt ? 'salt' : 'fresh'}`;
@@ -127,7 +128,7 @@ const COAST_DECO: Record<Exclude<Ground, 'grass'>, [number, number]> = { sand: [
 /** 水草の絵と種類の数（この数 + 1 マスに 1 マスは何も置かない） */
 const WEED_ART: Record<AreaId, [string, number]> = {
   pond: ['lily', 4], brook: ['riverweed', 3], stream: ['riverweed', 3], beach: ['eelgrass', 3], tideflat: ['eelgrass', 3], rocky: ['kelp', 3],
-  port: ['kelp', 3], offshore: ['kelp', 3],
+  port: ['kelp', 3], offshore: ['kelp', 3], coral: ['kelp', 3],
 };
 
 function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
@@ -138,6 +139,7 @@ function decoLayer(map: WorldMap, x: number, y: number): Layer[] {
     const k = (name === 'lily' ? hash(x, y, 55) : hash(x * 5 + 1, y * 11 + 2, 55) >>> 5) % (count + 1);
     return k < count ? [{ art: `${name}_${k}` }] : [];
   }
+  if (isCoral(map, x, y)) return [{ art: `coral_${(hash(x * 3 + 2, y * 7 + 1, 57) >>> 5) % 5}` }];
   const ground = groundAt(map, x, y);
   // 綱をつなぐ杭は、岸壁の水ぎわに 4 マスおき（桟橋の入口は空ける）
   if (glyph === 'q' && map.tile(x, y + 1)?.kind === 'water') return x % 4 === 2 ? [{ art: 'deco_quay_0' }] : [];
@@ -161,6 +163,9 @@ export function cellLayers(map: WorldMap, x: number, y: number, gateOpen: boolea
   if (glyph === 'd') {
     // 桟橋は幅 2 マス。板の影も絵に入っているので、橋の影は重ねない
     const side = map.glyph(x - 1, y) === 'd' ? 'e' : 'w';
+    const beside = side === 'e' ? groundAt(map, x + 1, y) : null;
+    // 東どなりが陸なら、水に落ちる影の無い板を、その地面の上に置く
+    if (beside) return [...groundLayers(map, x, y, beside), { art: `pier_e_land_${y & 1}` }];
     return [...waterLayers(map, x, y), { art: `pier_${side}_${y & 1}` }];
   }
   if (tile.kind === 'water') return [...waterLayers(map, x, y), ...decoLayer(map, x, y)];

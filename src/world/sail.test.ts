@@ -60,7 +60,7 @@ describe('本物の地図の停まる所', () => {
   const bigs = (n: number) => Object.fromEntries(AREA_ORDER.slice(0, n).map((a) => [bigFishOf(a).id, 1]));
 
   test('停まる所は歩けるマスで、船のすぐそば。頼む人から 2 マス以上離れている', () => {
-    expect(SAIL_STOPS.map((s) => s.area)).toEqual(['port', 'offshore']);
+    expect(SAIL_STOPS.map((s) => s.area)).toEqual(['port', 'offshore', 'coral']);
     for (const { area, dock } of SAIL_STOPS) {
       expect(isWalkable(world, dock.x, dock.y, {}), area).toBe(true);
       const near = [-2, -1, 0, 1, 2].flatMap((dy) => [-2, -1, 0, 1, 2].map((dx) => sailStopAt(world, dock.x + dx, dock.y + dy)?.area));
@@ -79,11 +79,15 @@ describe('本物の地図の停まる所', () => {
     }
   });
 
-  test('タチウオ を釣る前の おき は open: false、釣れば true。おき からは みなと へ戻れる', () => {
-    const before = bigs(AREA_ORDER.indexOf('port'));
-    const after = bigs(AREA_ORDER.indexOf('offshore'));
-    expect(destinations('port', before)).toEqual([{ area: 'offshore', open: false }]);
-    expect(destinations('port', after)).toEqual([{ area: 'offshore', open: true }]);
-    expect(destinations('offshore', after)).toEqual([{ area: 'port', open: true }]);
+  test('タチウオ を釣る前の おき は open: false、釣れば true。さんごのうみ は クロマグロ を釣ってから', () => {
+    expect(destinations('port', bigs(AREA_ORDER.indexOf('port')))).toEqual([{ area: 'offshore', open: false }, { area: 'coral', open: false }]);
+    expect(destinations('port', bigs(AREA_ORDER.indexOf('offshore')))).toEqual([{ area: 'offshore', open: true }, { area: 'coral', open: false }]);
+    expect(destinations('port', bigs(AREA_ORDER.indexOf('coral')))).toEqual([{ area: 'offshore', open: true }, { area: 'coral', open: true }]);
+  });
+
+  test('船で行った先からは、みなと と、もう 1 つの海へ行ける', () => {
+    const caught = bigs(AREA_ORDER.indexOf('coral'));
+    expect(destinations('offshore', caught)).toEqual([{ area: 'port', open: true }, { area: 'coral', open: true }]);
+    expect(destinations('coral', caught)).toEqual([{ area: 'port', open: true }, { area: 'offshore', open: true }]);
   });
 });

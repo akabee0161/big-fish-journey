@@ -718,5 +718,85 @@
     "swatch": "hatwhite_shadow",
     "kind": "cloth",
     "note": "白い長ぐつ（暗）"
+  },
+  "suit_blue_hi": {
+    "swatch": "roofblue_hi",
+    "kind": "cloth",
+    "note": "ウェットスーツの青（明。さんごのうみ のダイバー）"
+  },
+  "suit_blue_base": {
+    "swatch": "roofblue_base",
+    "kind": "cloth",
+    "note": "ウェットスーツの青（中）"
+  },
+  "suit_blue_shadow": {
+    "swatch": "roofblue_shadow",
+    "kind": "cloth",
+    "note": "ウェットスーツの青（暗）"
+  },
+  "suit_orange_hi": {
+    "swatch": "vestorange_hi",
+    "kind": "cloth",
+    "note": "ウェットスーツのオレンジの切り替えと靴（明）"
+  },
+  "suit_orange_base": {
+    "swatch": "vestorange_base",
+    "kind": "cloth",
+    "note": "ウェットスーツのオレンジの切り替えと靴（中）"
+  },
+  "suit_orange_shadow": {
+    "swatch": "vestorange_shadow",
+    "kind": "cloth",
+    "note": "ウェットスーツのオレンジの切り替えと靴（暗）"
+  },
+  "suit_grey_base": {
+    "swatch": "stone_shadow",
+    "kind": "cloth",
+    "note": "ウェットスーツのえり・袖口・ベルト・ひざ当て（中）"
+  },
+  "suit_grey_shadow": {
+    "swatch": "stone_dark",
+    "kind": "cloth",
+    "note": "ウェットスーツのえり・袖口・ベルト・ひざ当て（暗）"
+  },
+  "suit_buckle": {
+    "swatch": "stone_hi",
+    "kind": "cloth",
+    "note": "ベルトの留め具"
+  },
+  "mask_orange_hi": {
+    "swatch": "vestorange_hi",
+    "kind": "ornament",
+    "note": "水中マスクのオレンジ（明。さんごのうみ のダイバー）"
+  },
+  "mask_orange_base": {
+    "swatch": "vestorange_base",
+    "kind": "ornament",
+    "note": "水中マスクのオレンジ（中）"
+  },
+  "mask_glint": {
+    "swatch": "hatwhite_hi",
+    "kind": "ornament",
+    "note": "水中マスクの光"
+  },
+  "mask_frame": {
+    "swatch": "stone_shadow",
+    "kind": "ornament",
+    "note": "水中マスクの枠"
+  },
+  "fin_yellow_hi": {
+    "swatch": "hoodie_hi",
+    "kind": "cloth",
+    "note": "黄色い足ひれ（明。さんごのうみ のダイバー）"
+  },
+  "fin_yellow_base": {
+    "swatch": "hoodie_base",
+    "kind": "cloth",
+    "note": "黄色い足ひれ（中）"
+  },
+  "fin_yellow_shadow": {
+    "swatch": "hoodie_shadow",
+    "kind": "cloth",
+    "note": "黄色い足ひれ（暗）"
   }
 }

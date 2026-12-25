@@ -37,8 +37,15 @@ export function choiceAt(cards: Card[], x: number, y: number): SailChoice | null
   return card?.open ? { kind: 'go', area: card.area } : null;
 }
 
+/** 塗った影。画面を開いている間は毎コマ描くので、絵と色ごとに 1 枚だけ作って使い回す */
+const silhouettes = new WeakMap<HTMLImageElement, Map<string, HTMLCanvasElement>>();
+
 /** 絵の形を 1 色で塗ったもの */
 function silhouette(img: HTMLImageElement, color: string): HTMLCanvasElement {
+  const made = silhouettes.get(img) ?? new Map<string, HTMLCanvasElement>();
+  silhouettes.set(img, made);
+  const kept = made.get(color);
+  if (kept) return kept;
   const c = document.createElement('canvas');
   c.width = img.width;
   c.height = img.height;
@@ -47,6 +54,7 @@ function silhouette(img: HTMLImageElement, color: string): HTMLCanvasElement {
   g.globalCompositeOperation = 'source-in';
   g.fillStyle = color;
   g.fillRect(0, 0, c.width, c.height);
+  made.set(color, c);
   return c;
 }
 

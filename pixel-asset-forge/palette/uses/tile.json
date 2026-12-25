@@ -758,5 +758,70 @@
     "swatch": "rodwood_base",
     "kind": "object",
     "note": "網をしばる綱"
+  },
+  "coral_pink_hi": {
+    "swatch": "coralpink_hi",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴの桃（明）"
+  },
+  "coral_pink_base": {
+    "swatch": "blossom_pink",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴの桃（中）"
+  },
+  "coral_pink_shadow": {
+    "swatch": "coralpink_shadow",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴの桃（暗）"
+  },
+  "coral_mustard_hi": {
+    "swatch": "straw_hi",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴの黄（明）"
+  },
+  "coral_mustard_base": {
+    "swatch": "straw_base",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴの黄（中）"
+  },
+  "coral_mustard_shadow": {
+    "swatch": "straw_shadow",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴの黄（暗）"
+  },
+  "coral_purple_hi": {
+    "swatch": "apronpurple_hi",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴのうす紫（明）"
+  },
+  "coral_purple_base": {
+    "swatch": "apronpurple_base",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴのうす紫（中）"
+  },
+  "coral_purple_shadow": {
+    "swatch": "apronpurple_shadow",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴのうす紫（暗）"
+  },
+  "coral_green_hi": {
+    "swatch": "dressgreen_hi",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴの緑（明）"
+  },
+  "coral_green_base": {
+    "swatch": "dressgreen_base",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴの緑（中）"
+  },
+  "coral_green_shadow": {
+    "swatch": "dressgreen_shadow",
+    "kind": "terrain",
+    "note": "さんごのうみ のサンゴの緑（暗）"
+  },
+  "coral_bed_shadow": {
+    "swatch": "mixdeep_salt",
+    "kind": "terrain",
+    "note": "サンゴの下に落ちる水の中の影"
   }
 }

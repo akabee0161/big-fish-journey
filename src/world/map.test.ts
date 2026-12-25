@@ -44,9 +44,9 @@ describe('loadWorld（小さなマップ）', () => {
     expect(() => loadWorld({ terrain: ['...'], areas: ['0x0'] })).toThrowError(/1 行.*2 列/s);
   });
 
-  test('場所の数字は 8（おき）まで。9 は Error', () => {
-    expect(loadWorld({ terrain: ['~'], areas: ['8'] }).tile(0, 0)?.area).toBe('offshore');
-    expect(() => loadWorld({ terrain: ['~'], areas: ['9'] })).toThrowError(/1 行.*1 列/s);
+  test('場所の数字は 9（さんごのうみ）まで。知らない文字は Error', () => {
+    expect(loadWorld({ terrain: ['~'], areas: ['9'] }).tile(0, 0)?.area).toBe('coral');
+    expect(() => loadWorld({ terrain: ['~'], areas: ['a'] })).toThrowError(/1 行.*1 列/s);
   });
 
   test('場所の数字が無い門は Error', () => {
@@ -72,6 +72,12 @@ describe('loadWorld（足した地形の文字）', () => {
     expect(m.glyph(3, 0)).toBe('m');
     expect(m.glyph(4, 0)).toBe('k');
   });
+});
+
+test('ヤシの木 L は歩けない', () => {
+  const m = loadWorld({ terrain: ['sLs'], areas: ['000'] });
+  expect(m.tile(1, 0)).toEqual({ kind: 'block', area: null });
+  expect(isWalkable(m, 1, 0, {})).toBe(false);
 });
 
 test('q と d は歩ける。B は歩けない', () => {
@@ -193,11 +199,30 @@ describe('本物の world.json', () => {
     }
   });
 
-  test('陸と おき は歩いてつながらず、陸から おき の水には 1 つも届かない', () => {
-    const land = reachable(world, START_POS, bigsOf(AREA_ORDER.length));
-    expect(land.has(keyOf(AREAS.offshore.requester))).toBe(false);
-    const castable = castableFrom(land.keys());
-    expect(waterOf('offshore').filter((c) => castable.has(keyOf(c)))).toEqual([]);
+  test('陸と、船で行く 2 か所は、どれも歩いてつながらず、ほかの所の水には 1 つも届かない', () => {
+    const caught = bigsOf(AREA_ORDER.length);
+    const bySea = ['offshore', 'coral'] as const;
+    const from = {
+      land: reachable(world, START_POS, caught),
+      offshore: reachable(world, AREAS.offshore.requester, caught),
+      coral: reachable(world, AREAS.coral.requester, caught),
+    };
+    for (const [here, cells] of Object.entries(from)) {
+      const castable = castableFrom(cells.keys());
+      for (const area of bySea) {
+        if (area === here) continue;
+        expect(cells.has(keyOf(AREAS[area].requester)), `${here} から ${area}`).toBe(false);
+        expect(waterOf(area).filter((c) => castable.has(keyOf(c))), `${here} から ${area} の水`).toEqual([]);
+      }
+      if (here !== 'land') expect(cells.has(keyOf(START_POS)), here).toBe(false);
+    }
+  });
+
+  test('さんごのうみ は、投げて届く水が、岸・岩・深い のどれも 20 マス以上ある', () => {
+    const castable = castableFrom(reachable(world, AREAS.coral.requester, bigsOf(AREA_ORDER.length)).keys());
+    const count = { shore: 0, rock: 0, deep: 0 } as Record<SpotKind, number>;
+    for (const c of waterOf('coral')) if (castable.has(keyOf(c))) count[(world.tile(c.x, c.y) as { spot: SpotKind }).spot]++;
+    for (const spot of ['shore', 'rock', 'deep'] as const) expect(count[spot], spot).toBeGreaterThanOrEqual(20);
   });
 
   test('場所の水には、その場所の魚が使わない種類の水が無い', () => {

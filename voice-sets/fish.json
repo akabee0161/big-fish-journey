@@ -76,6 +76,14 @@
     { "id": "bashoukajiki", "text": "バショウカジキ" },
     { "id": "akashumokuzame", "text": "アカシュモクザメ" },
     { "id": "manbou", "text": "マンボウ" },
-    { "id": "kuromaguro", "text": "クロマグロ" }
+    { "id": "kuromaguro", "text": "クロマグロ" },
+    { "id": "kakurekumanomi", "text": "カクレクマノミ" },
+    { "id": "nanyouhagi", "text": "ナンヨウハギ" },
+    { "id": "tsunodashi", "text": "ツノダシ" },
+    { "id": "hanaminokasago", "text": "ハナミノカサゴ", "accent": 5 },
+    { "id": "harisenbon", "text": "ハリセンボン" },
+    { "id": "kanmuribudai", "text": "カンムリブダイ" },
+    { "id": "chinanago", "text": "チンアナゴ", "accent": 3 },
+    { "id": "meganemochinouo", "text": "メガネモチノウオ", "accent": 7 }
   ]
 }

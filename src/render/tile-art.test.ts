@@ -82,6 +82,56 @@ describe('水', () => {
     expect(waterKind(world(['~w~', '~rw', '~~~'], '6'), 1, 1)).toBe('deep');
     expect(waterKind(world(['...', '.r.', '...'], '6'), 1, 1)).toBe('deep');
   });
+  test('となりに水が無い桟橋・船は、つながった全体を囲む水のうち多い種類に合わせる', () => {
+    const shallow = world(['~~~~~~~', '~ddBBBw', '~ddBBBw', '~ddBBBw', '~~~~~~~'], '9');
+    expect(waterKind(shallow, 2, 2)).toBe('shore');
+    expect(waterKind(shallow, 3, 2)).toBe('shore');
+    expect(waterKind(shallow, 5, 2)).toBe('deep'); // 深い水のとなりは、そちらに合わせる
+    const harbor = world(['~~~~~~~', 'wddBBBw', 'wddBBBw', 'wddBBBw', 'wwwwwww'], '7');
+    expect(waterKind(harbor, 2, 2)).toBe('deep');
+    // 陸ごしの水は見ない
+    expect(waterKind(world(['~~~~~', 'sssss', 'ssdss', 'sssss', '~~~~~'], '9'), 2, 2)).toBe('deep');
+  });
+  test('さんごのうみ の桟橋は、どのマスも浅い水の上にある', () => {
+    const real = loadWorld(worldJson);
+    const r = REGIONS[2]!;
+    const m = regionMap(real, r);
+    let count = 0;
+    for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) {
+      if (m.glyph(x, y) !== 'd') continue;
+      count++;
+      expect(waterKind(m, x, y), `${x},${y}`).toBe('shore');
+    }
+    expect(count).toBeGreaterThan(0);
+  });
+});
+
+describe('さんごのうみ のサンゴ', () => {
+  const reef = (area: string) => world(['wwwww', 'wrrrw', 'wrrrw', 'wrrrw', 'wwwww'], area);
+  test('サンゴのマスは、広がりの内側でも浅い水で、いちばん上にサンゴを 1 枚置く', () => {
+    const m = reef('9');
+    for (let y = 1; y <= 3; y++) for (let x = 1; x <= 3; x++) {
+      expect(waterKind(m, x, y), `${x},${y}`).toBe('shore');
+      const l = arts(cellLayers(m, x, y, false));
+      expect(l[0], `${x},${y}`).toBe('water_shore_salt_#');
+      expect(l.at(-1), `${x},${y}`).toBe('coral_#');
+      expect(l.filter((a) => a.startsWith('coral_'))).toHaveLength(1);
+    }
+  });
+  test('サンゴは 5 種類をどれも使う', () => {
+    const m = world(Array.from({ length: 12 }, () => 'r'.repeat(12)), '9');
+    const used = new Set<string>();
+    for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) used.add(cellLayers(m, x, y, false).at(-1)!.art);
+    expect([...used].sort()).toEqual(['coral_0', 'coral_1', 'coral_2', 'coral_3', 'coral_4']);
+  });
+  test('ほかの場所の岩には、サンゴを置かない', () => {
+    for (const area of ['1', '2', '3', '4', '5', '6', '7', '8']) {
+      const m = reef(area);
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+        expect(cellLayers(m, x, y, false).some((l) => l.art.startsWith('coral_')), `${area} ${x},${y}`).toBe(false);
+      }
+    }
+  });
 });
 
 describe('岸', () => {
@@ -101,10 +151,21 @@ describe('岸', () => {
     expect(l).toContain('shore_sand_fresh_v:nw');
     expect(l).toContain('shore_mud_fresh_v:ne');
   });
-  test('地図の外は崖として扱い、例外にならない', () => {
-    expect(arts(cellLayers(world(['~~', '~~'], '1'), 0, 0, false))).toEqual([
-      'water_shore_fresh_#', 'shore_cliff_fresh_outer:nw', 'shore_cliff_fresh_h:ne', 'shore_cliff_fresh_v:sw',
-    ]);
+  test('水のマスは、地図の外（区画の外）に向けて岸を描かない', () => {
+    expect(arts(cellLayers(world(['~~', '~~'], '1'), 0, 0, false))).toEqual(['water_shore_fresh_#']);
+  });
+  test('本物の地図のどの区画でも、端の水に崖の岸が付かない', () => {
+    const real = loadWorld(worldJson);
+    const bad: string[] = [];
+    for (const r of REGIONS) {
+      const view = regionMap(real, r);
+      for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) {
+        const edge = x === r.x || y === r.y || x === r.x + r.w - 1 || y === r.y + r.h - 1;
+        if (!edge || view.tile(x, y)?.kind !== 'water') continue;
+        if (cellLayers(view, x, y, false).some((l) => l.art.startsWith('shore_cliff_'))) bad.push(`${x},${y}`);
+      }
+    }
+    expect(bad).toEqual([]);
   });
 });
 
@@ -186,6 +247,13 @@ describe('みなと', () => {
     expect(names(m, 1, 1)[0]).toMatch(/^water_deep_salt_/);
     expect(names(m, 1, 1).some((a) => a.startsWith('bridge'))).toBe(false);
   });
+  test('東どなりが陸の桟橋は、その地面の上に、水へ落ちる影の無い板を置く', () => {
+    const m = world(['sdds', 'sdds', 'wddw'], '9');
+    expect(names(m, 2, 1)[0]).toMatch(/^sand_\d$/);
+    expect(names(m, 2, 1).at(-1)).toMatch(/^pier_e_land_[01]$/);
+    expect(names(m, 2, 1).some((a) => a.startsWith('water_'))).toBe(false);
+    expect(names(m, 2, 2).at(-1)).toMatch(/^pier_e_[01]$/);
+  });
   test('大きな船の甲板は水だけを敷き、桟橋の板を置かない', () => {
     const m = world(SHIP, '7');
     for (const [x, y] of [[2, 2], [5, 9], [3, 5]] as const) {
@@ -232,6 +300,12 @@ describe('地面', () => {
     expect(groundAt(m, 4, 1)).toBe('sand');
     expect(groundAt(m, 2, 2)).toBe('mud');
     expect(groundAt(m, 4, 2)).toBe('reef');
+  });
+  test('ヤシの下の地面は、西どなりの地面と同じ', () => {
+    const m = world(['sLs', '.L.', 'LL.'], '4');
+    expect(groundAt(m, 1, 0)).toBe('sand');
+    expect(groundAt(m, 1, 1)).toBe('grass');
+    expect(groundAt(m, 1, 2)).toBe('grass'); // 西が地図の外なら草
   });
   test('砂の隣が草なら、砂の側に草のふちを重ねる。草の側には何も重ねない', () => {
     const m = world(['.s', '.s'], '4');

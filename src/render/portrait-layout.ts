@@ -21,6 +21,7 @@ const HEIGHTS: Record<PortraitName, number> = {
   rocky: 285,
   port: 275,
   offshore: 285,
+  coral: 285,
   player_boy: 230,
   player_girl: 230,
 };
