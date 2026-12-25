@@ -9,9 +9,9 @@ export type Foe = {
   pull: number;
   /** 1 回走るごとに針が外れる割合（引く力は掛けない） */
   slip: number;
-  /** 次に走るまで（秒） */
+  /** 次に走るまでの平均の幅（秒）。真ん中を平均にして nextGap がばらつかせる */
   interval: [number, number];
-  /** 走る長さ（秒） */
+  /** 走る長さの元（秒）。runLength がばらつかせる */
   window: number;
 };
 
@@ -66,7 +66,7 @@ export function rollLuck(rng: Rng): number {
 
 /** 続けて逃げられた回数だけ、次の魚を弱くする */
 export function weaken(escapes: number): number {
-  return Math.max(0.6, 0.85 ** escapes);
+  return Math.max(0.5, 0.85 ** escapes);
 }
 
 export function foeOf(fish: Fish, luck: number, escapes: number): Foe {
@@ -77,13 +77,33 @@ export function foeOf(fish: Fish, luck: number, escapes: number): Foe {
   return { pull: kind.power * factor, slip: kind.slip * factor, interval: kind.interval, window: kind.window };
 }
 
+/** 走る間合いの 3 つの種類。upTo は割合の積み上げ、times は平均に対する倍の幅 */
+const GAPS: { upTo: number; times: [number, number] }[] = [
+  { upTo: 0.3, times: [0.2, 0.45] }, // 続けざま
+  { upTo: 0.8, times: [0.7, 1.35] }, // ふつう
+  { upTo: 1, times: [1.5, 2.3] }, // 長い休み
+];
+
+/** 次に走るまでの長さ（秒）。平均は interval の真ん中とほぼ同じ */
+export function nextGap(foe: Foe, rng: Rng): number {
+  const mean = (foe.interval[0] + foe.interval[1]) / 2;
+  const r = rng();
+  const [from, to] = (GAPS.find((g) => r < g.upTo) ?? GAPS[GAPS.length - 1]!).times;
+  return mean * (from + rng() * (to - from));
+}
+
+/** 1 回の走る長さ（秒） */
+export function runLength(foe: Foe, rng: Rng): number {
+  return foe.window * (0.8 + rng() * 0.5);
+}
+
 export function startReel(rng: Rng): ReelState {
-  return { depth: 1, tension: 0, run: null, nextRun: 1.2 + rng(), cool: 0, result: 'playing' };
+  return { depth: 1, tension: 0, run: null, nextRun: 0.6 + rng() * 2.2, cool: 0, result: 'playing' };
 }
 
 /** 走り終える。次に走るまでを決め、運が悪ければ針が外れる */
 function endRun(s: ReelState, foe: Foe, rng: Rng): ReelState {
-  const nextRun = foe.interval[0] + rng() * (foe.interval[1] - foe.interval[0]);
+  const nextRun = nextGap(foe, rng);
   const slipped = s.depth > NO_SLIP_DEPTH && rng() < foe.slip;
   return { ...s, run: null, nextRun, result: slipped ? 'slipped' : s.result };
 }
@@ -114,7 +134,8 @@ export function stepReel(s: ReelState, dt: number, foe: Foe, rng: Rng): ReelStat
     if (nextRun <= 0) {
       const r = rng();
       const need: FlickDir = r < 0.36 ? 'left' : r < 0.68 ? 'up' : 'down';
-      run = { need, left: foe.window, total: foe.window };
+      const total = runLength(foe, rng);
+      run = { need, left: total, total };
     }
   }
   const next: ReelState = { depth, tension, run, nextRun, cool, result: 'playing' };
