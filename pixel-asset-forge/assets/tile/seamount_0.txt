@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 海の底の岩山。高い尾根
+# map: a=tile_seamount_base b=tile_seamount_hi c=tile_seamount_shadow
+.cccccc.cccccc..
+c.ccccccccccccc.
+.cccaaccccccccc.
+ccccaacccccccccc
+cccccaaacaaccccc
+ccaacaaaaacaaccc
+ccaaacaaacabaaac
+.aaaacbbaabcbac.
+acaaaaccbbcccccc
+acbbbbcccccccccc
+aacccccccccccccc
+bbcccccccccacccc
+ccccccccccabaabc
+.ccccccccabcbbc.
+.ccccccccbcccc..
+..ccccc.cccccc..

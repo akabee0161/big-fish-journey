@@ -2090,5 +2090,29 @@
   "coralpink_shadow": {
     "hex": "#b9799a",
     "note": "サンゴの桃（暗）"
+  },
+  "abysswater_hi": {
+    "hex": "#33457e",
+    "note": "深海の水（明）"
+  },
+  "abysswater_base": {
+    "hex": "#1a2450",
+    "note": "深海の水（中）"
+  },
+  "abysswater_shadow": {
+    "hex": "#101738",
+    "note": "深海の水（暗）"
+  },
+  "seamount_hi": {
+    "hex": "#566585",
+    "note": "海の底の岩山（明）"
+  },
+  "seamount_base": {
+    "hex": "#3a4768",
+    "note": "海の底の岩山（中）"
+  },
+  "seamount_shadow": {
+    "hex": "#273050",
+    "note": "海の底の岩山（暗）"
   }
 }

@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 海の底の岩山。低い尾根 3 本
+# map: a=tile_seamount_base b=tile_seamount_hi c=tile_seamount_shadow
+..cc.cccccc.ccc.
+.cccccccacaacc..
+cccccccacaacaacc
+ccccccccabaabbaa
+.cccccaabcbbccba
+ccccccbbcccccccc
+cccccccccccccccc
+caccaccccccccccc
+caaacacccccacccc
+cbbaabaccccaaccc
+bccbbcbaccccaacc
+.ccccccbaaacbbaa
+ccccccccaaaaccba
+ccccccccbbbbcccc
+..ccccccccccccc.
+.ccc.cccccc.cc..

@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 海の底の岩山。東へ下がる尾根
+# map: a=tile_seamount_base b=tile_seamount_hi c=tile_seamount_shadow
+...cc.cccccc....
+.cccccccccccccc.
+ccccaccccccccccc
+ccaacacccccccccc
+caaaaaaccccccccc
+aaaaacaaccccccc.
+bbbbaabaaacccccc
+ccccbbcbacaccccc
+ccccccccbabacccc
+cccccccccbcbaccc
+ccaccaccccccaccc
+cccaacaacccccacc
+.cabaabbccccccc.
+cabcbbccaccccccc
+.bccccccccccccc.
+..ccc.cccccc.c..

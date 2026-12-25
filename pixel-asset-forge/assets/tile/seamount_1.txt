@@ -1,0 +1,21 @@
+# type: tile
+# size: 16x16
+# light: upper-left
+# 海の底の岩山。段になった尾根 2 本
+# map: a=tile_seamount_base b=tile_seamount_hi c=tile_seamount_shadow
+...ccc.cccccc...
+..caccaaccccccc.
+.cccaacaacccccc.
+cccabaabbaaacccc
+caabcbbccbbacccc
+cbbccccccccccccc
+.cccccccaaccccc.
+cccccccccaaccccc
+ccccccacaaaccacc
+ccccccaaacaaacac
+cccccccacabbaaba
+ccccacababccbbcc
+cccccabcbccccccc
+.ccccbccccccccc.
+c.cccccccccccccc
+..cccc.cccccc...
