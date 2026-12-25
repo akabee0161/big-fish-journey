@@ -410,6 +410,11 @@ export function drawBigShadow(
   ctx.globalAlpha = 0.5;
   ctx.translate(Math.round(x + pose.x), Math.round(y + pose.y));
   if (pose.flip) ctx.scale(-1, 1); // 魚の絵は左向き
+  // しんかい の暗い水や、いその岩の上でも形が分かるように、まわりをうすく光らせる
+  ctx.shadowColor = '#bfe6f5';
+  ctx.shadowBlur = 4;
+  drawFish(ctx, fish, 0, 0, 1, true, t * 1000);
+  ctx.shadowColor = 'transparent'; // 光は体の下にも入るので、体だけもう一度重ねて濃くする
   drawFish(ctx, fish, 0, 0, 1, true, t * 1000);
   ctx.restore();
 }

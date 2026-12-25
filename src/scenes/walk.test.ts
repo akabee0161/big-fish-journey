@@ -1,4 +1,4 @@
-import { describe, expect, test, vi } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { AreaId, Vec2 } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
 import worldJson from '../data/world.json';
@@ -10,7 +10,7 @@ import { isWalkable, loadWorld } from '../world/map';
 import { SAIL_STOPS } from '../world/sail';
 import type { GameContext } from './context';
 import { MIN_SHOW_TIME } from './dismiss';
-import { SAIL_FADE, menuCards } from './sail-menu';
+import { CANCEL_BUTTON, SAIL_FADE, menuCards } from './sail-menu';
 import { ZUKAN_BUTTON, createWalkScene } from './walk';
 
 test('船で着いた位置の保存で、別のタブで進んだ釣果を消さない（保存済みの最新のセーブに位置だけ足す）', () => {
@@ -39,6 +39,14 @@ test('船で着いた位置の保存で、別のタブで進んだ釣果を消�
   expect(stored.caught).toEqual({ ...caught, madai: 2 });
 });
 
+afterEach(() => vi.unstubAllGlobals());
+
+/** 何を呼ばれても何もしない描画先。fillText の文字だけ said に集める */
+function fakeCanvas(said: string[] = []): CanvasRenderingContext2D {
+  const target: Record<string, unknown> = { fillText: (t: string) => { said.push(t); } };
+  return new Proxy(target, { get: (o, k) => o[k as string] ?? (() => {}) }) as unknown as CanvasRenderingContext2D;
+}
+
 /** 歩く画面と、保存（stored を書き換えると、別のタブが保存したことになる） */
 function play(start: Partial<SaveData> & { player: Vec2 }) {
   const go = vi.fn();
@@ -59,6 +67,13 @@ function play(start: Partial<SaveData> & { player: Vec2 }) {
     /** 主人公が from に立っているとき（画面のまん中）に、マス cell を押す */
     tap: (from: Vec2, cell: Vec2) => tapAt(LOGICAL_W / 2 + (cell.x - from.x) * TILE, LOGICAL_H / 2 + (cell.y - from.y) * TILE),
     talk: (times: number) => { for (let i = 0; i < times; i++) tapAt(LOGICAL_W / 2, LOGICAL_H - 60); },
+    /** いま画面に出ている文字 */
+    texts: () => {
+      vi.stubGlobal('document', { createElement: () => ({ getContext: () => fakeCanvas() }) });
+      const said: string[] = [];
+      scene.draw(fakeCanvas(), fakeCanvas(said), { scale: 1, offsetX: 0, offsetY: 0 });
+      return said;
+    },
     zukan: () => tapAt(ZUKAN_BUTTON.x + 5, ZUKAN_BUTTON.y + 5),
     wait: (seconds: number) => { for (let i = 0; i < Math.round(seconds / 0.05); i++) scene.update(0.05); },
   };
@@ -178,5 +193,30 @@ describe('船長に大物を見せる', () => {
     g.tap({ x: 0, y: 0 }, { x: 0, y: (card.y + 5 - LOGICAL_H / 2) / TILE });
     g.wait(SAIL_FADE * 2 + 0.1);
     expect(g.tab.stored.player).toEqual(coral!.dock);
+  });
+
+  test('船を押して見せた後、すぐ行き先を選ぶと、着いてから「いけるよ！」の帯は出ない', () => {
+    const [port, offshore, coral] = SAIL_STOPS;
+    const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));
+    const g = play({ shown, caught: { [bigFishOf('offshore').id]: 1 }, player: offshore!.dock });
+    const bow = { x: offshore!.dock.x, y: offshore!.dock.y - 2 };
+    const card = menuCards([port!, coral!].map((s) => ({ area: s.area, open: true })))[1]!;
+    g.tap(offshore!.dock, bow);
+    g.talk(2);
+    g.wait(MIN_SHOW_TIME + 0.05);
+    g.tap({ x: 0, y: 0 }, { x: 0, y: (card.y + 5 - LOGICAL_H / 2) / TILE });
+    g.wait(SAIL_FADE * 2 + 0.1);
+    expect(g.texts()).toEqual([]);
+  });
+
+  test('船を押して見せた後、「やめる」を押すと、「いけるよ！」の帯が見える', () => {
+    const [, offshore] = SAIL_STOPS;
+    const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));
+    const g = play({ shown, caught: { [bigFishOf('offshore').id]: 1 }, player: offshore!.dock });
+    g.tap(offshore!.dock, { x: offshore!.dock.x, y: offshore!.dock.y - 2 });
+    g.talk(2);
+    g.wait(MIN_SHOW_TIME + 0.05);
+    g.tap({ x: 0, y: 0 }, { x: 0, y: (CANCEL_BUTTON.y + 5 - LOGICAL_H / 2) / TILE });
+    expect(g.texts()).toEqual(['さんごのうみへ いけるよ！']);
   });
 });

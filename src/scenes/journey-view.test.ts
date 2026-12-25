@@ -3,10 +3,13 @@ import type { AreaId } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
 import worldJson from '../data/world.json';
 import { bigFishOf } from '../game/progress';
-import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
+import { RING_RADIUS } from '../render/big-mark';
+import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
+import { cameraFor } from '../world/camera';
 import { loadWorld } from '../world/map';
+import { regionAt } from '../world/regions';
 import { SAIL_STOPS, sailStopAt } from '../world/sail';
-import { edgeArrow, mendAt, panAt, showSpot } from './journey-view';
+import { BANNER_H, edgeArrow, mendAt, panAt, panBannerTop, showSpot } from './journey-view';
 import { ZUKAN_BUTTON } from './walk';
 
 describe('大物の場所を映す動き', () => {
@@ -53,6 +56,20 @@ describe('画面の端の矢印', () => {
       expect(Math.cos(a.angle - Math.atan2(target.y - a.y, target.x - a.x)), `${deg}`).toBeGreaterThan(0.99);
     }
   });
+});
+
+test('「この あたりだよ！」の帯は、映している大物の輪に重ならず、画面に収まる', () => {
+  const world = loadWorld(worldJson);
+  for (const area of AREA_ORDER) {
+    const { x, y } = AREAS[area].bigSpot;
+    const at = { x: (x + 0.5) * TILE, y: (y + 0.5) * TILE };
+    const ring = at.y - cameraFor(at, regionAt(x, y)).y;
+    const top = panBannerTop(ring);
+    expect(world.tile(x, y)?.kind, area).toBe('water');
+    expect(top + BANNER_H <= ring - RING_RADIUS || top >= ring + RING_RADIUS, area).toBe(true);
+    expect(top, area).toBeGreaterThanOrEqual(44); // 図鑑の枠の下
+    expect(top + BANNER_H, area).toBeLessThanOrEqual(LOGICAL_H);
+  }
 });
 
 describe('見せる相手のいるマス', () => {

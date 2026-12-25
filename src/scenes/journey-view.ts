@@ -2,6 +2,7 @@
 import type { AreaId, Vec2 } from '../core/types';
 import { AREAS } from '../data/areas';
 import { CARPENTER_SPOTS, readyToShow } from '../game/journey';
+import { RING_RADIUS } from '../render/big-mark';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { SaveData } from '../save/save';
 import { regionAt } from '../world/regions';
@@ -15,6 +16,17 @@ export function panAt(t: number): { k: number; label: boolean; done: boolean } {
   const backAt = PAN.go + PAN.stay;
   const u = t < PAN.go ? t / PAN.go : Math.min(1, Math.max(0, 1 - (t - backAt) / PAN.back));
   return { k: u * u * (3 - 2 * u), label: t >= PAN.go && t < backAt, done: t >= backAt + PAN.back };
+}
+
+/** 帯の高さ */
+export const BANNER_H = 46;
+/** 帯の上端（ふだん） */
+export const BANNER_TOP = 74;
+
+/** 大物の場所を映している間の、帯の上端。ringY は輪の中心の高さ（論理座標）。輪に重なるなら輪の下へ */
+export function panBannerTop(ringY: number): number {
+  const gap = RING_RADIUS + 8;
+  return ringY + gap <= BANNER_TOP || ringY - gap >= BANNER_TOP + BANNER_H ? BANNER_TOP : ringY + gap;
 }
 
 /** 木づちをふるう時刻（秒）: 最初・間・回数 */

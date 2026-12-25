@@ -28,7 +28,7 @@ import { REGIONS, regionAt, regionMap } from '../world/regions';
 import { SAIL_STOPS, destinations, sailStopAt, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
-import { HIT, MARK_TOP, edgeArrow, mendAt, panAt, showSpot } from './journey-view';
+import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panBannerTop, showSpot } from './journey-view';
 import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
@@ -377,16 +377,16 @@ export function createWalkScene(ctx: GameContext): Scene {
     ui.restore();
   }
 
-  function drawBanner(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, text: string): void {
+  function drawBanner(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, text: string, top: number): void {
     p.fillStyle = '#4a3200';
-    p.fillRect(15, 74, 240, 46);
+    p.fillRect(15, top, 240, BANNER_H);
     p.fillStyle = '#ffe9a8';
-    p.fillRect(18, 77, 234, 40);
+    p.fillRect(18, top + 3, 234, BANNER_H - 6);
     ui.fillStyle = '#4a3200';
     ui.textAlign = 'center';
     ui.textBaseline = 'middle';
     ui.font = 'bold 18px sans-serif';
-    ui.fillText(text, LOGICAL_W / 2, 98);
+    ui.fillText(text, LOGICAL_W / 2, top + 24);
   }
 
   return {
@@ -505,7 +505,9 @@ export function createWalkScene(ctx: GameContext): Scene {
 
       const notice = pan ? (panAt(pan.t).label ? 'この あたりだよ！' : null) : banner?.text;
       const talking = chat !== null && !pan && !mending; // 映す・直す動きの間は、吹き出しを閉じておく
-      if (notice && !talking && !menu && !sailing) drawBanner(p, ui, notice);
+      if (notice && !talking && !menu && !sailing) {
+        drawBanner(p, ui, notice, pan ? panBannerTop(Math.round(px(pan.to.y) - camY)) : BANNER_TOP);
+      }
 
       if (chat && talking) {
         const talk = chat.talks[0]!;
@@ -539,7 +541,10 @@ export function createWalkScene(ctx: GameContext): Scene {
         if (!choice) return;
         menu = null;
         const to = choice.kind === 'go' ? SAIL_STOPS.find((s) => s.area === choice.area) : undefined;
-        if (to) sailing = { to, t: 0, arrived: false };
+        if (to) {
+          sailing = { to, t: 0, arrived: false };
+          banner = null; // 着いてから「いけるよ！」を出さない
+        }
         return;
       }
       if (chat) {
