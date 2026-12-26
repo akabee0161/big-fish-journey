@@ -5,6 +5,7 @@ import type { BiteTimer } from '../game/bite';
 import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
 import { drawAreaBadge } from '../render/area-marks';
+import { walkHud } from './walk-hud';
 import { CORNER_BUTTON, cornerReady, drawCornerButton } from '../render/corner-button';
 import { bob, drawIcon } from '../render/icons';
 import {
@@ -541,13 +542,10 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (miss) drawMiss(p, px(miss.cell.x) - camX, px(miss.cell.y) - camY);
       if (free()) drawGoal(p, ui, camX, camY);
 
-      // 左上の場所の札と右上の本は、行き先の画面と船の間は出さない（文字の層は、暗い幕より手前に出るため）
-      if (!menu && !sailing) {
-        const here = cellOf(pos);
-        const area = map.tile(here.x, here.y)?.area;
-        if (area) drawAreaBadge(ui, area);
-        drawCornerButton(ui, 'book');
-      }
+      const here = cellOf(pos);
+      const hud = walkHud(menu !== null, sailing !== null, map.tile(here.x, here.y)?.area);
+      if (hud.badge) drawAreaBadge(ui, hud.badge);
+      if (hud.book) drawCornerButton(ui, 'book');
 
       if (pan && panAt(pan.t).label) drawPanMark(ui, px(pan.to.x) - camX, px(pan.to.y) - camY);
       const talking = chat !== null && !pan && !mending; // 映す・直す動きの間は、吹き出しを閉じておく

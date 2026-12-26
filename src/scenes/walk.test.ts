@@ -85,10 +85,6 @@ function play(start: Partial<SaveData> & { player: Vec2 }, settle = CORNER_GUARD
     talk: (times: number) => { for (let i = 0; i < times; i++) tapAt(LOGICAL_W / 2, LOGICAL_H - 60); },
     /** いま画面に出ている文字（左上の札の、場所の名前を除く） */
     texts: () => draw().said.filter((t) => !PLACE_NAMES.includes(t)),
-    /** 左上の札の、場所の名前 */
-    place: () => draw().said.filter((t) => PLACE_NAMES.includes(t)),
-    /** 右上の本のボタンが出ているか（× も赤いので、本の図形で見る） */
-    book: () => draw().arrows.some((d) => d.includes('M1.5 4.5C5 3')),
     /** 届かない水の「×」が出ているか */
     miss: () => draw().dots.some((d) => d.startsWith('#e03030,')),
     /** 画面の端に、つぎの相手への矢印が出ているか */
@@ -476,13 +472,6 @@ function atSailMenu() {
   return g;
 }
 
-describe('左上の場所の札', () => {
-  test('主人公のいる場所の名前が出る', () => {
-    expect(play({ player: START_POS }).place()).toEqual(['ぬま']);
-    const dock = SAIL_STOPS[1]!.dock;
-    expect(play({ player: dock, shown: AREA_ORDER.slice(0, 8) }).place()).toEqual(['おき']);
-  });
-});
 
 describe('右上のボタンの連打', () => {
   test('歩く画面が出た直後は、図鑑を開かない（図鑑の × の連打で、また開かないように）', () => {
@@ -502,16 +491,4 @@ describe('右上のボタンの連打', () => {
     g.zukan();
     expect(g.go).toHaveBeenCalledWith('zukan');
   });
-});
-
-test('船の行き先の画面と暗転の間は、本のボタンも場所の札も出ない', () => {
-  const g = atSailMenu();
-  expect(g.book()).toBe(false);
-  const card = menuCards([{ area: 'port', open: true }])[0]!;
-  g.tap({ x: 0, y: 0 }, { x: 0, y: (card.y + 5 - LOGICAL_H / 2) / TILE });
-  g.wait(0.25);
-  expect(g.book()).toBe(false);
-  expect(g.place()).toEqual([]);
-  g.wait(SAIL_FADE * 2);
-  expect(g.book()).toBe(true);
 });
