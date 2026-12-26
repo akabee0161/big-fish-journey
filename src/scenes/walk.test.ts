@@ -407,7 +407,8 @@ describe('船長に大物を見せる', () => {
     g.talk(1);
     expect(g.tab.stored.requestsDone).toEqual(['port']);
     g.wait(2);
-    expect(g.texts()).toEqual(['この あたりだよ！']);
+    expect(g.texts()).toEqual([]); // 言葉でなく、橙の ▼ で示す
+    expect(g.arrow()).toBe(true);
     g.wait(2.4);
     expect(g.texts()[0]).toMatch(/^あと \d しゅるい$/);
     g.talk(1); // 出た直後の押しは無視される

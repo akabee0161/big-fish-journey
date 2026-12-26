@@ -32,7 +32,7 @@ import { REGIONS, regionAt, regionMap } from '../world/regions';
 import { SAIL_STOPS, destinations, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
-import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panBannerTop, showSpot, spriteOnScreen } from './journey-view';
+import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
 import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
@@ -443,16 +443,27 @@ export function createWalkScene(ctx: GameContext): Scene {
     ui.restore();
   }
 
-  function drawBanner(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, text: string, top: number): void {
+  /** 大物の場所を映している間の、大きな ▼。x・y は輪の中心。輪に近づかない向きへだけ揺らす */
+  function drawPanMark(ui: CanvasRenderingContext2D, x: number, y: number): void {
+    const { tip, up } = panMark(y);
+    const size = 62;
+    ui.save();
+    ui.translate(x, up ? tip + bob(time, 6) : tip - bob(time, 6));
+    if (up) ui.scale(1, -1);
+    drawIcon(ui, 'down', -size / 2, (-19 * size) / 24, size, '#ff7a2f', '#ffffff'); // 図形の先は y 19
+    ui.restore();
+  }
+
+  function drawBanner(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, text: string): void {
     p.fillStyle = '#4a3200';
-    p.fillRect(15, top, 240, BANNER_H);
+    p.fillRect(15, BANNER_TOP, 240, BANNER_H);
     p.fillStyle = '#ffe9a8';
-    p.fillRect(18, top + 3, 234, BANNER_H - 6);
+    p.fillRect(18, BANNER_TOP + 3, 234, BANNER_H - 6);
     ui.fillStyle = '#4a3200';
     ui.textAlign = 'center';
     ui.textBaseline = 'middle';
     ui.font = 'bold 18px sans-serif';
-    ui.fillText(text, LOGICAL_W / 2, top + 24);
+    ui.fillText(text, LOGICAL_W / 2, BANNER_TOP + 24);
   }
 
   return {
@@ -538,11 +549,9 @@ export function createWalkScene(ctx: GameContext): Scene {
         drawCornerButton(ui, 'book');
       }
 
-      const notice = pan ? (panAt(pan.t).label ? 'この あたりだよ！' : null) : banner?.text;
+      if (pan && panAt(pan.t).label) drawPanMark(ui, px(pan.to.x) - camX, px(pan.to.y) - camY);
       const talking = chat !== null && !pan && !mending; // 映す・直す動きの間は、吹き出しを閉じておく
-      if (notice && !talking && !menu && !sailing) {
-        drawBanner(p, ui, notice, pan ? panBannerTop(Math.round(px(pan.to.y) - camY)) : BANNER_TOP);
-      }
+      if (banner && !pan && !talking && !menu && !sailing) drawBanner(p, ui, banner.text);
 
       if (chat && talking) {
         const talk = chat.talks[0]!;

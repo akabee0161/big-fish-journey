@@ -11,7 +11,7 @@ import { cameraFor } from '../world/camera';
 import { loadWorld } from '../world/map';
 import { regionAt } from '../world/regions';
 import { SAIL_STOPS, sailStopAt } from '../world/sail';
-import { BANNER_H, edgeArrow, mendAt, panAt, panBannerTop, showSpot, spriteOnScreen } from './journey-view';
+import { PAN_MARK_H, edgeArrow, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
 
 describe('大物の場所を映す動き', () => {
   test('1 秒で着き、2.4 秒止まり、0.9 秒で戻る', () => {
@@ -61,18 +61,24 @@ describe('画面の端の矢印', () => {
   });
 });
 
-test('「この あたりだよ！」の帯は、映している大物の輪に重ならず、画面に収まる', () => {
+test('大物の場所の印は、輪に重ならず、上のボタンと札より下で、画面に収まる', () => {
   const world = loadWorld(worldJson);
   for (const area of AREA_ORDER) {
     const { x, y } = AREAS[area].bigSpot;
     const at = { x: (x + 0.5) * TILE, y: (y + 0.5) * TILE };
     const ring = at.y - cameraFor(at, regionAt(x, y)).y;
-    const top = panBannerTop(ring);
+    const { tip, up } = panMark(ring);
+    const [top, bottom] = up ? [tip, tip + PAN_MARK_H] : [tip - PAN_MARK_H, tip];
     expect(world.tile(x, y)?.kind, area).toBe('water');
-    expect(top + BANNER_H <= ring - RING_RADIUS || top >= ring + RING_RADIUS, area).toBe(true);
-    expect(top, area).toBeGreaterThanOrEqual(44); // 図鑑の枠の下
-    expect(top + BANNER_H, area).toBeLessThanOrEqual(LOGICAL_H);
+    expect(bottom <= ring - RING_RADIUS - 6 || top >= ring + RING_RADIUS + 6, area).toBe(true);
+    expect(top, area).toBeGreaterThanOrEqual(50);
+    expect(bottom, area).toBeLessThanOrEqual(LOGICAL_H);
   }
+});
+
+test('ふだんは輪の上から下向き、上に空きが無ければ輪の下から上向き', () => {
+  expect(panMark(240)).toEqual({ tip: 184, up: false });
+  expect(panMark(88)).toEqual({ tip: 144, up: true });
 });
 
 describe('見せる相手のいるマス', () => {

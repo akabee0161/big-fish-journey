@@ -12,7 +12,7 @@ import { SAIL_STOPS } from '../world/sail';
 /** 大物の場所を映す動きの長さ（秒）: 行き・止まる・戻り */
 const PAN = { go: 1, stay: 2.4, back: 0.9 };
 
-/** 大物の場所を映す動き。k は 0 で主人公、1 で大物の場所。label は「この あたりだよ！」を出す間 */
+/** 大物の場所を映す動き。k は 0 で主人公、1 で大物の場所。label は大物の場所の印（▼）を出す間 */
 export function panAt(t: number): { k: number; label: boolean; done: boolean } {
   const backAt = PAN.go + PAN.stay;
   const u = t < PAN.go ? t / PAN.go : Math.min(1, Math.max(0, 1 - (t - backAt) / PAN.back));
@@ -24,10 +24,19 @@ export const BANNER_H = 46;
 /** 帯の上端（ふだん） */
 export const BANNER_TOP = 74;
 
-/** 大物の場所を映している間の、帯の上端。ringY は輪の中心の高さ（論理座標）。輪に重なるなら輪の下へ */
-export function panBannerTop(ringY: number): number {
-  const gap = RING_RADIUS + 8;
-  return ringY + gap <= BANNER_TOP || ringY - gap >= BANNER_TOP + BANNER_H ? BANNER_TOP : ringY + gap;
+/** 大物の場所の ▼ の高さ（大きさ 62 のアイコンの、図形の高さ） */
+export const PAN_MARK_H = 31;
+/** ▼ の上の端は、左上の札と右上の本より下 */
+const PAN_MARK_TOP = 50;
+
+/**
+ * 大物の場所を映している間の ▼。ringY は輪の中心の高さ（論理座標）。tip は先の高さ。
+ * ふだんは輪の上から下向き。上に空きが無ければ、輪の下から上向き（up）
+ */
+export function panMark(ringY: number): { tip: number; up: boolean } {
+  const gap = RING_RADIUS + 16;
+  const up = ringY - gap - PAN_MARK_H < PAN_MARK_TOP;
+  return { tip: up ? ringY + gap : ringY - gap, up };
 }
 
 /** 木づちをふるう時刻（秒）: 最初・間・回数 */

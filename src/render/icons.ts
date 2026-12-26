@@ -29,11 +29,19 @@ export function path2d(d: string): Path2D {
   return path;
 }
 
-/** アイコンを描く。x・y は左上 */
-export function drawIcon(ctx: CanvasRenderingContext2D, name: IconName, x: number, y: number, size: number, color: string): void {
+/** アイコンを描く。x・y は左上。edge を渡すと、その色で縁を付ける */
+export function drawIcon(
+  ctx: CanvasRenderingContext2D, name: IconName, x: number, y: number, size: number, color: string, edge?: string,
+): void {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(size / 24, size / 24);
+  if (edge) {
+    ctx.strokeStyle = edge;
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.stroke(path2d(ICONS[name]));
+  }
   ctx.fillStyle = color;
   ctx.fill(path2d(ICONS[name]), 'evenodd');
   ctx.restore();
