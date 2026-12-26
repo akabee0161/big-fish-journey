@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from 'vitest';
-import { BOY_BUTTON, createChooseScene } from './choose';
+import { BOY_BUTTON, GIRL_BUTTON, createChooseScene, handX } from './choose';
 import { MIN_SHOW_TIME } from './dismiss';
 import { emptySave, type SaveData } from '../save/save';
 import type { GameContext } from './context';
@@ -32,4 +32,11 @@ describe('選ぶ画面', () => {
     expect(persist).toHaveBeenCalledWith(expect.objectContaining({ look: 'boy' }));
     expect(go).toHaveBeenCalledWith('walk');
   });
+});
+
+test('指の絵は、2 人の枠の下を行き来する', () => {
+  const inside = (r: typeof BOY_BUTTON, x: number) => x > r.x && x < r.x + r.w;
+  expect(inside(BOY_BUTTON, handX(0.3))).toBe(true);
+  expect(inside(GIRL_BUTTON, handX(1.5))).toBe(true);
+  expect(handX(2.4)).toBeCloseTo(handX(0));
 });
