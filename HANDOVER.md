@@ -43,6 +43,12 @@
 - ログインしていないブラウザでプレビューの URL を開き、受付の画面になるか確かめる
 - develop から main への PR を作って公開する
 
+作業: 画面の言葉をアイコンに替える
+段階: 実装計画
+次にやること:
+- 実装計画 docs/superpowers/plans/2026-12-26-icon-ui.md を、別のセッションで Task 1 から順に実装する
+- 実際の画面を並べたページを見せ、push と develop への PR の許可を得る
+
 ## メモ
 
 - 公開前の直しの設計は `docs/superpowers/specs/2026-12-25-before-release-design.md`、計画は `docs/superpowers/plans/2026-12-25-before-release.md`
