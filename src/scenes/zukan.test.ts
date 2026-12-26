@@ -1,10 +1,11 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cancelPendingVoice, playVoice, preloadVoice } from '../audio/voice';
+import { CORNER_BUTTON } from '../render/corner-button';
 import { emptySave } from '../save/save';
 import type { GameContext } from './context';
 import { createZukanScene } from './zukan';
 import { drawFish } from '../render/placeholder';
-import { CELL_H, CELL_W, PROGRESS_H, PROGRESS_W, VIEW, layoutZukan } from './zukan-layout';
+import { CELL_H, CELL_W, HEADER_H, PROGRESS_H, PROGRESS_W, VIEW, layoutZukan } from './zukan-layout';
 
 vi.mock('../audio/voice', () => ({ playVoice: vi.fn(), preloadVoice: vi.fn(), cancelPendingVoice: vi.fn() }));
 vi.mock('../render/placeholder', () => ({ AREA_COLORS: {}, drawFish: vi.fn() }));
@@ -27,7 +28,7 @@ describe('図鑑の進み具合を押す', () => {
   const target = sections[2]!;
   const fish = target.cells[0]!.fish;
   /** 進み具合の 3 番目の枠 */
-  const PLACE = { x: 2 * PROGRESS_W + PROGRESS_W / 2, y: PROGRESS_H / 2 };
+  const PLACE = { x: 2 * PROGRESS_W + PROGRESS_W / 2, y: HEADER_H + PROGRESS_H / 2 };
   /** 飛んだ後に、その場所の最初の魚が出る位置 */
   const AFTER = { x: target.cells[0]!.x + CELL_W / 2, y: VIEW.y + target.cells[0]!.y - target.headerY + CELL_H / 2 };
 
@@ -86,15 +87,31 @@ describe('図鑑の声', () => {
 });
 
 describe('図鑑の魚の絵', () => {
+  afterEach(() => vi.unstubAllGlobals());
   beforeEach(() => vi.clearAllMocks());
   const noop = new Proxy({}, { get: () => () => {}, set: () => true }) as unknown as CanvasRenderingContext2D;
 
   it('一覧も詳しい画面も、図鑑の絵で描くように頼む', () => {
+    vi.stubGlobal('Path2D', class {});
     const { scene, fish } = openDetail();
     scene.draw(noop, noop, undefined as never);
     const calls = vi.mocked(drawFish).mock.calls;
     expect(calls.length).toBeGreaterThan(1);
     expect(calls.filter((c) => c[1].id === fish.id)).toHaveLength(2); // 一覧と詳しい画面
     for (const c of calls) expect(c[7]).toBe(true);
+  });
+});
+
+describe('図鑑の ×', () => {
+  const at = { x: CORNER_BUTTON.x + 5, y: CORNER_BUTTON.y + 5, id: 1 };
+
+  it('開いた直後の連打では閉じず、0.4 秒後は閉じる', () => {
+    const go = vi.fn();
+    const scene = createZukanScene({ save: emptySave(), go } as unknown as GameContext);
+    scene.onPointer({ kind: 'down', ...at });
+    expect(go).not.toHaveBeenCalled();
+    scene.update(0.4);
+    scene.onPointer({ kind: 'down', ...at });
+    expect(go).toHaveBeenCalledWith('walk');
   });
 });

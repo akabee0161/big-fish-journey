@@ -5,6 +5,7 @@ import { LOGICAL_W } from '../render/viewport';
 import {
   CELL_H,
   CELL_W,
+  HEADER_H,
   PROGRESS_H,
   PROGRESS_W,
   VIEW,
@@ -102,6 +103,10 @@ describe('progressMark', () => {
 });
 
 describe('progressAt', () => {
+  test('上の帯の中は、場所ではない', () => {
+    expect(progressAt(10, HEADER_H - 1, 10)).toBeNull();
+  });
+
   test('枠の左上の角は、その場所', () => {
     for (const i of PLACES) {
       const c = progressCell(i);
@@ -116,16 +121,16 @@ describe('progressAt', () => {
   });
 
   test('上の段と下の段の境目は、下の段の 1 か所だけ', () => {
-    expect(progressAt(10, PROGRESS_H - 0.5, 10)).toBe(0);
-    expect(progressAt(10, PROGRESS_H, 10)).toBe(5);
+    expect(progressAt(10, progressCell(0).y + PROGRESS_H - 0.5, 10)).toBe(0);
+    expect(progressAt(10, progressCell(0).y + PROGRESS_H, 10)).toBe(5);
   });
 
   test('場所の数を超えた枠と、枠の外は null', () => {
     const empty = progressCell(6);
     expect(progressAt(empty.x, empty.y, 6)).toBeNull();
-    expect(progressAt(-1, 0, 10)).toBeNull();
-    expect(progressAt(PROGRESS_W * 5, 0, 10)).toBeNull();
-    expect(progressAt(10, PROGRESS_H * 2, 10)).toBeNull();
+    expect(progressAt(-1, progressCell(0).y, 10)).toBeNull();
+    expect(progressAt(PROGRESS_W * 5, progressCell(0).y, 10)).toBeNull();
+    expect(progressAt(10, progressCell(0).y + PROGRESS_H * 2, 10)).toBeNull();
   });
 });
 
