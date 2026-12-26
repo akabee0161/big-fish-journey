@@ -4,6 +4,9 @@ import { startBite, tickBite } from '../game/bite';
 import type { BiteTimer } from '../game/bite';
 import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
+import { drawAreaBadge } from '../render/area-marks';
+import { CORNER_BUTTON, cornerReady, drawCornerButton } from '../render/corner-button';
+import { bob, drawIcon } from '../render/icons';
 import {
   CARPENTER_SPOTS, applyTalk, boatTalks, carpenterTalks, leaveTalk, nextStep, prevArea, requesterTalks,
   type PersonName, type Talk, type TalkStep,
@@ -45,8 +48,6 @@ const BANNER_TIME = 3;
 const SINK_TIME = 0.4;
 /** 木づちを下ろすコマを、音の鳴る時刻に合わせるずれ（秒。コマは 0.22 秒ごとで、上げる → 下ろす） */
 const HAMMER_SHIFT = 0.66 - HIT.first;
-/** 図鑑の押せる枠（論理座標。24px 以上） */
-export const ZUKAN_BUTTON = { x: LOGICAL_W - 38, y: 6, w: 32, h: 32 };
 
 type After =
   | { kind: 'none' }
@@ -76,6 +77,8 @@ export function createWalkScene(ctx: GameContext): Scene {
   let after: After = { kind: 'none' };
   let dir: Dir = 'down';
   let time = 0;
+  /** 右上を最後に使えるようにした時刻（画面が出た時、行き先の画面を × で閉じた時） */
+  let cornerAt = 0;
   let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null; spot: SpotKind; startedAt: number } | null = null;
   let chat: Conversation | null = null;
   /** 大工。橋を直すと、つぎの橋へ歩く。画面を開き直したら、もう着いている */
@@ -527,16 +530,13 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (miss) drawMiss(p, px(miss.cell.x) - camX, px(miss.cell.y) - camY);
       if (free()) drawGoal(p, ui, camX, camY);
 
-      // 図鑑の枠（本の絵）
-      const z = ZUKAN_BUTTON;
-      p.fillStyle = 'rgba(0, 0, 0, 0.35)';
-      p.fillRect(z.x, z.y, z.w, z.h);
-      p.fillStyle = '#c0392b';
-      p.fillRect(z.x + 5, z.y + 5, z.w - 10, z.h - 10);
-      p.fillStyle = '#ffffff';
-      p.fillRect(z.x + 8, z.y + 9, z.w - 16, 3);
-      p.fillRect(z.x + 8, z.y + 15, z.w - 16, 3);
-      p.fillRect(z.x + 8, z.y + 21, z.w - 16, 3);
+      // 左上の場所の札と右上の本は、行き先の画面と船の間は出さない（文字の層は、暗い幕より手前に出るため）
+      if (!menu && !sailing) {
+        const here = cellOf(pos);
+        const area = map.tile(here.x, here.y)?.area;
+        if (area) drawAreaBadge(ui, area);
+        drawCornerButton(ui, 'book');
+      }
 
       const notice = pan ? (panAt(pan.t).label ? 'この あたりだよ！' : null) : banner?.text;
       const talking = chat !== null && !pan && !mending; // 映す・直す動きの間は、吹き出しを閉じておく
@@ -560,6 +560,8 @@ export function createWalkScene(ctx: GameContext): Scene {
         ui.textBaseline = 'middle';
         ui.font = 'bold 18px sans-serif';
         step.lines.forEach((l, i) => ui.fillText(l, LOGICAL_W / 2, by + 22 + i * 24));
+        // 押して進めるようになってから、右下に ▼ を出す
+        if (chat.resumedAt === null || canDismiss(time - chat.resumedAt)) drawIcon(ui, 'down', 227, 425 + bob(time, 6), 22, '#b98a2e');
       }
       if (menu) drawSailMenu(p, ui, menu.cards);
       if (sailing) {
@@ -575,6 +577,7 @@ export function createWalkScene(ctx: GameContext): Scene {
         const choice = choiceAt(menu.cards, e.x, e.y);
         if (!choice) return;
         menu = null;
+        if (choice.kind === 'cancel') cornerAt = time; // × の連打で、下の本を押さない
         const to = choice.kind === 'go' ? SAIL_STOPS.find((s) => s.area === choice.area) : undefined;
         if (to) {
           sailing = { to, t: 0, arrived: false };
@@ -591,7 +594,8 @@ export function createWalkScene(ctx: GameContext): Scene {
         else chat.index = next;
         return;
       }
-      if (inRect(ZUKAN_BUTTON, e.x, e.y)) {
+      if (inRect(CORNER_BUTTON, e.x, e.y)) {
+        if (!cornerReady(time - cornerAt)) return; // 連打で、開いてすぐ閉じない（歩きもしない）
         if (!canOpenZukan(casting)) return;
         persistPosition(); // 歩く画面は作り直されるので、いまのマスを覚えておく
         ctx.go('zukan');

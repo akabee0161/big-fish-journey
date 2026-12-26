@@ -1,6 +1,8 @@
 // 船の行き先を選ぶ画面と、着くまでの暗転。歩く画面（walk.ts）の中の状態として出す。
 import type { AreaId } from '../core/types';
 import { AREAS } from '../data/areas';
+import { CORNER_BUTTON, drawCornerButton } from '../render/corner-button';
+import { drawIcon } from '../render/icons';
 import { FAR } from '../data/shore-decor';
 import { SHORES } from '../data/shores';
 import { reelSprite } from '../render/reel-sprites';
@@ -21,8 +23,6 @@ const NAME_H = 32;
 /** カードの絵の、水面の高さ（カードの上から） */
 const WATERLINE = 50;
 
-export const CANCEL_BUTTON: Rect = { x: 75, y: 408, w: 120, h: 48 };
-
 const inRect = (r: Rect, x: number, y: number) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
 
 /** 行き先のカード。上から縦に並べる */
@@ -32,7 +32,7 @@ export function menuCards(list: { area: AreaId; open: boolean }[]): Card[] {
 
 /** 押した所の選択。まだの行き先・何も無い所は null */
 export function choiceAt(cards: Card[], x: number, y: number): SailChoice | null {
-  if (inRect(CANCEL_BUTTON, x, y)) return { kind: 'cancel' };
+  if (inRect(CORNER_BUTTON, x, y)) return { kind: 'cancel' };
   const card = cards.find((c) => inRect(c, x, y));
   return card?.open ? { kind: 'go', area: card.area } : null;
 }
@@ -85,9 +85,6 @@ export function drawSailMenu(p: CanvasRenderingContext2D, ui: CanvasRenderingCon
   p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
   ui.textAlign = 'center';
   ui.textBaseline = 'middle';
-  ui.fillStyle = '#ffffff';
-  ui.font = 'bold 24px sans-serif';
-  ui.fillText('どこへ いく？', LOGICAL_W / 2, 36);
 
   for (const c of cards) {
     p.fillStyle = c.open ? '#ffd54a' : '#2b3640';
@@ -95,17 +92,16 @@ export function drawSailMenu(p: CanvasRenderingContext2D, ui: CanvasRenderingCon
     p.fillStyle = c.open ? '#ffffff' : '#3d4a56';
     p.fillRect(c.x, c.y, c.w, c.h);
     drawView(p, c);
-    ui.fillStyle = c.open ? '#4a3200' : '#aab6c0';
+    if (!c.open) {
+      drawIcon(ui, 'lock', c.x + c.w / 2 - 24, c.y + c.h / 2 - 24, 48, '#dfe7ec');
+      continue;
+    }
+    ui.fillStyle = '#4a3200';
     ui.font = 'bold 20px sans-serif';
-    ui.fillText(c.open ? AREAS[c.area].name : '？？？', c.x + c.w / 2, c.y + c.h - NAME_H / 2);
+    ui.fillText(AREAS[c.area].name, c.x + c.w / 2, c.y + c.h - NAME_H / 2);
   }
 
-  const b = CANCEL_BUTTON;
-  p.fillStyle = '#bfc9d1';
-  p.fillRect(b.x, b.y, b.w, b.h);
-  ui.fillStyle = '#2b3640';
-  ui.font = 'bold 18px sans-serif';
-  ui.fillText('やめる', b.x + b.w / 2, b.y + b.h / 2);
+  drawCornerButton(ui, 'close');
 }
 
 /** 暗くなるまで・明るくなるまでの長さ（それぞれ、秒） */

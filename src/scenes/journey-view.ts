@@ -48,8 +48,8 @@ export function spriteOnScreen(cell: Vec2, cam: Vec2): boolean {
 
 /** 相手のマスの中心から、頭の上の「!」の上端まで */
 export const MARK_TOP = 42;
-/** 矢印の中心と、画面の端との空き。上下は図鑑の枠に重ならない長さ */
-const ARROW_GAP = { x: 26, y: 58 };
+/** 矢印の中心と、画面の端との空き。上下は右上の本のボタンと左上の場所の札に重ならない長さ */
+const ARROW_GAP = { x: 26, y: 68 };
 
 /** 画面の端の矢印。相手（と頭の上の「!」）が画面の中なら null。x・y・target は論理座標 */
 export function edgeArrow(target: Vec2): { x: number; y: number; angle: number } | null {
