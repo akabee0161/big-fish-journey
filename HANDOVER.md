@@ -43,6 +43,12 @@
 - ログインしていないブラウザでプレビューの URL を開き、受付の画面になるか確かめる
 - develop から main への PR を作って公開する
 
+作業: 画面の言葉をアイコンに替える
+段階: 実装（7 タスク中 7）
+次にやること:
+- develop への PR をマージする
+- develop のプレビューで、アイコンの画面を実機のスマホで確かめる
+
 ## メモ
 
 - 公開前の直しの設計は `docs/superpowers/specs/2026-12-25-before-release-design.md`、計画は `docs/superpowers/plans/2026-12-25-before-release.md`

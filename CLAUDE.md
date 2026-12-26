@@ -31,6 +31,7 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 
 - 画面の文字は、ひらがなとカタカナだけ（漢字を使わない）。魚の名前はカタカナ。題「オオモノ釣りの旅」だけ漢字を使ってよい
 - 糸の張りに文字や数字を出さない
+- 説明は言葉でなくアイコンで見せる。新しい画面やボタンもまずアイコンで作る（README.md「画面の言葉とアイコン」）
 
 ## ドキュメントの扱い
 
@@ -54,6 +55,7 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 ## 絵
 
 - `pixel-asset-forge/` は forge の写し（`UPSTREAM.md` に写した commit がある）。直したら `UPSTREAM.md` の「forge に戻す候補」に 1 行足す
+- 場所を足すときは、`src/render/area-marks.ts` にも印を足す
 - 歩く画面は本番の絵。どの絵を使うかは、マスに敷く絵が `src/render/tile-art.ts`、木・葦・家などマスからはみ出す物が `src/render/stand-art.ts`（どちらも、まわりのマスで決まる純粋な関数）。描くのは `src/render/placeholder.ts` の `groundPainter`・`drawStand`。PNG が読めないマスは仮の色で描く。作り方は README.md「タイルの絵」
 - 木や家の後ろに立った人は透かさない（依頼者が決めた）。家を置く・動かすときは、`src/data/world.json` の `H` を 4×2 マスの四角にする（みなと・さんごのうみ の船の `B` は 3×4、おき と しんかい の船は `B` で 4×8 の `d` を囲む 6×10）
 - 主人公は本番の絵（男の子・女の子の 2 種）。どのコマを使うかは `src/render/player-frame.ts`、描くのは `placeholder.ts` の `drawPlayer`・`drawPlayerReel`（PNG が無ければ仮の絵）。作り方は README.md「主人公の絵」。見本のイラストと生成の道具の写しは `illust-asset-forge/`（`UPSTREAM.md` に写した commit がある）

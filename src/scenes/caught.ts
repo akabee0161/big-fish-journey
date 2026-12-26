@@ -4,6 +4,7 @@ import { cancelPendingVoice, playVoice } from '../audio/voice';
 import { nextCelebration, openedArea } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
+import { bob, drawIcon } from '../render/icons';
 import { drawFish, drawPerson } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import { SAIL_STOPS } from '../world/sail';
@@ -71,9 +72,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
         ui.fillText(bySea(opened) ? 'せんちょうに' : 'だいくさんに', 164, 352);
         ui.fillText('みせに いこう！', 164, 378);
       }
-      ui.font = 'bold 16px sans-serif';
-      ui.fillStyle = '#7a5a20';
-      ui.fillText('さわって すすむ', LOGICAL_W / 2, LOGICAL_H - 40);
+      if (canDismiss(time)) drawIcon(ui, 'down', 119, 426 + bob(time, 6), 32, '#7a5a20'); // 押して進めるようになってから
     },
 
     onPointer(e) {

@@ -5,14 +5,15 @@ import worldJson from '../data/world.json';
 import { CARPENTER_SPOTS } from '../game/journey';
 import { bigFishOf, bigThreshold, regularFishOf } from '../game/progress';
 import { emptySave, type SaveData } from '../save/save';
+import { CORNER_BUTTON, CORNER_GUARD } from '../render/corner-button';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
 import { findCastSpot } from '../world/cast';
-import { isWalkable, loadWorld } from '../world/map';
+import { START_POS, isWalkable, loadWorld } from '../world/map';
 import { SAIL_STOPS } from '../world/sail';
 import type { GameContext } from './context';
 import { MIN_SHOW_TIME } from './dismiss';
-import { CANCEL_BUTTON, SAIL_FADE, menuCards } from './sail-menu';
-import { ZUKAN_BUTTON, createWalkScene } from './walk';
+import { SAIL_FADE, menuCards } from './sail-menu';
+import { createWalkScene } from './walk';
 
 test('船で着いた位置の保存で、別のタブで進んだ釣果を消さない（保存済みの最新のセーブに位置だけ足す）', () => {
   const [port, offshore] = SAIL_STOPS;
@@ -42,18 +43,20 @@ test('船で着いた位置の保存で、別のタブで進んだ釣果を消�
 
 afterEach(() => vi.unstubAllGlobals());
 
-/** 何を呼ばれても何もしない描画先。fillText の文字を said に、四角と、画面の端の矢印（translate）を drawn に集める */
+/** 何を呼ばれても何もしない描画先。fillText の文字を said に、四角と、塗った図形の色を drawn に集める */
 function fakeCanvas(said: string[] = [], drawn: string[] = []): CanvasRenderingContext2D {
   const target: Record<string, unknown> = {
     fillText: (t: string) => { said.push(t); },
     fillRect: (x: number, y: number, w: number, h: number) => { drawn.push([target.fillStyle, x, y, w, h].join()); },
-    translate: () => { drawn.push('translate'); },
+    fill: (path?: { d?: string }) => { drawn.push(`fill ${target.fillStyle} ${path?.d ?? ''}`); },
   };
   return new Proxy(target, { get: (o, k) => o[k as string] ?? (() => {}) }) as unknown as CanvasRenderingContext2D;
 }
 
+const PLACE_NAMES = AREA_ORDER.map((a) => AREAS[a].name);
+
 /** 歩く画面と、保存（stored を書き換えると、別のタブが保存したことになる） */
-function play(start: Partial<SaveData> & { player: Vec2 }) {
+function play(start: Partial<SaveData> & { player: Vec2 }, settle = CORNER_GUARD) {
   const go = vi.fn();
   const map = loadWorld(worldJson);
   const tab = { stored: { ...emptySave(), ...start } as SaveData };
@@ -66,9 +69,11 @@ function play(start: Partial<SaveData> & { player: Vec2 }) {
     rng: () => 0.5,
   } as unknown as GameContext;
   const scene = createWalkScene(ctx);
+  scene.update(settle); // 出てすぐは、右上のボタンを押しても開かない
   const tapAt = (x: number, y: number) => scene.onPointer({ kind: 'down', x, y, id: 1 });
   const draw = () => {
     vi.stubGlobal('document', { createElement: () => ({ getContext: () => fakeCanvas() }) });
+    vi.stubGlobal('Path2D', class { constructor(readonly d: string) {} });
     const [said, dots, arrows]: [string[], string[], string[]] = [[], [], []];
     scene.draw(fakeCanvas([], dots), fakeCanvas(said, arrows), { scale: 1, offsetX: 0, offsetY: 0 });
     return { said, dots, arrows };
@@ -78,12 +83,12 @@ function play(start: Partial<SaveData> & { player: Vec2 }) {
     /** 主人公が from に立っているとき（画面のまん中）に、マス cell を押す */
     tap: (from: Vec2, cell: Vec2) => tapAt(LOGICAL_W / 2 + (cell.x - from.x) * TILE, LOGICAL_H / 2 + (cell.y - from.y) * TILE),
     talk: (times: number) => { for (let i = 0; i < times; i++) tapAt(LOGICAL_W / 2, LOGICAL_H - 60); },
-    /** いま画面に出ている文字 */
-    texts: () => draw().said,
+    /** いま画面に出ている文字（左上の札の、場所の名前を除く） */
+    texts: () => draw().said.filter((t) => !PLACE_NAMES.includes(t)),
     /** 届かない水の「×」が出ているか */
     miss: () => draw().dots.some((d) => d.startsWith('#e03030,')),
     /** 画面の端に、つぎの相手への矢印が出ているか */
-    arrow: () => draw().arrows.includes('translate'),
+    arrow: () => draw().arrows.some((d) => d.startsWith('fill #ff7a2f')),
     /** 主人公が from に立っているとき（画面のまん中）の、大工のいる所（マスの単位）。仮の絵の体の四角で見つける */
     carpenterAt: (from: Vec2): Vec2 | null => {
       const body = draw().dots.find((d) => d.startsWith('#8a5a2e,') && d.endsWith(',8,8'));
@@ -92,7 +97,7 @@ function play(start: Partial<SaveData> & { player: Vec2 }) {
       const round = (v: number) => Math.round(v * 10) / 10;
       return { x: round(from.x + (x + 4 - LOGICAL_W / 2) / TILE), y: round(from.y + (y + 10 - TILE / 2 - LOGICAL_H / 2) / TILE) };
     },
-    zukan: () => tapAt(ZUKAN_BUTTON.x + 5, ZUKAN_BUTTON.y + 5),
+    zukan: () => tapAt(CORNER_BUTTON.x + 5, CORNER_BUTTON.y + 5),
     wait: (seconds: number) => { for (let i = 0; i < Math.round(seconds / 0.05); i++) scene.update(0.05); },
   };
 }
@@ -398,7 +403,8 @@ describe('船長に大物を見せる', () => {
     g.talk(1);
     expect(g.tab.stored.requestsDone).toEqual(['port']);
     g.wait(2);
-    expect(g.texts()).toEqual(['この あたりだよ！']);
+    expect(g.texts()).toEqual([]); // 言葉でなく、橙の ▼ で示す
+    expect(g.arrow()).toBe(true);
     g.wait(2.4);
     expect(g.texts()[0]).toMatch(/^あと \d しゅるい$/);
     g.talk(1); // 出た直後の押しは無視される
@@ -442,14 +448,47 @@ describe('船長に大物を見せる', () => {
     expect(g.texts()).toEqual([]);
   });
 
-  test('船を押して見せた後、「やめる」を押すと、「いけるよ！」の帯が見える', () => {
+  test('船を押して見せた後、× を押すと、「いけるよ！」の帯が見える', () => {
     const [, offshore] = SAIL_STOPS;
     const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));
     const g = play({ shown, caught: { [bigFishOf('offshore').id]: 1 }, player: offshore!.dock });
     g.tap(offshore!.dock, { x: offshore!.dock.x, y: offshore!.dock.y - 2 });
     g.talk(2);
     g.wait(MIN_SHOW_TIME + 0.05);
-    g.tap({ x: 0, y: 0 }, { x: 0, y: (CANCEL_BUTTON.y + 5 - LOGICAL_H / 2) / TILE });
+    g.zukan(); // 行き先の画面の × は、本のボタンと同じ四角
+    expect(g.go).not.toHaveBeenCalled();
     expect(g.texts()).toEqual(['さんごのうみへ いけるよ！']);
+  });
+});
+
+/** 船長に大物を見せ、行き先の画面を開いた所 */
+function atSailMenu() {
+  const [, offshore] = SAIL_STOPS;
+  const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));
+  const g = play({ shown, caught: { [bigFishOf('offshore').id]: 1 }, player: offshore!.dock });
+  g.tap(offshore!.dock, { x: offshore!.dock.x, y: offshore!.dock.y - 2 });
+  g.talk(2);
+  g.wait(MIN_SHOW_TIME + 0.05);
+  return g;
+}
+
+
+describe('右上のボタンの連打', () => {
+  test('歩く画面が出た直後は、図鑑を開かない（図鑑の × の連打で、また開かないように）', () => {
+    const g = play({ player: START_POS }, 0);
+    g.zukan();
+    g.wait(0.5);
+    expect(g.go).not.toHaveBeenCalled();
+    expect(g.tab.stored.player).toEqual(START_POS); // 歩きもしない
+  });
+
+  test('船の行き先を × で閉じた直後は、図鑑を開かない。0.4 秒後は開く', () => {
+    const g = atSailMenu();
+    g.zukan(); // ×
+    g.zukan();
+    expect(g.go).not.toHaveBeenCalled();
+    g.wait(0.45);
+    g.zukan();
+    expect(g.go).toHaveBeenCalledWith('zukan');
   });
 });

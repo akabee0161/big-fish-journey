@@ -4,6 +4,10 @@ import { startBite, tickBite } from '../game/bite';
 import type { BiteTimer } from '../game/bite';
 import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
+import { drawAreaBadge } from '../render/area-marks';
+import { walkHud } from './walk-hud';
+import { CORNER_BUTTON, cornerReady, drawCornerButton } from '../render/corner-button';
+import { bob, drawIcon } from '../render/icons';
 import {
   CARPENTER_SPOTS, applyTalk, boatTalks, carpenterTalks, leaveTalk, nextStep, prevArea, requesterTalks,
   type PersonName, type Talk, type TalkStep,
@@ -29,7 +33,7 @@ import { REGIONS, regionAt, regionMap } from '../world/regions';
 import { SAIL_STOPS, destinations, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
-import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panBannerTop, showSpot, spriteOnScreen } from './journey-view';
+import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
 import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
@@ -45,8 +49,6 @@ const BANNER_TIME = 3;
 const SINK_TIME = 0.4;
 /** 木づちを下ろすコマを、音の鳴る時刻に合わせるずれ（秒。コマは 0.22 秒ごとで、上げる → 下ろす） */
 const HAMMER_SHIFT = 0.66 - HIT.first;
-/** 図鑑の押せる枠（論理座標。24px 以上） */
-export const ZUKAN_BUTTON = { x: LOGICAL_W - 38, y: 6, w: 32, h: 32 };
 
 type After =
   | { kind: 'none' }
@@ -76,6 +78,8 @@ export function createWalkScene(ctx: GameContext): Scene {
   let after: After = { kind: 'none' };
   let dir: Dir = 'down';
   let time = 0;
+  /** 右上を最後に使えるようにした時刻（画面が出た時、行き先の画面を × で閉じた時） */
+  let cornerAt = 0;
   let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null; spot: SpotKind; startedAt: number } | null = null;
   let chat: Conversation | null = null;
   /** 大工。橋を直すと、つぎの橋へ歩く。画面を開き直したら、もう着いている */
@@ -440,16 +444,27 @@ export function createWalkScene(ctx: GameContext): Scene {
     ui.restore();
   }
 
-  function drawBanner(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, text: string, top: number): void {
+  /** 大物の場所を映している間の、大きな ▼。x・y は輪の中心。輪に近づかない向きへだけ揺らす */
+  function drawPanMark(ui: CanvasRenderingContext2D, x: number, y: number): void {
+    const { tip, up } = panMark(y);
+    const size = 62;
+    ui.save();
+    ui.translate(x, up ? tip + bob(time, 6) : tip - bob(time, 6));
+    if (up) ui.scale(1, -1);
+    drawIcon(ui, 'down', -size / 2, (-19 * size) / 24, size, '#ff7a2f', '#ffffff'); // 図形の先は y 19
+    ui.restore();
+  }
+
+  function drawBanner(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, text: string): void {
     p.fillStyle = '#4a3200';
-    p.fillRect(15, top, 240, BANNER_H);
+    p.fillRect(15, BANNER_TOP, 240, BANNER_H);
     p.fillStyle = '#ffe9a8';
-    p.fillRect(18, top + 3, 234, BANNER_H - 6);
+    p.fillRect(18, BANNER_TOP + 3, 234, BANNER_H - 6);
     ui.fillStyle = '#4a3200';
     ui.textAlign = 'center';
     ui.textBaseline = 'middle';
     ui.font = 'bold 18px sans-serif';
-    ui.fillText(text, LOGICAL_W / 2, top + 24);
+    ui.fillText(text, LOGICAL_W / 2, BANNER_TOP + 24);
   }
 
   return {
@@ -527,22 +542,14 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (miss) drawMiss(p, px(miss.cell.x) - camX, px(miss.cell.y) - camY);
       if (free()) drawGoal(p, ui, camX, camY);
 
-      // 図鑑の枠（本の絵）
-      const z = ZUKAN_BUTTON;
-      p.fillStyle = 'rgba(0, 0, 0, 0.35)';
-      p.fillRect(z.x, z.y, z.w, z.h);
-      p.fillStyle = '#c0392b';
-      p.fillRect(z.x + 5, z.y + 5, z.w - 10, z.h - 10);
-      p.fillStyle = '#ffffff';
-      p.fillRect(z.x + 8, z.y + 9, z.w - 16, 3);
-      p.fillRect(z.x + 8, z.y + 15, z.w - 16, 3);
-      p.fillRect(z.x + 8, z.y + 21, z.w - 16, 3);
+      const here = cellOf(pos);
+      const hud = walkHud(menu !== null, sailing !== null, map.tile(here.x, here.y)?.area);
+      if (hud.badge) drawAreaBadge(ui, hud.badge);
+      if (hud.book) drawCornerButton(ui, 'book');
 
-      const notice = pan ? (panAt(pan.t).label ? 'この あたりだよ！' : null) : banner?.text;
+      if (pan && panAt(pan.t).label) drawPanMark(ui, px(pan.to.x) - camX, px(pan.to.y) - camY);
       const talking = chat !== null && !pan && !mending; // 映す・直す動きの間は、吹き出しを閉じておく
-      if (notice && !talking && !menu && !sailing) {
-        drawBanner(p, ui, notice, pan ? panBannerTop(Math.round(px(pan.to.y) - camY)) : BANNER_TOP);
-      }
+      if (banner && !pan && !talking && !menu && !sailing) drawBanner(p, ui, banner.text);
 
       if (chat && talking) {
         const talk = chat.talks[0]!;
@@ -560,6 +567,8 @@ export function createWalkScene(ctx: GameContext): Scene {
         ui.textBaseline = 'middle';
         ui.font = 'bold 18px sans-serif';
         step.lines.forEach((l, i) => ui.fillText(l, LOGICAL_W / 2, by + 22 + i * 24));
+        // 押して進めるようになってから、右下に ▼ を出す
+        if (chat.resumedAt === null || canDismiss(time - chat.resumedAt)) drawIcon(ui, 'down', 227, 425 + bob(time, 6), 22, '#b98a2e');
       }
       if (menu) drawSailMenu(p, ui, menu.cards);
       if (sailing) {
@@ -575,6 +584,7 @@ export function createWalkScene(ctx: GameContext): Scene {
         const choice = choiceAt(menu.cards, e.x, e.y);
         if (!choice) return;
         menu = null;
+        if (choice.kind === 'cancel') cornerAt = time; // × の連打で、下の本を押さない
         const to = choice.kind === 'go' ? SAIL_STOPS.find((s) => s.area === choice.area) : undefined;
         if (to) {
           sailing = { to, t: 0, arrived: false };
@@ -591,7 +601,8 @@ export function createWalkScene(ctx: GameContext): Scene {
         else chat.index = next;
         return;
       }
-      if (inRect(ZUKAN_BUTTON, e.x, e.y)) {
+      if (inRect(CORNER_BUTTON, e.x, e.y)) {
+        if (!cornerReady(time - cornerAt)) return; // 連打で、開いてすぐ閉じない（歩きもしない）
         if (!canOpenZukan(casting)) return;
         persistPosition(); // 歩く画面は作り直されるので、いまのマスを覚えておく
         ctx.go('zukan');

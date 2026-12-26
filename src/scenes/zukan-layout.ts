@@ -3,8 +3,10 @@ import { AREA_ORDER } from '../data/areas';
 import { FISH } from '../data/fish';
 import { LOGICAL_W } from '../render/viewport';
 
-/** 魚が並ぶ見える範囲（論理座標）。上は進み具合、下は「もどる」 */
-export const VIEW = { y: 68, h: 372 };
+/** 上の帯（本の絵と ×）と、その下の空き */
+export const HEADER_H = 50;
+/** 魚が並ぶ見える範囲（論理座標）。上は帯と進み具合 */
+export const VIEW = { y: 118, h: 362 };
 export const CELL_W = 120;
 export const CELL_H = 56;
 const COL_X = [10, 140];
@@ -47,7 +49,7 @@ export const PROGRESS_H = 32;
 /** 上の進み具合の、場所の枠（番号 0〜4 が上の段、5〜9 が下の段） */
 export function progressCell(areaIndex: number): { x: number; y: number; w: number; h: number } {
   const x = (areaIndex % PROGRESS_COLS) * PROGRESS_W;
-  const y = Math.floor(areaIndex / PROGRESS_COLS) * PROGRESS_H;
+  const y = HEADER_H + Math.floor(areaIndex / PROGRESS_COLS) * PROGRESS_H;
   return { x, y, w: PROGRESS_W, h: PROGRESS_H };
 }
 

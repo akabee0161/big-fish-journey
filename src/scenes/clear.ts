@@ -3,6 +3,7 @@ import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { bigFishOf, isAllCleared, isCleared, nextCelebration, type Celebration } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
+import { bob, drawIcon } from '../render/icons';
 import { AREA_COLORS, drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import type { GameContext } from './context';
@@ -92,7 +93,7 @@ export function createClearScene(ctx: GameContext, kind: Celebration): Scene {
       ui.font = 'bold 16px sans-serif';
       ui.fillStyle = look.textColor;
       ui.fillText(look.message, LOGICAL_W / 2, 420);
-      ui.fillText('さわって すすむ', LOGICAL_W / 2, 450);
+      if (canDismiss(time)) drawIcon(ui, 'down', 119, 436 + bob(time, 6), 32, look.textColor); // 押して進めるようになってから
     },
     onPointer(e) {
       if (e.kind !== 'down' || !canDismiss(time)) return;

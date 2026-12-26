@@ -5,13 +5,13 @@ import worldJson from '../data/world.json';
 import { CARPENTER_SPOTS } from '../game/journey';
 import { bigFishOf } from '../game/progress';
 import { RING_RADIUS } from '../render/big-mark';
+import { CORNER_BUTTON } from '../render/corner-button';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
 import { cameraFor } from '../world/camera';
 import { loadWorld } from '../world/map';
 import { regionAt } from '../world/regions';
 import { SAIL_STOPS, sailStopAt } from '../world/sail';
-import { BANNER_H, edgeArrow, mendAt, panAt, panBannerTop, showSpot, spriteOnScreen } from './journey-view';
-import { ZUKAN_BUTTON } from './walk';
+import { PAN_MARK_H, edgeArrow, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
 
 describe('大物の場所を映す動き', () => {
   test('1 秒で着き、2.4 秒止まり、0.9 秒で戻る', () => {
@@ -41,9 +41,10 @@ describe('画面の端の矢印', () => {
   test('頭の上の印が画面の上に切れるときは、矢印を出す', () => {
     expect(edgeArrow({ x: LOGICAL_W / 2, y: 20 })).not.toBeNull();
   });
-  test('どの向きでも、端から 20 ドット以上内側で、図鑑の枠に重ならず、相手を向く', () => {
+  test('どの向きでも、端から 20 ドット以上内側で、本のボタンと場所の札に重ならず、相手を向く', () => {
     const c = { x: LOGICAL_W / 2, y: LOGICAL_H / 2 };
-    const HALF = 18; // 矢印の中心から先までの長さ
+    const HALF = 21; // 矢印の中心から先までの長さ（縁の線を含む）
+    const badge = { x: 6, y: 6, w: 162, h: 40 }; // 左上の札の、いちばん長い範囲
     for (let deg = 0; deg < 360; deg += 5) {
       const rad = (deg / 180) * Math.PI;
       const target = { x: c.x + Math.cos(rad) * 900, y: c.y + Math.sin(rad) * 900 };
@@ -52,25 +53,32 @@ describe('画面の端の矢印', () => {
       expect(a.x, `${deg}`).toBeLessThanOrEqual(LOGICAL_W - 20);
       expect(a.y, `${deg}`).toBeGreaterThanOrEqual(20);
       expect(a.y, `${deg}`).toBeLessThanOrEqual(LOGICAL_H - 20);
-      const z = ZUKAN_BUTTON;
-      expect(a.x + HALF <= z.x || a.x - HALF >= z.x + z.w || a.y + HALF <= z.y || a.y - HALF >= z.y + z.h, `${deg}`).toBe(true);
+      for (const z of [CORNER_BUTTON, badge]) {
+        expect(a.x + HALF <= z.x || a.x - HALF >= z.x + z.w || a.y + HALF <= z.y || a.y - HALF >= z.y + z.h, `${deg}`).toBe(true);
+      }
       expect(Math.cos(a.angle - Math.atan2(target.y - a.y, target.x - a.x)), `${deg}`).toBeGreaterThan(0.99);
     }
   });
 });
 
-test('「この あたりだよ！」の帯は、映している大物の輪に重ならず、画面に収まる', () => {
+test('大物の場所の印は、輪に重ならず、上のボタンと札より下で、画面に収まる', () => {
   const world = loadWorld(worldJson);
   for (const area of AREA_ORDER) {
     const { x, y } = AREAS[area].bigSpot;
     const at = { x: (x + 0.5) * TILE, y: (y + 0.5) * TILE };
     const ring = at.y - cameraFor(at, regionAt(x, y)).y;
-    const top = panBannerTop(ring);
+    const { tip, up } = panMark(ring);
+    const [top, bottom] = up ? [tip, tip + PAN_MARK_H] : [tip - PAN_MARK_H, tip];
     expect(world.tile(x, y)?.kind, area).toBe('water');
-    expect(top + BANNER_H <= ring - RING_RADIUS || top >= ring + RING_RADIUS, area).toBe(true);
-    expect(top, area).toBeGreaterThanOrEqual(44); // 図鑑の枠の下
-    expect(top + BANNER_H, area).toBeLessThanOrEqual(LOGICAL_H);
+    expect(bottom <= ring - RING_RADIUS - 6 || top >= ring + RING_RADIUS + 6, area).toBe(true);
+    expect(top, area).toBeGreaterThanOrEqual(50);
+    expect(bottom, area).toBeLessThanOrEqual(LOGICAL_H);
   }
+});
+
+test('ふだんは輪の上から下向き、上に空きが無ければ輪の下から上向き', () => {
+  expect(panMark(240)).toEqual({ tip: 184, up: false });
+  expect(panMark(88)).toEqual({ tip: 144, up: true });
 });
 
 describe('見せる相手のいるマス', () => {
