@@ -158,7 +158,7 @@ describe('cellAt', () => {
     expect(at(first, 0, CELL_W, 5)).toBeNull();
     expect(at(first, 0, 5, CELL_H)).toBeNull();
   });
-  test('一覧の見える範囲の外（上の進み具合・下の「もどる」）は、下に魚があっても null', () => {
+  test('一覧の見える範囲の外（上の進み具合・画面の下）は、下に魚があっても null', () => {
     const cell = cells[20]!;
     expect(at(cell, cell.y + 30, 5, 29)).toBeNull(); // 上の端の 1 ドット上
     expect(at(cell, cell.y + 30, 5, 30)).toBe(cell.fish);

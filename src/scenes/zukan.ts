@@ -78,6 +78,8 @@ export function createZukanScene(ctx: GameContext): Scene {
   let detailTime = 0;
   /** 図鑑を開いてからの時間（秒）。右上の × の連打を無視する */
   let shownFor = 0;
+  /** 詳しい画面を × で閉じた時の shownFor。連打で、下の一覧や進み具合を押さないようにする */
+  let closedAt = -Infinity;
 
   return {
     update(dt) {
@@ -191,11 +193,13 @@ export function createZukanScene(ctx: GameContext): Scene {
         if (e.kind !== 'down') return;
         if (inRect(DETAIL_NAME, e.x, e.y)) playVoice(detail.id);
         else {
+          closedAt = shownFor;
           detail = null;
           cancelPendingVoice(); // 読み込みが遅いと、次の魚の画面で前の名前が鳴る
         }
         return;
       }
+      if (e.kind === 'down' && !cornerReady(shownFor - closedAt)) return;
       if (e.kind === 'down') {
         if (inRect(CORNER_BUTTON, e.x, e.y)) {
           if (!cornerReady(shownFor)) return; // 歩く画面の本を連打しても、すぐ閉じない

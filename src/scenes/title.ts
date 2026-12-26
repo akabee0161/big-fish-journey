@@ -1,5 +1,6 @@
 import { fishById } from '../data/fish';
 import { drawIcon, type IconName } from '../render/icons';
+import { cornerReady } from '../render/corner-button';
 import { drawFish, drawPlayer } from '../render/placeholder';
 import { capsule } from '../render/shapes';
 import { emptySave, type SaveData } from '../save/save';
@@ -78,6 +79,8 @@ export function createTitleScene(ctx: GameContext): Scene {
   let confirming = false;
 
   let time = 0;
+  /** 確認を「やめる」で閉じた時の time。連打で、下の「つづきから」を押さないようにする */
+  let cancelledAt = -Infinity;
 
   return {
     update(dt) {
@@ -140,13 +143,16 @@ export function createTitleScene(ctx: GameContext): Scene {
     onPointer(e) {
       if (e.kind !== 'down') return;
       if (confirming) {
-        if (inRect(CONFIRM_CANCEL, e.x, e.y)) confirming = false;
-        else if (inRect(CONFIRM_OK, e.x, e.y)) {
+        if (inRect(CONFIRM_CANCEL, e.x, e.y)) {
+          confirming = false;
+          cancelledAt = time;
+        } else if (inRect(CONFIRM_OK, e.x, e.y)) {
           ctx.persist(emptySave());
           ctx.go(afterStart(ctx.save));
         }
         return;
       }
+      if (!cornerReady(time - cancelledAt)) return;
       if (inRect(MAIN_BUTTON, e.x, e.y)) ctx.go(afterStart(ctx.save));
       else if (progress && inRect(RESTART_BUTTON, e.x, e.y)) confirming = true;
     },
