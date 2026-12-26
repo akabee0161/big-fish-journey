@@ -1,21 +1,12 @@
 // 釣る画面の手がかりの絵: はじく向きの矢印、手本の指、走る魚の泡。
 import type { FlickDir } from '../game/flick';
 import type { Vec2 } from '../core/types';
+import { capsule } from './shapes';
 
 const ANGLE: Record<FlickDir, number> = { left: Math.PI, up: -Math.PI / 2, down: Math.PI / 2 };
 
 /** 手本の指がはじき始める所 */
 export const FINGER_START: Vec2 = { x: 150, y: 330 };
-
-/** 角の丸い四角の道。roundRect は Safari 16 より前に無いので、弧と直線で作る */
-function capsule(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
-  ctx.beginPath();
-  ctx.arc(x + w - r, y + r, r, -Math.PI / 2, 0);
-  ctx.arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
-  ctx.arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
-  ctx.arc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
-  ctx.closePath();
-}
 
 /** 太い矢印。dir は はじく向き */
 export function drawFlickArrow(
