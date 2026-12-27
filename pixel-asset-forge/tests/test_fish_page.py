@@ -155,6 +155,16 @@ class FishPageTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("aaa", err.getvalue())
 
+    def test_a_legend_fish_must_be_80x40_even_without_a_frame_in_the_table(self):
+        table = self.dir / "fish.json"
+        table.write_text(json.dumps([{"id": "ccc", "name": "シシ", "area": "pond", "big": False, "legend": True}]), encoding="utf-8")
+        for size, expected in (("80x40", 0), ("32x16", 2)):
+            path = self.write("ccc", fish_text(size))
+            err = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                code = main([str(path), "--fish", str(table), "-o", str(self.dir / "out.html"), "--all-fish", str(self.dir)])
+            self.assertEqual(code, expected, err.getvalue())
+
     def test_page_has_search_meta_right_after_title(self):
         page = build(self.grids(), FISH)
         self.assertRegex(page, r'</title>\s*<meta name="claude:search" content="[^"]{20,600}">')

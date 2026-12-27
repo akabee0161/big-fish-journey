@@ -43,6 +43,7 @@ CAUGHT_SCALE = {False: 4, True: 3}  # 釣れた画面: 普通 4 倍・大物と�
 ZUKAN_SHOWN = 2  # 図鑑の一覧は 1 倍。ゲームの画面が 2 倍表示なので、ページでも 2 倍で見せる
 SHADOW_SCALE = 2  # 釣る画面
 SIZES_BY_BIG = {False: ((32, 16), (24, 24)), True: ((48, 24),)}  # 普通・珍しい魚は、縦に長ければ 24x24
+LEGEND_SIZES = ((80, 40),)
 
 
 def data_uri(image: Image.Image) -> str:
@@ -243,10 +244,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.area and table[fid].get("area") != args.area:
             continue
         frame = table[fid].get("frame")
-        expected = (tuple(frame),) if frame else SIZES_BY_BIG[bool(table[fid].get("big"))]
+        big, legend = bool(table[fid].get("big")), bool(table[fid].get("legend"))
+        expected = (tuple(frame),) if frame else LEGEND_SIZES if legend else SIZES_BY_BIG[big]
+        kind = "隠しボス" if legend else "大物" if big else "普通・珍しい魚"
         if (grid.width, grid.height) not in expected:
             print(f"error: {fid}: 大きさ {grid.width}x{grid.height} が、"
-                  f"{'大物' if table[fid].get('big') else '普通・珍しい魚'}の"
+                  f"{kind}の"
                   f" {'・'.join(f'{w}x{h}' for w, h in expected)} と違う", file=sys.stderr)
             problems += 1
             continue
