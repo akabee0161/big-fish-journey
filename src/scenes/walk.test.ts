@@ -3,6 +3,7 @@ import type { AreaId, Vec2 } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
 import worldJson from '../data/world.json';
 import { CARPENTER_SPOTS } from '../game/journey';
+import { REQUESTER_LINES } from '../game/lines';
 import { bigFishOf, bigThreshold, regularFishOf } from '../game/progress';
 import { emptySave, type SaveData } from '../save/save';
 import { CORNER_BUTTON, CORNER_GUARD } from '../render/corner-button';
@@ -52,6 +53,9 @@ function fakeCanvas(said: string[] = [], drawn: string[] = []): CanvasRenderingC
   };
   return new Proxy(target, { get: (o, k) => o[k as string] ?? (() => {}) }) as unknown as CanvasRenderingContext2D;
 }
+
+/** 大物を見せる会話の段の数（見せる・感想・手がかり・締め） */
+const SHOW = 4;
 
 const PLACE_NAMES = AREA_ORDER.map((a) => AREAS[a].name);
 
@@ -111,7 +115,7 @@ describe('大工に大物を見せる', () => {
   test('大工に見せると橋が直り、渡れる', () => {
     const g = play(holding);
     g.tap(beside, carpenter);
-    g.talk(1);
+    g.talk(SHOW - 1);
     expect(g.tab.stored.shown).toEqual([]); // まだ話の途中
     g.talk(1);
     expect(g.tab.stored.shown).toEqual(['pond']);
@@ -128,7 +132,7 @@ describe('大工に大物を見せる', () => {
   test('直している間の操作は無視される', () => {
     const g = play(holding);
     g.tap(beside, carpenter);
-    g.talk(2);
+    g.talk(SHOW);
     g.wait(1);
     g.tap(beside, { x: beside.x + 1, y: beside.y });
     g.zukan();
@@ -145,7 +149,7 @@ describe('大工に大物を見せる', () => {
   test('直している間から押し続けても、つぎの橋へ行くせりふは、すぐには閉じない', () => {
     const g = play(holding);
     g.tap(beside, carpenter);
-    g.talk(2);
+    g.talk(SHOW);
     g.wait(3.1);
     g.talk(1);
     expect(g.texts()).toEqual(['つぎの はしを', 'なおしに いくよ！']);
@@ -158,7 +162,7 @@ describe('大工に大物を見せる', () => {
     const g = play(holding);
     g.tap(beside, carpenter);
     g.tab.stored = { ...g.tab.stored, caught: { ...holding.caught, madai: 2 } };
-    g.talk(2);
+    g.talk(SHOW);
     expect(g.tab.stored.shown).toEqual(['pond']);
     expect(g.tab.stored.caught).toEqual({ ...holding.caught, madai: 2 });
   });
@@ -167,7 +171,7 @@ describe('大工に大物を見せる', () => {
     const g = play(holding);
     g.tap(beside, carpenter);
     g.tab.stored = emptySave();
-    g.talk(2);
+    g.talk(SHOW);
     expect(g.tab.stored.shown).toEqual([]);
     g.wait(3);
     expect(g.texts()).toEqual([]);
@@ -182,7 +186,7 @@ describe('大工に大物を見せる', () => {
   test('「いけるよ！」の帯は、大工の会話の間は時間が進まず、閉じた後にも見える', () => {
     const g = play(holding);
     g.tap(beside, carpenter);
-    g.talk(2);
+    g.talk(SHOW);
     g.wait(3.1);
     g.wait(5);
     g.talk(1);
@@ -200,7 +204,7 @@ describe('直した大工が、つぎの橋へ歩く', () => {
     const caught = Object.fromEntries([bigFishOf(prev).id, ...more].map((id) => [id, 1]));
     const g = play({ shown: before(prev), caught, player: beside });
     g.tap(beside, CARPENTER_SPOTS[area]!);
-    g.talk(2);
+    g.talk(SHOW);
     g.wait(3.1 + MIN_SHOW_TIME);
     return g;
   }
@@ -318,7 +322,7 @@ describe('押した所へ動く', () => {
     g.wait(1);
     expect(g.texts()).toEqual([]);
     g.tap(next, { x, y });
-    expect(g.texts()).toEqual(['ナマズが', 'みたいなあ']);
+    expect(g.texts()).toEqual(REQUESTER_LINES.pond.ask);
     g.talk(2);
     g.zukan();
     expect(g.tab.stored.player).toEqual(next);
@@ -395,11 +399,11 @@ describe('船長に大物を見せる', () => {
     const beside = { x: requester.x, y: requester.y + 1 };
     const g = play({ shown, caught: { [requester.wantFishId]: 1, [bigFishOf('port').id]: 1 }, player: beside });
     g.tap(beside, requester);
-    expect(g.texts()[0]).toBe('カサゴが');
+    expect(g.texts()[0]).toBe(REQUESTER_LINES.port.ask[0]);
     g.talk(1);
     expect(g.texts()).toEqual(['もう つったよ！ みて！']);
     g.talk(1);
-    expect(g.texts()[0]).toBe('わあ！ ありがとう！');
+    expect(g.texts()[0]).toBe(REQUESTER_LINES.port.thanks[0]);
     g.talk(1);
     expect(g.tab.stored.requestsDone).toEqual(['port']);
     g.wait(2);
@@ -412,7 +416,7 @@ describe('船長に大物を見せる', () => {
     g.wait(MIN_SHOW_TIME);
     g.talk(1);
     expect(g.texts()).toEqual(['それから これも みて！']);
-    g.talk(1);
+    g.talk(SHOW - 1);
     expect(g.texts()).toContain('ふねを さわってね');
     expect(g.tab.stored.shown).toEqual(shown);
     g.talk(1);
@@ -425,7 +429,7 @@ describe('船長に大物を見せる', () => {
     const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));
     const g = play({ shown, caught: { [bigFishOf('offshore').id]: 1 }, player: offshore!.dock });
     g.tap(offshore!.dock, { x: offshore!.dock.x, y: offshore!.dock.y - 2 }); // 船首
-    g.talk(2);
+    g.talk(SHOW);
     expect(g.tab.stored.shown).toEqual([...shown, 'offshore']);
     g.wait(MIN_SHOW_TIME + 0.05);
     const card = menuCards([port!, coral!].map((s) => ({ area: s.area, open: true })))[1]!;
@@ -441,7 +445,7 @@ describe('船長に大物を見せる', () => {
     const bow = { x: offshore!.dock.x, y: offshore!.dock.y - 2 };
     const card = menuCards([port!, coral!].map((s) => ({ area: s.area, open: true })))[1]!;
     g.tap(offshore!.dock, bow);
-    g.talk(2);
+    g.talk(SHOW);
     g.wait(MIN_SHOW_TIME + 0.05);
     g.tap({ x: 0, y: 0 }, { x: 0, y: (card.y + 5 - LOGICAL_H / 2) / TILE });
     g.wait(SAIL_FADE * 2 + 0.1);
@@ -453,7 +457,7 @@ describe('船長に大物を見せる', () => {
     const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));
     const g = play({ shown, caught: { [bigFishOf('offshore').id]: 1 }, player: offshore!.dock });
     g.tap(offshore!.dock, { x: offshore!.dock.x, y: offshore!.dock.y - 2 });
-    g.talk(2);
+    g.talk(SHOW);
     g.wait(MIN_SHOW_TIME + 0.05);
     g.zukan(); // 行き先の画面の × は、本のボタンと同じ四角
     expect(g.go).not.toHaveBeenCalled();
@@ -467,7 +471,7 @@ function atSailMenu() {
   const shown: AreaId[] = AREA_ORDER.slice(0, AREA_ORDER.indexOf('offshore'));
   const g = play({ shown, caught: { [bigFishOf('offshore').id]: 1 }, player: offshore!.dock });
   g.tap(offshore!.dock, { x: offshore!.dock.x, y: offshore!.dock.y - 2 });
-  g.talk(2);
+  g.talk(SHOW);
   g.wait(MIN_SHOW_TIME + 0.05);
   return g;
 }
