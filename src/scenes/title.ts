@@ -155,8 +155,10 @@ export function createTitleScene(ctx: GameContext): Scene {
         return;
       }
       if (!cornerReady(time - cancelledAt)) return;
-      if (inRect(MAIN_BUTTON, e.x, e.y)) goNext(ctx, afterStart(ctx.save));
-      else if (progress && inRect(RESTART_BUTTON, e.x, e.y)) confirming = true;
+      if (inRect(MAIN_BUTTON, e.x, e.y)) {
+        ctx.save = ctx.latestSave(); // タイトルを開いている間に、別のタブで進んだ分も見る
+        goNext(ctx, afterStart(ctx.save));
+      } else if (progress && inRect(RESTART_BUTTON, e.x, e.y)) confirming = true;
     },
   };
 }

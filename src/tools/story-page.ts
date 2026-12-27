@@ -5,7 +5,7 @@ import type { AreaId } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
 import { FISH, LEGEND } from '../data/fish';
 import {
-  CARPENTER_SPOTS, boatTalks, carpenterTalks, homeSteps, introTalk, prevArea, releaseSteps, requesterTalks,
+  CARPENTER_SPOTS, boatTalks, carpenterTalks, homeSteps, introTalk, leaveTalk, prevArea, releaseSteps, requesterTalks,
   type PersonName, type Talk, type TalkStep,
 } from '../game/journey';
 import { bigFishOf, bigThreshold, regularFishOf } from '../game/progress';
@@ -49,7 +49,7 @@ export function storyScenes(look: Look): StoryScene[] {
       if (bridge && prevArea(next) === 'pond') scenes.push({ title: '大工にはじめて会う', steps: stepsOf(carpenterTalks(next, base)) });
       scenes.push({
         title: `${name}: ${big.name}を${bridge ? '大工' : '船長'}に見せる`,
-        steps: stepsOf(bridge ? carpenterTalks(next, showing) : boatTalks(showing, true)),
+        steps: stepsOf(bridge ? [...carpenterTalks(next, showing), leaveTalk(next)] : boatTalks(showing, true)),
       });
     } else {
       scenes.push({ title: `${name}: ${big.name}を博士に見せる`, steps: stepsOf(requesterTalks(area, { ...done, caught: after.caught })) });

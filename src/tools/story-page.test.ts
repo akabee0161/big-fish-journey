@@ -21,6 +21,11 @@ test('表のせりふが、どれもどこかの場面に出る', () => {
   for (const lines of all) expect(told.some((t) => t.startsWith(lines.join('／'))), lines.join('／')).toBe(true);
 });
 
+test('大物を見せた後の、大工が次の橋へ行くせりふも出る', () => {
+  expect(told).toContain('つぎの はしを／なおしに いくよ！');
+  expect(told).toContain('これで はしは／ぜんぶ なおったよ！');
+});
+
 test('HTML は 1 つで完結し、せりふが入る', () => {
   const html = storyHtml(scenes, () => 'data:image/png;base64,AA==');
   expect(html.startsWith('<!DOCTYPE html>')).toBe(true);

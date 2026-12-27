@@ -41,7 +41,8 @@ test('消す前の確認は、やめる の方が大きく、2 つは重なら�
 
 test('確認の「やめる」を連打しても、ゲームは始まらない。0.4 秒後は押せる', () => {
   const go = vi.fn();
-  const scene = createTitleScene({ save: { ...emptySave(), caught: { funa: 1 } }, go } as unknown as GameContext);
+  const save = { ...emptySave(), caught: { funa: 1 } };
+  const scene = createTitleScene({ save, latestSave: () => save, go } as unknown as GameContext);
   const tap = (x: number, y: number) => scene.onPointer({ kind: 'down', x, y, id: 1 });
   tap(RESTART_BUTTON.x + 5, RESTART_BUTTON.y + 5);
   const low = [CONFIRM_CANCEL.x + 40, MAIN_BUTTON.y + 5] as const; // やめる の下の方は、つづきから と重なる
@@ -51,4 +52,14 @@ test('確認の「やめる」を連打しても、ゲームは始まらない�
   scene.update(0.4);
   tap(...low);
   expect(go).toHaveBeenCalledWith('walk');
+});
+
+test('タイトルを開いた後に別のタブで結びを見終えたら、つづきから は結びをくり返さず歩く画面へ', () => {
+  const go = vi.fn();
+  const save: SaveData = { ...emptySave(), look: 'girl', caught: { jinbeizame: 1 } };
+  const latest: SaveData = { ...save, legendSeen: true };
+  const ctx = { save, latestSave: () => latest, go } as unknown as GameContext;
+  createTitleScene(ctx).onPointer({ kind: 'down', x: MAIN_BUTTON.x + 5, y: MAIN_BUTTON.y + 5, id: 1 });
+  expect(go.mock.calls).toEqual([['walk']]);
+  expect(ctx.save).toEqual(latest);
 });

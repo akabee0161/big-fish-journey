@@ -102,7 +102,9 @@ describe('押した後', () => {
   });
 
   test.each(['six', 'all', 'legend'] as const)('お祝い（%s）の間に別のタブで「はじめから」にしたら、見たことにせず、消した記録も戻さない', (kind) => {
-    const save = { ...emptySave(), caught: bigs(AREA_ORDER), clearSeen: kind !== 'six' };
+    const legend = kind === 'legend';
+    const caught = { ...bigs(AREA_ORDER), ...(legend ? { [LEGEND.id]: 1 } : {}) };
+    const save = { ...emptySave(), caught, clearSeen: kind !== 'six', allClearSeen: legend };
     const { go, stored } = dismiss(kind, save, () => emptySave());
     expect(stored).toEqual(emptySave());
     expect(go.mock.calls).toEqual([['walk']]);
