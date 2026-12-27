@@ -50,6 +50,8 @@ export function storyScenes(look: Look): StoryScene[] {
         title: `${name}: ${big.name}を${bridge ? '大工' : '船長'}に見せる`,
         steps: stepsOf(bridge ? carpenterTalks(next, showing) : boatTalks(showing, true)),
       });
+    } else {
+      scenes.push({ title: `${name}: ${big.name}を博士に見せる`, steps: stepsOf(requesterTalks(area, { ...done, caught: after.caught })) });
     }
     scenes.push({ title: `${name}: もう一度話す（大物のあと）`, steps: stepsOf(requesterTalks(area, after)) });
   });

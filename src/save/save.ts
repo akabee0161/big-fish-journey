@@ -78,8 +78,9 @@ export function parseSave(raw: string | null): SaveData {
     }
   }
   out.requestsDone = readAreas(v.requestsDone) ?? [];
-  // 欄の無いセーブは、釣った大物をすべて見せたことにする（開いていた場所が閉じて、開始位置へ戻されないように）
-  out.shown = readAreas(v.shown) ?? AREA_ORDER.filter((a) => (out.caught[bigFishOf(a).id] ?? 0) > 0);
+  // 欄の無いセーブは、釣った大物をすべて見せたことにする（開いていた場所が閉じて、開始位置へ戻されないように）。
+  // しんかい は開く場所が無く、博士の会話を飛ばさないように、見せたことにしない
+  out.shown = readAreas(v.shown) ?? AREA_ORDER.filter((a) => a !== 'deep' && (out.caught[bigFishOf(a).id] ?? 0) > 0);
   out.met = readAreas(v.met) ?? [...out.requestsDone];
   if (isObj(v.player) && Number.isFinite(v.player.x) && Number.isFinite(v.player.y) && typeof v.player.x === 'number' && typeof v.player.y === 'number') {
     out.player = { x: v.player.x, y: v.player.y };

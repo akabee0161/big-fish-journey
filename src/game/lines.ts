@@ -104,6 +104,16 @@ export const SHOW_LINES: Record<Exclude<AreaId, 'deep'>, ShowLines> = {
   },
 };
 
+/** 博士にダイオウイカを見せる。caught・what・go は主人公、ほかは博士 */
+export const DOCTOR_LINES = {
+  caught: ['ついに つったよ！', 'ぬしだ！'],
+  noStar: ['すごい！ でも まって', 'せなかに ほしが ないわ'],
+  what: ['ええーっ！？'],
+  upper: ['ほしの さかなは', 'うみの うえの ほうを', 'およぐはずよ'],
+  offshore: ['ひろくて あたたかい…', 'そう！ おきだわ！'],
+  go: ['おきに いって みる！'],
+};
+
 export const CARPENTER_LINES = {
   hello: ['ぼくは だいく！', 'はしが こわれて', 'とおれないんだ'],
   ask: (areaName: string): string[] => [`${areaName}の おおものを`, 'みせて くれたら', 'げんきに なおすよ！'],

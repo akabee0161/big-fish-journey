@@ -5,6 +5,7 @@ import { CORNER_BUTTON, drawCornerButton } from '../render/corner-button';
 import { drawIcon } from '../render/icons';
 import { FAR } from '../data/shore-decor';
 import { SHORES } from '../data/shores';
+import { drawGoalMark } from '../render/placeholder';
 import { reelSprite } from '../render/reel-sprites';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 
@@ -80,7 +81,8 @@ function drawView(p: CanvasRenderingContext2D, c: Card): void {
   p.restore();
 }
 
-export function drawSailMenu(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, cards: Card[]): void {
+/** marked は、カードの右上に「!」を付ける場所 */
+export function drawSailMenu(p: CanvasRenderingContext2D, ui: CanvasRenderingContext2D, cards: Card[], marked: AreaId | null, time: number): void {
   p.fillStyle = 'rgba(7, 20, 40, 0.7)';
   p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
   ui.textAlign = 'center';
@@ -96,6 +98,7 @@ export function drawSailMenu(p: CanvasRenderingContext2D, ui: CanvasRenderingCon
       drawIcon(ui, 'lock', c.x + c.w / 2 - 24, c.y + c.h / 2 - 24, 48, '#dfe7ec');
       continue;
     }
+    if (c.area === marked) drawGoalMark(p, c.x + c.w - 16, c.y + 8 + Math.round(Math.sin(time * 5) * 2));
     ui.fillStyle = '#4a3200';
     ui.font = 'bold 20px sans-serif';
     ui.fillText(AREAS[c.area].name, c.x + c.w / 2, c.y + c.h - NAME_H / 2);

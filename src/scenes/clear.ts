@@ -32,7 +32,7 @@ const LOOKS: Record<Celebration, Look> = {
   all: {
     areas: AREA_ORDER,
     title: ['10 かしょの', 'おおものを ぜんぶ つったよ！'],
-    message: 'きみは つりの めいじんだ！',
+    message: 'でも ほしの さかなは…？',
     back: '#1f3a68', titleColor: '#ffe9a8', textColor: '#ffe9a8', sparks: ['#c2913a', '#94733c'],
   },
 };

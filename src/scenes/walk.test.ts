@@ -421,6 +421,25 @@ describe('頼む人のお礼', () => {
   });
 });
 
+describe('博士にダイオウイカを見せる', () => {
+  test('頼まれごとを一度もしていなくても、頼む会話のあと最後まで進み、見せたことになる', () => {
+    const { requester } = AREAS.deep;
+    const beside = [[0, 1], [1, 0], [-1, 0], [0, -1]].map(([dx, dy]) => ({ x: requester.x + dx!, y: requester.y + dy! })).find((c) => isWalkable(loadWorld(worldJson), c.x, c.y, AREA_ORDER))!;
+    const shown: AreaId[] = AREA_ORDER.slice(0, -1);
+    const g = play({ shown, caught: { [bigFishOf('deep').id]: 1 }, player: beside });
+    g.tap(beside, requester);
+    expect(g.texts()[0]).toBe(REQUESTER_LINES.deep.ask[0]);
+    g.talk(2);
+    expect(g.texts()).toEqual(['ついに つったよ！', 'ぬしだ！']);
+    g.talk(5);
+    expect(g.tab.stored.shown).toEqual(shown);
+    expect(g.texts()).toEqual(['おきに いって みる！']);
+    g.talk(1);
+    expect(g.tab.stored.shown).toEqual(AREA_ORDER);
+    expect(g.texts()).toEqual([]);
+  });
+});
+
 describe('船長に大物を見せる', () => {
   test('はじめて会ったときに頼まれた魚も大物もあれば、お礼 → 場所を映す → 大物を見せる と続き、おき が開く', () => {
     const { requester } = AREAS.port;

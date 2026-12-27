@@ -1,23 +1,22 @@
-import type { AreaId, Fish } from '../core/types';
+import type { Fish } from '../core/types';
 import { sfxSeconds } from '../audio/sfx';
 import { cancelPendingVoice, playVoice } from '../audio/voice';
-import { nextCelebration, openedArea } from '../game/progress';
+import { showTo } from '../game/journey';
+import { nextCelebration } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
 import { bob, drawIcon } from '../render/icons';
 import { drawFish, drawPerson } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
-import { SAIL_STOPS } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
 import type { Scene } from './scene';
 
-/** 船で行く場所（みなと は歩いて行く） */
-const bySea = (area: AreaId) => area !== 'port' && SAIL_STOPS.some((s) => s.area === area);
+const SHOW_TO = { carpenter: 'だいくさんに', port: 'せんちょうに', deep: 'はかせに' };
 
 export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boolean): Scene {
   let time = 0;
-  const opened = openedArea(fish, firstTime);
+  const listener = showTo(fish, firstTime);
   // 釣れたときの効果音が終わってから読み上げる
   playVoice(fish.id, sfxSeconds('caught'));
   return {
@@ -43,8 +42,8 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
         p.fillStyle = '#ffd54a';
         p.fillRect(16, 40, 112, 4);
       }
-      if (opened) {
-        // 見せに行く相手（大工か船長）
+      if (listener) {
+        // 見せに行く相手
         p.fillStyle = '#ffffff';
         p.fillRect(24, 322, 222, 86);
         p.fillStyle = '#b98a2e';
@@ -53,7 +52,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
         p.save();
         p.translate(64, 400);
         p.scale(2, 2);
-        drawPerson(p, bySea(opened) ? 'port' : 'carpenter', 0, 0, time * 1000);
+        drawPerson(p, listener, 0, 0, time * 1000);
         p.restore();
       }
 
@@ -67,9 +66,9 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
       ui.fillStyle = '#4a3200';
       fitFont(ui, fish.name, 40, LOGICAL_W - 20);
       ui.fillText(fish.name, LOGICAL_W / 2, 290);
-      if (opened) {
+      if (listener) {
         ui.font = 'bold 17px sans-serif';
-        ui.fillText(bySea(opened) ? 'せんちょうに' : 'だいくさんに', 164, 352);
+        ui.fillText(SHOW_TO[listener], 164, 352);
         ui.fillText('みせに いこう！', 164, 378);
       }
       if (canDismiss(time)) drawIcon(ui, 'down', 119, 426 + bob(time, 6), 32, '#7a5a20'); // 押して進めるようになってから

@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'vitest';
 import { AREA_ORDER, AREAS } from '../data/areas';
 import { fishById } from '../data/fish';
-import { CARPENTER_LINES, PLAYER_LINES, REQUESTER_LINES, SHOW_LINES } from './lines';
+import { CARPENTER_LINES, DOCTOR_LINES, PLAYER_LINES, REQUESTER_LINES, SHOW_LINES } from './lines';
 
 const requesters = AREA_ORDER.map((a) => REQUESTER_LINES[a]);
 const steps: string[][] = [
   ...requesters.flatMap((r) => [r.ask, r.thanks, r.hint, r.after]),
   ...Object.values(SHOW_LINES).flatMap((s) => [s.praise, s.clue, s.close]),
   CARPENTER_LINES.hello, ...AREA_ORDER.map((a) => CARPENTER_LINES.ask(AREAS[a].name)),
-  ...Object.values(PLAYER_LINES),
+  ...Object.values(PLAYER_LINES), ...Object.values(DOCTOR_LINES),
 ];
 
 test('1 行 13 字まで、1 段 3 行まで。ひらがなとカタカナだけ', () => {

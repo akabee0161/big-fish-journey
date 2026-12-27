@@ -9,9 +9,9 @@ import { reachable } from '../world/path';
 import { BIG_CHANCE, BIG_RANGE, pickFish } from './pick';
 import { bigFishOf, bigThreshold, regularFishOf } from './progress';
 
-const NONE = {};
+const NONE = { caught: {}, shown: [] };
 /** 大物が出る条件を満たした pond の記録 */
-const pondReady = Object.fromEntries(regularFishOf('pond').slice(0, bigThreshold('pond')).map((f) => [f.id, 1]));
+const pondReady = { caught: Object.fromEntries(regularFishOf('pond').slice(0, bigThreshold('pond')).map((f) => [f.id, 1])), shown: [] };
 const far = { x: 0, y: 0 };
 
 describe('pickFish', () => {

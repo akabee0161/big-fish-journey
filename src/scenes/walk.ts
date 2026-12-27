@@ -1,7 +1,9 @@
 import type { AreaId, Fish, SpotKind, Vec2 } from '../core/types';
 import { AREAS, AREA_ORDER } from '../data/areas';
+import { LEGEND } from '../data/fish';
 import { startBite, tickBite } from '../game/bite';
 import type { BiteTimer } from '../game/bite';
+import { LEGEND_SPOT, isLegendOut } from '../game/legend';
 import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
 import { drawAreaBadge } from '../render/area-marks';
@@ -14,10 +16,10 @@ import {
 } from '../game/journey';
 import { sendMender, startMender, stepMender } from '../game/mender';
 import { bigFishOf, isAreaOpen, isBigAvailable } from '../game/progress';
-import { RING_RADIUS } from '../render/big-mark';
+import { LEGEND_RING } from '../render/big-mark';
 import { drawTalkStep } from '../render/talk-view';
 import {
-  drawBigRing, drawBigShadow, drawFloat, drawMiss, drawPerson, drawPlayer, drawStand, groundPainter,
+  drawBigRing, drawBigShadow, drawFloat, drawGoalMark, drawMiss, drawPerson, drawPlayer, drawStand, groundPainter,
 } from '../render/placeholder';
 import { standingOrder, type PersonAct } from '../render/person-frame';
 import { STAND_MARGIN, mossAt, standsIn, type Stand } from '../render/stand-art';
@@ -31,7 +33,7 @@ import { REGIONS, regionAt, regionMap } from '../world/regions';
 import { SAIL_STOPS, destinations, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
-import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
+import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, markedStop, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
 import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
@@ -40,7 +42,7 @@ import { MISS_TIME, cellTarget, missMark, tapTarget, type TapTarget } from './wa
 /** 主人公と大工の歩く速さ（マス / 秒） */
 const WALK_SPEED = 4;
 /** 大物の輪と影が、中心からはみ出す長さ（論理 px）。画面からこれより離れた印は描かない */
-const MARK_MARGIN = RING_RADIUS + 8;
+const MARK_MARGIN = LEGEND_RING.radius + 8;
 /** 「〇〇へ いけるよ！」の帯を出す長さ（秒） */
 const BANNER_TIME = 3;
 /** 沈んでから釣り上げる画面へ入るまで（秒） */
@@ -177,7 +179,7 @@ export function createWalkScene(ctx: GameContext): Scene {
   function finishTalk(talk: Talk): void {
     if (talk.end === 'none') return nextTalk();
     ctx.persist(applyTalk(ctx.latestSave(), talk));
-    if (talk.end === 'met' || talk.end === 'intro') return nextTalk();
+    if (talk.end === 'met' || talk.end === 'intro' || talk.end === 'legend') return nextTalk();
     const kept = talk.end === 'open' ? isAreaOpen(talk.area, shown()) : ctx.save.requestsDone.includes(talk.area);
     if (!kept) {
       chat = null; // 会話の間に、別のタブで魚の記録が消えていた
@@ -240,7 +242,7 @@ export function createWalkScene(ctx: GameContext): Scene {
       const area = t?.area ?? 'pond';
       const spot = t?.spot ?? 'shore';
       casting.spot = spot;
-      casting.fish = pickFish(area, spot, casting.target, caught(), ctx.rng);
+      casting.fish = pickFish(area, spot, casting.target, ctx.save, ctx.rng);
       casting.sinkLeft = SINK_TIME;
       playSfx('bite');
     }
@@ -396,13 +398,7 @@ export function createWalkScene(ctx: GameContext): Scene {
     const arrow = edgeArrow({ x, y });
     if (!arrow) {
       const top = y - MARK_TOP + Math.round(Math.sin(time * 5) * 2);
-      p.fillStyle = '#7a4f00';
-      p.fillRect(x - 7, top, 14, 18);
-      p.fillStyle = '#ffd54a';
-      p.fillRect(x - 6, top + 1, 12, 16);
-      p.fillStyle = '#c0392b';
-      p.fillRect(x - 1, top + 3, 3, 7);
-      p.fillRect(x - 1, top + 12, 3, 3);
+      drawGoalMark(p, x, top);
       return;
     }
     const back = 2 + Math.sin(time * 5) * 2; // 端へはみ出さないよう、内側へだけ揺らす
@@ -505,13 +501,21 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (mending) drawMending(p, mending, camX, camY);
 
       // 大物の影と輪・ウキは遊びの手がかりなので、木や葦に隠れないように最後に描く
+      const seen = (s: Vec2): [number, number] | null => {
+        const [sx, sy] = [px(s.x) - camX, px(s.y) - camY];
+        return sx < -MARK_MARGIN || sy < -MARK_MARGIN || sx > LOGICAL_W + MARK_MARGIN || sy > LOGICAL_H + MARK_MARGIN ? null : [sx, sy];
+      };
       for (const [i, id] of AREA_ORDER.entries()) {
-        const s = AREAS[id].bigSpot;
-        const sx = px(s.x) - camX;
-        const sy = px(s.y) - camY;
-        if (sx < -MARK_MARGIN || sy < -MARK_MARGIN || sx > LOGICAL_W + MARK_MARGIN || sy > LOGICAL_H + MARK_MARGIN) continue;
+        const at = seen(AREAS[id].bigSpot);
+        if (!at) continue;
+        const [sx, sy] = at;
         if (isBigAvailable(id, caught())) drawBigShadow(p, bigFishOf(id), sx, sy, time, i);
         if (ctx.save.requestsDone.includes(id)) drawBigRing(p, sx, sy, time);
+      }
+      const legendAt = isLegendOut(ctx.save) && seen(LEGEND_SPOT);
+      if (legendAt) {
+        drawBigShadow(p, LEGEND, ...legendAt, time, AREA_ORDER.length);
+        drawBigRing(p, ...legendAt, time, LEGEND_RING);
       }
       if (casting) {
         drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
@@ -535,7 +539,7 @@ export function createWalkScene(ctx: GameContext): Scene {
         const ready = chat.resumedAt === null || canDismiss(time - chat.resumedAt);
         drawTalkStep(p, ui, { who: talk.who, step, look: ctx.save.look, time, ready });
       }
-      if (menu) drawSailMenu(p, ui, menu.cards);
+      if (menu) drawSailMenu(p, ui, menu.cards, markedStop(ctx.save), time);
       if (sailing) {
         p.fillStyle = `rgba(0, 0, 0, ${sailFade(sailing.t).dark})`;
         p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);

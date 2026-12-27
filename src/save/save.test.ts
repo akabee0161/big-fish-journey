@@ -187,6 +187,10 @@ describe('latestSave（選ぶ操作が読み直す、保存済みの最新）', 
 });
 
 describe('shown（大物を見せた場所）と met（はじめての話を済ませた場所）', () => {
+  test('欄の無いセーブでダイオウイカを釣っていても、しんかい は見せたことにしない（博士の会話を飛ばさない）', () => {
+    expect(parseSave(JSON.stringify({ version: 2, caught: { raigyo: 1, daiouika: 1 } })).shown).toEqual(['pond']);
+  });
+
   const read = (v: object) => parseSave(JSON.stringify({ version: 2, ...v }));
 
   test('欄が無ければ、shown は大物の記録がある場所、met は頼みごとを済ませた場所', () => {

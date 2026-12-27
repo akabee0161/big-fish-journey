@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import type { AreaId, Fish } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
-import { fishById } from '../data/fish';
+import { LEGEND, fishById } from '../data/fish';
 import { emptySave, type SaveData } from '../save/save';
 import {
-  CARPENTER_SPOTS, applyTalk, nextStep, boatTalks, carpenterBridge, carpenterTalks, introTalk, leaveTalk, needsIntro, nextClosed, prevArea, readyToShow, requesterTalks,
+  CARPENTER_SPOTS, applyTalk, nextStep, boatTalks, carpenterBridge, carpenterTalks, introTalk, leaveTalk, needsIntro, nextClosed, prevArea, readyToShow, requesterTalks, showTo,
   type Talk, type TalkStep,
 } from './journey';
 import { REQUESTER_LINES, SHOW_LINES } from './lines';
@@ -150,6 +150,52 @@ describe('大工の会話', () => {
     says('brook', ['つぎの はしを', 'なおしに いくよ！']);
     says('port', ['これで はしは', 'ぜんぶ なおったよ！']);
   });
+});
+
+describe('博士に、ダイオウイカを見せる', () => {
+  const squid = bigFishOf('deep');
+  const save = (part: Partial<SaveData>) => saveOf({ shown: before('deep'), caught: caughtOf(squid), ...part });
+  const shown = {
+    who: 'deep', end: 'legend', area: 'deep',
+    steps: [
+      player(['ついに つったよ！', 'ぬしだ！'], squid),
+      other(['すごい！ でも まって', 'せなかに ほしが ないわ']),
+      player(['ええーっ！？']),
+      other(['ほしの さかなは', 'うみの うえの ほうを', 'およぐはずよ']),
+      star(['ひろくて あたたかい…', 'そう！ おきだわ！']),
+      player(['おきに いって みる！']),
+    ],
+  };
+
+  test('はじめて話し、お題がまだなら、頼む会話のあとに見せる', () => {
+    expect(requesterTalks('deep', save({}))).toEqual([{ who: 'deep', steps: [ask('deep'), sure], end: 'met', area: 'deep' }, shown]);
+  });
+  test('2 度目でお題がまだ・もう済んだ なら、見せるだけ', () => {
+    expect(requesterTalks('deep', save({ met: ['deep'] }))).toEqual([shown]);
+    expect(requesterTalks('deep', save({ met: ['deep'], requestsDone: ['deep'] }))).toEqual([shown]);
+  });
+  test('お題の魚も釣っていれば、お礼まで済ませてから見せる', () => {
+    const talks = requesterTalks('deep', save({ met: ['deep'], caught: caughtOf(squid, wantOf('deep'), ...enough('deep')) }));
+    expect(talks.map((t) => t.end)).toEqual(['hint', 'legend']);
+  });
+  test('見せると しんかい が shown に入り、もう見せない。開く場所は増えない', () => {
+    const after = applyTalk(save({}), shown as Talk);
+    expect(after.shown).toEqual(AREA_ORDER);
+    expect(nextClosed(after.shown)).toBeNull();
+    expect(requesterTalks('deep', { ...after, requestsDone: ['deep'] }).map((t) => t.end)).toEqual(['none']);
+  });
+  test('会話の間にダイオウイカの記録が消えていたら、見せたことにしない', () => {
+    expect(applyTalk(emptySave(), shown as Talk)).toEqual(emptySave());
+  });
+});
+
+test('釣れた画面で見せに行く相手', () => {
+  expect(showTo(bigFishOf('pond'), true)).toBe('carpenter');
+  expect(showTo(bigFishOf('rocky'), true)).toBe('carpenter');
+  for (const area of ['port', 'offshore', 'coral'] as const) expect(showTo(bigFishOf(area), true)).toBe('port');
+  expect(showTo(bigFishOf('deep'), true)).toBe('deep');
+  for (const fish of [bigFishOf('deep'), bigFishOf('pond')]) expect(showTo(fish, false)).toBeNull();
+  for (const fish of [LEGEND, fishById('funa')!]) expect(showTo(fish, true)).toBeNull();
 });
 
 describe('船の会話', () => {
