@@ -1,18 +1,20 @@
-// 旅の進み方: だれが何を言い、会話が終わると何が起きるか（純粋な関数）。せりふはここに集める。描画と操作は scenes/walk.ts。
+// 旅の進み方: だれがどの順に言い、会話が終わると何が起きるか（純粋な関数）。せりふは lines.ts。描画と操作は scenes/walk.ts。
 import type { AreaId, Fish, Vec2 } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
-import { fishById } from '../data/fish';
-import type { SaveData } from '../save/save';
-import { bigFishOf, bigsLeft, isAreaOpen } from './progress';
+import { LEGEND, fishById } from '../data/fish';
+import type { Look, SaveData } from '../save/save';
+import { doctorWaits } from './legend';
+import { CARPENTER_LINES, DOCTOR_LINES, ENDING_LINES, INTRO_LINES, PLAYER_LINES, REQUESTER_LINES, SHOW_LINES } from './lines';
+import { bigFishOf, bigsLeft, isAreaOpen, isLegendCaught, openedArea } from './progress';
 
 /** 話す相手。頼む人は場所の ID、船長は port */
 export type PersonName = AreaId | 'carpenter';
 
-/** fish は会話の中に出す魚の絵。shadow は影で出すか（頼むときだけ） */
-export type TalkStep = { speaker: 'other' | 'player'; lines: string[]; fish: Fish | null; shadow: boolean };
+/** fish は会話の中に出す魚の絵。shadow は影で出すか。star は「ほしの魚の影」（正体を言わない）を出すか */
+export type TalkStep = { speaker: 'other' | 'player'; lines: string[]; fish: Fish | null; shadow: boolean; star: boolean };
 
 /** 会話 1 つ。end は、終わったときに起きること。area は end の対象の場所（open は開く場所） */
-export type Talk = { who: PersonName; steps: TalkStep[]; end: 'none' | 'met' | 'hint' | 'open'; area: AreaId };
+export type Talk = { who: PersonName; steps: TalkStep[]; end: 'none' | 'intro' | 'met' | 'hint' | 'open' | 'legend'; area: AreaId };
 
 /** 大工の立つマス（こわれた橋の前）。開く場所ごと。無い場所へは船で行く */
 export const CARPENTER_SPOTS: Partial<Record<AreaId, Vec2>> = {
@@ -48,6 +50,13 @@ export function readyToShow(save: Pick<SaveData, 'caught' | 'shown'>): AreaId | 
   return prev && has(save.caught, bigFishOf(prev)) ? next : null;
 }
 
+/** 釣れた画面で、見せに行く相手。大工・船長（port）・博士（deep）。はじめての大物でなければ null */
+export function showTo(fish: Fish, firstTime: boolean): 'carpenter' | 'port' | 'deep' | null {
+  const opened = openedArea(fish, firstTime);
+  if (opened) return CARPENTER_SPOTS[opened] ? 'carpenter' : 'port';
+  return firstTime && fish.id === bigFishOf('deep').id ? 'deep' : null;
+}
+
 function wantOf(area: AreaId): Fish {
   const id = AREAS[area].requester.wantFishId;
   const fish = fishById(id);
@@ -55,9 +64,34 @@ function wantOf(area: AreaId): Fish {
   return fish;
 }
 
-const other = (lines: string[]): TalkStep => ({ speaker: 'other', lines, fish: null, shadow: false });
-const player = (lines: string[], fish: Fish | null = null): TalkStep => ({ speaker: 'player', lines, fish, shadow: false });
-const SURE = player(['うん！ まかせて！']);
+const other = (lines: string[]): TalkStep => ({ speaker: 'other', lines, fish: null, shadow: false, star: false });
+const star = (lines: string[]): TalkStep => ({ ...other(lines), star: true });
+/** 相手が、魚の影を見せながら言う */
+const hidden = (lines: string[], fish: Fish): TalkStep => ({ ...other(lines), fish, shadow: true });
+const player = (lines: string[], fish: Fish | null = null): TalkStep => ({ speaker: 'player', lines, fish, shadow: false, star: false });
+const SURE = player(PLAYER_LINES.sure);
+
+/** 旅の始まりの会話を出すか */
+export function needsIntro(save: Pick<SaveData, 'introSeen' | 'caught'>): boolean {
+  return !save.introSeen && Object.keys(save.caught).length === 0;
+}
+
+/** 旅の始まり。おじいさんが、昔見た「ほしの魚」の話をする */
+export function introTalk(look: Look | null): Talk {
+  const { story, star: seen, doubt, vow, start } = INTRO_LINES;
+  return { who: 'pond', steps: [other(story), star(seen), other(doubt), player(vow(look)), other(start)], end: 'intro', area: 'pond' };
+}
+
+/** 結びの前半。釣ったジンベエザメを海へ帰す */
+export function releaseSteps(): TalkStep[] {
+  return [player(ENDING_LINES.caught, LEGEND), player(ENDING_LINES.bye)];
+}
+
+/** 結びの後半。ぬま のおじいさんに話す */
+export function homeSteps(): TalkStep[] {
+  const { grandpa, real, thanks, again } = ENDING_LINES;
+  return [player(grandpa, LEGEND), other(real), other(thanks), player(again)];
+}
 
 /** 大物が出るまでに足りない種類数を言う段。足りていれば無い */
 function moreSteps(area: AreaId, save: SaveData): TalkStep[] {
@@ -69,40 +103,62 @@ function moreSteps(area: AreaId, save: SaveData): TalkStep[] {
 function askTalks(area: AreaId, save: SaveData): Talk[] {
   const want = wantOf(area);
   const first = !save.met.includes(area);
-  const ask: TalkStep = { speaker: 'other', lines: [`${want.name}が`, 'みたいなあ'], fish: want, shadow: true };
+  const ask = hidden(REQUESTER_LINES[area].ask, want);
   if (!has(save.caught, want)) return [{ who: area, steps: [ask, SURE], end: first ? 'met' : 'none', area }];
 
-  const thanks = other(['わあ！ ありがとう！', 'おれいに おおものの', 'ばしょを おしえるね']);
+  const thanks = other(REQUESTER_LINES[area].thanks);
   const steps = first
-    ? [ask, player(['もう つったよ！ みて！'], want), thanks]
-    : [player(['つって きたよ！ みて！'], want), thanks];
+    ? [ask, player(PLAYER_LINES.alreadyHave, want), thanks]
+    : [player(PLAYER_LINES.showWant, want), thanks];
   const more = moreSteps(area, save);
   // 「あと N しゅるい」は、お礼の後に大物の場所を映してから言うので、別の会話にする
   return [{ who: area, steps, end: 'hint', area }, ...(more.length > 0 ? [{ who: area, steps: more, end: 'none', area } as const] : [])];
 }
 
-/** 船長に大物を見せる会話。area は開く場所、words は主人公の言葉、after は船長の最後の行 */
-function captainTalk(area: AreaId, words: string, after: string[] = []): Talk {
-  return {
-    who: 'port',
-    steps: [player([words], bigFishOf(prevArea(area)!)), other(['りっぱな おおものだ！', 'ふねに のせて あげる！', ...after])],
-    end: 'open',
-    area,
-  };
+/** 大物を見せる会話の段。from は大物の場所、words は主人公の言葉、after は相手の最後の行 */
+function showSteps(from: AreaId, words: string[], after: string[] = []): TalkStep[] {
+  if (from === 'deep') throw new Error('しんかい の大物で開く場所は無い');
+  const { praise, clue, close } = SHOW_LINES[from];
+  return [
+    player(words, bigFishOf(from)),
+    other(praise),
+    from === 'coral' ? hidden(clue, bigFishOf('deep')) : star(clue),
+    other([...close, ...after]),
+  ];
 }
 
-/** 頼む人に話しかけたとき。みなと の頼む人は船長なので、おき を開く大物も見る */
+/** 船長に大物を見せる会話。area は開く場所 */
+function captainTalk(area: AreaId, words: string[], after: string[] = []): Talk {
+  return { who: 'port', steps: showSteps(prevArea(area)!, words, after), end: 'open', area };
+}
+
+/** 博士にダイオウイカを見せる会話。終わると、おき に「ほしの魚の影」が出る */
+function doctorTalk(): Talk {
+  const { caught, noStar, what, upper, offshore, go } = DOCTOR_LINES;
+  const steps = [player(caught, bigFishOf('deep')), other(noStar), player(what), other(upper), star(offshore), player(go)];
+  return { who: 'deep', steps, end: 'legend', area: 'deep' };
+}
+
+/** 大物を見せる会話の前にする、頼みごとの会話。話したことがあり、お題の魚がまだなら、くり返さない */
+function asksBeforeShow(area: AreaId, save: SaveData): Talk[] {
+  if (save.requestsDone.includes(area)) return [];
+  return !save.met.includes(area) || has(save.caught, wantOf(area)) ? askTalks(area, save) : [];
+}
+
+/** 頼む人に話しかけたとき。みなと の頼む人（船長）は おき を開く大物も、しんかい の頼む人（博士）はダイオウイカも見る */
 export function requesterTalks(area: AreaId, save: SaveData): Talk[] {
   const done = save.requestsDone.includes(area);
   if (area === 'port' && readyToShow(save) === 'offshore') {
-    // 話したことがあり、お題の魚がまだなら、頼みごとはくり返さず見せるだけ
-    const asks = !done && (!save.met.includes(area) || has(save.caught, wantOf(area))) ? askTalks(area, save) : [];
-    return [...asks, captainTalk('offshore', asks.length > 0 ? 'それから これも みて！' : 'みて！ おおものだよ！', ['ふねを さわってね'])];
+    const asks = asksBeforeShow(area, save);
+    return [...asks, captainTalk('offshore', asks.length > 0 ? PLAYER_LINES.showBigToo : PLAYER_LINES.showBig, ['ふねを さわってね'])];
   }
+  if (area === 'deep' && doctorWaits(save)) return [...asksBeforeShow(area, save), doctorTalk()];
   if (!done) return askTalks(area, save);
+  if (area === 'deep' && isLegendCaught(save.caught)) return [{ who: area, steps: [other(DOCTOR_LINES.found)], end: 'none', area }];
+  if (area === 'pond' && save.legendSeen) return [{ who: area, steps: [other(ENDING_LINES.dream)], end: 'none', area }];
   const steps = has(save.caught, bigFishOf(area))
-    ? [other(['おおものを つったんだね', 'すごい！'])]
-    : [other(['おおものは', 'きいろい わの なかだよ']), ...moreSteps(area, save)];
+    ? [other(REQUESTER_LINES[area].after)]
+    : [other(REQUESTER_LINES[area].hint), ...moreSteps(area, save)];
   return [{ who: area, steps, end: 'none', area }];
 }
 
@@ -119,22 +175,15 @@ export function carpenterTalks(bridge: AreaId, save: SaveData): Talk[] {
   const talk = (steps: TalkStep[], end: Talk['end']): Talk[] => [{ who: 'carpenter', steps, end, area: bridge }];
   if (save.shown.includes(prev)) return [leaveTalk(bridge)];
   if (has(save.caught, bigFishOf(prev))) {
-    return talk([
-      player(['みて！ おおものだよ！'], bigFishOf(prev)),
-      other(['すごい おおものだ！', 'ちからが わいてきた！', 'はしを なおすよ！']),
-    ], 'open');
+    return talk(showSteps(prev, PLAYER_LINES.showBig), 'open');
   }
-  return talk([
-    other(['ぼくは だいく！', 'はしが こわれて', 'とおれないんだ']),
-    other([`${AREAS[prev].name}の おおものを`, 'みせて くれたら', 'げんきに なおすよ！']),
-    SURE,
-  ], 'none');
+  return talk([other(CARPENTER_LINES.hello), other(CARPENTER_LINES.ask(AREAS[prev].name)), SURE], 'none');
 }
 
 /** 船を押したとき。anyOpen は、いま選べる行き先があるか。話すことが無ければ空 */
 export function boatTalks(save: SaveData, anyOpen: boolean): Talk[] {
   const area = readyToShow(save);
-  if (area && !CARPENTER_SPOTS[area]) return [captainTalk(area, 'みて！ おおものだよ！')];
+  if (area && !CARPENTER_SPOTS[area]) return [captainTalk(area, PLAYER_LINES.showBig)];
   if (anyOpen) return [];
   return [{ who: 'port', steps: [other(['まだ のれないよ', 'ここの おおものを', 'みせて くれたら のせるね'])], end: 'none', area: 'port' }];
 }
@@ -154,6 +203,8 @@ export function applyTalk(latest: SaveData, talk: Talk): SaveData {
   switch (talk.end) {
     case 'none':
       return latest;
+    case 'intro':
+      return { ...latest, introSeen: true };
     case 'met':
       return { ...latest, met: withArea(latest.met, talk.area) };
     case 'hint': {
@@ -165,5 +216,7 @@ export function applyTalk(latest: SaveData, talk: Talk): SaveData {
       if (!prev || !has(latest.caught, bigFishOf(prev))) return latest;
       return { ...latest, shown: withArea(latest.shown, prev) };
     }
+    case 'legend':
+      return has(latest.caught, bigFishOf('deep')) ? { ...latest, shown: withArea(latest.shown, 'deep') } : latest;
   }
 }

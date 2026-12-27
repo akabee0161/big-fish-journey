@@ -1,7 +1,9 @@
 import type { AreaId, Fish, SpotKind, Vec2 } from '../core/types';
 import { AREAS, AREA_ORDER } from '../data/areas';
+import { LEGEND } from '../data/fish';
 import { startBite, tickBite } from '../game/bite';
 import type { BiteTimer } from '../game/bite';
+import { LEGEND_SPOT, isLegendOut, legendTarget } from '../game/legend';
 import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
 import { drawAreaBadge } from '../render/area-marks';
@@ -9,21 +11,19 @@ import { walkHud } from './walk-hud';
 import { CORNER_BUTTON, cornerReady, drawCornerButton } from '../render/corner-button';
 import { bob, drawIcon } from '../render/icons';
 import {
-  CARPENTER_SPOTS, applyTalk, boatTalks, carpenterTalks, leaveTalk, nextStep, prevArea, requesterTalks,
-  type PersonName, type Talk, type TalkStep,
+  CARPENTER_SPOTS, applyTalk, boatTalks, carpenterTalks, introTalk, leaveTalk, needsIntro, nextStep, prevArea, requesterTalks,
+  type Talk,
 } from '../game/journey';
 import { sendMender, startMender, stepMender } from '../game/mender';
 import { bigFishOf, isAreaOpen, isBigAvailable } from '../game/progress';
-import { RING_RADIUS } from '../render/big-mark';
-import { portrait, portraitSize } from '../render/illust-sprites';
-import { BUBBLE_TOP, playerPortrait, portraitRect } from '../render/portrait-layout';
+import { LEGEND_RING } from '../render/big-mark';
+import { drawTalkStep } from '../render/talk-view';
 import {
-  drawBigRing, drawBigShadow, drawFish, drawFloat, drawMiss, drawPerson, drawPlayer, drawStand, groundPainter,
+  drawBigRing, drawBigShadow, drawFloat, drawGoalMark, drawMiss, drawPerson, drawPlayer, drawStand, groundPainter,
 } from '../render/placeholder';
 import { standingOrder, type PersonAct } from '../render/person-frame';
 import { STAND_MARGIN, mossAt, standsIn, type Stand } from '../render/stand-art';
 import type { Dir } from '../render/placeholder';
-import { fishScale } from '../render/fish-sprites';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
 import { cameraFor } from '../world/camera';
 import { findCastSpot } from '../world/cast';
@@ -33,7 +33,7 @@ import { REGIONS, regionAt, regionMap } from '../world/regions';
 import { SAIL_STOPS, destinations, type SailStop } from '../world/sail';
 import type { GameContext } from './context';
 import { canDismiss } from './dismiss';
-import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
+import { BANNER_H, BANNER_TOP, HIT, MARK_TOP, edgeArrow, markedStop, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
 import { SAIL_FADE, choiceAt, drawSailMenu, menuCards, sailFade, type Card } from './sail-menu';
 import type { Scene } from './scene';
 import { canOpenZukan, isSameCast, startCellFor } from './walk-rules';
@@ -42,7 +42,7 @@ import { MISS_TIME, cellTarget, missMark, tapTarget, type TapTarget } from './wa
 /** 主人公と大工の歩く速さ（マス / 秒） */
 const WALK_SPEED = 4;
 /** 大物の輪と影が、中心からはみ出す長さ（論理 px）。画面からこれより離れた印は描かない */
-const MARK_MARGIN = RING_RADIUS + 8;
+const MARK_MARGIN = LEGEND_RING.radius + 8;
 /** 「〇〇へ いけるよ！」の帯を出す長さ（秒） */
 const BANNER_TIME = 3;
 /** 沈んでから釣り上げる画面へ入るまで（秒） */
@@ -59,7 +59,7 @@ type After =
 
 /**
  * 会話。talks の先頭を話している。stop は、船を押して始まったときの停まる所（終わると行き先の画面へ）。
- * resumedAt は、映す・直す動きの後に続きが出た時刻（出た直後の押しを無視するため。押して始めた会話は null）
+ * resumedAt は、押さずに会話が出た時刻（始まりの会話と、映す・直す動きの後の続き。出た直後の押しを無視するため。押して始めた会話は null）
  */
 type Conversation = { talks: Talk[]; index: number; stop: SailStop | null; resumedAt: number | null };
 
@@ -81,7 +81,9 @@ export function createWalkScene(ctx: GameContext): Scene {
   /** 右上を最後に使えるようにした時刻（画面が出た時、行き先の画面を × で閉じた時） */
   let cornerAt = 0;
   let casting: { target: Vec2; timer: BiteTimer; sinkLeft: number | null; fish: Fish | null; spot: SpotKind; startedAt: number } | null = null;
-  let chat: Conversation | null = null;
+  let chat: Conversation | null = needsIntro(ctx.save)
+    ? { talks: [introTalk(ctx.save.look)], index: 0, stop: null, resumedAt: 0 }
+    : null;
   /** 大工。橋を直すと、つぎの橋へ歩く。画面を開き直したら、もう着いている */
   let mender = startMender(shown());
   /** 大工が橋を直している間。t は始まりからの秒 */
@@ -135,28 +137,6 @@ export function createWalkScene(ctx: GameContext): Scene {
     ground.draw(p, camX, camY);
   }
 
-  /** 会話の立ち絵（左に相手・右に主人公）。文字の層はドット絵の層より手前に貼られるので、吹き出しの上端で切る */
-  function drawPortraits(ui: CanvasRenderingContext2D, who: PersonName, speaker: TalkStep['speaker']): void {
-    ui.save();
-    ui.beginPath();
-    ui.rect(0, 0, LOGICAL_W, BUBBLE_TOP);
-    ui.clip();
-    ui.imageSmoothingEnabled = true;
-    ui.imageSmoothingQuality = 'high';
-    const people = [
-      { name: who, side: 'left', talking: speaker === 'other' },
-      { name: playerPortrait(ctx.save.look), side: 'right', talking: speaker === 'player' },
-    ] as const;
-    for (const { name, side, talking } of people) {
-      const image = portrait(name, !talking);
-      const size = portraitSize(name);
-      if (!image || !size) continue;
-      const r = portraitRect(name, side, size.w, size.h);
-      ui.drawImage(image, r.x, r.y, r.w, r.h);
-    }
-    ui.restore();
-  }
-
   function persistPosition(): void {
     const c = cellOf(pos);
     ctx.persist({ ...ctx.latestSave(), player: { x: c.x, y: c.y } }); // 別のタブの進み具合を消さないよう、保存済みの最新に位置だけ足す
@@ -199,7 +179,7 @@ export function createWalkScene(ctx: GameContext): Scene {
   function finishTalk(talk: Talk): void {
     if (talk.end === 'none') return nextTalk();
     ctx.persist(applyTalk(ctx.latestSave(), talk));
-    if (talk.end === 'met') return nextTalk();
+    if (talk.end === 'met' || talk.end === 'intro' || talk.end === 'legend') return nextTalk();
     const kept = talk.end === 'open' ? isAreaOpen(talk.area, shown()) : ctx.save.requestsDone.includes(talk.area);
     if (!kept) {
       chat = null; // 会話の間に、別のタブで魚の記録が消えていた
@@ -262,7 +242,7 @@ export function createWalkScene(ctx: GameContext): Scene {
       const area = t?.area ?? 'pond';
       const spot = t?.spot ?? 'shore';
       casting.spot = spot;
-      casting.fish = pickFish(area, spot, casting.target, caught(), ctx.rng);
+      casting.fish = pickFish(area, spot, casting.target, ctx.save, ctx.rng);
       casting.sinkLeft = SINK_TIME;
       playSfx('bite');
     }
@@ -383,9 +363,10 @@ export function createWalkScene(ctx: GameContext): Scene {
       return;
     }
 
+    const water = legendTarget(cell, ctx.save);
     // 待っている間に、いまのウキのあたりを押しても、待ちをやり直さない
-    if (casting && isSameCast(casting.target, cell)) return;
-    const plan = findCastSpot(map, from, cell, shown());
+    if (casting && isSameCast(casting.target, water)) return;
+    const plan = findCastSpot(map, from, water, shown());
     if (missMark(plan)) miss = { cell, left: MISS_TIME };
     if (plan?.kind === 'cast') walkTo(plan.stand, { kind: 'cast', target: plan.target });
     else if (plan) walkTo(plan.to, { kind: 'none' });
@@ -418,13 +399,7 @@ export function createWalkScene(ctx: GameContext): Scene {
     const arrow = edgeArrow({ x, y });
     if (!arrow) {
       const top = y - MARK_TOP + Math.round(Math.sin(time * 5) * 2);
-      p.fillStyle = '#7a4f00';
-      p.fillRect(x - 7, top, 14, 18);
-      p.fillStyle = '#ffd54a';
-      p.fillRect(x - 6, top + 1, 12, 16);
-      p.fillStyle = '#c0392b';
-      p.fillRect(x - 1, top + 3, 3, 7);
-      p.fillRect(x - 1, top + 12, 3, 3);
+      drawGoalMark(p, x, top);
       return;
     }
     const back = 2 + Math.sin(time * 5) * 2; // 端へはみ出さないよう、内側へだけ揺らす
@@ -527,13 +502,21 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (mending) drawMending(p, mending, camX, camY);
 
       // 大物の影と輪・ウキは遊びの手がかりなので、木や葦に隠れないように最後に描く
+      const seen = (s: Vec2): [number, number] | null => {
+        const [sx, sy] = [px(s.x) - camX, px(s.y) - camY];
+        return sx < -MARK_MARGIN || sy < -MARK_MARGIN || sx > LOGICAL_W + MARK_MARGIN || sy > LOGICAL_H + MARK_MARGIN ? null : [sx, sy];
+      };
       for (const [i, id] of AREA_ORDER.entries()) {
-        const s = AREAS[id].bigSpot;
-        const sx = px(s.x) - camX;
-        const sy = px(s.y) - camY;
-        if (sx < -MARK_MARGIN || sy < -MARK_MARGIN || sx > LOGICAL_W + MARK_MARGIN || sy > LOGICAL_H + MARK_MARGIN) continue;
+        const at = seen(AREAS[id].bigSpot);
+        if (!at) continue;
+        const [sx, sy] = at;
         if (isBigAvailable(id, caught())) drawBigShadow(p, bigFishOf(id), sx, sy, time, i);
         if (ctx.save.requestsDone.includes(id)) drawBigRing(p, sx, sy, time);
+      }
+      const legendAt = isLegendOut(ctx.save) && seen(LEGEND_SPOT);
+      if (legendAt) {
+        drawBigShadow(p, LEGEND, ...legendAt, time, AREA_ORDER.length);
+        drawBigRing(p, ...legendAt, time, LEGEND_RING);
       }
       if (casting) {
         drawFloat(p, px(casting.target.x) - camX, px(casting.target.y) - camY, casting.sinkLeft !== null);
@@ -554,23 +537,10 @@ export function createWalkScene(ctx: GameContext): Scene {
       if (chat && talking) {
         const talk = chat.talks[0]!;
         const step = talk.steps[chat.index]!;
-        drawPortraits(ui, talk.who, step.speaker);
-        const by = BUBBLE_TOP;
-        p.fillStyle = '#ffffff';
-        p.fillRect(12, by, LOGICAL_W - 24, 130);
-        p.fillStyle = '#4a3200';
-        p.fillRect(12, by, LOGICAL_W - 24, 3);
-        p.fillRect(12, by + 127, LOGICAL_W - 24, 3);
-        if (step.fish) drawFish(p, step.fish, LOGICAL_W / 2, by + 90, fishScale('bubble', step.fish), step.shadow, step.shadow ? undefined : time * 1000);
-        ui.fillStyle = '#4a3200';
-        ui.textAlign = 'center';
-        ui.textBaseline = 'middle';
-        ui.font = 'bold 18px sans-serif';
-        step.lines.forEach((l, i) => ui.fillText(l, LOGICAL_W / 2, by + 22 + i * 24));
-        // 押して進めるようになってから、右下に ▼ を出す
-        if (chat.resumedAt === null || canDismiss(time - chat.resumedAt)) drawIcon(ui, 'down', 227, 425 + bob(time, 6), 22, '#b98a2e');
+        const ready = chat.resumedAt === null || canDismiss(time - chat.resumedAt);
+        drawTalkStep(p, ui, { who: talk.who, step, look: ctx.save.look, time, ready });
       }
-      if (menu) drawSailMenu(p, ui, menu.cards);
+      if (menu) drawSailMenu(p, ui, menu.cards, markedStop(ctx.save), time);
       if (sailing) {
         p.fillStyle = `rgba(0, 0, 0, ${sailFade(sailing.t).dark})`;
         p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);

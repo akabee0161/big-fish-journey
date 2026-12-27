@@ -6,7 +6,7 @@
     tools/fish_check.py --roster ../docs/fish-roster.json   # 名簿の魚は、大きさが名簿の frame どおりかも見る
 
 types/fish/SPEC.md の規約のうち、機械で見られる 4 つ:
-  1. 大きさが 32x16（普通・珍しい魚）か 24x24（縦に長い魚）か 48x24（大物）
+  1. 大きさが 32x16（普通・珍しい魚）か 24x24（縦に長い魚）か 48x24（大物）か 80x40（隠しボス）
   2. 輪郭以外の不透明な画素の上下左右に透明が無い（輪郭に穴が無い）
   3. 外周 1px が透明（余白）
   4. 口の線（体の内側の輪郭色の横線、2 画素以上）は、頭の先の輪郭から始まる
@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gridfile import BACKGROUND, REPO_ROOT, Grid, GridError, find_grids, parse  # noqa: E402
 from fish_frames import fish_id  # noqa: E402
 
-SIZES = {(32, 16), (48, 24), (24, 24)}
+SIZES = {(32, 16), (48, 24), (24, 24), (80, 40)}
 CONTOUR = "contour"
 DEFAULT_DIRS = (REPO_ROOT / "assets" / "fish", REPO_ROOT / "types" / "fish" / "base")
 
@@ -58,7 +58,7 @@ def check(grid: Grid, no_mouth: dict[str, str] | None = None) -> list[str]:
 
     problems: list[str] = []
     if (grid.width, grid.height) not in SIZES:
-        problems.append(f"大きさが 32x16・48x24・24x24 のどれでもない（{grid.width}x{grid.height}）")
+        problems.append(f"大きさが 32x16・48x24・24x24・80x40 のどれでもない（{grid.width}x{grid.height}）")
 
     def opaque(x: int, y: int) -> bool:
         return 0 <= x < grid.width and 0 <= y < grid.height and grid.rows[y][x] != BACKGROUND

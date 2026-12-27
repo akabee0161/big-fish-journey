@@ -2,6 +2,7 @@
 import type { AreaId, Vec2 } from '../core/types';
 import { AREAS } from '../data/areas';
 import { CARPENTER_SPOTS, readyToShow } from '../game/journey';
+import { doctorWaits, legendWaits } from '../game/legend';
 import { RING_RADIUS } from '../render/big-mark';
 import { FOOT_X, FOOT_Y, FRAME } from '../render/player-frame';
 import { LOGICAL_H, LOGICAL_W, TILE } from '../render/viewport';
@@ -80,14 +81,34 @@ const SHIP_SPOTS: Partial<Record<AreaId, Vec2>> = {
   deep: { x: 72, y: 150 },
 };
 
-/** 見せる相手のいるマス。大工・船長本人・いまいる区画の船。bridge は大工が着いている橋（歩いていれば null）。見せる大物が無いか、大工がまだその橋にいなければ null */
-export function showSpot(save: Pick<SaveData, 'caught' | 'shown'>, at: Vec2, bridge: AreaId | null): Vec2 | null {
-  const area = readyToShow(save);
-  if (!area) return null;
-  const spot = CARPENTER_SPOTS[area];
-  if (spot) return bridge === area ? spot : null;
-  if (area === 'offshore') return { x: AREAS.port.requester.x, y: AREAS.port.requester.y };
+/** いまいる区画の船の「!」のマス */
+function shipSpot(at: Vec2): Vec2 | null {
   const here = regionAt(at.x, at.y);
   const stop = SAIL_STOPS.find((s) => regionAt(s.dock.x, s.dock.y) === here);
   return (stop && SHIP_SPOTS[stop.area]) ?? null;
+}
+
+/** 行き先の画面で「!」を付ける場所。博士の しんかい か、ほしの魚の影が出た おき */
+export function markedStop(save: Pick<SaveData, 'caught' | 'shown'>): 'deep' | 'offshore' | null {
+  if (doctorWaits(save)) return 'deep';
+  return legendWaits(save) ? 'offshore' : null;
+}
+
+/** 行き先が決まっているときの目印。そこにいれば博士（おき では影と輪が見えるので無し）、ほかの場所では船 */
+function goalSpot(save: Pick<SaveData, 'caught' | 'shown'>, at: Vec2): Vec2 | null {
+  const goal = markedStop(save);
+  if (!goal) return null;
+  const { requester } = AREAS[goal];
+  if (regionAt(at.x, at.y) !== regionAt(requester.x, requester.y)) return shipSpot(at);
+  return goal === 'deep' ? { x: requester.x, y: requester.y } : null;
+}
+
+/** 見せる相手のいるマス。大工・船長本人・いまいる区画の船。bridge は大工が着いている橋（歩いていれば null）。大工がまだその橋にいなければ null。橋も船も全部開いた後は、博士と、ほしの魚の影への目印 */
+export function showSpot(save: Pick<SaveData, 'caught' | 'shown'>, at: Vec2, bridge: AreaId | null): Vec2 | null {
+  const area = readyToShow(save);
+  if (!area) return goalSpot(save, at);
+  const spot = CARPENTER_SPOTS[area];
+  if (spot) return bridge === area ? spot : null;
+  if (area === 'offshore') return { x: AREAS.port.requester.x, y: AREAS.port.requester.y };
+  return shipSpot(at);
 }

@@ -13,6 +13,7 @@ big-fish-journey（オオモノ釣りの旅）で作業する際の指針。ゲ�
 npm install
 npm run dev     # 開発サーバ
 npm test        # ユニットテスト (Vitest)
+npm run story:page -- --out <html> # 会話を通して読むページ（1 つの HTML）を書く
 npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 ```
 
@@ -30,6 +31,7 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 ## 画面の文字
 
 - 画面の文字は、ひらがなとカタカナだけ（漢字を使わない）。魚の名前はカタカナ。題「オオモノ釣りの旅」だけ漢字を使ってよい
+- せりふを書く・直すときは、先に `docs/story/story.md`（筋・人物の口調・守ること）を読む。文は `src/game/lines.ts` に集めてある
 - 糸の張りに文字や数字を出さない
 - 説明は言葉でなくアイコンで見せる。新しい画面やボタンもまずアイコンで作る（README.md「画面の言葉とアイコン」）
 
@@ -61,5 +63,5 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 - 主人公は本番の絵（男の子・女の子の 2 種）。どのコマを使うかは `src/render/player-frame.ts`、描くのは `placeholder.ts` の `drawPlayer`・`drawPlayerReel`（PNG が無ければ仮の絵）。作り方は README.md「主人公の絵」。見本のイラストと生成の道具の写しは `illust-asset-forge/`（`UPSTREAM.md` に写した commit がある）
 - 釣る画面の背景は `src/render/reel-bg.ts` が描く。地形は `src/data/shores.ts` の数字で、直したら `src/world/shore.test.ts` を通す。置く部品は `src/data/shore-decor.ts`。作り方は README.md「釣る画面の背景」
 - 頼む人（10 人、正面の 2 コマ）と橋の大工（木づちを振る 2 コマと、歩く 4 向き × 4 コマも）は本番の絵。描くのは `placeholder.ts` の `drawPerson`（PNG が無ければ仮の絵）。主人公・木・家との描く順は `src/render/person-frame.ts`。作り方は README.md「頼む人の絵」
-- 会話の立ち絵は `assets/illust/`（`illust-asset-forge` の書き出しのコピー）。文字の層に描くのはドット絵の層だと荒れるためで、文字の層は手前に貼られるので吹き出しの上端で切る（`src/scenes/walk.ts` の `drawPortraits`）。作り方は README.md「会話の立ち絵」
-- 魚も 91 種とも本番の絵。描くのは `placeholder.ts` の `drawFish`（PNG が無ければ仮の絵。魚を足したときも、絵ができるまで仮の絵で出る）。モクズガニは図鑑だけ正面の絵（`assets/fish-zukan/`）。作り方は README.md「魚の絵」
+- 会話の立ち絵は `assets/illust/`（`illust-asset-forge` の書き出しのコピー）。文字の層に描くのはドット絵の層だと荒れるためで、文字の層は手前に貼られるので吹き出しの上端で切る（`src/render/talk-view.ts` の `drawPortraits`）。作り方は README.md「会話の立ち絵」
+- 魚も 92 種とも本番の絵。描くのは `placeholder.ts` の `drawFish`（PNG が無ければ仮の絵。魚を足したときも、絵ができるまで仮の絵で出る）。モクズガニは図鑑だけ正面の絵（`assets/fish-zukan/`）。作り方は README.md「魚の絵」

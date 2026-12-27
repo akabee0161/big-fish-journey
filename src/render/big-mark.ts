@@ -2,6 +2,11 @@
 
 /** お礼で教わる輪の半径（論理 px）。直径 5 マスで、大物が食いつく範囲（game/pick.ts の BIG_RANGE）と同じ広さ */
 export const RING_RADIUS = 40;
+/** 輪の半径と、点の数 */
+export type Ring = { radius: number; dots: number };
+export const BIG_RING: Ring = { radius: RING_RADIUS, dots: 28 };
+/** ジンベエザメの輪。直径 7 マスで、食いつく範囲（game/legend.ts の LEGEND_RANGE）と同じ広さ */
+export const LEGEND_RING: Ring = { radius: 56, dots: 40 };
 
 /** 止まってから、つぎに止まるまで（秒） */
 const REST_EVERY = 11;

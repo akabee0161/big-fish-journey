@@ -71,9 +71,21 @@ describe('parseSave', () => {
     expect(parseSave(JSON.stringify({ version: 1, player: { x: 3.5, y: 4 } })).player).toEqual({ x: 3.5, y: 4 });
   });
 
+  test('introSeen は真偽値のときだけ使い、無ければ見ていない', () => {
+    expect(emptySave().introSeen).toBe(false);
+    expect(parseSave(JSON.stringify({ version: 2, introSeen: true })).introSeen).toBe(true);
+    expect(parseSave(JSON.stringify({ version: 2, introSeen: 'yes' })).introSeen).toBe(false);
+  });
+
   test('clearSeen は真偽値のときだけ使う', () => {
     expect(parseSave(JSON.stringify({ version: 1, clearSeen: true })).clearSeen).toBe(true);
     expect(parseSave(JSON.stringify({ version: 1, clearSeen: 'yes' })).clearSeen).toBe(false);
+  });
+
+  test('legendSeen の無い・真偽値でない保存は false、true はそのまま読む', () => {
+    expect(emptySave().legendSeen).toBe(false);
+    expect(parseSave(JSON.stringify({ version: 2, legendSeen: 1 })).legendSeen).toBe(false);
+    expect(parseSave(JSON.stringify({ version: 2, legendSeen: true })).legendSeen).toBe(true);
   });
 
   test('allClearSeen の無い・真偽値でない保存は false、true はそのまま読む', () => {
@@ -95,7 +107,7 @@ describe('writeSave / loadSave', () => {
 
   test('書いて読むと同じ中身に戻る', () => {
     const s = memory();
-    const data = { version: 2 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, clearSeen: true, allClearSeen: true, look: 'girl' as const, shown: ['pond' as const], met: ['pond' as const, 'brook' as const] };
+    const data = { version: 2 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, introSeen: true, clearSeen: true, allClearSeen: true, legendSeen: true, look: 'girl' as const, shown: ['pond' as const], met: ['pond' as const, 'brook' as const] };
     writeSave(s, data);
     expect(loadSave(s)).toEqual(data);
   });
@@ -181,6 +193,10 @@ describe('latestSave（選ぶ操作が読み直す、保存済みの最新）', 
 });
 
 describe('shown（大物を見せた場所）と met（はじめての話を済ませた場所）', () => {
+  test('欄の無いセーブでダイオウイカを釣っていても、しんかい は見せたことにしない（博士の会話を飛ばさない）', () => {
+    expect(parseSave(JSON.stringify({ version: 2, caught: { raigyo: 1, daiouika: 1 } })).shown).toEqual(['pond']);
+  });
+
   const read = (v: object) => parseSave(JSON.stringify({ version: 2, ...v }));
 
   test('欄が無ければ、shown は大物の記録がある場所、met は頼みごとを済ませた場所', () => {

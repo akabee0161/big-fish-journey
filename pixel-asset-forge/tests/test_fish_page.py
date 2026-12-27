@@ -64,6 +64,12 @@ class FishPageTest(unittest.TestCase):
         widths = re.findall(r'<img class="caught"[^>]*width="(\d+)"', page)
         self.assertEqual(widths, [str(32 * 4), str(48 * 3)])
 
+    def test_legend_fish_uses_scale_3(self):
+        grid = parse(self.write("ccc", fish_text("80x40")))
+        page = build([grid], [{"id": "ccc", "name": "シシ", "area": "pond", "big": False, "legend": True}])
+        widths = re.findall(r'<img class="caught"[^>]*width="(\d+)"', page)
+        self.assertEqual(widths, [str(80 * 3)])
+
     def test_zukan_is_one_times_shown_at_game_scale_two(self):
         page = build(self.grids(), FISH)
         widths = re.findall(r'<img class="zukan"[^>]*width="(\d+)"', page)
@@ -148,6 +154,16 @@ class FishPageTest(unittest.TestCase):
             code = main([str(path), "--fish", str(table), "-o", str(self.dir / "out.html"), "--all-fish", str(self.dir)])
         self.assertEqual(code, 2)
         self.assertIn("aaa", err.getvalue())
+
+    def test_a_legend_fish_must_be_80x40_even_without_a_frame_in_the_table(self):
+        table = self.dir / "fish.json"
+        table.write_text(json.dumps([{"id": "ccc", "name": "シシ", "area": "pond", "big": False, "legend": True}]), encoding="utf-8")
+        for size, expected in (("80x40", 0), ("32x16", 2)):
+            path = self.write("ccc", fish_text(size))
+            err = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                code = main([str(path), "--fish", str(table), "-o", str(self.dir / "out.html"), "--all-fish", str(self.dir)])
+            self.assertEqual(code, expected, err.getvalue())
 
     def test_page_has_search_meta_right_after_title(self):
         page = build(self.grids(), FISH)

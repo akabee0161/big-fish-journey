@@ -12,7 +12,7 @@ vi.mock('../render/placeholder', () => ({ AREA_COLORS: {}, drawFish: vi.fn() }))
 
 /** 一覧の最初の魚の詳しい画面を開いた図鑑 */
 function openDetail() {
-  const cell = layoutZukan().sections[0]!.cells[0]!;
+  const cell = layoutZukan({}).sections[0]!.cells[0]!;
   const ctx = { save: { ...emptySave(), caught: { [cell.fish.id]: 1 } }, go: vi.fn() } as unknown as GameContext;
   const scene = createZukanScene(ctx);
   const at = { x: cell.x + CELL_W / 2, y: VIEW.y + cell.y + CELL_H / 2, id: 1 };
@@ -24,7 +24,7 @@ function openDetail() {
 describe('図鑑の進み具合を押す', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  const { sections } = layoutZukan();
+  const { sections } = layoutZukan({});
   const target = sections[2]!;
   const fish = target.cells[0]!.fish;
   /** 進み具合の 3 番目の枠 */
@@ -120,7 +120,7 @@ describe('詳しい画面の × の連打', () => {
   beforeEach(() => vi.clearAllMocks());
   /** 詳しい画面の × の所。閉じた後の一覧では、進み具合の下の段にあたる */
   const at = { x: 228, y: 108, id: 1 };
-  const first = layoutZukan().sections[0]!.cells[0]!;
+  const first = layoutZukan({}).sections[0]!.cells[0]!;
   /** 飛んでいなければ、一覧の最初の魚がある所 */
   const cell = { x: first.x + CELL_W / 2, y: VIEW.y + first.y + CELL_H / 2, id: 1 };
   const tap = (scene: ReturnType<typeof openDetail>['scene'], p: typeof at) => {

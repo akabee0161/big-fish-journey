@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
-import { FISH } from '../data/fish';
+import { FISH, LEGEND } from '../data/fish';
 import { emptySave } from '../save/save';
 import {
-  areaCounts, bigFishOf, bigThreshold, bigsLeft, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextCelebration, openedArea, regularFishOf,
+  areaCounts, bigFishOf, bigThreshold, bigsLeft, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextScene, openedArea, regularFishOf,
 } from './progress';
 
 describe('お祝い', () => {
@@ -14,15 +14,23 @@ describe('お祝い', () => {
     for (const area of AREA_ORDER) expect(isAllCleared(bigs(AREA_ORDER.filter((a) => a !== area))), area).toBe(false);
   });
 
-  test('6 か所 → 10 か所の順で、見たものは出ない', () => {
-    const six = bigs(CLEAR_AREAS);
-    const all = bigs(AREA_ORDER);
-    expect(nextCelebration({ caught: {}, clearSeen: false, allClearSeen: false })).toBeNull();
-    expect(nextCelebration({ caught: six, clearSeen: false, allClearSeen: false })).toBe('six');
-    expect(nextCelebration({ caught: six, clearSeen: true, allClearSeen: false })).toBeNull();
-    expect(nextCelebration({ caught: all, clearSeen: false, allClearSeen: false })).toBe('six');
-    expect(nextCelebration({ caught: all, clearSeen: true, allClearSeen: false })).toBe('all');
-    expect(nextCelebration({ caught: all, clearSeen: true, allClearSeen: true })).toBeNull();
+  test('6 か所 → 10 か所 → 結び の順で、見たものは出ない', () => {
+    const seen = (caught: Record<string, number>, ...flags: ('clearSeen' | 'allClearSeen' | 'legendSeen')[]) =>
+      nextScene({ ...emptySave(), caught, ...Object.fromEntries(flags.map((f) => [f, true])) });
+    const [six, all] = [bigs(CLEAR_AREAS), bigs(AREA_ORDER)];
+    const legend = { ...all, [LEGEND.id]: 1 };
+    const [walk, ending] = [{ to: 'walk' }, { to: 'ending' }];
+    const clear = (arg: string) => ({ to: 'clear', arg });
+    expect(seen({})).toEqual(walk);
+    expect(seen(six)).toEqual(clear('six'));
+    expect(seen(six, 'clearSeen')).toEqual(walk);
+    expect(seen(all)).toEqual(clear('six'));
+    expect(seen(all, 'clearSeen')).toEqual(clear('all'));
+    expect(seen(all, 'clearSeen', 'allClearSeen')).toEqual(walk);
+    expect(seen(legend)).toEqual(clear('six'));
+    expect(seen(legend, 'clearSeen')).toEqual(clear('all'));
+    expect(seen(legend, 'clearSeen', 'allClearSeen')).toEqual(ending);
+    expect(seen(legend, 'clearSeen', 'allClearSeen', 'legendSeen')).toEqual(walk);
   });
 });
 
@@ -109,6 +117,20 @@ describe('開く場所', () => {
     expect(isAreaOpen('stream', ['pond', 'brook'])).toBe(true);
     expect(isBigAvailable('brook', before)).toBe(false);
     expect(isBigAvailable('brook', { ...before, ...caughtOf(['gigi']) })).toBe(true);
+  });
+});
+
+describe('隠しボスは大物にも普通の魚にも数えない', () => {
+  test('おき の大物はクロマグロのまま。普通の魚に入らず、釣っていなくても 10 か所のお祝いが出る', () => {
+    expect(bigFishOf('offshore').id).toBe('kuromaguro');
+    expect(regularFishOf('offshore')).not.toContain(LEGEND);
+    expect(isAllCleared(caughtOf(AREA_ORDER.map((a) => bigFishOf(a).id)))).toBe(true);
+    expect(openedArea(LEGEND, true)).toBeNull();
+  });
+  test('図鑑の数は、釣ったあとだけ 1 つ増える', () => {
+    const before = areaCounts('offshore', {});
+    expect(before.total).toBe(FISH.filter((f) => f.area === 'offshore').length - 1);
+    expect(areaCounts('offshore', { [LEGEND.id]: 1 })).toEqual({ caught: 1, total: before.total + 1 });
   });
 });
 

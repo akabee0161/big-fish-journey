@@ -14,9 +14,12 @@ export const FISH_SCREEN_X = 215;
 /** 大物の影の高さの半分 */
 export const BIG_HALF = 22;
 export const SMALL_HALF = 16;
+/** 隠しボス（コマの高さ 40）の影の高さの半分 */
+export const LEGEND_HALF = 40;
 
-/** 影の高さの半分。大物と、縦に長い魚（コマの高さ 24）は大きい方。frameH は絵が無ければ null */
-export function shadowHalf(big: boolean, frameH: number | null): number {
+/** 影の高さの半分。隠しボスはいちばん大きい。大物と、縦に長い魚（コマの高さ 24）は大きい方。frameH は絵が無ければ null */
+export function shadowHalf(big: boolean, frameH: number | null, legend = false): number {
+  if (legend || (frameH !== null && frameH >= 40)) return LEGEND_HALF;
   return big || (frameH !== null && frameH >= 24) ? BIG_HALF : SMALL_HALF;
 }
 
@@ -92,6 +95,7 @@ export function fishPos(area: AreaId, spot: SpotKind, depth: number, half: numbe
 
 /** 影の中心から、頭の先と尾の先まで（half は影の高さの半分） */
 export function bodyReach(half: number): { head: number; tail: number } {
+  if (half >= LEGEND_HALF) return { head: 80, tail: 80 };
   return half >= BIG_HALF ? { head: 48, tail: 48 } : { head: 32, tail: 38 };
 }
 

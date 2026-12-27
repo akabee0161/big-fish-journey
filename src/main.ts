@@ -12,6 +12,7 @@ import { loadTileSprites } from './render/tile-sprites';
 import type { Fish } from './core/types';
 import { createCaughtScene } from './scenes/caught';
 import { createClearScene } from './scenes/clear';
+import { createEndingScene } from './scenes/ending';
 import { createChooseScene } from './scenes/choose';
 import { createReelScene, type ReelArg } from './scenes/reel';
 import { createZukanScene } from './scenes/zukan';
@@ -95,6 +96,9 @@ const ctx: GameContext = {
         return;
       case 'clear':
         setScene(createClearScene(ctx, arg as Celebration));
+        return;
+      case 'ending':
+        setScene(createEndingScene(ctx));
         return;
       case 'caught': {
         const a = arg as { fish: Fish; firstTime: boolean };

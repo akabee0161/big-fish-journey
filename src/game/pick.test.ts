@@ -9,9 +9,9 @@ import { reachable } from '../world/path';
 import { BIG_CHANCE, BIG_RANGE, pickFish } from './pick';
 import { bigFishOf, bigThreshold, regularFishOf } from './progress';
 
-const NONE = {};
+const NONE = { caught: {}, shown: [] };
 /** 大物が出る条件を満たした pond の記録 */
-const pondReady = Object.fromEntries(regularFishOf('pond').slice(0, bigThreshold('pond')).map((f) => [f.id, 1]));
+const pondReady = { caught: Object.fromEntries(regularFishOf('pond').slice(0, bigThreshold('pond')).map((f) => [f.id, 1])), shown: [] };
 const far = { x: 0, y: 0 };
 
 describe('pickFish', () => {
@@ -54,6 +54,13 @@ describe('pickFish', () => {
   test('大物は抽選に入らない（bigSpot の外では出ない）', () => {
     const rng = seededRng(5);
     for (let i = 0; i < 2000; i++) expect(pickFish('pond', 'weed', far, pondReady, rng).big).toBe(false);
+  });
+
+  test('隠しボスは、どの位置の抽選にも出ない（重みの合計が 0 の位置も）', () => {
+    const rng = seededRng(11);
+    for (const spot of ['shore', 'deep', 'weed', 'rock', 'current'] as const) {
+      for (let i = 0; i < 2000; i++) expect(pickFish('offshore', spot, far, NONE, rng).legend).toBeUndefined();
+    }
   });
 
   test('重みの合計が 0 なら、大物以外から等しい確率で', () => {

@@ -5,7 +5,8 @@ import { drawFish, drawPlayer } from '../render/placeholder';
 import { capsule } from '../render/shapes';
 import { emptySave, type SaveData } from '../save/save';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
-import type { GameContext } from './context';
+import { needsEnding, nextScene, type NextScene } from '../game/progress';
+import { goNext, type GameContext } from './context';
 import type { Scene } from './scene';
 
 type Rect = { x: number; y: number; w: number; h: number };
@@ -24,9 +25,10 @@ export function hasProgress(caught: Record<string, number>): boolean {
   return Object.keys(caught).length > 0;
 }
 
-/** 「はじめる」「つづきから」を押した後の行き先。look が無く、つづきも無いときだけ選ぶ画面（古いセーブの「つづきから」では選ばせない） */
-export function afterStart(save: Pick<SaveData, 'look' | 'caught'>): 'choose' | 'walk' {
-  return save.look === null && !hasProgress(save.caught) ? 'choose' : 'walk';
+/** 「はじめる」「つづきから」を押した後の行き先。look が無く、つづきも無いときだけ選ぶ画面（古いセーブの「つづきから」では選ばせない）。結びを見終えていなければ、結び（お祝いも残っていれば、その前のお祝い）から */
+export function afterStart(save: SaveData): NextScene | { to: 'choose' } {
+  if (needsEnding(save)) return nextScene(save);
+  return save.look === null && !hasProgress(save.caught) ? { to: 'choose' } : { to: 'walk' };
 }
 
 /** 何もしない描画先 */
@@ -148,13 +150,15 @@ export function createTitleScene(ctx: GameContext): Scene {
           cancelledAt = time;
         } else if (inRect(CONFIRM_OK, e.x, e.y)) {
           ctx.persist(emptySave());
-          ctx.go(afterStart(ctx.save));
+          goNext(ctx, afterStart(ctx.save));
         }
         return;
       }
       if (!cornerReady(time - cancelledAt)) return;
-      if (inRect(MAIN_BUTTON, e.x, e.y)) ctx.go(afterStart(ctx.save));
-      else if (progress && inRect(RESTART_BUTTON, e.x, e.y)) confirming = true;
+      if (inRect(MAIN_BUTTON, e.x, e.y)) {
+        ctx.save = ctx.latestSave(); // タイトルを開いている間に、別のタブで進んだ分も見る
+        goNext(ctx, afterStart(ctx.save));
+      } else if (progress && inRect(RESTART_BUTTON, e.x, e.y)) confirming = true;
     },
   };
 }

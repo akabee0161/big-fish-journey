@@ -1,12 +1,13 @@
 import { describe, expect, test } from 'vitest';
 import type { AreaId, Fish } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
-import { fishById } from '../data/fish';
+import { LEGEND, fishById } from '../data/fish';
 import { emptySave, type SaveData } from '../save/save';
 import {
-  CARPENTER_SPOTS, applyTalk, nextStep, boatTalks, carpenterBridge, carpenterTalks, leaveTalk, nextClosed, prevArea, readyToShow, requesterTalks,
+  CARPENTER_SPOTS, applyTalk, nextStep, boatTalks, carpenterBridge, carpenterTalks, introTalk, leaveTalk, needsIntro, nextClosed, prevArea, readyToShow, requesterTalks, showTo,
   type Talk, type TalkStep,
 } from './journey';
+import { REQUESTER_LINES, SHOW_LINES } from './lines';
 import { bigFishOf, bigThreshold, regularFishOf } from './progress';
 
 const wantOf = (area: AreaId): Fish => fishById(AREAS[area].requester.wantFishId)!;
@@ -16,46 +17,49 @@ const enough = (area: AreaId) => regularFishOf(area).slice(0, bigThreshold(area)
 const saveOf = (part: Partial<SaveData>): SaveData => ({ ...emptySave(), ...part });
 const before = (area: AreaId) => AREA_ORDER.slice(0, AREA_ORDER.indexOf(area));
 
-const other = (lines: string[], fish: Fish | null = null, shadow = false): TalkStep => ({ speaker: 'other', lines, fish, shadow });
-const player = (lines: string[], fish: Fish | null = null): TalkStep => ({ speaker: 'player', lines, fish, shadow: false });
+const other = (lines: string[], fish: Fish | null = null, shadow = false): TalkStep => ({ speaker: 'other', lines, fish, shadow, star: false });
+/** 「ほしの魚の影」を出す段 */
+const star = (lines: string[]): TalkStep => ({ ...other(lines), star: true });
+const player = (lines: string[], fish: Fish | null = null): TalkStep => ({ speaker: 'player', lines, fish, shadow: false, star: false });
 
 const namazu = wantOf('pond');
-const ask = (f: Fish) => other([`${f.name}が`, 'みたいなあ'], f, true);
+const ask = (area: AreaId) => other(REQUESTER_LINES[area].ask, wantOf(area), true);
 const sure = player(['うん！ まかせて！']);
-const thanks = other(['わあ！ ありがとう！', 'おれいに おおものの', 'ばしょを おしえるね']);
+const thanks = (area: AreaId) => other(REQUESTER_LINES[area].thanks);
+const hint = (area: AreaId) => other(REQUESTER_LINES[area].hint);
 const more = (n: number) => other([`あと ${n} しゅるい`, 'さかなを つると', 'おおものが でてくるよ']);
 
 describe('頼む人の会話', () => {
   test('はじめて・まだ釣っていない', () => {
-    expect(requesterTalks('pond', emptySave())).toEqual([{ who: 'pond', steps: [ask(namazu), sure], end: 'met', area: 'pond' }]);
+    expect(requesterTalks('pond', emptySave())).toEqual([{ who: 'pond', steps: [ask('pond'), sure], end: 'met', area: 'pond' }]);
   });
 
   test('はじめて・もう釣っている', () => {
     const save = saveOf({ caught: caughtOf(...enough('pond'), namazu) });
     expect(requesterTalks('pond', save)).toEqual([
-      { who: 'pond', steps: [ask(namazu), player(['もう つったよ！ みて！'], namazu), thanks], end: 'hint', area: 'pond' },
+      { who: 'pond', steps: [ask('pond'), player(['もう つったよ！ みて！'], namazu), thanks('pond')], end: 'hint', area: 'pond' },
     ]);
   });
 
   test('2 回目・釣ってきた', () => {
     const save = saveOf({ met: ['pond'], caught: caughtOf(...enough('pond'), namazu) });
     expect(requesterTalks('pond', save)).toEqual([
-      { who: 'pond', steps: [player(['つって きたよ！ みて！'], namazu), thanks], end: 'hint', area: 'pond' },
+      { who: 'pond', steps: [player(['つって きたよ！ みて！'], namazu), thanks('pond')], end: 'hint', area: 'pond' },
     ]);
   });
 
   test('2 回目・まだ', () => {
-    expect(requesterTalks('pond', saveOf({ met: ['pond'] }))).toEqual([{ who: 'pond', steps: [ask(namazu), sure], end: 'none', area: 'pond' }]);
+    expect(requesterTalks('pond', saveOf({ met: ['pond'] }))).toEqual([{ who: 'pond', steps: [ask('pond'), sure], end: 'none', area: 'pond' }]);
   });
 
   test('お礼の後、大物の前・後', () => {
     const done = saveOf({ met: ['pond'], requestsDone: ['pond'], caught: caughtOf(...enough('pond')) });
     expect(requesterTalks('pond', done)).toEqual([
-      { who: 'pond', steps: [other(['おおものは', 'きいろい わの なかだよ'])], end: 'none', area: 'pond' },
+      { who: 'pond', steps: [hint('pond')], end: 'none', area: 'pond' },
     ]);
     const caught = { ...done.caught, ...caughtOf(bigFishOf('pond')) };
     expect(requesterTalks('pond', { ...done, caught })).toEqual([
-      { who: 'pond', steps: [other(['おおものを つったんだね', 'すごい！'])], end: 'none', area: 'pond' },
+      { who: 'pond', steps: [other(REQUESTER_LINES.pond.after)], end: 'none', area: 'pond' },
     ]);
   });
 
@@ -66,7 +70,7 @@ describe('頼む人の会話', () => {
     expect(talks.map((t) => t.end)).toEqual(['hint', 'none']);
     expect(talks[1]).toEqual({ who: 'pond', steps: [more(left)], end: 'none', area: 'pond' });
     expect(requesterTalks('pond', { ...save, requestsDone: ['pond'] })).toEqual([
-      { who: 'pond', steps: [other(['おおものは', 'きいろい わの なかだよ']), more(left)], end: 'none', area: 'pond' },
+      { who: 'pond', steps: [hint('pond'), more(left)], end: 'none', area: 'pond' },
     ]);
   });
 });
@@ -75,18 +79,18 @@ describe('船長（みなと の頼む人）に、大物を見せる', () => {
   const big = bigFishOf('port');
   const kasago = wantOf('port');
   const atPort = (part: Partial<SaveData>) => saveOf({ shown: before('port'), ...part });
-  const praise = other(['りっぱな おおものだ！', 'ふねに のせて あげる！', 'ふねを さわってね']);
-  const show = (words: string): Talk => ({ who: 'port', steps: [player([words], big), praise], end: 'open', area: 'offshore' });
+  const { praise, clue, close } = SHOW_LINES.port;
+  const show = (words: string): Talk => ({ who: 'port', steps: [player([words], big), other(praise), star(clue), other([...close, 'ふねを さわってね'])], end: 'open', area: 'offshore' });
 
   test('大物とはじめての頼みごとが重なれば、頼みごと → 見せる の順', () => {
     expect(requesterTalks('port', atPort({ caught: caughtOf(big) }))).toEqual([
-      { who: 'port', steps: [ask(kasago), sure], end: 'met', area: 'port' },
+      { who: 'port', steps: [ask('port'), sure], end: 'met', area: 'port' },
       show('それから これも みて！'),
     ]);
   });
 
   test('お題の魚も釣っていれば、お礼（足りなければ しゅるい）まで済ませてから見せる', () => {
-    const first: Talk = { who: 'port', steps: [ask(kasago), player(['もう つったよ！ みて！'], kasago), thanks], end: 'hint', area: 'port' };
+    const first: Talk = { who: 'port', steps: [ask('port'), player(['もう つったよ！ みて！'], kasago), thanks('port')], end: 'hint', area: 'port' };
     const full = atPort({ caught: caughtOf(big, kasago, ...enough('port')) });
     expect(requesterTalks('port', full)).toEqual([first, show('それから これも みて！')]);
     const few = requesterTalks('port', atPort({ caught: caughtOf(big, kasago) }));
@@ -103,7 +107,7 @@ describe('船長（みなと の頼む人）に、大物を見せる', () => {
 
   test('見せた後は、ほかの頼む人と同じ', () => {
     const after = atPort({ shown: [...before('port'), 'port'], met: ['port'], caught: caughtOf(big) });
-    expect(requesterTalks('port', after)).toEqual([{ who: 'port', steps: [ask(kasago), sure], end: 'none', area: 'port' }]);
+    expect(requesterTalks('port', after)).toEqual([{ who: 'port', steps: [ask('port'), sure], end: 'none', area: 'port' }]);
   });
 });
 
@@ -126,7 +130,9 @@ describe('大工の会話', () => {
       who: 'carpenter',
       steps: [
         player(['みて！ おおものだよ！'], bigFishOf('pond')),
-        other(['すごい おおものだ！', 'ちからが わいてきた！', 'はしを なおすよ！']),
+        other(['すごい おおものだ！', 'でも せなかに', 'ほしは ないなあ']),
+        star(['ほしの さかなは', 'うみに いるらしいよ']),
+        other(['げんきが でた！', 'はしを なおすよ！']),
       ],
       end: 'open',
       area: 'brook',
@@ -146,18 +152,91 @@ describe('大工の会話', () => {
   });
 });
 
+describe('博士に、ダイオウイカを見せる', () => {
+  const squid = bigFishOf('deep');
+  const save = (part: Partial<SaveData>) => saveOf({ shown: before('deep'), caught: caughtOf(squid), ...part });
+  const shown = {
+    who: 'deep', end: 'legend', area: 'deep',
+    steps: [
+      player(['ついに つったよ！', 'ぬしだ！'], squid),
+      other(['すごい！ でも まって', 'せなかに ほしが ないわ']),
+      player(['ええーっ！？']),
+      other(['ほしの さかなは', 'うみの うえの ほうを', 'およぐはずよ']),
+      star(['ひろくて あたたかい…', 'そう！ おきだわ！']),
+      player(['おきに いって みる！']),
+    ],
+  };
+
+  test('はじめて話し、お題がまだなら、頼む会話のあとに見せる', () => {
+    expect(requesterTalks('deep', save({}))).toEqual([{ who: 'deep', steps: [ask('deep'), sure], end: 'met', area: 'deep' }, shown]);
+  });
+  test('2 度目でお題がまだ・もう済んだ なら、見せるだけ', () => {
+    expect(requesterTalks('deep', save({ met: ['deep'] }))).toEqual([shown]);
+    expect(requesterTalks('deep', save({ met: ['deep'], requestsDone: ['deep'] }))).toEqual([shown]);
+  });
+  test('お題の魚も釣っていれば、お礼まで済ませてから見せる', () => {
+    const talks = requesterTalks('deep', save({ met: ['deep'], caught: caughtOf(squid, wantOf('deep'), ...enough('deep')) }));
+    expect(talks.map((t) => t.end)).toEqual(['hint', 'legend']);
+  });
+  test('見せると しんかい が shown に入り、もう見せない。開く場所は増えない', () => {
+    const after = applyTalk(save({}), shown as Talk);
+    expect(after.shown).toEqual(AREA_ORDER);
+    expect(nextClosed(after.shown)).toBeNull();
+    expect(requesterTalks('deep', { ...after, requestsDone: ['deep'] }).map((t) => t.end)).toEqual(['none']);
+  });
+  test('会話の間にダイオウイカの記録が消えていたら、見せたことにしない', () => {
+    expect(applyTalk(emptySave(), shown as Talk)).toEqual(emptySave());
+  });
+});
+
+describe('結びの後の、おじいさん', () => {
+  const save = { shown: AREA_ORDER, caught: caughtOf(LEGEND, bigFishOf('pond'), ...enough('pond')), legendSeen: true };
+  test('頼まれごとが済んでいれば、ゆめが かなった と言う', () => {
+    expect(requesterTalks('pond', saveOf({ ...save, requestsDone: ['pond'] })).map((t) => t.steps)).toEqual([[other(['ゆめが かなったわい', 'つぎは なにを つろうかの'])]]);
+  });
+  test('済んでいなければ、頼む会話が先', () => {
+    expect(requesterTalks('pond', saveOf(save))[0]!.steps[0]).toEqual(ask('pond'));
+  });
+  test('博士は、ジンベエザメを釣った後、見つかったことを喜ぶ', () => {
+    const deep = saveOf({ shown: AREA_ORDER, requestsDone: ['deep'], caught: caughtOf(bigFishOf('deep')) });
+    expect(requesterTalks('deep', deep)[0]!.steps).toEqual([other(REQUESTER_LINES.deep.after)]);
+    expect(requesterTalks('deep', { ...deep, caught: { ...deep.caught, [LEGEND.id]: 1 } })[0]!.steps).toEqual([other(['ほしの さかな いたのね！', 'だいはっけんだわ！'])]);
+  });
+  test('ほかの人の言葉は変わらない', () => {
+    expect(requesterTalks('port', saveOf({ ...save, caught: caughtOf(bigFishOf('port')), requestsDone: ['port'] }))[0]!.steps).toEqual([other(REQUESTER_LINES.port.after)]);
+  });
+});
+
+test('釣れた画面で見せに行く相手', () => {
+  expect(showTo(bigFishOf('pond'), true)).toBe('carpenter');
+  expect(showTo(bigFishOf('rocky'), true)).toBe('carpenter');
+  for (const area of ['port', 'offshore', 'coral'] as const) expect(showTo(bigFishOf(area), true)).toBe('port');
+  expect(showTo(bigFishOf('deep'), true)).toBe('deep');
+  for (const fish of [bigFishOf('deep'), bigFishOf('pond')]) expect(showTo(fish, false)).toBeNull();
+  for (const fish of [LEGEND, fishById('funa')!]) expect(showTo(fish, true)).toBeNull();
+});
+
 describe('船の会話', () => {
-  test.each(['offshore', 'coral', 'deep'] as const)('見せる大物があれば、船長に見せて %s へ行けるようになる', (area) => {
-    const big = bigFishOf(prevArea(area)!);
+  test.each(['offshore', 'coral'] as const)('見せる大物があれば、船長に見せて %s へ行けるようになる', (area) => {
+    const from = prevArea(area) as 'port' | 'offshore';
+    const big = bigFishOf(from);
+    const { praise, clue, close } = SHOW_LINES[from];
     const save = saveOf({ shown: before(prevArea(area)!), caught: caughtOf(big) });
     for (const anyOpen of [true, false]) {
       expect(boatTalks(save, anyOpen)).toEqual([{
         who: 'port',
-        steps: [player(['みて！ おおものだよ！'], big), other(['りっぱな おおものだ！', 'ふねに のせて あげる！'])],
+        steps: [player(['みて！ おおものだよ！'], big), other(praise), star(clue), other(close)],
         end: 'open',
         area,
       }]);
     }
+  });
+
+  test('さんごのうみ の大物を見せると、わざと違う方へ思わせる（ほしの影でなく、ダイオウイカの影）', () => {
+    const save = saveOf({ shown: before('coral'), caught: caughtOf(bigFishOf('coral')) });
+    const [talk] = boatTalks(save, true);
+    expect(talk!.area).toBe('deep');
+    expect(talk!.steps[2]).toEqual(other(['くらい うみの そこに', 'ぬしが いるんですって！'], bigFishOf('deep'), true));
   });
 
   test('見せる大物が無いとき、行き先があれば話さず、無ければ まだ乗れない', () => {
@@ -170,7 +249,7 @@ describe('船の会話', () => {
 });
 
 test('せりふは、吹き出しに入る長さ（1 行に空白を除いて 12 文字、3 行まで。魚の絵があれば 2 行まで）', () => {
-  const talks: Talk[] = (Object.keys(CARPENTER_SPOTS) as AreaId[]).map(leaveTalk);
+  const talks: Talk[] = [introTalk('boy'), introTalk('girl'), ...(Object.keys(CARPENTER_SPOTS) as AreaId[]).map(leaveTalk)];
   AREA_ORDER.forEach((area, i) => {
     const shown = AREA_ORDER.slice(0, i);
     const want = wantOf(area);
@@ -187,12 +266,36 @@ test('せりふは、吹き出しに入る長さ（1 行に空白を除いて 12
   });
   expect(talks.length).toBeGreaterThan(100);
   for (const step of talks.flatMap((t) => t.steps)) {
-    expect(step.lines.length, step.lines.join('／')).toBeLessThanOrEqual(step.fish ? 2 : 3);
+    expect(step.lines.length, step.lines.join('／')).toBeLessThanOrEqual(step.fish || step.star ? 2 : 3);
     for (const line of step.lines) {
       expect(line.replaceAll(' ', '').length, line).toBeLessThanOrEqual(12);
-      expect(line, '画面の文字は、ひらがな・カタカナだけ').toMatch(/^[ぁ-んァ-ヶー0-9 ！]+$/);
+      expect(line, '画面の文字は、ひらがな・カタカナだけ').toMatch(/^[ぁ-んァ-ヶー0-9 ！？。、…]+$/);
     }
   }
+});
+
+describe('始まりの会話', () => {
+  test('まだ何も釣っておらず、始まりを見ていないときだけ出す', () => {
+    expect(needsIntro(emptySave())).toBe(true);
+    expect(needsIntro(saveOf({ caught: { funa: 1 } }))).toBe(false);
+    expect(needsIntro(saveOf({ introSeen: true }))).toBe(false);
+  });
+
+  test('おじいさんと 5 段話し、2 段目で ほしの魚の影を見せる', () => {
+    const talk = introTalk('boy');
+    expect(talk.who).toBe('pond');
+    expect(talk.steps.map((s) => s.speaker)).toEqual(['other', 'other', 'other', 'player', 'other']);
+    expect(talk.steps.map((s) => s.star)).toEqual([false, true, false, false, false]);
+  });
+
+  test('主人公は、女の子なら わたし、ほかは ぼく', () => {
+    expect(introTalk('girl').steps[3]!.lines).toEqual(['わたしは しんじるよ！', 'ぜったい みつける！']);
+    for (const look of ['boy', null] as const) expect(introTalk(look).steps[3]!.lines[0]).toBe('ぼくは しんじるよ！');
+  });
+
+  test('終わると、見たことにする', () => {
+    expect(applyTalk(emptySave(), introTalk('boy'))).toEqual({ ...emptySave(), introSeen: true });
+  });
 });
 
 describe('会話が終わったときの記録', () => {

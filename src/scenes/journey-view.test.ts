@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { AreaId } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
+import { LEGEND } from '../data/fish';
 import worldJson from '../data/world.json';
 import { CARPENTER_SPOTS } from '../game/journey';
 import { bigFishOf } from '../game/progress';
@@ -11,7 +12,7 @@ import { cameraFor } from '../world/camera';
 import { loadWorld } from '../world/map';
 import { regionAt } from '../world/regions';
 import { SAIL_STOPS, sailStopAt } from '../world/sail';
-import { PAN_MARK_H, edgeArrow, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
+import { PAN_MARK_H, edgeArrow, markedStop, mendAt, panAt, panMark, showSpot, spriteOnScreen } from './journey-view';
 
 describe('大物の場所を映す動き', () => {
   test('1 秒で着き、2.4 秒止まり、0.9 秒で戻る', () => {
@@ -90,7 +91,6 @@ describe('見せる相手のいるマス', () => {
 
   test('見せる大物が無ければ null', () => {
     expect(showSpot({ caught: {}, shown: [] }, land, 'brook')).toBeNull();
-    expect(showSpot({ caught: { [bigFishOf('deep').id]: 1 }, shown: before('deep') }, land, null)).toBeNull();
   });
   test('橋の場所は大工、みなと の大物は船長', () => {
     expect(showSpot(holding('pond'), land, 'brook')).toEqual({ x: 20, y: 72 });
@@ -110,6 +110,25 @@ describe('見せる相手のいるマス', () => {
         expect(sailStopAt(world, spot.x, spot.y)?.area, `${area} を ${stop.area} で`).toBe(stop.area);
       }
     }
+  });
+
+  const ship = { port: { x: 71, y: 121 }, coral: { x: 44, y: 163 }, deep: { x: 72, y: 150 }, offshore: { x: 12, y: 150 } };
+  const spots = (save: Parameters<typeof showSpot>[0]) =>
+    Object.fromEntries(SAIL_STOPS.map((s) => [s.area, showSpot(save, s.area === 'port' ? land : s.dock, null)]));
+  test('ダイオウイカを釣ったら、しんかい では博士、ほかの場所では船', () => {
+    const { x, y } = AREAS.deep.requester;
+    expect(spots(holding('deep'))).toEqual({ ...ship, deep: { x, y } });
+  });
+  test('ほしの魚の影が出たら、おき では何も出さず、ほかの場所では船。釣ったらどこにも出さない', () => {
+    const save = { ...holding('deep'), shown: AREA_ORDER };
+    expect(spots(save)).toEqual({ ...ship, offshore: null });
+    expect(spots({ ...save, caught: { ...save.caught, [LEGEND.id]: 1 } })).toEqual({ port: null, offshore: null, coral: null, deep: null });
+  });
+  test('行き先の画面で「!」を付けるのは、博士の しんかい か、影の出た おき', () => {
+    expect(markedStop({ caught: {}, shown: before('deep') })).toBeNull();
+    expect(markedStop(holding('deep'))).toBe('deep');
+    expect(markedStop({ ...holding('deep'), shown: AREA_ORDER })).toBe('offshore');
+    expect(markedStop({ caught: { ...holding('deep').caught, [LEGEND.id]: 1 }, shown: AREA_ORDER })).toBeNull();
   });
 });
 

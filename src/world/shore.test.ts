@@ -5,7 +5,7 @@ import { FISH } from '../data/fish';
 import { SHORES } from '../data/shores';
 import { placeholderFishSize } from '../render/placeholder-fish';
 import {
-  BIG_HALF, CATCH_X, SMALL_HALF, bodyReach, cameraX, chaseX, dartPos, fishPos, floorY, pickShape, restY, shadowHalf, shapeCount,
+  BIG_HALF, LEGEND_HALF, CATCH_X, SMALL_HALF, bodyReach, cameraX, chaseX, dartPos, fishPos, floorY, pickShape, restY, shadowHalf, shapeCount,
   steepness, waterDepth,
 } from './shore';
 
@@ -264,6 +264,34 @@ test('影の高さの半分は、大物と高さ 24 の魚が大きい方。絵�
   expect(shadowHalf(true, 24)).toBe(BIG_HALF);
   expect(shadowHalf(true, null)).toBe(BIG_HALF);
   expect(shadowHalf(false, null)).toBe(SMALL_HALF);
+});
+
+test('隠しボスの体（前後 80・上下 40）は、おき のどの位置でも、走っても、水面・底・画面の中に収まる', () => {
+  expect(shadowHalf(false, 40)).toBe(LEGEND_HALF);
+  expect(shadowHalf(false, null, true)).toBe(LEGEND_HALF);
+  const { head, tail } = bodyReach(LEGEND_HALF);
+  expect({ head, tail }).toEqual({ head: 80, tail: 80 });
+  const { surfaceY, width } = SHORES.offshore;
+  const bad = new Set<string>();
+  for (const [area, spot, v] of ALL.filter(([a]) => a === 'offshore')) {
+    for (const d of DEPTHS) {
+      const base = fishPos(area, spot, d, LEGEND_HALF, v);
+      for (const [dx, dy] of [[0, 0], [40, 0], [8, 62], [8, -72]] as const) {
+        for (const sway of [-4, 0, 4]) {
+          const p = dartPos(area, spot, base, { x: dx + sway, y: dy }, LEGEND_HALF, tail, v);
+          const cam = chaseX(area, base.x, p.x, tail, true);
+          const where = `${spot} ${d.toFixed(2)} ${dx},${dy}`;
+          if (p.y - LEGEND_HALF < surfaceY - 0.001 && p.y < base.y - 0.001) bad.add(`水面 ${where}`);
+          if (p.x + tail > width || p.x - head - cam < 0 || p.x + tail - cam > 270) bad.add(`画面 ${where}`);
+          for (let x = p.x - head; x <= p.x + tail; x += 2) {
+            const floor = floorY(area, spot, x, v);
+            if (floor - surfaceY >= LEGEND_HALF * 2 && p.y + LEGEND_HALF > floor + 0.001) bad.add(`底 ${where}`);
+          }
+        }
+      }
+    }
+  }
+  expect([...bad]).toEqual([]);
 });
 
 describe('走る魚と画面の位置', () => {

@@ -1,0 +1,47 @@
+{
+  "jinbeizame_back": {
+    "swatch": "jinbeizame_sw_back",
+    "kind": "creature",
+    "note": "ジンベエザメの背・背びれ・胸びれ・尾の上側の濃い青灰色"
+  },
+  "jinbeizame_dot": {
+    "swatch": "jinbeizame_sw_dot",
+    "kind": "creature",
+    "note": "ジンベエザメの背の白い点（ほかの所に使わない専用の色。釣る画面の影で光らせる）"
+  },
+  "jinbeizame_base": {
+    "swatch": "jinbeizame_sw_base",
+    "kind": "creature",
+    "note": "ジンベエザメの体の横と、背の縦の帯"
+  },
+  "jinbeizame_ridge": {
+    "swatch": "jinbeizame_sw_ridge",
+    "kind": "creature",
+    "note": "ジンベエザメのえらの切れ目"
+  },
+  "jinbeizame_belly": {
+    "swatch": "jinbeizame_sw_belly",
+    "kind": "creature",
+    "note": "ジンベエザメの腹"
+  },
+  "jinbeizame_belly_shade": {
+    "swatch": "jinbeizame_sw_belly_shade",
+    "kind": "creature",
+    "note": "ジンベエザメの腹の下の影"
+  },
+  "jinbeizame_fin_low": {
+    "swatch": "jinbeizame_sw_fin_low",
+    "kind": "creature",
+    "note": "ジンベエザメの胸びれ・尾の下側と尻びれ"
+  },
+  "jinbeizame_mouth": {
+    "swatch": "jinbeizame_sw_mouth",
+    "kind": "creature",
+    "note": "ジンベエザメの口の中（口を開くコマだけ）"
+  },
+  "jinbeizame_lip": {
+    "swatch": "jinbeizame_sw_lip",
+    "kind": "creature",
+    "note": "ジンベエザメの口を開いたときのくちびる"
+  }
+}
