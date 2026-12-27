@@ -22,13 +22,16 @@ def fish_text(width: int = 32, height: int = 16, *, hole: bool = False, edge: bo
     cx, cy = (width - 1) / 2, (height - 1) / 2
     rx, ry = (width - 1) / 2 - 2, (height - 1) / 2 - 2
 
-    def inside(x: int, y: int, shrink: float = 0.0) -> bool:
-        return ((x - cx) / (rx - shrink)) ** 2 + ((y - cy) / (ry - shrink)) ** 2 <= 1.0
+    def inside(x: int, y: int) -> bool:
+        return ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0
+
+    def inner(x: int, y: int) -> bool:
+        return all(inside(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
 
     for y in range(height):
         for x in range(width):
             if inside(x, y):
-                rows[y][x] = "b" if inside(x, y, 1.0) else "o"
+                rows[y][x] = "b" if inner(x, y) else "o"
     if edge:
         rows[0][width // 2] = "o"  # 画像の上端に輪郭が触れる
     if hole:
@@ -56,6 +59,9 @@ class FishCheckTest(unittest.TestCase):
     def test_good_big_fish_passes(self):
         self.assertEqual(check(self.grid(fish_text(48, 24))), [])
 
+    def test_good_legend_fish_passes(self):
+        self.assertEqual(check(self.grid(fish_text(80, 40))), [])
+
     def test_good_tall_fish_passes(self):
         self.assertEqual(check(self.grid(fish_text(24, 24))), [])
 
@@ -65,7 +71,7 @@ class FishCheckTest(unittest.TestCase):
 
     def test_wrong_size_fails(self):
         problems = check(self.grid(fish_text(40, 20)))
-        self.assertTrue(any("大きさが 32x16・48x24・24x24 のどれでもない" in p for p in problems), problems)
+        self.assertTrue(any("大きさが 32x16・48x24・24x24・80x40 のどれでもない" in p for p in problems), problems)
 
     def test_hole_in_outline_fails(self):
         problems = check(self.grid(fish_text(hole=True)))

@@ -90,6 +90,7 @@ describe('sheetRect', () => {
     expect(sheetLayout(192, 48)).toEqual({ w: 48, h: 24, columns: 4 });
     expect(sheetLayout(384, 32)).toEqual({ w: 32, h: 16, columns: 12 });
     expect(sheetLayout(576, 48)).toEqual({ w: 48, h: 24, columns: 12 });
+    expect(sheetLayout(960, 80)).toEqual({ w: 80, h: 40, columns: 12 });
   });
 
   it('縦に長い魚の 24×24 のコマは、横と縦が同じ', () => {
