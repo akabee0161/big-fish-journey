@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { Fish, SpotKind } from '../core/types';
 import { FISH } from './fish';
 
-type RosterFish = Fish & { frame: [number, number]; mouth: boolean; lane: string };
+type RosterFish = Fish & { legend?: boolean; frame: [number, number]; mouth: boolean; lane: string };
 
 const ROSTER = JSON.parse(readFileSync(join(__dirname, '..', '..', 'docs', 'fish-roster.json'), 'utf-8')) as RosterFish[];
 const LANES = ['now', 'port', 'offshore', 'coral', 'deep'];
@@ -40,8 +40,14 @@ describe('足す魚の名簿', () => {
     }
   });
 
+  it('隠しボスは 1 匹だけで、80×40。大物・珍しい魚には数えず、どの位置にも出ない', () => {
+    const legends = ROSTER.filter((f) => f.legend);
+    expect(legends.map((f) => f.id)).toEqual(['jinbeizame']);
+    expect(legends[0]).toMatchObject({ frame: [80, 40], big: false, rare: false, weights: {}, area: 'offshore' });
+  });
+
   it('コマの大きさは、大物ととても長い魚が 48×24、ほかは 32×16 か 24×24', () => {
-    for (const f of ROSTER) {
+    for (const f of ROSTER.filter((x) => !x.legend)) {
       const sizes = f.big || LONG_FISH.includes(f.id) ? ['48x24'] : ['32x16', '24x24'];
       expect(sizes, f.id).toContain(f.frame.join('x'));
     }
@@ -62,8 +68,8 @@ describe('足す魚の名簿', () => {
     for (const f of small) expect(f.caughtScale, f.id).toBe(3);
   });
 
-  it('ゲームの表と合わせて 91 種', () => {
-    expect(new Set([...FISH, ...ROSTER].map((f) => f.id)).size).toBe(91);
+  it('ゲームの表と合わせて 92 種', () => {
+    expect(new Set([...FISH, ...ROSTER].map((f) => f.id)).size).toBe(92);
   });
 
   it('新しい場所は、大物と珍しい魚が 1 種ずつで、重みはその場所の水にある位置だけ', () => {
