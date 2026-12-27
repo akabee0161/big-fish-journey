@@ -4,7 +4,7 @@ import { AREA_ORDER, AREAS } from '../data/areas';
 import { fishById } from '../data/fish';
 import { emptySave, type SaveData } from '../save/save';
 import {
-  CARPENTER_SPOTS, applyTalk, nextStep, boatTalks, carpenterBridge, carpenterTalks, leaveTalk, nextClosed, prevArea, readyToShow, requesterTalks,
+  CARPENTER_SPOTS, applyTalk, nextStep, boatTalks, carpenterBridge, carpenterTalks, introTalk, leaveTalk, needsIntro, nextClosed, prevArea, readyToShow, requesterTalks,
   type Talk, type TalkStep,
 } from './journey';
 import { REQUESTER_LINES, SHOW_LINES } from './lines';
@@ -185,7 +185,7 @@ describe('船の会話', () => {
 });
 
 test('せりふは、吹き出しに入る長さ（1 行に空白を除いて 12 文字、3 行まで。魚の絵があれば 2 行まで）', () => {
-  const talks: Talk[] = (Object.keys(CARPENTER_SPOTS) as AreaId[]).map(leaveTalk);
+  const talks: Talk[] = [introTalk('boy'), introTalk('girl'), ...(Object.keys(CARPENTER_SPOTS) as AreaId[]).map(leaveTalk)];
   AREA_ORDER.forEach((area, i) => {
     const shown = AREA_ORDER.slice(0, i);
     const want = wantOf(area);
@@ -208,6 +208,30 @@ test('せりふは、吹き出しに入る長さ（1 行に空白を除いて 12
       expect(line, '画面の文字は、ひらがな・カタカナだけ').toMatch(/^[ぁ-んァ-ヶー0-9 ！？。、…]+$/);
     }
   }
+});
+
+describe('始まりの会話', () => {
+  test('まだ何も釣っておらず、始まりを見ていないときだけ出す', () => {
+    expect(needsIntro(emptySave())).toBe(true);
+    expect(needsIntro(saveOf({ caught: { funa: 1 } }))).toBe(false);
+    expect(needsIntro(saveOf({ introSeen: true }))).toBe(false);
+  });
+
+  test('おじいさんと 5 段話し、2 段目で ほしの魚の影を見せる', () => {
+    const talk = introTalk('boy');
+    expect(talk.who).toBe('pond');
+    expect(talk.steps.map((s) => s.speaker)).toEqual(['other', 'other', 'other', 'player', 'other']);
+    expect(talk.steps.map((s) => s.star)).toEqual([false, true, false, false, false]);
+  });
+
+  test('主人公は、女の子なら わたし、ほかは ぼく', () => {
+    expect(introTalk('girl').steps[3]!.lines).toEqual(['わたしは しんじるよ！', 'ぜったい みつける！']);
+    for (const look of ['boy', null] as const) expect(introTalk(look).steps[3]!.lines[0]).toBe('ぼくは しんじるよ！');
+  });
+
+  test('終わると、見たことにする', () => {
+    expect(applyTalk(emptySave(), introTalk('boy'))).toEqual({ ...emptySave(), introSeen: true });
+  });
 });
 
 describe('会話が終わったときの記録', () => {

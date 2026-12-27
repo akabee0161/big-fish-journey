@@ -17,6 +17,8 @@ export type SaveData = {
   /** 頼む人とはじめての話を済ませた場所 */
   met: AreaId[];
   player: Vec2 | null;
+  /** 旅の始まりの会話を見たか */
+  introSeen: boolean;
   /** 6 か所のお祝いを見たか */
   clearSeen: boolean;
   /** 10 か所のお祝いを見たか */
@@ -26,7 +28,7 @@ export type SaveData = {
 };
 
 export function emptySave(): SaveData {
-  return { version: 2, caught: {}, requestsDone: [], shown: [], met: [], player: null, clearSeen: false, allClearSeen: false, look: null };
+  return { version: 2, caught: {}, requestsDone: [], shown: [], met: [], player: null, introSeen: false, clearSeen: false, allClearSeen: false, look: null };
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
@@ -82,6 +84,7 @@ export function parseSave(raw: string | null): SaveData {
   if (isObj(v.player) && Number.isFinite(v.player.x) && Number.isFinite(v.player.y) && typeof v.player.x === 'number' && typeof v.player.y === 'number') {
     out.player = { x: v.player.x, y: v.player.y };
   }
+  if (typeof v.introSeen === 'boolean') out.introSeen = v.introSeen;
   if (typeof v.clearSeen === 'boolean') out.clearSeen = v.clearSeen;
   if (typeof v.allClearSeen === 'boolean') out.allClearSeen = v.allClearSeen;
   if (v.look === 'boy' || v.look === 'girl') out.look = v.look;

@@ -1,6 +1,7 @@
 // せりふの表。だれがいつ言うかは journey.ts。人物の口調と手がかりの決まりは docs/story/story.md。
 // 1 行 13 字まで、1 段 3 行まで（魚の絵か影を出す段は 2 行まで）、ひらがなとカタカナだけ。
 import type { AreaId } from '../core/types';
+import type { Look } from '../save/save';
 
 /** 頼む人のせりふ。ask は頼む（魚の影を出す）、thanks はお礼、hint は大物の場所、after は大物を釣ったあと */
 export type PersonLines = { ask: string[]; thanks: string[]; hint: string[]; after: string[] };
@@ -106,6 +107,18 @@ export const SHOW_LINES: Record<Exclude<AreaId, 'deep'>, ShowLines> = {
 export const CARPENTER_LINES = {
   hello: ['ぼくは だいく！', 'はしが こわれて', 'とおれないんだ'],
   ask: (areaName: string): string[] => [`${areaName}の おおものを`, 'みせて くれたら', 'げんきに なおすよ！'],
+};
+
+/** 主人公が自分を呼ぶ言葉 */
+export const me = (look: Look | null): string => (look === 'girl' ? 'わたし' : 'ぼく');
+
+/** 始まり。おじいさんの話（story・star・doubt）→ 主人公（vow）→ おじいさん（start） */
+export const INTRO_LINES = {
+  story: ['わしは むかし', 'すごい さかなを', 'みたんじゃ'],
+  star: ['しまみたいに おおきくて', 'せなかに ほしが あった'],
+  doubt: ['でも だれも', 'しんじて くれんのじゃ'],
+  vow: (look: Look | null): string[] => [`${me(look)}は しんじるよ！`, 'ぜったい みつける！'],
+  start: ['ほっほっ！ たのもしい！', 'まずは ぬまの さかなを', 'つって みるんじゃ'],
 };
 
 export const PLAYER_LINES = {

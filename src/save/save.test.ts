@@ -71,6 +71,12 @@ describe('parseSave', () => {
     expect(parseSave(JSON.stringify({ version: 1, player: { x: 3.5, y: 4 } })).player).toEqual({ x: 3.5, y: 4 });
   });
 
+  test('introSeen は真偽値のときだけ使い、無ければ見ていない', () => {
+    expect(emptySave().introSeen).toBe(false);
+    expect(parseSave(JSON.stringify({ version: 2, introSeen: true })).introSeen).toBe(true);
+    expect(parseSave(JSON.stringify({ version: 2, introSeen: 'yes' })).introSeen).toBe(false);
+  });
+
   test('clearSeen は真偽値のときだけ使う', () => {
     expect(parseSave(JSON.stringify({ version: 1, clearSeen: true })).clearSeen).toBe(true);
     expect(parseSave(JSON.stringify({ version: 1, clearSeen: 'yes' })).clearSeen).toBe(false);
@@ -95,7 +101,7 @@ describe('writeSave / loadSave', () => {
 
   test('書いて読むと同じ中身に戻る', () => {
     const s = memory();
-    const data = { version: 2 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, clearSeen: true, allClearSeen: true, look: 'girl' as const, shown: ['pond' as const], met: ['pond' as const, 'brook' as const] };
+    const data = { version: 2 as const, caught: { medaka: 2, funa: 1 }, requestsDone: ['pond' as const], player: { x: 5, y: 6 }, introSeen: true, clearSeen: true, allClearSeen: true, look: 'girl' as const, shown: ['pond' as const], met: ['pond' as const, 'brook' as const] };
     writeSave(s, data);
     expect(loadSave(s)).toEqual(data);
   });

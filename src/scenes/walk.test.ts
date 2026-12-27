@@ -63,7 +63,7 @@ const PLACE_NAMES = AREA_ORDER.map((a) => AREAS[a].name);
 function play(start: Partial<SaveData> & { player: Vec2 }, settle = CORNER_GUARD) {
   const go = vi.fn();
   const map = loadWorld(worldJson);
-  const tab = { stored: { ...emptySave(), ...start } as SaveData };
+  const tab = { stored: { ...emptySave(), introSeen: true, ...start } as SaveData };
   const ctx = {
     map,
     save: tab.stored,
@@ -105,6 +105,35 @@ function play(start: Partial<SaveData> & { player: Vec2 }, settle = CORNER_GUARD
     wait: (seconds: number) => { for (let i = 0; i < Math.round(seconds / 0.05); i++) scene.update(0.05); },
   };
 }
+
+describe('始まりの会話', () => {
+  const fresh = { introSeen: false, player: START_POS };
+
+  test('出た直後に連打しても、読む前に進まない。0.8 秒後から進み、5 段で終わって記録する', () => {
+    const g = play(fresh, 0);
+    const first = g.texts();
+    expect(first[0]).toBe('わしは むかし');
+    g.talk(3);
+    expect(g.texts()).toEqual(first);
+    g.wait(MIN_SHOW_TIME + 0.05);
+    g.talk(4);
+    expect(g.tab.stored.introSeen).toBe(false);
+    g.talk(1);
+    expect(g.tab.stored.introSeen).toBe(true);
+    expect(g.texts()).toEqual([]);
+  });
+
+  test('始まりの間は、図鑑を開かず、歩きもしない', () => {
+    const g = play(fresh);
+    g.zukan();
+    expect(g.go).not.toHaveBeenCalled();
+    expect(g.tab.stored.player).toEqual(START_POS);
+  });
+
+  test('見終えていれば出ない', () => {
+    expect(play({ player: START_POS }).texts()).toEqual([]);
+  });
+});
 
 describe('大工に大物を見せる', () => {
   const carpenter = CARPENTER_SPOTS.brook!;

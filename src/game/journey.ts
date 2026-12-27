@@ -2,8 +2,8 @@
 import type { AreaId, Fish, Vec2 } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
 import { fishById } from '../data/fish';
-import type { SaveData } from '../save/save';
-import { CARPENTER_LINES, PLAYER_LINES, REQUESTER_LINES, SHOW_LINES } from './lines';
+import type { Look, SaveData } from '../save/save';
+import { CARPENTER_LINES, INTRO_LINES, PLAYER_LINES, REQUESTER_LINES, SHOW_LINES } from './lines';
 import { bigFishOf, bigsLeft, isAreaOpen } from './progress';
 
 /** 話す相手。頼む人は場所の ID、船長は port */
@@ -13,7 +13,7 @@ export type PersonName = AreaId | 'carpenter';
 export type TalkStep = { speaker: 'other' | 'player'; lines: string[]; fish: Fish | null; shadow: boolean; star: boolean };
 
 /** 会話 1 つ。end は、終わったときに起きること。area は end の対象の場所（open は開く場所） */
-export type Talk = { who: PersonName; steps: TalkStep[]; end: 'none' | 'met' | 'hint' | 'open'; area: AreaId };
+export type Talk = { who: PersonName; steps: TalkStep[]; end: 'none' | 'intro' | 'met' | 'hint' | 'open'; area: AreaId };
 
 /** 大工の立つマス（こわれた橋の前）。開く場所ごと。無い場所へは船で行く */
 export const CARPENTER_SPOTS: Partial<Record<AreaId, Vec2>> = {
@@ -62,6 +62,17 @@ const star = (lines: string[]): TalkStep => ({ ...other(lines), star: true });
 const hidden = (lines: string[], fish: Fish): TalkStep => ({ ...other(lines), fish, shadow: true });
 const player = (lines: string[], fish: Fish | null = null): TalkStep => ({ speaker: 'player', lines, fish, shadow: false, star: false });
 const SURE = player(PLAYER_LINES.sure);
+
+/** 旅の始まりの会話を出すか */
+export function needsIntro(save: Pick<SaveData, 'introSeen' | 'caught'>): boolean {
+  return !save.introSeen && Object.keys(save.caught).length === 0;
+}
+
+/** 旅の始まり。おじいさんが、昔見た「ほしの魚」の話をする */
+export function introTalk(look: Look | null): Talk {
+  const { story, star: seen, doubt, vow, start } = INTRO_LINES;
+  return { who: 'pond', steps: [other(story), star(seen), other(doubt), player(vow(look)), other(start)], end: 'intro', area: 'pond' };
+}
 
 /** 大物が出るまでに足りない種類数を言う段。足りていれば無い */
 function moreSteps(area: AreaId, save: SaveData): TalkStep[] {
@@ -158,6 +169,8 @@ export function applyTalk(latest: SaveData, talk: Talk): SaveData {
   switch (talk.end) {
     case 'none':
       return latest;
+    case 'intro':
+      return { ...latest, introSeen: true };
     case 'met':
       return { ...latest, met: withArea(latest.met, talk.area) };
     case 'hint': {
