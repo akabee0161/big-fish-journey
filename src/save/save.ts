@@ -17,16 +17,20 @@ export type SaveData = {
   /** 頼む人とはじめての話を済ませた場所 */
   met: AreaId[];
   player: Vec2 | null;
+  /** 旅の始まりの会話を見たか */
+  introSeen: boolean;
   /** 6 か所のお祝いを見たか */
   clearSeen: boolean;
   /** 10 か所のお祝いを見たか */
   allClearSeen: boolean;
+  /** 結び（ジンベエザメを海へ帰し、おじいさんに話す）を、最後のお祝いまで見たか */
+  legendSeen: boolean;
   /** 選んだ主人公。まだ選んでいない・古いセーブは null（描くときは男の子） */
   look: Look | null;
 };
 
 export function emptySave(): SaveData {
-  return { version: 2, caught: {}, requestsDone: [], shown: [], met: [], player: null, clearSeen: false, allClearSeen: false, look: null };
+  return { version: 2, caught: {}, requestsDone: [], shown: [], met: [], player: null, introSeen: false, clearSeen: false, allClearSeen: false, legendSeen: false, look: null };
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
@@ -76,14 +80,17 @@ export function parseSave(raw: string | null): SaveData {
     }
   }
   out.requestsDone = readAreas(v.requestsDone) ?? [];
-  // 欄の無いセーブは、釣った大物をすべて見せたことにする（開いていた場所が閉じて、開始位置へ戻されないように）
-  out.shown = readAreas(v.shown) ?? AREA_ORDER.filter((a) => (out.caught[bigFishOf(a).id] ?? 0) > 0);
+  // 欄の無いセーブは、釣った大物をすべて見せたことにする（開いていた場所が閉じて、開始位置へ戻されないように）。
+  // しんかい は開く場所が無く、博士の会話を飛ばさないように、見せたことにしない
+  out.shown = readAreas(v.shown) ?? AREA_ORDER.filter((a) => a !== 'deep' && (out.caught[bigFishOf(a).id] ?? 0) > 0);
   out.met = readAreas(v.met) ?? [...out.requestsDone];
   if (isObj(v.player) && Number.isFinite(v.player.x) && Number.isFinite(v.player.y) && typeof v.player.x === 'number' && typeof v.player.y === 'number') {
     out.player = { x: v.player.x, y: v.player.y };
   }
+  if (typeof v.introSeen === 'boolean') out.introSeen = v.introSeen;
   if (typeof v.clearSeen === 'boolean') out.clearSeen = v.clearSeen;
   if (typeof v.allClearSeen === 'boolean') out.allClearSeen = v.allClearSeen;
+  if (typeof v.legendSeen === 'boolean') out.legendSeen = v.legendSeen;
   if (v.look === 'boy' || v.look === 'girl') out.look = v.look;
   return out;
 }

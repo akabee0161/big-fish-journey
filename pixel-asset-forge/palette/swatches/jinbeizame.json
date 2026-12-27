@@ -1,0 +1,38 @@
+{
+  "jinbeizame_sw_back": {
+    "hex": "#3d5672",
+    "note": "ジンベエザメの背・背びれ・胸びれ・尾の上側の濃い青灰色"
+  },
+  "jinbeizame_sw_dot": {
+    "hex": "#f6f0c8",
+    "note": "ジンベエザメの背の白い点（ほかの所に使わない専用の色。釣る画面の影で光らせる）"
+  },
+  "jinbeizame_sw_base": {
+    "hex": "#6f8ba4",
+    "note": "ジンベエザメの体の横と、背の縦の帯"
+  },
+  "jinbeizame_sw_ridge": {
+    "hex": "#1f3044",
+    "note": "ジンベエザメのえらの切れ目"
+  },
+  "jinbeizame_sw_belly": {
+    "hex": "#e4eef2",
+    "note": "ジンベエザメの腹"
+  },
+  "jinbeizame_sw_belly_shade": {
+    "hex": "#b4c8d4",
+    "note": "ジンベエザメの腹の下の影"
+  },
+  "jinbeizame_sw_fin_low": {
+    "hex": "#8ca4b8",
+    "note": "ジンベエザメの胸びれ・尾の下側と尻びれ"
+  },
+  "jinbeizame_sw_mouth": {
+    "hex": "#5a2c3c",
+    "note": "ジンベエザメの口の中（口を開くコマだけ）"
+  },
+  "jinbeizame_sw_lip": {
+    "hex": "#c8b0b0",
+    "note": "ジンベエザメの口を開いたときのくちびる"
+  }
+}

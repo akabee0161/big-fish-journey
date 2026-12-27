@@ -49,6 +49,11 @@ class BuildTest(unittest.TestCase):
         frames = {name: frame((48, 24), i) for i, name in enumerate(NAMES)}
         self.assertEqual(fish_sheet.build(frames).size, (192, 48))
 
+    def test_legend_fish_sheet_is_960_by_80(self):
+        names = [f"{m}{n}" for m in "co" for n in range(1, 13)]
+        frames = {name: frame((80, 40), i) for i, name in enumerate(names)}
+        self.assertEqual(fish_sheet.build(frames).size, (960, 80))
+
     def test_twelve_columns_when_the_fish_has_twelve_frames(self):
         names = [f"{m}{n}" for m in "co" for n in range(1, 13)]
         frames = {name: frame((32, 16), i) for i, name in enumerate(names)}

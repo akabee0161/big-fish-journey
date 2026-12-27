@@ -4,7 +4,7 @@ import { AREA_ORDER, AREAS } from './areas';
 import { loadWorld } from '../world/map';
 import worldJson from './world.json';
 import type { AreaId, SpotKind } from '../core/types';
-import { FISH, fishById, validateFish } from './fish';
+import { FISH, LEGEND, fishById, validateFish } from './fish';
 
 /** 場所ごとに、地図にある水の位置の種類（world.json から数える） */
 function spotsOfAreas(): Record<AreaId, Set<SpotKind>> {
@@ -20,8 +20,8 @@ function spotsOfAreas(): Record<AreaId, Set<SpotKind>> {
 }
 
 describe('FISH（実在の魚、出どころは docs/fish-table.md）', () => {
-  test('91 種類で、ID も名前も重ならない', () => {
-    expect(FISH).toHaveLength(91);
+  test('92 種類で、ID も名前も重ならない', () => {
+    expect(FISH).toHaveLength(92);
     expect(new Set(FISH.map((f) => f.id)).size).toBe(FISH.length);
     expect(new Set(FISH.map((f) => f.name)).size).toBe(FISH.length);
   });
@@ -30,10 +30,15 @@ describe('FISH（実在の魚、出どころは docs/fish-table.md）', () => {
     for (const area of AREA_ORDER) {
       const inArea = FISH.filter((f) => f.area === area);
       expect(inArea.filter((f) => f.big), area).toHaveLength(1);
-      const regular = inArea.filter((f) => !f.big && !f.rare).length;
+      const regular = inArea.filter((f) => !f.big && !f.rare && !f.legend).length;
       expect(regular, area).toBeGreaterThanOrEqual(5);
       expect(regular, area).toBeLessThanOrEqual(10);
     }
+  });
+
+  test('隠しボスはジンベエザメ 1 匹だけで、おき にいる。大物・珍しい魚には数えず、どの位置の抽選にも出ない', () => {
+    expect(FISH.filter((f) => f.legend)).toEqual([LEGEND]);
+    expect(LEGEND).toMatchObject({ id: 'jinbeizame', area: 'offshore', big: false, rare: false, weights: {} });
   });
 
   test('珍しい魚は各場所にちょうど 1 種類（全体で 10 種類）', () => {
@@ -72,8 +77,8 @@ describe('FISH（実在の魚、出どころは docs/fish-table.md）', () => {
     }
   });
 
-  test('大物でない魚は、どれか 1 つの位置の重みが 0 より大きい', () => {
-    for (const f of FISH.filter((x) => !x.big)) {
+  test('大物でも隠しボスでもない魚は、どれか 1 つの位置の重みが 0 より大きい', () => {
+    for (const f of FISH.filter((x) => !x.big && !x.legend)) {
       const total = Object.values(f.weights).reduce((a, b) => a + (b ?? 0), 0);
       expect(total, f.id).toBeGreaterThan(0);
     }
@@ -118,6 +123,13 @@ describe('validateFish', () => {
     for (const bad of [0, 2.5, 5, '3', null]) {
       expect(() => validateFish([{ ...base, caughtScale: bad }])).toThrowError(/caughtScale/);
     }
+  });
+
+  test('legend は無くてもよく、あれば true だけ', () => {
+    const base = FISH.find((f) => !f.big && !f.legend)!;
+    expect(validateFish([{ ...base, legend: true }])[0]!.legend).toBe(true);
+    expect('legend' in validateFish([{ ...base }])[0]!).toBe(false);
+    for (const bad of [false, 1, 'true', null]) expect(() => validateFish([{ ...base, legend: bad }])).toThrowError(/legend/);
   });
 
   test("{ id: 'x' } は魚の ID と欠けた欄の名前を含む Error を投げる", () => {

@@ -1,0 +1,139 @@
+{
+  "id": "jinbeizame",
+  "name": "ジンベエザメ",
+  "note": "泳ぎも口も本種です。泳ぎは水槽を横から撮ったもので、形と模様の手本にもしました。口は、体を立てて水面の餌を吸い込む場面で、横を向いて泳ぎながら開く場面は見つかりませんでした。",
+  "videos": {
+    "swim": {
+      "page": "https://pixabay.com/videos/id-246390/",
+      "title": "whale shark, manta ray, aquarium, underwater, marine life, blue water, swimming, fish, ray, bubble, marine animal, wildlife, school of fish, spotted skin, tail fin, marine ecosystem, underwater footage, aquatic animal, large fish, blue color, marine fauna",
+      "author": "LisaOlivia",
+      "license": "Pixabay Content License",
+      "file": "https://cdn.pixabay.com/video/2024/12/12/246390_small.mp4",
+      "hash": "sha256:bfdb61ed802d0806d7dda9eb3cebafb2a7fe0f45462d4e5cc186ca7db70c81cb",
+      "species": "Rhincodon typus",
+      "fps": 60,
+      "start": 0,
+      "frames": 454
+    },
+    "mouth": {
+      "page": "https://commons.wikimedia.org/wiki/File:R._typus1.ogv",
+      "title": "R. typus1.ogv",
+      "author": "Glaoadare",
+      "license": "CC BY-SA 3.0",
+      "hash": "sha1:c48a34b0104faf46fd79b3d631d004da3ff0a42b",
+      "species": "Rhincodon typus",
+      "fps": 24,
+      "start": 0,
+      "frames": 289
+    }
+  },
+  "parts": [
+    {
+      "name": "尾",
+      "summary": "体の前は動かさず、尾だけをゆっくり左右に振る。横からは、広い → 細い → 広いと変わって見える。広く見えてから次に広く見えるまで約 6 秒（往復の半分か 1 往復かは、横からでは見分けられない）。絵では 1.8 秒に 1 回に速める。",
+      "loop": [
+        1,
+        361,
+        4
+      ],
+      "box": [
+        0,
+        440,
+        960,
+        960
+      ],
+      "stills": [
+        [
+          21,
+          "広く見える"
+        ],
+        [
+          121,
+          "細くなり始める"
+        ],
+        [
+          221,
+          "いちばん細い"
+        ],
+        [
+          301,
+          "広がり始める"
+        ],
+        [
+          361,
+          "また広く見える"
+        ]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "胸びれ",
+      "summary": "後ろ下へ張ったまま、ほとんど動かさない。",
+      "loop": [
+        1,
+        121,
+        4
+      ],
+      "box": [
+        500,
+        560,
+        1300,
+        860
+      ],
+      "stills": [
+        [
+          1,
+          "張ったまま"
+        ],
+        [
+          61,
+          "同じ形"
+        ],
+        [
+          121,
+          "同じ形"
+        ]
+      ],
+      "video": "swim"
+    },
+    {
+      "name": "口",
+      "summary": "口の先を開き、下あごを前へ出し、のどをふくらませて閉じる。約 1.3 秒。絵では 0.9 秒に速める。",
+      "loop": [
+        57,
+        89,
+        2
+      ],
+      "box": [
+        60,
+        180,
+        424,
+        560
+      ],
+      "stills": [
+        [
+          57,
+          "閉じている"
+        ],
+        [
+          65,
+          "開き始める"
+        ],
+        [
+          73,
+          "大きく開き、下あごが前へ出る"
+        ],
+        [
+          81,
+          "のどがふくらむ"
+        ],
+        [
+          89,
+          "閉じる"
+        ]
+      ],
+      "video": "mouth"
+    }
+  ],
+  "unread": []
+}

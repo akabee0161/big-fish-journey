@@ -3,33 +3,47 @@ import { AREA_ORDER } from '../data/areas';
 import { FISH } from '../data/fish';
 import { LOGICAL_W } from '../render/viewport';
 
-/** 魚が並ぶ見える範囲（論理座標）。上は進み具合、下は「もどる」 */
-export const VIEW = { y: 68, h: 372 };
+/** 上の帯（本の絵と ×）と、その下の空き */
+export const HEADER_H = 50;
+/** 魚が並ぶ見える範囲（論理座標）。上は帯と進み具合 */
+export const VIEW = { y: 118, h: 362 };
 export const CELL_W = 120;
 export const CELL_H = 56;
 const COL_X = [10, 140];
+/** 横幅いっぱいのマス（隠しボス） */
+const WIDE_W = 250;
 const ROW_GAP = 4;
 const SECTION_HEAD = 24;
 const SECTION_GAP = 8;
 
-export type ZukanCell = { fish: Fish; x: number; y: number };
+export type ZukanCell = { fish: Fish; x: number; y: number; w: number };
 export type ZukanSection = { area: AreaId; headerY: number; cells: ZukanCell[] };
 
-const rank = (f: Fish) => (f.big ? 2 : f.rare ? 1 : 0);
+const rank = (f: Fish) => (f.legend ? 3 : f.big ? 2 : f.rare ? 1 : 0);
 
-/** 全部の魚を、場所ごとに 2 列で並べた位置（内容の座標。見える範囲の上端が 0） */
-export function layoutZukan(): { sections: ZukanSection[]; contentH: number } {
+/**
+ * 全部の魚を、場所ごとに 2 列で並べた位置（内容の座標。見える範囲の上端が 0）。
+ * 隠しボスは、釣ったあとだけ、その場所の最後の行に横幅いっぱいの 1 マスで並べる
+ */
+export function layoutZukan(caught: Record<string, number>): { sections: ZukanSection[]; contentH: number } {
   let y = 0;
   const sections: ZukanSection[] = [];
   for (const area of AREA_ORDER) {
-    const fish = FISH.filter((f) => f.area === area).sort((a, b) => rank(a) - rank(b));
+    const fish = FISH.filter((f) => f.area === area && (!f.legend || (caught[f.id] ?? 0) > 0)).sort((a, b) => rank(a) - rank(b));
     const headerY = y;
-    const cells = fish.map((f, i) => ({
-      fish: f,
-      x: COL_X[i % 2]!,
-      y: headerY + SECTION_HEAD + Math.floor(i / 2) * (CELL_H + ROW_GAP),
-    }));
-    const rows = Math.ceil(fish.length / 2);
+    let slot = 0; // つぎに置くマスの番号（左右 2 つで 1 行）
+    const cells = fish.map((f) => {
+      if (f.legend) slot = Math.ceil(slot / 2) * 2; // 行の頭から
+      const cell = {
+        fish: f,
+        x: COL_X[slot % 2]!,
+        y: headerY + SECTION_HEAD + Math.floor(slot / 2) * (CELL_H + ROW_GAP),
+        w: f.legend ? WIDE_W : CELL_W,
+      };
+      slot += f.legend ? 2 : 1;
+      return cell;
+    });
+    const rows = Math.ceil(slot / 2);
     y = headerY + SECTION_HEAD + rows * (CELL_H + ROW_GAP) + SECTION_GAP;
     sections.push({ area, headerY, cells });
   }
@@ -47,7 +61,7 @@ export const PROGRESS_H = 32;
 /** 上の進み具合の、場所の枠（番号 0〜4 が上の段、5〜9 が下の段） */
 export function progressCell(areaIndex: number): { x: number; y: number; w: number; h: number } {
   const x = (areaIndex % PROGRESS_COLS) * PROGRESS_W;
-  const y = Math.floor(areaIndex / PROGRESS_COLS) * PROGRESS_H;
+  const y = HEADER_H + Math.floor(areaIndex / PROGRESS_COLS) * PROGRESS_H;
   return { x, y, w: PROGRESS_W, h: PROGRESS_H };
 }
 
@@ -71,7 +85,7 @@ export function cellAt(sections: ZukanSection[], x: number, y: number, scroll: n
   if (y < VIEW.y || y >= VIEW.y + VIEW.h) return null;
   const cy = y - VIEW.y + scroll;
   const cell = sections.flatMap((s) => s.cells)
-    .find((c) => x >= c.x && x < c.x + CELL_W && cy >= c.y && cy < c.y + CELL_H);
+    .find((c) => x >= c.x && x < c.x + c.w && cy >= c.y && cy < c.y + CELL_H);
   return cell?.fish ?? null;
 }
 

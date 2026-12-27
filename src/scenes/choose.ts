@@ -1,4 +1,5 @@
 import type { Look } from '../save/save';
+import { drawHand } from '../render/icons';
 import { drawPlayer } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
 import { canDismiss } from './dismiss';
@@ -14,6 +15,16 @@ export const GIRL_BUTTON: Rect = { x: 140, y: 150, w: 115, h: 210 };
 
 /** 絵を何倍で大きく見せるか */
 const SCALE = 4;
+
+/** 指の絵が 1 往復する長さ（秒） */
+const HAND_PERIOD = 2.4;
+
+/** 指の絵の、指先の横の位置。男の子の下で少し止まり、女の子の下へ動いて止まり、戻る */
+export function handX(time: number): number {
+  const t = time % HAND_PERIOD;
+  const u = t < 0.96 ? 0 : t < 1.2 ? (t - 0.96) / 0.24 : t < 2.16 ? 1 : 1 - (t - 2.16) / 0.24;
+  return 72 + (197 - 72) * u * u * (3 - 2 * u);
+}
 
 export function createChooseScene(ctx: GameContext): Scene {
   let time = 0;
@@ -49,13 +60,11 @@ export function createChooseScene(ctx: GameContext): Scene {
 
       ui.textAlign = 'center';
       ui.textBaseline = 'middle';
-      ui.fillStyle = '#ffffff';
-      ui.font = 'bold 24px sans-serif';
-      ui.fillText('どっちで あそぶ？', LOGICAL_W / 2, 100);
       ui.font = 'bold 18px sans-serif';
       ui.fillStyle = '#2b3640';
       ui.fillText('おとこのこ', BOY_BUTTON.x + BOY_BUTTON.w / 2, BOY_BUTTON.y + BOY_BUTTON.h - 22);
       ui.fillText('おんなのこ', GIRL_BUTTON.x + GIRL_BUTTON.w / 2, GIRL_BUTTON.y + GIRL_BUTTON.h - 22);
+      drawHand(ui, handX(time), 372, 0.6);
     },
 
     onPointer(e) {

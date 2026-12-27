@@ -1,5 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
+import { LEGEND } from '../data/fish';
 import { bigFishOf, type Celebration } from '../game/progress';
 import { LOGICAL_W } from '../render/viewport';
 import { emptySave, type SaveData } from '../save/save';
@@ -78,6 +79,21 @@ describe('押した後', () => {
     expect(go.mock.calls).toEqual([['walk']]);
   });
 
+  test('10 か所のお祝いのときジンベエザメも釣っていれば、続けて結びへ', () => {
+    const { go } = dismiss('all', { ...emptySave(), caught: { ...bigs(AREA_ORDER), [LEGEND.id]: 1 }, clearSeen: true });
+    expect(go.mock.calls).toEqual([['ending']]);
+  });
+
+  test('最後のお祝いは、閉じたときに legendSeen だけが true になり、歩く画面へ', () => {
+    const save = { ...emptySave(), caught: { ...bigs(AREA_ORDER), [LEGEND.id]: 1 }, clearSeen: true, allClearSeen: true };
+    const { go, stored } = dismiss('legend', save, (s) => {
+      expect(s.legendSeen).toBe(false);
+      return s;
+    });
+    expect(stored).toEqual({ ...save, legendSeen: true });
+    expect(go.mock.calls).toEqual([['walk']]);
+  });
+
   test('お祝いの間に別のタブで釣った魚が、押した後の保存に残る', () => {
     const caught = bigs(CLEAR_AREAS);
     const { stored } = dismiss('six', { ...emptySave(), caught }, (s) => ({ ...s, caught: { ...s.caught, medaka: 2 } }));
@@ -85,8 +101,10 @@ describe('押した後', () => {
     expect(stored.clearSeen).toBe(true);
   });
 
-  test.each(['six', 'all'] as const)('お祝い（%s）の間に別のタブで「はじめから」にしたら、見たことにせず、消した記録も戻さない', (kind) => {
-    const save = { ...emptySave(), caught: bigs(AREA_ORDER), clearSeen: kind === 'all' };
+  test.each(['six', 'all', 'legend'] as const)('お祝い（%s）の間に別のタブで「はじめから」にしたら、見たことにせず、消した記録も戻さない', (kind) => {
+    const legend = kind === 'legend';
+    const caught = { ...bigs(AREA_ORDER), ...(legend ? { [LEGEND.id]: 1 } : {}) };
+    const save = { ...emptySave(), caught, clearSeen: kind !== 'six', allClearSeen: legend };
     const { go, stored } = dismiss(kind, save, () => emptySave());
     expect(stored).toEqual(emptySave());
     expect(go.mock.calls).toEqual([['walk']]);

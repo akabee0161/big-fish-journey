@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { AREA_ORDER } from '../data/areas';
-import { RING_RADIUS, shadowPose } from './big-mark';
+import { LEGEND_RING, RING_RADIUS, shadowPose } from './big-mark';
 
 const STEP = 0.1;
 const BODY = 48 / 2; // 大物の絵の幅の半分
@@ -35,6 +35,7 @@ describe.each(AREA_ORDER.map((area, seed) => ({ area, seed })))('大物の影（
   });
 });
 
-test('輪の直径は 5 マス', () => {
+test('輪の直径は、大物が 5 マス、ジンベエザメが 7 マス', () => {
   expect(RING_RADIUS * 2).toBe(5 * 16);
+  expect(LEGEND_RING.radius * 2).toBe(7 * 16);
 });

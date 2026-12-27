@@ -8,7 +8,7 @@
 
 1 匹の行に並べるもの:
   1. 名前（カタカナ）と ID
-  2. 釣れた画面の見え方（普通 4 倍・大物 3 倍。表に caughtScale があればその値）
+  2. 釣れた画面の見え方（普通 4 倍・大物と隠しボス（legend）3 倍。表に caughtScale があればその値）
   3. 動き（部品から組んだ魚だけ。釣れた画面と同じ拡大で、tools/fish_sheet.py のシートを再生する。
      全部のコマを口を閉じて 1 周、伸ばして 1 周。止める・1 コマ送る・速さ 3 段。
      「ふつう」はゲームと同じ、4 コマの魚 120ms・12 コマの魚 150ms。2026-12-19）
@@ -39,10 +39,11 @@ from render import to_image  # noqa: E402
 from silhouette_check import load_table, pairs  # noqa: E402
 
 SHADOW_RGB = (0x10, 0x20, 0x2C)  # ゲームの drawFish の影と同じ色
-CAUGHT_SCALE = {False: 4, True: 3}  # 釣れた画面: 普通 4 倍・大物 3 倍（src/render/fish-sprites.ts の fishScale と同じ）
+CAUGHT_SCALE = {False: 4, True: 3}  # 釣れた画面: 普通 4 倍・大物と隠しボス 3 倍（src/render/fish-sprites.ts の fishScale と同じ）
 ZUKAN_SHOWN = 2  # 図鑑の一覧は 1 倍。ゲームの画面が 2 倍表示なので、ページでも 2 倍で見せる
 SHADOW_SCALE = 2  # 釣る画面
 SIZES_BY_BIG = {False: ((32, 16), (24, 24)), True: ((48, 24),)}  # 普通・珍しい魚は、縦に長ければ 24x24
+LEGEND_SIZES = ((80, 40),)
 
 
 def data_uri(image: Image.Image) -> str:
@@ -89,7 +90,7 @@ def build(grids: list[Grid], fish: list[dict], others: list[Grid] | None = None)
         fid = fish_id(grid.path)
         f = table[fid]
         image = to_image(grid, palette)
-        scale = f.get("caughtScale") or CAUGHT_SCALE[bool(f.get("big"))]
+        scale = f.get("caughtScale") or CAUGHT_SCALE[bool(f.get("big") or f.get("legend"))]
         rows.append(
             "<tr>"
             f'<th>{html.escape(f["name"])}<br><small>{html.escape(fid)}'
@@ -243,10 +244,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.area and table[fid].get("area") != args.area:
             continue
         frame = table[fid].get("frame")
-        expected = (tuple(frame),) if frame else SIZES_BY_BIG[bool(table[fid].get("big"))]
+        big, legend = bool(table[fid].get("big")), bool(table[fid].get("legend"))
+        expected = (tuple(frame),) if frame else LEGEND_SIZES if legend else SIZES_BY_BIG[big]
+        kind = "隠しボス" if legend else "大物" if big else "普通・珍しい魚"
         if (grid.width, grid.height) not in expected:
             print(f"error: {fid}: 大きさ {grid.width}x{grid.height} が、"
-                  f"{'大物' if table[fid].get('big') else '普通・珍しい魚'}の"
+                  f"{kind}の"
                   f" {'・'.join(f'{w}x{h}' for w, h in expected)} と違う", file=sys.stderr)
             problems += 1
             continue

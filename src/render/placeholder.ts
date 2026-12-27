@@ -4,7 +4,7 @@ import type { AreaId, Fish } from '../core/types';
 import type { Look } from '../save/save';
 import { AREAS } from '../data/areas';
 import type { Tile, WorldMap } from '../world/map';
-import { RING_RADIUS, shadowPose } from './big-mark';
+import { BIG_RING, shadowPose, type Ring } from './big-mark';
 import { personSheet } from './people-sprites';
 import type { PersonName } from '../game/journey';
 import { personFrame, type PersonAct } from './person-frame';
@@ -396,13 +396,23 @@ export function drawMiss(ctx: CanvasRenderingContext2D, x: number, y: number): v
   }
 }
 
+/** つぎに行く所を示す「!」。x は中央、top は上端 */
+export function drawGoalMark(ctx: CanvasRenderingContext2D, x: number, top: number): void {
+  ctx.fillStyle = '#7a4f00';
+  ctx.fillRect(x - 7, top, 14, 18);
+  ctx.fillStyle = '#ffd54a';
+  ctx.fillRect(x - 6, top + 1, 12, 16);
+  ctx.fillStyle = '#c0392b';
+  ctx.fillRect(x - 1, top + 3, 3, 7);
+  ctx.fillRect(x - 1, top + 12, 3, 3);
+}
+
 /** 大物の範囲を囲む黄色い点の輪（頼みごとのお礼で教わる）。x, y は輪の中心、t は秒 */
-export function drawBigRing(ctx: CanvasRenderingContext2D, x: number, y: number, t: number): void {
-  const DOTS = 28;
-  const r = RING_RADIUS - 2 + Math.sin(t * 3) * 1.5;
-  for (let i = 0; i < DOTS; i++) {
+export function drawBigRing(ctx: CanvasRenderingContext2D, x: number, y: number, t: number, ring: Ring = BIG_RING): void {
+  const r = ring.radius - 2 + Math.sin(t * 3) * 1.5;
+  for (let i = 0; i < ring.dots; i++) {
     if (i % 4 === 3) continue; // 3 つずつの切れ目で、回っているのが分かる
-    const a = (i / DOTS) * Math.PI * 2 + t * 0.25;
+    const a = (i / ring.dots) * Math.PI * 2 + t * 0.25;
     const dx = Math.round(x + Math.cos(a) * r) - 3;
     const dy = Math.round(y + Math.sin(a) * r) - 2;
     ctx.fillStyle = 'rgba(60, 40, 0, 0.55)';

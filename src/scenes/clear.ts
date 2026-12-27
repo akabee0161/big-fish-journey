@@ -1,11 +1,13 @@
 import type { AreaId } from '../core/types';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
-import { bigFishOf, isAllCleared, isCleared, nextCelebration, type Celebration } from '../game/progress';
+import { LEGEND } from '../data/fish';
+import { bigFishOf, isAllCleared, isCleared, isLegendCaught, nextScene, type Celebration } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
+import { bob, drawIcon } from '../render/icons';
 import { AREA_COLORS, drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
-import type { GameContext } from './context';
+import { goNext, type GameContext } from './context';
 import { canDismiss } from './dismiss';
 import type { Scene } from './scene';
 
@@ -31,6 +33,13 @@ const LOOKS: Record<Celebration, Look> = {
   all: {
     areas: AREA_ORDER,
     title: ['10 かしょの', 'おおものを ぜんぶ つったよ！'],
+    message: 'でも ほしの さかなは…？',
+    back: '#1f3a68', titleColor: '#ffe9a8', textColor: '#ffe9a8', sparks: ['#c2913a', '#94733c'],
+  },
+  // 大物のカードは並べず、ジンベエザメを大きく出す
+  legend: {
+    areas: [],
+    title: ['ほしの さかなを', 'みつけたよ！'],
     message: 'きみは つりの めいじんだ！',
     back: '#1f3a68', titleColor: '#ffe9a8', textColor: '#ffe9a8', sparks: ['#c2913a', '#94733c'],
   },
@@ -45,7 +54,7 @@ export function clearCards(count: number): { x: number; y: number }[] {
   return Array.from({ length: count }, (_, i) => ({ x: 75 + (i % 2) * 130, y: top + Math.floor(i / 2) * gap }));
 }
 
-/** 10 か所のお祝いで、文字の無い所にまたたく小さな金の粒 */
+/** 夜の海のお祝いで、文字の無い所にまたたく小さな金の粒 */
 function drawTwinkles(p: CanvasRenderingContext2D, time: number): void {
   for (let i = 0; i < 44; i++) {
     if (Math.sin(time * 2.4 + i * 1.7) < -0.2) continue;
@@ -67,7 +76,7 @@ export function createClearScene(ctx: GameContext, kind: Celebration): Scene {
     draw(p, ui) {
       p.fillStyle = look.back;
       p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
-      if (kind === 'all') drawTwinkles(p, time);
+      if (kind !== 'six') drawTwinkles(p, time);
       for (let i = 0; i < 16; i++) {
         p.fillStyle = look.sparks[i % 2]!;
         const a = (i / 16) * Math.PI * 2 + time * 0.4;
@@ -82,6 +91,7 @@ export function createClearScene(ctx: GameContext, kind: Celebration): Scene {
         p.fillRect(card.x - CARD_W / 2 + 2, y - CARD_H / 2 + 2, CARD_W - 4, CARD_H - 4);
         drawFish(p, bigFishOf(area), card.x - 5, y, fishScale('clear', bigFishOf(area)), false);
       });
+      if (kind === 'legend') drawFish(p, LEGEND, LOGICAL_W / 2, 250 + Math.round(Math.sin(time * 2) * 4), fishScale('caught', LEGEND), false, time * 1000);
       ui.fillStyle = look.titleColor;
       ui.textAlign = 'center';
       ui.textBaseline = 'middle';
@@ -92,7 +102,7 @@ export function createClearScene(ctx: GameContext, kind: Celebration): Scene {
       ui.font = 'bold 16px sans-serif';
       ui.fillStyle = look.textColor;
       ui.fillText(look.message, LOGICAL_W / 2, 420);
-      ui.fillText('さわって すすむ', LOGICAL_W / 2, 450);
+      if (canDismiss(time)) drawIcon(ui, 'down', 119, 436 + bob(time, 6), 32, look.textColor); // 押して進めるようになってから
     },
     onPointer(e) {
       if (e.kind !== 'down' || !canDismiss(time)) return;
@@ -100,10 +110,9 @@ export function createClearScene(ctx: GameContext, kind: Celebration): Scene {
       // 別のタブで「はじめから」にしていたら、新しい遊びのお祝いが出なくなるので、見たことにしない
       const latest = ctx.latestSave();
       if (kind === 'six') ctx.persist({ ...latest, clearSeen: latest.clearSeen || isCleared(latest.caught) });
+      else if (kind === 'legend') ctx.persist({ ...latest, legendSeen: latest.legendSeen || isLegendCaught(latest.caught) });
       else ctx.persist({ ...latest, allClearSeen: latest.allClearSeen || isAllCleared(latest.caught) });
-      const next = nextCelebration(ctx.save);
-      if (next) ctx.go('clear', next);
-      else ctx.go('walk');
+      goNext(ctx, nextScene(ctx.save));
     },
   };
 }

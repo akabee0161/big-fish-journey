@@ -70,9 +70,10 @@ export function weaken(escapes: number): number {
 }
 
 export function foeOf(fish: Fish, luck: number, escapes: number): Foe {
-  const kind = KINDS[fish.big ? 'big' : fish.rare ? 'rare' : 'normal'];
-  // 魚の表の strength（0.2〜0.7）を 0.85〜1.15 倍に読み替える。大物は 1 倍
-  const own = fish.big ? 1 : 0.85 + 0.3 * Math.min(1, Math.max(0, (fish.fight.strength - 0.2) / 0.5));
+  const big = fish.big || fish.legend;
+  const kind = KINDS[big ? 'big' : fish.rare ? 'rare' : 'normal'];
+  // 魚の表の strength（0.2〜0.7）を 0.85〜1.15 倍に読み替える。大物と隠しボスは 1 倍
+  const own = big ? 1 : 0.85 + 0.3 * Math.min(1, Math.max(0, (fish.fight.strength - 0.2) / 0.5));
   const factor = luck * own * weaken(escapes);
   return { pull: kind.power * factor, slip: kind.slip * factor, interval: kind.interval, window: kind.window };
 }
