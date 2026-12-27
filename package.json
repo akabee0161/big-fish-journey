@@ -10,7 +10,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "story:page": "vite-node src/tools/story-page.ts --"
   },
   "devDependencies": {
     "@types/node": "^26.4.1",

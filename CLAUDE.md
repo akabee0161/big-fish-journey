@@ -13,6 +13,7 @@ big-fish-journey（オオモノ釣りの旅）で作業する際の指針。ゲ�
 npm install
 npm run dev     # 開発サーバ
 npm test        # ユニットテスト (Vitest)
+npm run story:page -- --out <html> # 会話を通して読むページ（1 つの HTML）を書く
 npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 ```
 
@@ -30,6 +31,7 @@ npm run build   # 型チェック + 本番ビルド (out/play/big-fish-journey/)
 ## 画面の文字
 
 - 画面の文字は、ひらがなとカタカナだけ（漢字を使わない）。魚の名前はカタカナ。題「オオモノ釣りの旅」だけ漢字を使ってよい
+- せりふを書く・直すときは、先に `docs/story/story.md`（筋・人物の口調・守ること）を読む。文は `src/game/lines.ts` に集めてある
 - 糸の張りに文字や数字を出さない
 - 説明は言葉でなくアイコンで見せる。新しい画面やボタンもまずアイコンで作る（README.md「画面の言葉とアイコン」）
 
