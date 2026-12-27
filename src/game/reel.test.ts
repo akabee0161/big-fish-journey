@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import type { Fish } from '../core/types';
 import { fishById } from '../data/fish';
+import { LEGEND } from '../data/fish';
+import { bigFishOf } from './progress';
 import { flickReel, foeOf, nextGap, rollLuck, runLength, startReel, stepReel, weaken } from './reel';
 import type { Foe, ReelState, Run } from './reel';
 
@@ -16,6 +18,10 @@ const foe: Foe = { pull: 1, slip: 0, interval: [2, 2], window: 1.5 };
 const base: ReelState = { depth: 0.5, tension: 0.5, run: null, nextRun: 5, cool: 0, result: 'playing' };
 const run: Run = { need: 'up', left: 1, total: 1.5 };
 const running: ReelState = { ...base, run };
+
+test('隠しボスの強さは、大物と同じ', () => {
+  expect(foeOf(LEGEND, 1.1, 2)).toEqual(foeOf(bigFishOf('offshore'), 1.1, 2));
+});
 
 describe('魚の強さ', () => {
   test('種類ごとの強さは表のとおり', () => {

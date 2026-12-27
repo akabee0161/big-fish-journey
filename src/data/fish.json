@@ -1094,6 +1094,19 @@
   "color": "#2a4a78"
  },
  {
+  "id": "jinbeizame",
+  "name": "ジンベエザメ",
+  "area": "offshore",
+  "weights": {},
+  "big": false,
+  "rare": false,
+  "legend": true,
+  "fight": {
+   "strength": 0.85
+  },
+  "color": "#4a6278"
+ },
+ {
   "id": "kakurekumanomi",
   "name": "カクレクマノミ",
   "area": "coral",

@@ -50,7 +50,7 @@ describe('魚の絵のシート', () => {
       'ugui', 'unagi', 'utsubo', 'zarigani',
       'suppon', 'mokuzugani', 'gigi', 'sawagani', 'houbou', 'kurumaebi', 'gazami', 'iseebi', 'oniokoze', 'kobudai',
       'kusafugu', 'masaba', 'sayori', 'akakamasu', 'gonzui', 'kouika', 'tatsunootoshigo', 'tachiuo',
-      'madai', 'katsuo', 'shiira', 'tobiuo', 'bashoukajiki', 'akashumokuzame', 'manbou', 'kuromaguro',
+      'madai', 'katsuo', 'shiira', 'tobiuo', 'bashoukajiki', 'akashumokuzame', 'manbou', 'kuromaguro', 'jinbeizame',
       'kakurekumanomi', 'nanyouhagi', 'tsunodashi', 'hanaminokasago', 'harisenbon', 'kanmuribudai', 'chinanago', 'meganemochinouo',
       'chouchinankou', 'mendako', 'ryuuguunotsukai', 'takaashigani', 'shiirakansu', 'kinmedai', 'demenigisu', 'daiouika',
     ];
@@ -88,21 +88,25 @@ describe('図鑑だけの魚の絵（assets/fish-zukan）', () => {
 describe('影の中で光る色（GLOW_COLORS）', () => {
   const forge = join(ROOT, 'pixel-asset-forge');
 
-  it('光るのは チョウチンアンコウ だけ', () => {
-    expect(Object.keys(GLOW_COLORS)).toEqual(['chouchinankou']);
+  /** 光る所の用途の色（forge の palette/uses/fish/<ID>.json）。チョウチンアンコウは竿先の光、ジンベエザメは背の点 */
+  const GLOW_USES: Record<string, string[]> = { chouchinankou: ['light', 'light_core'], jinbeizame: ['dot'] };
+
+  it('光るのは チョウチンアンコウ と ジンベエザメ だけ', () => {
+    expect(Object.keys(GLOW_COLORS)).toEqual(Object.keys(GLOW_USES));
   });
 
   it('その魚の光の色と同じで、どのコマの絵にもある', () => {
     for (const [id, colors] of Object.entries(GLOW_COLORS)) {
       const swatches = JSON.parse(readFileSync(join(forge, 'palette', 'swatches', `${id}.json`), 'utf-8')) as Record<string, { hex: string }>;
-      expect(colors).toEqual([swatches[`${id}_sw_light`]!.hex, swatches[`${id}_sw_light_core`]!.hex]);
+      const uses = GLOW_USES[id]!;
+      expect(colors).toEqual(uses.map((use) => swatches[`${id}_sw_${use}`]!.hex));
       const dir = join(forge, 'assets', 'fish', id);
       const frames = readdirSync(dir).filter((f) => f.endsWith('.txt'));
       expect(frames).toHaveLength(24);
       for (const file of frames) {
         const lines = readFileSync(join(dir, file), 'utf-8').split('\n');
         const names = lines.filter((l) => l.startsWith('# map:')).flatMap((l) => l.slice(6).trim().split(/\s+/)).map((v) => v.split('='));
-        const light = names.filter(([, name]) => name === `${id}_light` || name === `${id}_light_core`).map(([char]) => char!);
+        const light = names.filter(([, name]) => uses.some((use) => name === `${id}_${use}`)).map(([char]) => char!);
         const pixels = lines.filter((l) => !l.startsWith('#')).join('');
         expect(light.some((char) => pixels.includes(char)), file).toBe(true);
       }

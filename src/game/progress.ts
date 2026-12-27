@@ -6,9 +6,9 @@ import type { SaveData } from '../save/save';
 
 type Caught = Record<string, number>;
 
-/** 大物でも珍しい魚でもない魚 */
+/** 大物でも珍しい魚でも隠しボスでもない魚 */
 export function regularFishOf(area: AreaId): Fish[] {
-  return FISH.filter((f) => f.area === area && !f.big && !f.rare);
+  return FISH.filter((f) => f.area === area && !f.big && !f.rare && !f.legend);
 }
 
 export function bigFishOf(area: AreaId): Fish {
@@ -65,7 +65,8 @@ export function nextCelebration(save: Pick<SaveData, 'caught' | 'clearSeen' | 'a
   return null;
 }
 
+/** 図鑑の進み具合。隠しボスは、釣るまで数えない（いることを見せないため） */
 export function areaCounts(area: AreaId, caught: Caught): { caught: number; total: number } {
-  const all = FISH.filter((f) => f.area === area);
+  const all = FISH.filter((f) => f.area === area && (!f.legend || (caught[f.id] ?? 0) > 0));
   return { caught: all.filter((f) => (caught[f.id] ?? 0) > 0).length, total: all.length };
 }

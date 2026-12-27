@@ -1,5 +1,5 @@
 // 会話 1 段の見た目: 立ち絵（左に相手・右に主人公）・吹き出し・文・魚の絵・押して進める合図。
-import { fishById } from '../data/fish';
+import { LEGEND } from '../data/fish';
 import type { PersonName, TalkStep } from '../game/journey';
 import type { Look } from '../save/save';
 import { fishScale } from './fish-sprites';
@@ -8,9 +8,6 @@ import { portrait, portraitSize } from './illust-sprites';
 import { drawFish } from './placeholder';
 import { BUBBLE_TOP, playerPortrait, portraitRect } from './portrait-layout';
 import { LOGICAL_W } from './viewport';
-
-/** 「ほしの魚の影」にする魚。絵ができるまでは、影を出さない */
-const STAR_FISH = 'jinbeizame';
 
 export type TalkView = {
   who: PersonName;
@@ -53,8 +50,8 @@ export function drawTalkStep(p: CanvasRenderingContext2D, ui: CanvasRenderingCon
   p.fillStyle = '#4a3200';
   p.fillRect(12, by, LOGICAL_W - 24, 3);
   p.fillRect(12, by + 127, LOGICAL_W - 24, 3);
-  const starFish = step.star ? fishById(STAR_FISH) : undefined;
-  if (starFish) drawFish(p, starFish, LOGICAL_W / 2, by + 92, fishScale('bubble', starFish), true, time * 1000);
+  // 「ほしの さかな」の影
+  if (step.star) drawFish(p, LEGEND, LOGICAL_W / 2, by + 92, fishScale('bubble', LEGEND), true, time * 1000);
   if (step.fish) drawFish(p, step.fish, LOGICAL_W / 2, by + 90, fishScale('bubble', step.fish), step.shadow, step.shadow ? undefined : time * 1000);
   ui.fillStyle = '#4a3200';
   ui.textAlign = 'center';

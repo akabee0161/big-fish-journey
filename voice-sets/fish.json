@@ -92,6 +92,7 @@
     { "id": "shiirakansu", "text": "シーラカンス" },
     { "id": "kinmedai", "text": "キンメダイ" },
     { "id": "demenigisu", "text": "デメニギス", "accent": 3 },
-    { "id": "daiouika", "text": "ダイオウイカ" }
+    { "id": "daiouika", "text": "ダイオウイカ" },
+    { "id": "jinbeizame", "text": "ジンベエザメ" }
   ]
 }

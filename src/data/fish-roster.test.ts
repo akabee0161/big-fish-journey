@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { Fish, SpotKind } from '../core/types';
 import { FISH } from './fish';
 
-type RosterFish = Fish & { legend?: boolean; frame: [number, number]; mouth: boolean; lane: string };
+type RosterFish = Fish & { frame: [number, number]; mouth: boolean; lane: string };
 
 const ROSTER = JSON.parse(readFileSync(join(__dirname, '..', '..', 'docs', 'fish-roster.json'), 'utf-8')) as RosterFish[];
 const LANES = ['now', 'port', 'offshore', 'coral', 'deep'];
@@ -57,7 +57,7 @@ describe('足す魚の名簿', () => {
     for (const f of ROSTER) {
       const game = FISH.find((g) => g.id === f.id);
       if (!game) continue;
-      const pick = (x: Fish) => ({ name: x.name, area: x.area, weights: x.weights, big: x.big, rare: x.rare, caughtScale: x.caughtScale });
+      const pick = (x: Fish) => ({ name: x.name, area: x.area, weights: x.weights, big: x.big, rare: x.rare, caughtScale: x.caughtScale, legend: x.legend });
       expect(pick(game), f.id).toEqual(pick(f));
     }
   });

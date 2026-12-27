@@ -28,6 +28,7 @@ export function validateFish(input: unknown): Fish[] {
     }
     if (typeof o.big !== 'boolean') bad('big');
     if (typeof o.rare !== 'boolean') bad('rare');
+    if (o.legend !== undefined && o.legend !== true) bad('legend');
     if (typeof o.color !== 'string') bad('color');
     const scale = o.caughtScale;
     if (scale !== undefined && !(Number.isInteger(scale) && (scale as number) >= 1 && (scale as number) <= 4)) bad('caughtScale');
@@ -41,6 +42,7 @@ export function validateFish(input: unknown): Fish[] {
       weights,
       big: o.big as boolean,
       rare: o.rare as boolean,
+      ...(o.legend === true ? { legend: true } : {}),
       fight: { strength: f.strength as number },
       color: o.color as string,
       ...(scale === undefined ? {} : { caughtScale: scale as number }),
@@ -49,6 +51,9 @@ export function validateFish(input: unknown): Fish[] {
 }
 
 export const FISH: Fish[] = validateFish(raw);
+
+/** 隠しボス（ジンベエザメ） */
+export const LEGEND: Fish = FISH.find((f) => f.legend)!;
 
 export function fishById(id: string): Fish | undefined {
   return FISH.find((f) => f.id === id);

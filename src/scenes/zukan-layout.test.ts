@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { AREA_ORDER } from '../data/areas';
-import { FISH } from '../data/fish';
+import { FISH, LEGEND } from '../data/fish';
 import { LOGICAL_W } from '../render/viewport';
 import {
   CELL_H,
@@ -19,7 +19,7 @@ import {
 } from './zukan-layout';
 
 describe('layoutZukan', () => {
-  const layout = layoutZukan();
+  const layout = layoutZukan({ [LEGEND.id]: 1 });
 
   test('全部の魚がちょうど 1 回ずつ並ぶ', () => {
     const ids = layout.sections.flatMap((s) => s.cells.map((c) => c.fish.id));
@@ -31,9 +31,9 @@ describe('layoutZukan', () => {
     for (const s of layout.sections) for (const c of s.cells) expect(c.fish.area).toBe(s.area);
   });
 
-  test('場所の中は、普通の魚・珍しい魚・大物の順', () => {
+  test('場所の中は、普通の魚・珍しい魚・大物・隠しボスの順', () => {
     for (const s of layout.sections) {
-      const rank = (f: { big: boolean; rare: boolean }) => (f.big ? 2 : f.rare ? 1 : 0);
+      const rank = (f: { big: boolean; rare: boolean; legend?: boolean }) => (f.legend ? 3 : f.big ? 2 : f.rare ? 1 : 0);
       const ranks = s.cells.map((c) => rank(c.fish));
       expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
     }
@@ -43,17 +43,34 @@ describe('layoutZukan', () => {
     const boxes = layout.sections.flatMap((s) => s.cells);
     for (const c of boxes) {
       expect(c.x).toBeGreaterThanOrEqual(0);
-      expect(c.x + CELL_W).toBeLessThanOrEqual(LOGICAL_W);
+      expect(c.x + c.w).toBeLessThanOrEqual(LOGICAL_W);
       expect(c.y + CELL_H).toBeLessThanOrEqual(layout.contentH);
     }
     for (let i = 0; i < boxes.length; i++) {
       for (let j = i + 1; j < boxes.length; j++) {
         const a = boxes[i]!;
         const b = boxes[j]!;
-        const overlap = a.x < b.x + CELL_W && b.x < a.x + CELL_W && a.y < b.y + CELL_H && b.y < a.y + CELL_H;
+        const overlap = a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + CELL_H && b.y < a.y + CELL_H;
         expect(overlap, `${a.fish.id} と ${b.fish.id}`).toBe(false);
       }
     }
+  });
+
+  test('隠しボスは、釣るまでマスが無い。ほかのマスの位置は、釣っても おき より前は変わらない', () => {
+    const before = layoutZukan({});
+    const ids = before.sections.flatMap((s) => s.cells.map((c) => c.fish.id));
+    expect(ids).toHaveLength(FISH.length - 1);
+    expect(ids).not.toContain(LEGEND.id);
+    const i = before.sections.findIndex((s) => s.area === 'offshore');
+    expect(layout.sections.slice(0, i)).toEqual(before.sections.slice(0, i));
+    expect(layout.sections[i]!.cells.slice(0, -1)).toEqual(before.sections[i]!.cells);
+  });
+
+  test('隠しボスは、おき の最後の行に、横幅いっぱいの 1 マスで並ぶ', () => {
+    const cells = layout.sections.find((s) => s.area === 'offshore')!.cells;
+    const last = cells[cells.length - 1]!;
+    expect(last).toMatchObject({ fish: LEGEND, x: 10, w: 250 });
+    expect(cells.filter((c) => c.y === last.y)).toHaveLength(1);
   });
 
   test('画面に収まらないので、縦にスクロールする', () => {
@@ -135,7 +152,7 @@ describe('progressAt', () => {
 });
 
 describe('cellAt', () => {
-  const { sections, contentH } = layoutZukan();
+  const { sections, contentH } = layoutZukan({ [LEGEND.id]: 1 });
   const cells = sections.flatMap((s) => s.cells);
   const first = cells[0]!;
   const last = cells[cells.length - 1]!;
@@ -144,6 +161,11 @@ describe('cellAt', () => {
     cellAt(sections, cell.x + dx, VIEW.y + cell.y - scroll + dy, scroll);
 
   test('1 匹目', () => expect(at(first, 0)).toBe(first.fish));
+  test('横幅いっぱいのマスは、右の端まで押せる', () => {
+    const wide = cells.find((c) => c.fish === LEGEND)!;
+    expect(at(wide, wide.y - 100, 249)).toBe(LEGEND);
+    expect(at(wide, wide.y - 100, 250)).toBeNull();
+  });
   test('いちばん下までスクロールした、最後の魚', () => {
     expect(at(last, clampScroll(contentH, contentH, VIEW.h))).toBe(last.fish);
   });

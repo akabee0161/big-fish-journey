@@ -21,7 +21,7 @@ export function pickFish(
   const nearBig = Math.max(Math.abs(target.x - big.x), Math.abs(target.y - big.y)) <= BIG_RANGE;
   if (nearBig && isBigAvailable(area, caught) && rng() < BIG_CHANCE) return bigFishOf(area);
 
-  const pool = FISH.filter((f) => f.area === area && !f.big);
+  const pool = FISH.filter((f) => f.area === area && !f.big && !f.legend);
   const total = pool.reduce((sum, f) => sum + (f.weights[spot] ?? 0), 0);
   if (total <= 0) return pool[Math.min(pool.length - 1, Math.floor(rng() * pool.length))]!;
   let r = rng() * total;

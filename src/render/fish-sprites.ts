@@ -3,24 +3,27 @@
 import type { Fish } from '../core/types';
 
 /** 魚が出る画面の種類。拡大はここだけで決める（整数倍だけ。にじむのを防ぐ） */
-export type FishView = 'caught' | 'zukan' | 'reel' | 'bubble' | 'clear';
+export type FishView = 'caught' | 'detail' | 'zukan' | 'reel' | 'bubble' | 'clear';
 
 /** 影の色（placeholder.ts の仮の影と同じ） */
 export const SHADOW_COLOR = '#10202c';
 
-/** 影の中でも元の色で光る所の色（竿先の光など）。実物が自分で光る魚だけ。色は forge の palette/swatches/<ID>.json と同じ */
-export const GLOW_COLORS: Record<string, string[]> = { chouchinankou: ['#6fe3e0', '#e9fff4'] };
+/** 影の中でも元の色で光る所の色（竿先の光など）。実物が自分で光る魚と、背の点で見分ける「ほしの さかな」だけ。色は forge の palette/swatches/<ID>.json と同じ */
+export const GLOW_COLORS: Record<string, string[]> = { chouchinankou: ['#6fe3e0', '#e9fff4'], jinbeizame: ['#f6f0c8'] };
 
 /** 読み込みを待つ長さ（ミリ秒）。これを過ぎたら、読めた絵だけでタイトルへ進む */
 const LOAD_TIMEOUT_MS = 5000;
 
 /**
- * 画面ごとの拡大（整数）。釣れた画面（図鑑の詳細も）は普通 4・大物 3（魚の表に caughtScale があればその値）、図鑑の一覧とクリア画面は 1、
- * 釣る画面と歩く画面の吹き出しは 2。論理解像度 270×480 に、大物 3 倍（144×72）・普通 4 倍（128×64。48×24 で描く長い魚は 192×96）が収まる
+ * 画面ごとの拡大（整数）。釣れた画面（図鑑の詳しい画面 detail も）は普通 4・大物 3（魚の表に caughtScale があればその値）、図鑑の一覧とクリア画面は 1、
+ * 釣る画面と歩く画面の吹き出しは 2。論理解像度 270×480 に、大物 3 倍（144×72）・普通 4 倍（128×64。48×24 で描く長い魚は 192×96）が収まる。
+ * 隠しボス（80×40）は、釣れた画面 3（240×120）、図鑑の詳しい画面 2（枠の横 230 に収める）、吹き出し 1
  */
-export function fishScale(view: FishView, fish: Pick<Fish, 'big' | 'caughtScale'>): number {
+export function fishScale(view: FishView, fish: Pick<Fish, 'big' | 'caughtScale' | 'legend'>): number {
+  if (fish.legend) return view === 'caught' ? 3 : view === 'detail' || view === 'reel' ? 2 : 1;
   switch (view) {
     case 'caught':
+    case 'detail':
       return fish.caughtScale ?? (fish.big ? 3 : 4);
     case 'zukan':
     case 'clear':

@@ -56,6 +56,13 @@ describe('pickFish', () => {
     for (let i = 0; i < 2000; i++) expect(pickFish('pond', 'weed', far, pondReady, rng).big).toBe(false);
   });
 
+  test('隠しボスは、どの位置の抽選にも出ない（重みの合計が 0 の位置も）', () => {
+    const rng = seededRng(11);
+    for (const spot of ['shore', 'deep', 'weed', 'rock', 'current'] as const) {
+      for (let i = 0; i < 2000; i++) expect(pickFish('offshore', spot, far, NONE, rng).legend).toBeUndefined();
+    }
+  });
+
   test('重みの合計が 0 なら、大物以外から等しい確率で', () => {
     // pond の rock の重みを持つ魚は無い
     const rng = seededRng(9);

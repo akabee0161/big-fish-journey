@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
-import { FISH } from '../data/fish';
+import { FISH, LEGEND } from '../data/fish';
 import { emptySave } from '../save/save';
 import {
   areaCounts, bigFishOf, bigThreshold, bigsLeft, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextCelebration, openedArea, regularFishOf,
@@ -109,6 +109,20 @@ describe('開く場所', () => {
     expect(isAreaOpen('stream', ['pond', 'brook'])).toBe(true);
     expect(isBigAvailable('brook', before)).toBe(false);
     expect(isBigAvailable('brook', { ...before, ...caughtOf(['gigi']) })).toBe(true);
+  });
+});
+
+describe('隠しボスは大物にも普通の魚にも数えない', () => {
+  test('おき の大物はクロマグロのまま。普通の魚に入らず、釣っていなくても 10 か所のお祝いが出る', () => {
+    expect(bigFishOf('offshore').id).toBe('kuromaguro');
+    expect(regularFishOf('offshore')).not.toContain(LEGEND);
+    expect(isAllCleared(caughtOf(AREA_ORDER.map((a) => bigFishOf(a).id)))).toBe(true);
+    expect(openedArea(LEGEND, true)).toBeNull();
+  });
+  test('図鑑の数は、釣ったあとだけ 1 つ増える', () => {
+    const before = areaCounts('offshore', {});
+    expect(before.total).toBe(FISH.filter((f) => f.area === 'offshore').length - 1);
+    expect(areaCounts('offshore', { [LEGEND.id]: 1 })).toEqual({ caught: 1, total: before.total + 1 });
   });
 });
 

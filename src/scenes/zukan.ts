@@ -57,6 +57,25 @@ function drawDetailName(ui: CanvasRenderingContext2D, name: string): void {
   drawIcon(ui, 'speaker', x + 8 + textW + 6, y + 10, 22, '#4a3200');
 }
 
+/** 一覧のマスの名前。x は中央 */
+function drawCellName(ui: CanvasRenderingContext2D, name: string, x: number, y: number, maxW: number): void {
+  ui.fillStyle = '#4a3200';
+  ui.textAlign = 'center';
+  fitFont(ui, name, 14, maxW);
+  ui.fillText(name, x, y);
+}
+
+/** 一覧のマスの、つった数。x は「×」の左 */
+function drawCellCount(ui: CanvasRenderingContext2D, n: number, x: number, y: number): void {
+  ui.textAlign = 'left';
+  ui.font = 'bold 16px sans-serif';
+  ui.fillStyle = '#8a6a30';
+  ui.fillText('×', x, y);
+  const sign = ui.measureText('×')?.width ?? 0; // 詳しい画面を開いている間は、何もしない描画先
+  ui.fillStyle = '#4a3200';
+  ui.fillText(`${n}`, x + 3 + sign, y);
+}
+
 /** 詳しい画面の、つった数（魚の絵と × 数） */
 function drawDetailCount(ui: CanvasRenderingContext2D, n: number): void {
   const text = `× ${n}`;
@@ -69,8 +88,8 @@ function drawDetailCount(ui: CanvasRenderingContext2D, n: number): void {
 }
 
 export function createZukanScene(ctx: GameContext): Scene {
-  const { sections, contentH } = layoutZukan();
   const caught = ctx.save.caught;
+  const { sections, contentH } = layoutZukan(caught);
   let scroll = 0;
   let drag: { id: number; startX: number; startY: number; lastY: number } | null = null;
   let detail: Fish | null = null;
@@ -143,21 +162,19 @@ export function createZukanScene(ctx: GameContext): Scene {
           const cy = top + cell.y;
           const n = caught[cell.fish.id] ?? 0;
           p.fillStyle = n > 0 ? '#ffffff' : '#e6dfca';
-          p.fillRect(cell.x, cy, CELL_W, CELL_H);
+          p.fillRect(cell.x, cy, cell.w, CELL_H);
+          if (cell.fish.legend) {
+            // 横幅いっぱいのマス: 左に絵（80×40）、右に名前と数
+            drawFish(p, cell.fish, cell.x + 56, cy + CELL_H / 2, fishScale('zukan', cell.fish), false, undefined, true);
+            drawCellName(ui, cell.fish.name, cell.x + 175, cy + 18, 140);
+            drawCellCount(ui, n, cell.x + 153, cy + 41);
+            continue;
+          }
           // 名前は、マスの幅いっぱいの上の段に置く（長い名前も読める大きさで収まるように）。絵と数は下の段
           drawFish(p, cell.fish, cell.x + 34, cy + 40, fishScale('zukan', cell.fish), n === 0, undefined, true);
           if (n > 0) {
-            ui.fillStyle = '#4a3200';
-            ui.textAlign = 'center';
-            fitFont(ui, cell.fish.name, 14, CELL_W - 8);
-            ui.fillText(cell.fish.name, cell.x + CELL_W / 2, cy + 14);
-            ui.textAlign = 'left';
-            ui.font = 'bold 16px sans-serif';
-            ui.fillStyle = '#8a6a30';
-            ui.fillText('×', cell.x + 65, cy + 42);
-            const sign = ui.measureText('×')?.width ?? 0; // 詳しい画面を開いている間は、何もしない描画先
-            ui.fillStyle = '#4a3200';
-            ui.fillText(`${n}`, cell.x + 68 + sign, cy + 42);
+            drawCellName(ui, cell.fish.name, cell.x + CELL_W / 2, cy + 14, CELL_W - 8);
+            drawCellCount(ui, n, cell.x + 65, cy + 42);
           } else {
             p.fillStyle = AREA_COLORS[cell.fish.area];
             p.fillRect(cell.x + CELL_W - 18, cy + 8, 10, 10);
@@ -176,7 +193,7 @@ export function createZukanScene(ctx: GameContext): Scene {
         p.fillRect(d.x, d.y, d.w, d.h);
         p.fillStyle = AREA_COLORS[detail.area];
         p.fillRect(d.x, d.y, d.w, 6);
-        drawFish(p, detail, LOGICAL_W / 2 - 10, d.y + 80, fishScale('caught', detail), false, detailTime * 1000, true);
+        drawFish(p, detail, LOGICAL_W / 2 - (detail.legend ? 0 : 10), d.y + 80, fishScale('detail', detail), false, detailTime * 1000, true);
         uiReal.textBaseline = 'middle';
         drawDetailName(uiReal, detail.name);
         uiReal.fillStyle = '#4a3200';

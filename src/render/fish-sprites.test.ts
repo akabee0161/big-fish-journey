@@ -4,9 +4,10 @@ import {
   type FishView,
 } from './fish-sprites';
 
-const VIEWS: FishView[] = ['caught', 'zukan', 'reel', 'bubble', 'clear'];
+const VIEWS: FishView[] = ['caught', 'detail', 'zukan', 'reel', 'bubble', 'clear'];
 const EXPECTED: Record<FishView, [number, number]> = {
   caught: [4, 3],
+  detail: [4, 3],
   zukan: [1, 1],
   reel: [2, 2],
   bubble: [2, 2],
@@ -29,10 +30,17 @@ describe('fishScale', () => {
 });
 
 describe('fishScale: 魚ごとの caughtScale', () => {
-  it('釣れた画面だけに効き、ほかの画面は変わらない', () => {
+  it('釣れた画面と図鑑の詳しい画面だけに効き、ほかの画面は変わらない', () => {
     for (const view of VIEWS) {
-      expect(fishScale(view, { big: false, caughtScale: 3 })).toBe(view === 'caught' ? 3 : EXPECTED[view][0]);
+      expect(fishScale(view, { big: false, caughtScale: 3 })).toBe(view === 'caught' || view === 'detail' ? 3 : EXPECTED[view][0]);
     }
+  });
+});
+
+describe('fishScale: 隠しボス（80×40）', () => {
+  it('釣れた画面は 3 倍で横 240、図鑑の詳しい画面は枠（横 230）に収まる 2 倍、吹き出しは 1 倍', () => {
+    const legend = { big: false, legend: true };
+    expect(VIEWS.map((v) => fishScale(v, legend))).toEqual([3, 2, 1, 2, 1, 1]);
   });
 });
 

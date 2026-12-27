@@ -128,10 +128,11 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
       const fled = lost !== undefined;
       // 絵の読み込みが遅いと釣っている途中で仮の絵から替わるので、魚の大きさは描くたびに見る
       const sprite = fishSprite(fish.id);
-      const half = shadowHalf(!!fish.big, sprite?.h ?? null);
+      const half = shadowHalf(fish.big, sprite?.h ?? null, fish.legend);
       // 大物と同じ幅の絵の魚（リュウグウノツカイ）も、尾が画面の右に出ないように左へ寄せる
-      const long = fish.big || (sprite?.w ?? 0) >= 48;
-      const tail = bodyReach(long ? BIG_HALF : half).tail;
+      const long = fish.big || !!fish.legend || (sprite?.w ?? 0) >= 48;
+      const reach = bodyReach(long ? Math.max(half, BIG_HALF) : half);
+      const tail = reach.tail;
       const base = fishPos(fish.area, spot, feel.shown, half, shape);
       const dart = { x: feel.dart.x + Math.sin(time * 2) * SWAY, y: feel.dart.y };
       const at = dartPos(fish.area, spot, base, dart, half, tail, shape);
@@ -159,7 +160,7 @@ export function createReelScene(ctx: GameContext, { fish, spot }: ReelArg): Scen
         p.rect(0, surfaceY, LOGICAL_W, LOGICAL_H - surfaceY);
         p.clip();
         // 長い魚は、沖へ走るときの泡が体に重ならないように、体の分だけ後ろへ出す
-        const back = long && state.run.need === 'left' ? bodyReach(BIG_HALF).head - bodyReach(SMALL_HALF).head : 0;
+        const back = long && state.run.need === 'left' ? reach.head - bodyReach(SMALL_HALF).head : 0;
         drawBubbles(p, x - back, y, state.run.need, time);
         p.restore();
       }

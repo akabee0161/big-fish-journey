@@ -26,7 +26,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
     },
 
     draw(p, ui) {
-      p.fillStyle = fish.big ? '#ffe9a8' : '#d8f0fa';
+      p.fillStyle = fish.big || fish.legend ? '#ffe9a8' : '#d8f0fa';
       p.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
       // 光
       p.fillStyle = 'rgba(255, 255, 255, 0.5)';
@@ -35,7 +35,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
         p.fillRect(Math.round(LOGICAL_W / 2 + Math.cos(a) * 100), Math.round(190 + Math.sin(a) * 100), 6, 6);
       }
       const bounce = Math.round(Math.sin(time * 4) * 4);
-      drawFish(p, fish, LOGICAL_W / 2 - 10, 190 + bounce, fishScale('caught', fish), false, time * 1000);
+      drawFish(p, fish, LOGICAL_W / 2 - (fish.legend ? 0 : 10), 190 + bounce, fishScale('caught', fish), false, time * 1000);
 
       if (firstTime) {
         p.fillStyle = '#e03a3a';
