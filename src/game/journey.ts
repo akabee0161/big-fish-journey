@@ -1,10 +1,10 @@
 // 旅の進み方: だれがどの順に言い、会話が終わると何が起きるか（純粋な関数）。せりふは lines.ts。描画と操作は scenes/walk.ts。
 import type { AreaId, Fish, Vec2 } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
-import { fishById } from '../data/fish';
+import { LEGEND, fishById } from '../data/fish';
 import type { Look, SaveData } from '../save/save';
 import { doctorWaits } from './legend';
-import { CARPENTER_LINES, DOCTOR_LINES, INTRO_LINES, PLAYER_LINES, REQUESTER_LINES, SHOW_LINES } from './lines';
+import { CARPENTER_LINES, DOCTOR_LINES, ENDING_LINES, INTRO_LINES, PLAYER_LINES, REQUESTER_LINES, SHOW_LINES } from './lines';
 import { bigFishOf, bigsLeft, isAreaOpen, openedArea } from './progress';
 
 /** 話す相手。頼む人は場所の ID、船長は port */
@@ -82,6 +82,17 @@ export function introTalk(look: Look | null): Talk {
   return { who: 'pond', steps: [other(story), star(seen), other(doubt), player(vow(look)), other(start)], end: 'intro', area: 'pond' };
 }
 
+/** 結びの前半。釣ったジンベエザメを海へ帰す */
+export function releaseSteps(): TalkStep[] {
+  return [player(ENDING_LINES.caught, LEGEND), player(ENDING_LINES.bye)];
+}
+
+/** 結びの後半。ぬま のおじいさんに話す */
+export function homeSteps(): TalkStep[] {
+  const { grandpa, real, thanks, again } = ENDING_LINES;
+  return [player(grandpa, LEGEND), other(real), other(thanks), player(again)];
+}
+
 /** 大物が出るまでに足りない種類数を言う段。足りていれば無い */
 function moreSteps(area: AreaId, save: SaveData): TalkStep[] {
   const left = bigsLeft(area, save.caught);
@@ -143,6 +154,7 @@ export function requesterTalks(area: AreaId, save: SaveData): Talk[] {
   }
   if (area === 'deep' && doctorWaits(save)) return [...asksBeforeShow(area, save), doctorTalk()];
   if (!done) return askTalks(area, save);
+  if (area === 'pond' && save.legendSeen) return [{ who: area, steps: [other(ENDING_LINES.dream)], end: 'none', area }];
   const steps = has(save.caught, bigFishOf(area))
     ? [other(REQUESTER_LINES[area].after)]
     : [other(REQUESTER_LINES[area].hint), ...moreSteps(area, save)];

@@ -23,12 +23,14 @@ export type SaveData = {
   clearSeen: boolean;
   /** 10 か所のお祝いを見たか */
   allClearSeen: boolean;
+  /** 結び（ジンベエザメを海へ帰し、おじいさんに話す）を、最後のお祝いまで見たか */
+  legendSeen: boolean;
   /** 選んだ主人公。まだ選んでいない・古いセーブは null（描くときは男の子） */
   look: Look | null;
 };
 
 export function emptySave(): SaveData {
-  return { version: 2, caught: {}, requestsDone: [], shown: [], met: [], player: null, introSeen: false, clearSeen: false, allClearSeen: false, look: null };
+  return { version: 2, caught: {}, requestsDone: [], shown: [], met: [], player: null, introSeen: false, clearSeen: false, allClearSeen: false, legendSeen: false, look: null };
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
@@ -88,6 +90,7 @@ export function parseSave(raw: string | null): SaveData {
   if (typeof v.introSeen === 'boolean') out.introSeen = v.introSeen;
   if (typeof v.clearSeen === 'boolean') out.clearSeen = v.clearSeen;
   if (typeof v.allClearSeen === 'boolean') out.allClearSeen = v.allClearSeen;
+  if (typeof v.legendSeen === 'boolean') out.legendSeen = v.legendSeen;
   if (v.look === 'boy' || v.look === 'girl') out.look = v.look;
   return out;
 }

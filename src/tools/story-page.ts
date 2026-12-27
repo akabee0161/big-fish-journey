@@ -3,8 +3,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AreaId } from '../core/types';
 import { AREA_ORDER, AREAS } from '../data/areas';
+import { FISH, LEGEND } from '../data/fish';
 import {
-  CARPENTER_SPOTS, boatTalks, carpenterTalks, introTalk, prevArea, requesterTalks,
+  CARPENTER_SPOTS, boatTalks, carpenterTalks, homeSteps, introTalk, prevArea, releaseSteps, requesterTalks,
   type PersonName, type Talk, type TalkStep,
 } from '../game/journey';
 import { bigFishOf, bigThreshold, regularFishOf } from '../game/progress';
@@ -55,6 +56,13 @@ export function storyScenes(look: Look): StoryScene[] {
     }
     scenes.push({ title: `${name}: もう一度話す（大物のあと）`, steps: stepsOf(requesterTalks(area, after)) });
   });
+  const caught = Object.fromEntries(FISH.map((f) => [f.id, 1]));
+  const ended = { ...emptySave(), look, shown: AREA_ORDER, met: AREA_ORDER, requestsDone: AREA_ORDER, caught, legendSeen: true };
+  scenes.push(
+    { title: `結び: ${LEGEND.name}を海へ帰す`, steps: stepsOf([{ who: 'pond', steps: releaseSteps(), end: 'none', area: 'pond' }]) },
+    { title: '結び: おじいさんに話す', steps: stepsOf([{ who: 'pond', steps: homeSteps(), end: 'none', area: 'pond' }]) },
+    { title: '結びの後、おじいさんに話す', steps: stepsOf(requesterTalks('pond', ended)) },
+  );
   return scenes;
 }
 

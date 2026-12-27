@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { AREA_ORDER, AREAS } from '../data/areas';
-import { DOCTOR_LINES, REQUESTER_LINES, SHOW_LINES } from '../game/lines';
+import { DOCTOR_LINES, ENDING_LINES, REQUESTER_LINES, SHOW_LINES } from '../game/lines';
 import { storyHtml, storyScenes } from './story-page';
 
 const scenes = storyScenes('boy');
@@ -16,7 +16,7 @@ test('表のせりふが、どれもどこかの場面に出る', () => {
   const all = [
     ...AREA_ORDER.flatMap((a) => Object.values(REQUESTER_LINES[a])),
     ...Object.values(SHOW_LINES).flatMap((s) => Object.values(s)),
-    ...Object.values(DOCTOR_LINES),
+    ...Object.values(DOCTOR_LINES), ...Object.values(ENDING_LINES),
   ];
   for (const lines of all) expect(told.some((t) => t.startsWith(lines.join('／'))), lines.join('／')).toBe(true);
 });

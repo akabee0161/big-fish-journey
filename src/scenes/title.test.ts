@@ -12,14 +12,18 @@ describe('hasProgress（つづきから を出すか）', () => {
 
 describe('afterStart（はじめる・つづきから の後の行き先）', () => {
   test('look が null なら選ぶ画面', () => {
-    expect(afterStart({ look: null, caught: {} })).toBe('choose');
+    expect(afterStart({ look: null, caught: {}, legendSeen: false })).toBe('choose');
   });
   test('look があれば歩く画面（魚を釣っていなくても）', () => {
-    expect(afterStart({ look: 'boy', caught: {} })).toBe('walk');
-    expect(afterStart({ look: 'girl', caught: {} })).toBe('walk');
+    expect(afterStart({ look: 'boy', caught: {}, legendSeen: false })).toBe('walk');
+    expect(afterStart({ look: 'girl', caught: {}, legendSeen: false })).toBe('walk');
   });
   test('look が null でも、魚を釣っている古いセーブは歩く画面（つづきから で選ばせない）', () => {
-    expect(afterStart({ look: null, caught: { funa: 1 } })).toBe('walk');
+    expect(afterStart({ look: null, caught: { funa: 1 }, legendSeen: false })).toBe('walk');
+  });
+  test('ジンベエザメを釣って、結びを見終えていなければ、結びの続きから', () => {
+    expect(afterStart({ look: 'girl', caught: { jinbeizame: 1 }, legendSeen: false })).toBe('ending');
+    expect(afterStart({ look: 'girl', caught: { jinbeizame: 1 }, legendSeen: true })).toBe('walk');
   });
 });
 

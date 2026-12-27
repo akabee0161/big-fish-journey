@@ -3,7 +3,7 @@ import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
 import { FISH, LEGEND } from '../data/fish';
 import { emptySave } from '../save/save';
 import {
-  areaCounts, bigFishOf, bigThreshold, bigsLeft, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextCelebration, openedArea, regularFishOf,
+  areaCounts, bigFishOf, bigThreshold, bigsLeft, isAllCleared, isAreaOpen, isBigAvailable, isCleared, nextScene, openedArea, regularFishOf,
 } from './progress';
 
 describe('お祝い', () => {
@@ -14,15 +14,23 @@ describe('お祝い', () => {
     for (const area of AREA_ORDER) expect(isAllCleared(bigs(AREA_ORDER.filter((a) => a !== area))), area).toBe(false);
   });
 
-  test('6 か所 → 10 か所の順で、見たものは出ない', () => {
-    const six = bigs(CLEAR_AREAS);
-    const all = bigs(AREA_ORDER);
-    expect(nextCelebration({ caught: {}, clearSeen: false, allClearSeen: false })).toBeNull();
-    expect(nextCelebration({ caught: six, clearSeen: false, allClearSeen: false })).toBe('six');
-    expect(nextCelebration({ caught: six, clearSeen: true, allClearSeen: false })).toBeNull();
-    expect(nextCelebration({ caught: all, clearSeen: false, allClearSeen: false })).toBe('six');
-    expect(nextCelebration({ caught: all, clearSeen: true, allClearSeen: false })).toBe('all');
-    expect(nextCelebration({ caught: all, clearSeen: true, allClearSeen: true })).toBeNull();
+  test('6 か所 → 10 か所 → 結び の順で、見たものは出ない', () => {
+    const seen = (caught: Record<string, number>, ...flags: ('clearSeen' | 'allClearSeen' | 'legendSeen')[]) =>
+      nextScene({ ...emptySave(), caught, ...Object.fromEntries(flags.map((f) => [f, true])) });
+    const [six, all] = [bigs(CLEAR_AREAS), bigs(AREA_ORDER)];
+    const legend = { ...all, [LEGEND.id]: 1 };
+    const [walk, ending] = [{ to: 'walk' }, { to: 'ending' }];
+    const clear = (arg: string) => ({ to: 'clear', arg });
+    expect(seen({})).toEqual(walk);
+    expect(seen(six)).toEqual(clear('six'));
+    expect(seen(six, 'clearSeen')).toEqual(walk);
+    expect(seen(all)).toEqual(clear('six'));
+    expect(seen(all, 'clearSeen')).toEqual(clear('all'));
+    expect(seen(all, 'clearSeen', 'allClearSeen')).toEqual(walk);
+    expect(seen(legend)).toEqual(clear('six'));
+    expect(seen(legend, 'clearSeen')).toEqual(clear('all'));
+    expect(seen(legend, 'clearSeen', 'allClearSeen')).toEqual(ending);
+    expect(seen(legend, 'clearSeen', 'allClearSeen', 'legendSeen')).toEqual(walk);
   });
 });
 

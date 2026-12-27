@@ -5,6 +5,7 @@ import { drawFish, drawPlayer } from '../render/placeholder';
 import { capsule } from '../render/shapes';
 import { emptySave, type SaveData } from '../save/save';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
+import { needsEnding } from '../game/progress';
 import type { GameContext } from './context';
 import type { Scene } from './scene';
 
@@ -24,8 +25,9 @@ export function hasProgress(caught: Record<string, number>): boolean {
   return Object.keys(caught).length > 0;
 }
 
-/** 「はじめる」「つづきから」を押した後の行き先。look が無く、つづきも無いときだけ選ぶ画面（古いセーブの「つづきから」では選ばせない） */
-export function afterStart(save: Pick<SaveData, 'look' | 'caught'>): 'choose' | 'walk' {
+/** 「はじめる」「つづきから」を押した後の行き先。look が無く、つづきも無いときだけ選ぶ画面（古いセーブの「つづきから」では選ばせない）。結びを見終えていなければ、結びから */
+export function afterStart(save: Pick<SaveData, 'look' | 'caught' | 'legendSeen'>): 'choose' | 'walk' | 'ending' {
+  if (needsEnding(save)) return 'ending';
   return save.look === null && !hasProgress(save.caught) ? 'choose' : 'walk';
 }
 

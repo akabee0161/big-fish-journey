@@ -189,6 +189,19 @@ describe('博士に、ダイオウイカを見せる', () => {
   });
 });
 
+describe('結びの後の、おじいさん', () => {
+  const save = { shown: AREA_ORDER, caught: caughtOf(LEGEND, bigFishOf('pond'), ...enough('pond')), legendSeen: true };
+  test('頼まれごとが済んでいれば、ゆめが かなった と言う', () => {
+    expect(requesterTalks('pond', saveOf({ ...save, requestsDone: ['pond'] })).map((t) => t.steps)).toEqual([[other(['ゆめが かなったわい', 'つぎは なにを つろうかの'])]]);
+  });
+  test('済んでいなければ、頼む会話が先', () => {
+    expect(requesterTalks('pond', saveOf(save))[0]!.steps[0]).toEqual(ask('pond'));
+  });
+  test('ほかの人の言葉は変わらない', () => {
+    expect(requesterTalks('port', saveOf({ ...save, caught: caughtOf(bigFishOf('port')), requestsDone: ['port'] }))[0]!.steps).toEqual([other(REQUESTER_LINES.port.after)]);
+  });
+});
+
 test('釣れた画面で見せに行く相手', () => {
   expect(showTo(bigFishOf('pond'), true)).toBe('carpenter');
   expect(showTo(bigFishOf('rocky'), true)).toBe('carpenter');

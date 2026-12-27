@@ -114,6 +114,17 @@ export const DOCTOR_LINES = {
   go: ['おきに いって みる！'],
 };
 
+/** 結び。caught・bye は海の上の主人公、grandpa・again は ぬま の主人公、ほかはおじいさん（dream は、結びの後に話しかけたとき） */
+export const ENDING_LINES = {
+  caught: ['せなかに ほしが ある！', 'ほんとうに いたんだ！'],
+  bye: ['ありがとう！', 'げんきでね！'],
+  grandpa: ['おじいさん！', 'ほしの さかな いたよ！'],
+  real: ['おお…！ やっぱり', 'ほんとうに いたんじゃな'],
+  thanks: ['しんじて くれて', 'ありがとうよ'],
+  again: ['また いっしょに', 'つりを しよう！'],
+  dream: ['ゆめが かなったわい', 'つぎは なにを つろうかの'],
+};
+
 export const CARPENTER_LINES = {
   hello: ['ぼくは だいく！', 'はしが こわれて', 'とおれないんだ'],
   ask: (areaName: string): string[] => [`${areaName}の おおものを`, 'みせて くれたら', 'げんきに なおすよ！'],

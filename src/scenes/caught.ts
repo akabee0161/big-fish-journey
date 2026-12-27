@@ -2,7 +2,7 @@ import type { Fish } from '../core/types';
 import { sfxSeconds } from '../audio/sfx';
 import { cancelPendingVoice, playVoice } from '../audio/voice';
 import { showTo } from '../game/journey';
-import { nextCelebration } from '../game/progress';
+import { nextScene } from '../game/progress';
 import { fitFont } from '../render/fit-text';
 import { fishScale } from '../render/fish-sprites';
 import { bob, drawIcon } from '../render/icons';
@@ -78,9 +78,9 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
       if (e.kind !== 'down' || !canDismiss(time)) return;
       cancelPendingVoice(); // 鳴り始める前に先へ進んだら鳴らさない
       // 別のタブで見たお祝いをもう一度出さないように、最新のセーブで決める
-      const celebration = nextCelebration(ctx.latestSave());
-      if (celebration) ctx.go('clear', celebration);
-      else ctx.go('walk');
+      const next = nextScene(ctx.latestSave());
+      if (next.to === 'clear') ctx.go('clear', next.arg);
+      else ctx.go(next.to);
     },
   };
 }

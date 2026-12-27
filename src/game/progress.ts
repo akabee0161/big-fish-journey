@@ -1,6 +1,6 @@
 import type { AreaId } from '../core/types';
 import { AREA_ORDER, CLEAR_AREAS } from '../data/areas';
-import { FISH } from '../data/fish';
+import { FISH, LEGEND } from '../data/fish';
 import type { Fish } from '../core/types';
 import type { SaveData } from '../save/save';
 
@@ -55,14 +55,26 @@ export function isAllCleared(caught: Caught): boolean {
   return AREA_ORDER.every((a) => (caught[bigFishOf(a).id] ?? 0) > 0);
 }
 
-/** お祝いの種類。最初の 6 か所と、10 か所の全部 */
-export type Celebration = 'six' | 'all';
+/** お祝いの種類。最初の 6 か所・10 か所の全部・結びの後 */
+export type Celebration = 'six' | 'all' | 'legend';
 
-/** つぎに出すお祝い。6 か所が先。もう見たか、まだ釣っていなければ null */
-export function nextCelebration(save: Pick<SaveData, 'caught' | 'clearSeen' | 'allClearSeen'>): Celebration | null {
-  if (isCleared(save.caught) && !save.clearSeen) return 'six';
-  if (isAllCleared(save.caught) && !save.allClearSeen) return 'all';
-  return null;
+/** ジンベエザメを釣ったか */
+export function isLegendCaught(caught: Caught): boolean {
+  return (caught[LEGEND.id] ?? 0) > 0;
+}
+
+/** ジンベエザメを釣って、結びをまだ見終えていないか */
+export function needsEnding(save: Pick<SaveData, 'caught' | 'legendSeen'>): boolean {
+  return isLegendCaught(save.caught) && !save.legendSeen;
+}
+
+/** 釣れた画面やお祝いのつぎの場面。6 か所 → 10 か所 → 結び の順で、もう見たものは飛ばす */
+export function nextScene(
+  save: Pick<SaveData, 'caught' | 'clearSeen' | 'allClearSeen' | 'legendSeen'>,
+): { to: 'clear'; arg: Celebration } | { to: 'ending' } | { to: 'walk' } {
+  if (isCleared(save.caught) && !save.clearSeen) return { to: 'clear', arg: 'six' };
+  if (isAllCleared(save.caught) && !save.allClearSeen) return { to: 'clear', arg: 'all' };
+  return { to: needsEnding(save) ? 'ending' : 'walk' };
 }
 
 /** 図鑑の進み具合。隠しボスは、釣るまで数えない（いることを見せないため） */

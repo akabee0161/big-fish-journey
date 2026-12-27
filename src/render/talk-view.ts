@@ -10,7 +10,8 @@ import { BUBBLE_TOP, playerPortrait, portraitRect } from './portrait-layout';
 import { LOGICAL_W } from './viewport';
 
 export type TalkView = {
-  who: PersonName;
+  /** 話の相手。主人公ひとりの場面では null */
+  who: PersonName | null;
   step: TalkStep;
   look: Look | null;
   /** 動きの時計（秒） */
@@ -32,6 +33,7 @@ function drawPortraits(ui: CanvasRenderingContext2D, { who, step, look }: TalkVi
     { name: playerPortrait(look), side: 'right', talking: step.speaker === 'player' },
   ] as const;
   for (const { name, side, talking } of people) {
+    if (!name) continue;
     const image = portrait(name, !talking);
     const size = portraitSize(name);
     if (!image || !size) continue;
