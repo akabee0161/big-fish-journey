@@ -5,7 +5,7 @@ import { LEGEND, fishById } from '../data/fish';
 import type { Look, SaveData } from '../save/save';
 import { doctorWaits } from './legend';
 import { CARPENTER_LINES, DOCTOR_LINES, ENDING_LINES, INTRO_LINES, PLAYER_LINES, REQUESTER_LINES, SHOW_LINES } from './lines';
-import { bigFishOf, bigsLeft, isAreaOpen, openedArea } from './progress';
+import { bigFishOf, bigsLeft, isAreaOpen, isLegendCaught, openedArea } from './progress';
 
 /** 話す相手。頼む人は場所の ID、船長は port */
 export type PersonName = AreaId | 'carpenter';
@@ -154,6 +154,7 @@ export function requesterTalks(area: AreaId, save: SaveData): Talk[] {
   }
   if (area === 'deep' && doctorWaits(save)) return [...asksBeforeShow(area, save), doctorTalk()];
   if (!done) return askTalks(area, save);
+  if (area === 'deep' && isLegendCaught(save.caught)) return [{ who: area, steps: [other(DOCTOR_LINES.found)], end: 'none', area }];
   if (area === 'pond' && save.legendSeen) return [{ who: area, steps: [other(ENDING_LINES.dream)], end: 'none', area }];
   const steps = has(save.caught, bigFishOf(area))
     ? [other(REQUESTER_LINES[area].after)]

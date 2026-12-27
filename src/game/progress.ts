@@ -68,10 +68,10 @@ export function needsEnding(save: Pick<SaveData, 'caught' | 'legendSeen'>): bool
   return isLegendCaught(save.caught) && !save.legendSeen;
 }
 
+export type NextScene = { to: 'clear'; arg: Celebration } | { to: 'ending' } | { to: 'walk' };
+
 /** 釣れた画面やお祝いのつぎの場面。6 か所 → 10 か所 → 結び の順で、もう見たものは飛ばす */
-export function nextScene(
-  save: Pick<SaveData, 'caught' | 'clearSeen' | 'allClearSeen' | 'legendSeen'>,
-): { to: 'clear'; arg: Celebration } | { to: 'ending' } | { to: 'walk' } {
+export function nextScene(save: Pick<SaveData, 'caught' | 'clearSeen' | 'allClearSeen' | 'legendSeen'>): NextScene {
   if (isCleared(save.caught) && !save.clearSeen) return { to: 'clear', arg: 'six' };
   if (isAllCleared(save.caught) && !save.allClearSeen) return { to: 'clear', arg: 'all' };
   return { to: needsEnding(save) ? 'ending' : 'walk' };

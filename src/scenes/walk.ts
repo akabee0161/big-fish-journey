@@ -3,7 +3,7 @@ import { AREAS, AREA_ORDER } from '../data/areas';
 import { LEGEND } from '../data/fish';
 import { startBite, tickBite } from '../game/bite';
 import type { BiteTimer } from '../game/bite';
-import { LEGEND_SPOT, isLegendOut } from '../game/legend';
+import { LEGEND_SPOT, isLegendOut, legendTarget } from '../game/legend';
 import { pickFish } from '../game/pick';
 import { playSfx } from '../audio/sfx';
 import { drawAreaBadge } from '../render/area-marks';
@@ -363,9 +363,10 @@ export function createWalkScene(ctx: GameContext): Scene {
       return;
     }
 
+    const water = legendTarget(cell, ctx.save);
     // 待っている間に、いまのウキのあたりを押しても、待ちをやり直さない
-    if (casting && isSameCast(casting.target, cell)) return;
-    const plan = findCastSpot(map, from, cell, shown());
+    if (casting && isSameCast(casting.target, water)) return;
+    const plan = findCastSpot(map, from, water, shown());
     if (missMark(plan)) miss = { cell, left: MISS_TIME };
     if (plan?.kind === 'cast') walkTo(plan.stand, { kind: 'cast', target: plan.target });
     else if (plan) walkTo(plan.to, { kind: 'none' });

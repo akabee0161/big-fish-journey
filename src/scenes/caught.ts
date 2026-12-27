@@ -8,7 +8,7 @@ import { fishScale } from '../render/fish-sprites';
 import { bob, drawIcon } from '../render/icons';
 import { drawFish, drawPerson } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
-import type { GameContext } from './context';
+import { goNext, type GameContext } from './context';
 import { canDismiss } from './dismiss';
 import type { Scene } from './scene';
 
@@ -78,9 +78,7 @@ export function createCaughtScene(ctx: GameContext, fish: Fish, firstTime: boole
       if (e.kind !== 'down' || !canDismiss(time)) return;
       cancelPendingVoice(); // 鳴り始める前に先へ進んだら鳴らさない
       // 別のタブで見たお祝いをもう一度出さないように、最新のセーブで決める
-      const next = nextScene(ctx.latestSave());
-      if (next.to === 'clear') ctx.go('clear', next.arg);
-      else ctx.go(next.to);
+      goNext(ctx, nextScene(ctx.latestSave()));
     },
   };
 }

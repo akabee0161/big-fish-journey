@@ -6,7 +6,7 @@ import worldJson from '../data/world.json';
 import { findCastSpot } from '../world/cast';
 import { loadWorld } from '../world/map';
 import { SAIL_STOPS } from '../world/sail';
-import { LEGEND_RANGE, LEGEND_SPOT, doctorWaits, isLegendOut, legendWaits } from './legend';
+import { LEGEND_RANGE, LEGEND_SPOT, doctorWaits, isLegendOut, legendTarget, legendWaits } from './legend';
 import { BIG_RANGE, pickFish } from './pick';
 import { bigFishOf } from './progress';
 
@@ -41,6 +41,20 @@ describe('ジンベエザメの釣れる所', () => {
   test('クロマグロの範囲と重ならない', () => {
     const big = new Set(around(AREAS.offshore.bigSpot, BIG_RANGE).map((c) => `${c.x},${c.y}`));
     expect(around(LEGEND_SPOT, LEGEND_RANGE).filter((c) => big.has(`${c.x},${c.y}`))).toEqual([]);
+  });
+  test('輪の中の水は、どこを押しても届く（左の端は、同じ高さの届くマスへ寄せる）', () => {
+    const map = loadWorld(worldJson);
+    const dock = SAIL_STOPS.find((s) => s.area === 'offshore')!.dock;
+    for (const cell of around(LEGEND_SPOT, LEGEND_RANGE).filter((c) => map.tile(c.x, c.y)?.kind === 'water')) {
+      const target = legendTarget(cell, out);
+      expect(findCastSpot(map, dock, target, AREA_ORDER)?.kind, `${cell.x},${cell.y}`).toBe('cast');
+      expect(pick(target, out, 0.9)).toBe(LEGEND.id);
+    }
+  });
+  test('影の出る前と、輪の外は、押したマスのまま', () => {
+    const left = { x: LEGEND_SPOT.x - LEGEND_RANGE, y: LEGEND_SPOT.y };
+    expect(legendTarget(left, { caught: squid, shown: before })).toEqual(left);
+    expect(legendTarget({ x: left.x - 1, y: left.y }, out)).toEqual({ x: left.x - 1, y: left.y });
   });
   test('おき の船の上から、範囲の中の水 20 マス以上へ投げられる', () => {
     const map = loadWorld(worldJson);

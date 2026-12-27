@@ -381,6 +381,14 @@ describe('押した所へ動く', () => {
     expect(g.miss()).toBe(false);
   });
 
+  test('ほしの魚の影の左の端を押しても「×」は出ず、投げる', () => {
+    const at = { x: 10, y: 154 };
+    const g = play({ shown: AREA_ORDER, caught: { daiouika: 1 }, player: at });
+    g.tap(at, { x: 3, y: 154 });
+    expect(g.miss()).toBe(false);
+    g.wait(20);
+    expect(g.go.mock.calls[0]?.[1]?.fish?.id).toBe('jinbeizame');
+  });
   test('届く水では「×」は出ない', () => {
     const g = play({ player: shore });
     g.tap(shore, water(shore, true));

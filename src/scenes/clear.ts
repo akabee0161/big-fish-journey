@@ -7,7 +7,7 @@ import { fishScale } from '../render/fish-sprites';
 import { bob, drawIcon } from '../render/icons';
 import { AREA_COLORS, drawFish } from '../render/placeholder';
 import { LOGICAL_H, LOGICAL_W } from '../render/viewport';
-import type { GameContext } from './context';
+import { goNext, type GameContext } from './context';
 import { canDismiss } from './dismiss';
 import type { Scene } from './scene';
 
@@ -112,9 +112,7 @@ export function createClearScene(ctx: GameContext, kind: Celebration): Scene {
       if (kind === 'six') ctx.persist({ ...latest, clearSeen: latest.clearSeen || isCleared(latest.caught) });
       else if (kind === 'legend') ctx.persist({ ...latest, legendSeen: latest.legendSeen || isLegendCaught(latest.caught) });
       else ctx.persist({ ...latest, allClearSeen: latest.allClearSeen || isAllCleared(latest.caught) });
-      const next = nextScene(ctx.save);
-      if (next.to === 'clear') ctx.go('clear', next.arg);
-      else ctx.go(next.to);
+      goNext(ctx, nextScene(ctx.save));
     },
   };
 }

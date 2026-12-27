@@ -197,6 +197,11 @@ describe('結びの後の、おじいさん', () => {
   test('済んでいなければ、頼む会話が先', () => {
     expect(requesterTalks('pond', saveOf(save))[0]!.steps[0]).toEqual(ask('pond'));
   });
+  test('博士は、ジンベエザメを釣った後、見つかったことを喜ぶ', () => {
+    const deep = saveOf({ shown: AREA_ORDER, requestsDone: ['deep'], caught: caughtOf(bigFishOf('deep')) });
+    expect(requesterTalks('deep', deep)[0]!.steps).toEqual([other(REQUESTER_LINES.deep.after)]);
+    expect(requesterTalks('deep', { ...deep, caught: { ...deep.caught, [LEGEND.id]: 1 } })[0]!.steps).toEqual([other(['ほしの さかな いたのね！', 'だいはっけんだわ！'])]);
+  });
   test('ほかの人の言葉は変わらない', () => {
     expect(requesterTalks('port', saveOf({ ...save, caught: caughtOf(bigFishOf('port')), requestsDone: ['port'] }))[0]!.steps).toEqual([other(REQUESTER_LINES.port.after)]);
   });

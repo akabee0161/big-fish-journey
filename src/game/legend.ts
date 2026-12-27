@@ -20,6 +20,15 @@ export function isLegendOut(save: Progress): boolean {
   return save.shown.includes('deep');
 }
 
+/** 船の上から投げて届く、いちばん左の列 */
+const REACH_X = 5;
+
+/** 影が出ている間に押した水 cell の、投げる先。輪の左の端は船から届かないので、同じ高さの届くマスへ寄せる */
+export function legendTarget(cell: Vec2, save: Progress): Vec2 {
+  const inRing = Math.max(Math.abs(cell.x - LEGEND_SPOT.x), Math.abs(cell.y - LEGEND_SPOT.y)) <= LEGEND_RANGE;
+  return isLegendOut(save) && inRing ? { x: Math.max(cell.x, REACH_X), y: cell.y } : cell;
+}
+
 /** 影が出ていて、まだ釣っていないか */
 export function legendWaits(save: Progress): boolean {
   return isLegendOut(save) && !isLegendCaught(save.caught);

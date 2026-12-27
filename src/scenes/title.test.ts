@@ -1,6 +1,8 @@
 import { describe, expect, test, vi } from 'vitest';
 import { CONFIRM_CANCEL, CONFIRM_OK, MAIN_BUTTON, RESTART_BUTTON, afterStart, createTitleScene, hasProgress } from './title';
-import { emptySave } from '../save/save';
+import { AREA_ORDER } from '../data/areas';
+import { bigFishOf } from '../game/progress';
+import { emptySave, type SaveData } from '../save/save';
 import type { GameContext } from './context';
 
 describe('hasProgress（つづきから を出すか）', () => {
@@ -11,19 +13,24 @@ describe('hasProgress（つづきから を出すか）', () => {
 });
 
 describe('afterStart（はじめる・つづきから の後の行き先）', () => {
+  const start = (part: Partial<SaveData>) => afterStart({ ...emptySave(), ...part });
   test('look が null なら選ぶ画面', () => {
-    expect(afterStart({ look: null, caught: {}, legendSeen: false })).toBe('choose');
+    expect(start({})).toEqual({ to: 'choose' });
   });
   test('look があれば歩く画面（魚を釣っていなくても）', () => {
-    expect(afterStart({ look: 'boy', caught: {}, legendSeen: false })).toBe('walk');
-    expect(afterStart({ look: 'girl', caught: {}, legendSeen: false })).toBe('walk');
+    expect(start({ look: 'boy' })).toEqual({ to: 'walk' });
+    expect(start({ look: 'girl' })).toEqual({ to: 'walk' });
   });
   test('look が null でも、魚を釣っている古いセーブは歩く画面（つづきから で選ばせない）', () => {
-    expect(afterStart({ look: null, caught: { funa: 1 }, legendSeen: false })).toBe('walk');
+    expect(start({ caught: { funa: 1 } })).toEqual({ to: 'walk' });
   });
-  test('ジンベエザメを釣って、結びを見終えていなければ、結びの続きから', () => {
-    expect(afterStart({ look: 'girl', caught: { jinbeizame: 1 }, legendSeen: false })).toBe('ending');
-    expect(afterStart({ look: 'girl', caught: { jinbeizame: 1 }, legendSeen: true })).toBe('walk');
+  test('ジンベエザメを釣って、結びを見終えていなければ、結びから', () => {
+    expect(start({ look: 'girl', caught: { jinbeizame: 1 } })).toEqual({ to: 'ending' });
+    expect(start({ look: 'girl', caught: { jinbeizame: 1 }, legendSeen: true })).toEqual({ to: 'walk' });
+  });
+  test('10 か所のお祝いも見ていなければ、結びより先にお祝い（話が逆もどりしない）', () => {
+    const caught = Object.fromEntries([...AREA_ORDER.map((a) => bigFishOf(a).id), 'jinbeizame'].map((id) => [id, 1]));
+    expect(start({ look: 'girl', caught, clearSeen: true })).toEqual({ to: 'clear', arg: 'all' });
   });
 });
 

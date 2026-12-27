@@ -62,6 +62,7 @@ export function storyScenes(look: Look): StoryScene[] {
     { title: `結び: ${LEGEND.name}を海へ帰す`, steps: stepsOf([{ who: 'pond', steps: releaseSteps(), end: 'none', area: 'pond' }]) },
     { title: '結び: おじいさんに話す', steps: stepsOf([{ who: 'pond', steps: homeSteps(), end: 'none', area: 'pond' }]) },
     { title: '結びの後、おじいさんに話す', steps: stepsOf(requesterTalks('pond', ended)) },
+    { title: '結びの後、博士に話す', steps: stepsOf(requesterTalks('deep', ended)) },
   );
   return scenes;
 }
