@@ -1,5 +1,5 @@
 // 歩く画面の絵の読み込み。マスの絵（assets/tile/<名前>.png、1 枚 16×16）と、マスからはみ出す物（assets/stand/<名前>.png、大きさは絵ごと）。
-// 絵は pixel-asset-forge の tile 型と stand 型から書き出す（README「タイルの絵」）。
+// 絵は pixel-asset-forge の tile 型と stand 型から書き出す（docs/development.md「タイルの絵」）。
 // PNG が読めなかった絵は無かった扱い。そのマスは placeholder.ts の仮の絵で描く（魚と同じ）。
 import { spriteNameFromUrl } from './fish-sprites';
 

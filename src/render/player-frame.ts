@@ -1,4 +1,4 @@
-// 主人公のコマの選び方（シートの行と列）と、釣る画面の竿の根元。絵は pixel-asset-forge の unit 型から書き出す（README「主人公の絵」）。
+// 主人公のコマの選び方（シートの行と列）と、釣る画面の竿の根元。絵は pixel-asset-forge の unit 型から書き出す（docs/development.md「主人公の絵」）。
 import type { Dir } from './placeholder';
 
 export type Pose = 'stand' | 'walk' | 'cast';

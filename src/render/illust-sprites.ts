@@ -1,5 +1,5 @@
 // 会話の立ち絵（assets/illust/<名前>.png。透明の背景の全身絵）の読み込み。
-// 絵は illust-asset-forge の cutouts から書き出す（README「会話の立ち絵」）。読めない絵の人は出さず、吹き出しだけになる。
+// 絵は illust-asset-forge の cutouts から書き出す（docs/development.md「会話の立ち絵」）。読めない絵の人は出さず、吹き出しだけになる。
 import { spriteNameFromUrl } from './fish-sprites';
 import type { PortraitName } from './portrait-layout';
 
