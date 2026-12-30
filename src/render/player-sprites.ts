@@ -1,5 +1,5 @@
 // 主人公の絵（assets/player/<boy|girl>.png のシートと、釣る画面の 1 コマ <boy|girl>_reel(_mid|_high).png）の読み込み。
-// 絵は pixel-asset-forge の unit 型から書き出す（README「主人公の絵」）。PNG が読めなければ無かった扱いで、仮の絵で描く。
+// 絵は pixel-asset-forge の unit 型から書き出す（docs/development.md「主人公の絵」）。PNG が読めなければ無かった扱いで、仮の絵で描く。
 import type { Look } from '../save/save';
 import { spriteNameFromUrl } from './fish-sprites';
 

@@ -1,5 +1,5 @@
 // 魚の絵（assets/fish/<魚の ID>.png、1 匹 1 枚のシート）の読み込みと、コマの選び方・画面ごとの拡大の決まり。
-// 絵は pixel-asset-forge の fish 型から書き出す（README「魚の絵」）。PNG が無い魚は、placeholder.ts の仮の絵で描く。
+// 絵は pixel-asset-forge の fish 型から書き出す（docs/development.md「魚の絵」）。PNG が無い魚は、placeholder.ts の仮の絵で描く。
 import type { Fish } from '../core/types';
 
 /** 魚が出る画面の種類。拡大はここだけで決める（整数倍だけ。にじむのを防ぐ） */

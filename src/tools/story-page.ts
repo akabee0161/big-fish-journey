@@ -1,4 +1,4 @@
-// 会話を通して読むページ（1 つの HTML）を書く。使い方: npm run story:page -- --out <html>（README「会話の文」）
+// 会話を通して読むページ（1 つの HTML）を書く。使い方: npm run story:page -- --out <html>（docs/development.md「会話の文」）
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AreaId } from '../core/types';

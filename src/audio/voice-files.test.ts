@@ -1,5 +1,5 @@
 // 魚の名前の声（public/voice/<魚の ID>.wav）が、魚の表と合うかを確かめる。
-// 作り方は voice-sets/fish.json と voice-asset-forge/（README.md「魚の名前の声」）。
+// 作り方は voice-sets/fish.json と voice-asset-forge/（docs/development.md「魚の名前の声」）。
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
