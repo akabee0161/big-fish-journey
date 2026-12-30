@@ -61,7 +61,7 @@
 ## メモ
 
 - 公開前の直しの設計は `docs/superpowers/specs/2026-12-25-before-release-design.md`、計画は `docs/superpowers/plans/2026-12-25-before-release.md`
-- 旅の進み方の設計は `docs/superpowers/specs/2026-12-25-journey-design.md`、計画は `docs/superpowers/plans/2026-12-25-journey.md`。今の動きは README.md「場所と開く順」「頼まれごと」
+- 旅の進み方の設計は `docs/superpowers/specs/2026-12-25-journey-design.md`、計画は `docs/superpowers/plans/2026-12-25-journey.md`。今の動きは docs/development.md「場所と開く順」「頼まれごと」
 - 釣りの操作の設計は `docs/superpowers/specs/2026-12-25-reel-flick-design.md`、計画は `docs/superpowers/plans/2026-12-25-reel-flick.md`。数字は `src/game/reel.ts`、釣れる割合の目安は `src/game/reel-odds.test.ts` で固定している。割合は試算で、子どもが遊んだ結果ではない
 - 底の形の違い（3 通り）は ぬま だけ。ほかの場所にも作るかは未定
 - 魚が底に潜らないようにする体の幅（`src/world/shore.ts` の `bodyReach`）は、小さい魚も大物も、本番の絵の枠に合わせてある
@@ -69,7 +69,7 @@
 - 魚の名前の声 49 種類は依頼者が聞いて OK にした（2026-12-23）。みなと の 8 種も OK（2026-12-24）。コウイカ と タツノオトシゴ は、声の下がる位置の裏付けが無いまま、聞いて OK になった
 - 全体マップの見直しは済み。ひがた と いそ の間に岬（松林）を入れ、いそ の東に みなと を足した（2026-12-24）
 
-- 地図の空きは しんかい で使い切った。船で行く場所をさらに足すなら、地図を広げる。仕組みは README.md「場所と開く順」
+- 地図の空きは しんかい で使い切った。船で行く場所をさらに足すなら、地図を広げる。仕組みは docs/development.md「場所と開く順」
 - おき の 8 種の声は、機械の読みのままで依頼者が聞いて OK にした（2026-12-24）。下がる位置の辞書での裏付けは無い
 - さんごのうみ の 8 種の声のうち、ハナミノカサゴ・チンアナゴ・メガネモチノウオ は、名前が 2 つに割れて読まれたので `accent` を足した。ほかの 5 種は機械の読みのまま。どれも下がる位置の辞書での裏付けは無いまま、依頼者が聞いて OK にした（2026-12-25）
 - しんかい の 8 種の声のうち、リュウグウノツカイ・デメニギス は、名前が割れて読まれたので `accent` を足した。ほかの 6 種は機械の読みのまま。どれも下がる位置の辞書での裏付けは無いまま、依頼者が聞いて OK にした（2026-12-25）
@@ -79,5 +79,5 @@
 - 今の状態・操作・規則は README.md が正典。develop → main は公開の工程で行う
 - 台帳は `.superpowers/sdd/`（git 管理外）。外へ出る操作（push・PR・マージ）は依頼されたものだけ行う
 - 魚の表は 91 種類（`src/data/fish.json`、出どころは `docs/fish-table.md`）。地図は上から けいりゅう・かわ・ぬま の順
-- 魚の絵は 91 種とも本番の絵（2026-12-25）。残りはブルーギルの口の動きだけ（手本の動画がまだ無い。`pixel-asset-forge/ISSUES.md`）。作り方は README.md「魚の絵」と `pixel-asset-forge/types/fish/SPEC.md`
+- 魚の絵は 91 種とも本番の絵（2026-12-25）。残りはブルーギルの口の動きだけ（手本の動画がまだ無い。`pixel-asset-forge/ISSUES.md`）。作り方は docs/development.md「魚の絵」と `pixel-asset-forge/types/fish/SPEC.md`
 - 最初の設計書（2026-12-09）の工程の番号（0〜4）は、上の進捗の番号とは別のもの。名前で読む
